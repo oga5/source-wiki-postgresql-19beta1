@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeAppend.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAppend.c.html&quot;}, '*');">src/backend/executor/nodeAppend.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1223</li>
+<li><code>ParallelAppendState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecInitAppend.html&quot;}, '*');"><code>ExecInitAppend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppend.html&quot;}, '*');"><code>ExecAppend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecEndAppend.html&quot;}, '*');"><code>ExecEndAppend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecReScanAppend.html&quot;}, '*');"><code>ExecReScanAppend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendEstimate.html&quot;}, '*');"><code>ExecAppendEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendInitializeDSM.html&quot;}, '*');"><code>ExecAppendInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendReInitializeDSM.html&quot;}, '*');"><code>ExecAppendReInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendInitializeWorker.html&quot;}, '*');"><code>ExecAppendInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncBegin.html&quot;}, '*');"><code>ExecAppendAsyncBegin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncGetNext.html&quot;}, '*');"><code>ExecAppendAsyncGetNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncRequest.html&quot;}, '*');"><code>ExecAppendAsyncRequest</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAppend.c.html&quot;}, '*');"><code>INVALID_SUBPLAN_INDEX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAppend.c.html&quot;}, '*');"><code>EVENT_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__choose_next_subplan_locally.html&quot;}, '*');"><code>choose_next_subplan_locally</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L637" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__choose_next_subplan_for_leader.html&quot;}, '*');"><code>choose_next_subplan_for_leader</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__choose_next_subplan_for_worker.html&quot;}, '*');"><code>choose_next_subplan_for_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__mark_invalid_subplans_as_finished.html&quot;}, '*');"><code>mark_invalid_subplans_as_finished</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L1034" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncEventWait.html&quot;}, '*');"><code>ExecAppendAsyncEventWait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L1144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__ExecAsyncAppendResponse.html&quot;}, '*');"><code>ExecAsyncAppendResponse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAppend.c.html#L1190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAppend_c__classify_matching_subplans.html&quot;}, '*');"><code>classify_matching_subplans</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>executor/execAsync.h</code></li>
+<li><code>executor/execPartition.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeAppend.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ParallelAppendState.html" target="wiki-view"><code>ParallelAppendState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecInitAppend.html" target="wiki-view"><code>ExecInitAppend</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppend.html" target="wiki-view"><code>ExecAppend</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecEndAppend.html" target="wiki-view"><code>ExecEndAppend</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecReScanAppend.html" target="wiki-view"><code>ExecReScanAppend</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendEstimate.html" target="wiki-view"><code>ExecAppendEstimate</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendInitializeDSM.html" target="wiki-view"><code>ExecAppendInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendReInitializeDSM.html" target="wiki-view"><code>ExecAppendReInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendInitializeWorker.html" target="wiki-view"><code>ExecAppendInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncBegin.html" target="wiki-view"><code>ExecAppendAsyncBegin</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncGetNext.html" target="wiki-view"><code>ExecAppendAsyncGetNext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAppend_c__ExecAppendAsyncRequest.html" target="wiki-view"><code>ExecAppendAsyncRequest</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

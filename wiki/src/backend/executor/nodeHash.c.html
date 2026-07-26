@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeHash.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeHash.c.html&quot;}, '*');">src/backend/executor/nodeHash.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3691</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHash.html&quot;}, '*');"><code>ExecHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__MultiExecHash.html&quot;}, '*');"><code>MultiExecHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__MultiExecPrivateHash.html&quot;}, '*');"><code>MultiExecPrivateHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__MultiExecParallelHash.html&quot;}, '*');"><code>MultiExecParallelHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecInitHash.html&quot;}, '*');"><code>ExecInitHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L470" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableCreate.html&quot;}, '*');"><code>ExecHashTableCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableReset.html&quot;}, '*');"><code>ExecHashTableReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableResetMatchFlags.html&quot;}, '*');"><code>ExecHashTableResetMatchFlags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashInitializeDSM.html&quot;}, '*');"><code>ExecHashInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashInitializeWorker.html&quot;}, '*');"><code>ExecHashInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTupleAlloc.html&quot;}, '*');"><code>ExecParallelHashTupleAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTableAlloc.html&quot;}, '*');"><code>ExecParallelHashTableAlloc</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecEndHash.html&quot;}, '*');"><code>ExecEndHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeHash.c.html&quot;}, '*');"><code>NTUP_PER_BUCKET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecChooseHashTableSize.html&quot;}, '*');"><code>ExecChooseHashTableSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableDestroy.html&quot;}, '*');"><code>ExecHashTableDestroy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1022" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseBatchSize.html&quot;}, '*');"><code>ExecHashIncreaseBatchSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html&quot;}, '*');"><code>ExecHashIncreaseNumBatches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashIncreaseNumBatches.html&quot;}, '*');"><code>ExecParallelHashIncreaseNumBatches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashRepartitionFirst.html&quot;}, '*');"><code>ExecParallelHashRepartitionFirst</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashRepartitionRest.html&quot;}, '*');"><code>ExecParallelHashRepartitionRest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashMergeCounters.html&quot;}, '*');"><code>ExecParallelHashMergeCounters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBuckets.html&quot;}, '*');"><code>ExecHashIncreaseNumBuckets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashIncreaseNumBuckets.html&quot;}, '*');"><code>ExecParallelHashIncreaseNumBuckets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableInsert.html&quot;}, '*');"><code>ExecHashTableInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTableInsert.html&quot;}, '*');"><code>ExecParallelHashTableInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1930" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTableInsertCurrentBatch.html&quot;}, '*');"><code>ExecParallelHashTableInsertCurrentBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L1985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html&quot;}, '*');"><code>ExecHashGetBucketAndBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2017" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecScanHashBucket.html&quot;}, '*');"><code>ExecScanHashBucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2078" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelScanHashBucket.html&quot;}, '*');"><code>ExecParallelScanHashBucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecPrepHashTableForUnmatched.html&quot;}, '*');"><code>ExecPrepHashTableForUnmatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelPrepHashTableForUnmatched.html&quot;}, '*');"><code>ExecParallelPrepHashTableForUnmatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecScanHashTableForUnmatched.html&quot;}, '*');"><code>ExecScanHashTableForUnmatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelScanHashTableForUnmatched.html&quot;}, '*');"><code>ExecParallelScanHashTableForUnmatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecReScanHash.html&quot;}, '*');"><code>ExecReScanHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashBuildSkewHash.html&quot;}, '*');"><code>ExecHashBuildSkewHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetSkewBucket.html&quot;}, '*');"><code>ExecHashGetSkewBucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2626" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashSkewTableInsert.html&quot;}, '*');"><code>ExecHashSkewTableInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashRemoveNextSkewBucket.html&quot;}, '*');"><code>ExecHashRemoveNextSkewBucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashBuildNullTupleStore.html&quot;}, '*');"><code>ExecHashBuildNullTupleStore</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashEstimate.html&quot;}, '*');"><code>ExecHashEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecShutdownHash.html&quot;}, '*');"><code>ExecShutdownHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashRetrieveInstrumentation.html&quot;}, '*');"><code>ExecHashRetrieveInstrumentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashAccumInstrumentation.html&quot;}, '*');"><code>ExecHashAccumInstrumentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L2953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__dense_alloc.html&quot;}, '*');"><code>dense_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashJoinSetUpBatches.html&quot;}, '*');"><code>ExecParallelHashJoinSetUpBatches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashCloseBatchAccessors.html&quot;}, '*');"><code>ExecParallelHashCloseBatchAccessors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashEnsureBatchAccessors.html&quot;}, '*');"><code>ExecParallelHashEnsureBatchAccessors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableDetachBatch.html&quot;}, '*');"><code>ExecHashTableDetachBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableDetach.html&quot;}, '*');"><code>ExecHashTableDetach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashFirstTuple.html&quot;}, '*');"><code>ExecParallelHashFirstTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashNextTuple.html&quot;}, '*');"><code>ExecParallelHashNextTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashPushTuple.html&quot;}, '*');"><code>ExecParallelHashPushTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTableSetCurrentBatch.html&quot;}, '*');"><code>ExecParallelHashTableSetCurrentBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashPopChunkQueue.html&quot;}, '*');"><code>ExecParallelHashPopChunkQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecParallelHashTuplePrealloc.html&quot;}, '*');"><code>ExecParallelHashTuplePrealloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeHash.c.html#L3679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__get_hash_memory_limit.html&quot;}, '*');"><code>get_hash_memory_limit</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>catalog/pg_statistic.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/hashjoin.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeHash.h</code></li>
+<li><code>executor/nodeHashjoin.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHash.html" target="wiki-view"><code>ExecHash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__MultiExecHash.html" target="wiki-view"><code>MultiExecHash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__MultiExecPrivateHash.html" target="wiki-view"><code>MultiExecPrivateHash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__MultiExecParallelHash.html" target="wiki-view"><code>MultiExecParallelHash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecInitHash.html" target="wiki-view"><code>ExecInitHash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHashTableCreate.html" target="wiki-view"><code>ExecHashTableCreate</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHashTableReset.html" target="wiki-view"><code>ExecHashTableReset</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHashTableResetMatchFlags.html" target="wiki-view"><code>ExecHashTableResetMatchFlags</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHashInitializeDSM.html" target="wiki-view"><code>ExecHashInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecHashInitializeWorker.html" target="wiki-view"><code>ExecHashInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecParallelHashTupleAlloc.html" target="wiki-view"><code>ExecParallelHashTupleAlloc</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeHash_c__ExecParallelHashTableAlloc.html" target="wiki-view"><code>ExecParallelHashTableAlloc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

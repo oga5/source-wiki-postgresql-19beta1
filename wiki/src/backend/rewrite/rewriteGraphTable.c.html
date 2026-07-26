@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/rewrite/rewriteGraphTable.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/rewrite/rewriteGraphTable.c.html&quot;}, '*');">src/backend/rewrite/rewriteGraphTable.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/rewrite</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1334</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__path_factor.html&quot;}, '*');"><code>path_factor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__path_element.html&quot;}, '*');"><code>path_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_queries_for_path_pattern.html&quot;}, '*');"><code>generate_queries_for_path_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_queries_for_path_pattern_recurse.html&quot;}, '*');"><code>generate_queries_for_path_pattern_recurse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_query_for_graph_path.html&quot;}, '*');"><code>generate_query_for_graph_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_query_for_empty_path_pattern.html&quot;}, '*');"><code>generate_query_for_empty_path_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_union_from_pathqueries.html&quot;}, '*');"><code>generate_union_from_pathqueries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L695" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__generate_setop_from_pathqueries.html&quot;}, '*');"><code>generate_setop_from_pathqueries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__create_pe_for_element.html&quot;}, '*');"><code>create_pe_for_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L821" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__get_labels_for_expr.html&quot;}, '*');"><code>get_labels_for_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__get_path_elements_for_path_factor.html&quot;}, '*');"><code>get_path_elements_for_path_factor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__replace_property_refs_context.html&quot;}, '*');"><code>replace_property_refs_context</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__rewriteGraphTable.html&quot;}, '*');"><code>rewriteGraphTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__replace_property_refs_mutator.html&quot;}, '*');"><code>replace_property_refs_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__replace_property_refs.html&quot;}, '*');"><code>replace_property_refs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__build_edge_vertex_link_quals.html&quot;}, '*');"><code>build_edge_vertex_link_quals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__is_property_associated_with_label.html&quot;}, '*');"><code>is_property_associated_with_label</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteGraphTable.c.html#L1297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteGraphTable_c__get_element_property_expr.html&quot;}, '*');"><code>get_element_property_expr</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_propgraph_element.h</code></li>
+<li><code>catalog/pg_propgraph_element_label.h</code></li>
+<li><code>catalog/pg_propgraph_label.h</code></li>
+<li><code>catalog/pg_propgraph_label_property.h</code></li>
+<li><code>catalog/pg_propgraph_property.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_node.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>parser/parse_graphtable.h</code></li>
+<li><code>rewrite/rewriteGraphTable.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/ruleutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 32</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__path_factor.html" target="wiki-view"><code>path_factor</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__path_element.html" target="wiki-view"><code>path_element</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_queries_for_path_pattern.html" target="wiki-view"><code>generate_queries_for_path_pattern</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_queries_for_path_pattern_recurse.html" target="wiki-view"><code>generate_queries_for_path_pattern_recurse</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_query_for_graph_path.html" target="wiki-view"><code>generate_query_for_graph_path</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_query_for_empty_path_pattern.html" target="wiki-view"><code>generate_query_for_empty_path_pattern</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_union_from_pathqueries.html" target="wiki-view"><code>generate_union_from_pathqueries</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__generate_setop_from_pathqueries.html" target="wiki-view"><code>generate_setop_from_pathqueries</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__create_pe_for_element.html" target="wiki-view"><code>create_pe_for_element</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__get_labels_for_expr.html" target="wiki-view"><code>get_labels_for_expr</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__get_path_elements_for_path_factor.html" target="wiki-view"><code>get_path_elements_for_path_factor</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteGraphTable_c__replace_property_refs_context.html" target="wiki-view"><code>replace_property_refs_context</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

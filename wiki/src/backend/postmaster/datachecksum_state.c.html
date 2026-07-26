@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/postmaster/datachecksum_state.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');">src/backend/postmaster/datachecksum_state.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/postmaster</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1721</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__ChecksumBarrierCondition.html&quot;}, '*');"><code>ChecksumBarrierCondition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsStateStruct.html&quot;}, '*');"><code>DataChecksumsStateStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsWorkerDatabase.html&quot;}, '*');"><code>DataChecksumsWorkerDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__EmitAndWaitDataChecksumsBarrier.html&quot;}, '*');"><code>EmitAndWaitDataChecksumsBarrier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__AbsorbDataChecksumsBarrier.html&quot;}, '*');"><code>AbsorbDataChecksumsBarrier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__StartDataChecksumsWorkerLauncher.html&quot;}, '*');"><code>StartDataChecksumsWorkerLauncher</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L651" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__ProcessSingleRelationFork.html&quot;}, '*');"><code>ProcessSingleRelationFork</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__ProcessSingleRelationByOid.html&quot;}, '*');"><code>ProcessSingleRelationByOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__ProcessDatabase.html&quot;}, '*');"><code>ProcessDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L991" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__WaitForAllTransactionsToFinish.html&quot;}, '*');"><code>WaitForAllTransactionsToFinish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsWorkerLauncherMain.html&quot;}, '*');"><code>DataChecksumsWorkerLauncherMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__FreeDatabaseList.html&quot;}, '*');"><code>FreeDatabaseList</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>checksum_barriers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>abort_requested</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>launcher_running</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>operation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>DataChecksumsShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/datachecksum_state.c.html&quot;}, '*');"><code>CHECK_FOR_ABORT_REQUEST</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__disable_data_checksums.html&quot;}, '*');"><code>disable_data_checksums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__enable_data_checksums.html&quot;}, '*');"><code>enable_data_checksums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__launcher_exit.html&quot;}, '*');"><code>launcher_exit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__launcher_cancel_handler.html&quot;}, '*');"><code>launcher_cancel_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__ProcessAllDatabases.html&quot;}, '*');"><code>ProcessAllDatabases</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsShmemRequest.html&quot;}, '*');"><code>DataChecksumsShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DatabaseExists.html&quot;}, '*');"><code>DatabaseExists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__BuildDatabaseList.html&quot;}, '*');"><code>BuildDatabaseList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__BuildRelationList.html&quot;}, '*');"><code>BuildRelationList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/datachecksum_state.c.html#L1503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsWorkerMain.html&quot;}, '*');"><code>DataChecksumsWorkerMain</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>common/relpath.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/bgworker.h</code></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>postmaster/datachecksum_state.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/checksum.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 35</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__ChecksumBarrierCondition.html" target="wiki-view"><code>ChecksumBarrierCondition</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsStateStruct.html" target="wiki-view"><code>DataChecksumsStateStruct</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsWorkerDatabase.html" target="wiki-view"><code>DataChecksumsWorkerDatabase</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__EmitAndWaitDataChecksumsBarrier.html" target="wiki-view"><code>EmitAndWaitDataChecksumsBarrier</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__AbsorbDataChecksumsBarrier.html" target="wiki-view"><code>AbsorbDataChecksumsBarrier</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__StartDataChecksumsWorkerLauncher.html" target="wiki-view"><code>StartDataChecksumsWorkerLauncher</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__ProcessSingleRelationFork.html" target="wiki-view"><code>ProcessSingleRelationFork</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__ProcessSingleRelationByOid.html" target="wiki-view"><code>ProcessSingleRelationByOid</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__ProcessDatabase.html" target="wiki-view"><code>ProcessDatabase</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__WaitForAllTransactionsToFinish.html" target="wiki-view"><code>WaitForAllTransactionsToFinish</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__DataChecksumsWorkerLauncherMain.html" target="wiki-view"><code>DataChecksumsWorkerLauncherMain</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__datachecksum_state_c__FreeDatabaseList.html" target="wiki-view"><code>FreeDatabaseList</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

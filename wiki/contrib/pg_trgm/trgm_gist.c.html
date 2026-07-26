@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_trgm/trgm_gist.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_gist.c.html&quot;}, '*');">contrib/pg_trgm/trgm_gist.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_trgm</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 976</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__TrgmGistOptions.html&quot;}, '*');"><code>TrgmGistOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_consistent_cache.html&quot;}, '*');"><code>gtrgm_consistent_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_in.html&quot;}, '*');"><code>gtrgm_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_out.html&quot;}, '*');"><code>gtrgm_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_alloc.html&quot;}, '*');"><code>gtrgm_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_compress.html&quot;}, '*');"><code>gtrgm_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_decompress.html&quot;}, '*');"><code>gtrgm_decompress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__cnt_sml_sign_common.html&quot;}, '*');"><code>cnt_sml_sign_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_consistent.html&quot;}, '*');"><code>gtrgm_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_distance.html&quot;}, '*');"><code>gtrgm_distance</code></a></li>
+<li><code>CACHESIGN</code></li>
+<li><code>SPLITCOST</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>GET_SIGLEN</code></li>
+<li><code>GETENTRY</code></li>
+<li><code>makesign</code></li>
+<li><code>unionkey</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_union.html&quot;}, '*');"><code>gtrgm_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_same.html&quot;}, '*');"><code>gtrgm_same</code></a></li>
+<li><code>sizebitvec</code></li>
+<li><code>hemdistsign</code></li>
+<li><code>hemdist</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_penalty.html&quot;}, '*');"><code>gtrgm_penalty</code></a></li>
+<li><code>fillcache</code></li>
+<li><code>WISH_F</code></li>
+<li><code>comparecost</code></li>
+<li><code>hemdistcache</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_picksplit.html&quot;}, '*');"><code>gtrgm_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_gist.c.html#L964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_options.html&quot;}, '*');"><code>gtrgm_options</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm.h.html&quot;}, '*');"><code>trgm.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__TrgmGistOptions.html" target="wiki-view"><code>TrgmGistOptions</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_consistent_cache.html" target="wiki-view"><code>gtrgm_consistent_cache</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_in.html" target="wiki-view"><code>gtrgm_in</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_out.html" target="wiki-view"><code>gtrgm_out</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_alloc.html" target="wiki-view"><code>gtrgm_alloc</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_compress.html" target="wiki-view"><code>gtrgm_compress</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_decompress.html" target="wiki-view"><code>gtrgm_decompress</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__cnt_sml_sign_common.html" target="wiki-view"><code>cnt_sml_sign_common</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_consistent.html" target="wiki-view"><code>gtrgm_consistent</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__gtrgm_distance.html" target="wiki-view"><code>gtrgm_distance</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__CACHESIGN.html" target="wiki-view"><code>CACHESIGN</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_gist_c__SPLITCOST.html" target="wiki-view"><code>SPLITCOST</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

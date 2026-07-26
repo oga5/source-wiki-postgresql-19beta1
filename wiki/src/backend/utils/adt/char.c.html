@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/char.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/char.c.html&quot;}, '*');">src/backend/utils/adt/char.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 254</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charin.html&quot;}, '*');"><code>charin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charout.html&quot;}, '*');"><code>charout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charrecv.html&quot;}, '*');"><code>charrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charsend.html&quot;}, '*');"><code>charsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__chareq.html&quot;}, '*');"><code>chareq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charne.html&quot;}, '*');"><code>charne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charlt.html&quot;}, '*');"><code>charlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charle.html&quot;}, '*');"><code>charle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__chargt.html&quot;}, '*');"><code>chargt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__charge.html&quot;}, '*');"><code>charge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__text_char.html&quot;}, '*');"><code>text_char</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__char_text.html&quot;}, '*');"><code>char_text</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>ISOCTAL</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/char.c.html&quot;}, '*');"><code>TOOCTAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/char.c.html&quot;}, '*');"><code>FROMOCTAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__chartoi4.html&quot;}, '*');"><code>chartoi4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/char.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__char_c__i4tochar.html&quot;}, '*');"><code>i4tochar</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charin.html" target="wiki-view"><code>charin</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charout.html" target="wiki-view"><code>charout</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charrecv.html" target="wiki-view"><code>charrecv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charsend.html" target="wiki-view"><code>charsend</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__chareq.html" target="wiki-view"><code>chareq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charne.html" target="wiki-view"><code>charne</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charlt.html" target="wiki-view"><code>charlt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charle.html" target="wiki-view"><code>charle</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__chargt.html" target="wiki-view"><code>chargt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__charge.html" target="wiki-view"><code>charge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__text_char.html" target="wiki-view"><code>text_char</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__char_c__char_text.html" target="wiki-view"><code>char_text</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_dump/compress_gzip.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_gzip.c.html&quot;}, '*');">src/bin/pg_dump/compress_gzip.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_dump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 462</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__GzipCompressorState.html&quot;}, '*');"><code>GzipCompressorState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__DeflateCompressorInit.html&quot;}, '*');"><code>DeflateCompressorInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__InitCompressorGzip.html&quot;}, '*');"><code>InitCompressorGzip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_read.html&quot;}, '*');"><code>Gzip_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_write.html&quot;}, '*');"><code>Gzip_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_getc.html&quot;}, '*');"><code>Gzip_getc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_gets.html&quot;}, '*');"><code>Gzip_gets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_close.html&quot;}, '*');"><code>Gzip_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_eof.html&quot;}, '*');"><code>Gzip_eof</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_get_error.html&quot;}, '*');"><code>Gzip_get_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_open.html&quot;}, '*');"><code>Gzip_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__InitCompressFileHandleGzip.html&quot;}, '*');"><code>InitCompressFileHandleGzip</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__DeflateCompressorEnd.html&quot;}, '*');"><code>DeflateCompressorEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__DeflateCompressorCommon.html&quot;}, '*');"><code>DeflateCompressorCommon</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__EndCompressorGzip.html&quot;}, '*');"><code>EndCompressorGzip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__WriteDataToArchiveGzip.html&quot;}, '*');"><code>WriteDataToArchiveGzip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__ReadDataFromArchiveGzip.html&quot;}, '*');"><code>ReadDataFromArchiveGzip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_gzip_c__Gzip_open_write.html&quot;}, '*');"><code>Gzip_open_write</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_gzip.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_gzip.h.html&quot;}, '*');"><code>compress_gzip.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_utils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_utils.h.html&quot;}, '*');"><code>pg_backup_utils.h</code></a></li>
+<li><code>zlib.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__GzipCompressorState.html" target="wiki-view"><code>GzipCompressorState</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__DeflateCompressorInit.html" target="wiki-view"><code>DeflateCompressorInit</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__InitCompressorGzip.html" target="wiki-view"><code>InitCompressorGzip</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_read.html" target="wiki-view"><code>Gzip_read</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_write.html" target="wiki-view"><code>Gzip_write</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_getc.html" target="wiki-view"><code>Gzip_getc</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_gets.html" target="wiki-view"><code>Gzip_gets</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_close.html" target="wiki-view"><code>Gzip_close</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_eof.html" target="wiki-view"><code>Gzip_eof</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_get_error.html" target="wiki-view"><code>Gzip_get_error</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__Gzip_open.html" target="wiki-view"><code>Gzip_open</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_gzip_c__InitCompressFileHandleGzip.html" target="wiki-view"><code>InitCompressFileHandleGzip</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

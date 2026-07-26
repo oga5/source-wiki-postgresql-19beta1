@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/restrictinfo.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/restrictinfo.c.html&quot;}, '*');">src/backend/optimizer/util/restrictinfo.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 678</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__make_restrictinfo.html&quot;}, '*');"><code>make_restrictinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__make_plain_restrictinfo.html&quot;}, '*');"><code>make_plain_restrictinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__make_sub_restrictinfos.html&quot;}, '*');"><code>make_sub_restrictinfos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.html&quot;}, '*');"><code>commute_restrictinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__restriction_is_or_clause.html&quot;}, '*');"><code>restriction_is_or_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__restriction_is_securely_promotable.html&quot;}, '*');"><code>restriction_is_securely_promotable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__rinfo_is_constant_true.html&quot;}, '*');"><code>rinfo_is_constant_true</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__get_actual_clauses.html&quot;}, '*');"><code>get_actual_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__extract_actual_clauses.html&quot;}, '*');"><code>extract_actual_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__extract_actual_join_clauses.html&quot;}, '*');"><code>extract_actual_join_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__join_clause_is_movable_to.html&quot;}, '*');"><code>join_clause_is_movable_to</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__join_clause_is_movable_into.html&quot;}, '*');"><code>join_clause_is_movable_into</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__make_restrictinfo.html" target="wiki-view"><code>make_restrictinfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__make_plain_restrictinfo.html" target="wiki-view"><code>make_plain_restrictinfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__make_sub_restrictinfos.html" target="wiki-view"><code>make_sub_restrictinfos</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.html" target="wiki-view"><code>commute_restrictinfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__restriction_is_or_clause.html" target="wiki-view"><code>restriction_is_or_clause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__restriction_is_securely_promotable.html" target="wiki-view"><code>restriction_is_securely_promotable</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__rinfo_is_constant_true.html" target="wiki-view"><code>rinfo_is_constant_true</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__get_actual_clauses.html" target="wiki-view"><code>get_actual_clauses</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__extract_actual_clauses.html" target="wiki-view"><code>extract_actual_clauses</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__extract_actual_join_clauses.html" target="wiki-view"><code>extract_actual_join_clauses</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__join_clause_is_movable_to.html" target="wiki-view"><code>join_clause_is_movable_to</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__restrictinfo_c__join_clause_is_movable_into.html" target="wiki-view"><code>join_clause_is_movable_into</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

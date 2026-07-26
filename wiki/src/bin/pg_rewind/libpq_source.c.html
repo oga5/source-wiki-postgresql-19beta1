@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_rewind/libpq_source.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/libpq_source.c.html&quot;}, '*');">src/bin/pg_rewind/libpq_source.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_rewind</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 684</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__fetch_range_request.html&quot;}, '*');"><code>fetch_range_request</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_source.html&quot;}, '*');"><code>libpq_source</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__init_libpq_source.html&quot;}, '*');"><code>init_libpq_source</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__init_libpq_conn.html&quot;}, '*');"><code>init_libpq_conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__run_simple_query.html&quot;}, '*');"><code>run_simple_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__run_simple_command.html&quot;}, '*');"><code>run_simple_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_get_current_wal_insert_lsn.html&quot;}, '*');"><code>libpq_get_current_wal_insert_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_traverse_files.html&quot;}, '*');"><code>libpq_traverse_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_queue_fetch_file.html&quot;}, '*');"><code>libpq_queue_fetch_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_queue_fetch_range.html&quot;}, '*');"><code>libpq_queue_fetch_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_finish_fetch.html&quot;}, '*');"><code>libpq_finish_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__process_queued_fetch_requests.html&quot;}, '*');"><code>process_queued_fetch_requests</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>MAX_CHUNK_SIZE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/libpq_source.c.html&quot;}, '*');"><code>MAX_CHUNKS_PER_QUERY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__appendArrayEscapedString.html&quot;}, '*');"><code>appendArrayEscapedString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_fetch_file.html&quot;}, '*');"><code>libpq_fetch_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/libpq_source.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__libpq_source_c__libpq_destroy.html&quot;}, '*');"><code>libpq_destroy</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>catalog/pg_type_d.h</code></li>
+<li><code>common/connect.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/file_ops.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/file_ops.h.html&quot;}, '*');"><code>file_ops.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.h.html&quot;}, '*');"><code>filemap.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/pg_rewind.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/pg_rewind.h.html&quot;}, '*');"><code>pg_rewind.h</code></a></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/rewind_source.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/rewind_source.h.html&quot;}, '*');"><code>rewind_source.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__fetch_range_request.html" target="wiki-view"><code>fetch_range_request</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_source.html" target="wiki-view"><code>libpq_source</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__init_libpq_source.html" target="wiki-view"><code>init_libpq_source</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__init_libpq_conn.html" target="wiki-view"><code>init_libpq_conn</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__run_simple_query.html" target="wiki-view"><code>run_simple_query</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__run_simple_command.html" target="wiki-view"><code>run_simple_command</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_get_current_wal_insert_lsn.html" target="wiki-view"><code>libpq_get_current_wal_insert_lsn</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_traverse_files.html" target="wiki-view"><code>libpq_traverse_files</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_queue_fetch_file.html" target="wiki-view"><code>libpq_queue_fetch_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_queue_fetch_range.html" target="wiki-view"><code>libpq_queue_fetch_range</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__libpq_finish_fetch.html" target="wiki-view"><code>libpq_finish_fetch</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__libpq_source_c__process_queued_fetch_requests.html" target="wiki-view"><code>process_queued_fetch_requests</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/interfaces/libpq/fe-auth-oauth.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');">src/interfaces/libpq/fe-auth-oauth.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/interfaces/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1555</li>
+<li><code>oauth_init</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_free.html&quot;}, '*');"><code>oauth_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__client_initial_response.html&quot;}, '*');"><code>client_initial_response</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__json_ctx.html&quot;}, '*');"><code>json_ctx</code></a></li>
+<li><code>oauth_json_object_start</code></li>
+<li><code>oauth_json_object_end</code></li>
+<li><code>oauth_json_object_field_start</code></li>
+<li><code>oauth_json_array_start</code></li>
+<li><code>oauth_json_array_end</code></li>
+<li><code>oauth_json_scalar</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__issuer_from_well_known_uri.html&quot;}, '*');"><code>issuer_from_well_known_uri</code></a></li>
+<li><code>libpq_gettext_func</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>pg_oauth_mech</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>kvsep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>ERROR_STATUS_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>ERROR_SCOPE_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>ERROR_OPENID_CONFIGURATION_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>MAX_SASL_NESTING_LEVEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>oauth_json_has_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>oauth_json_set_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>oauth_json_set_error_internal</code></a></li>
+<li><code>HTTPS_SCHEME</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>HTTP_SCHEME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>WK_PREFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>OPENID_WK_SUFFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>OAUTH_WK_SUFFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__handle_oauth_sasl_error.html&quot;}, '*');"><code>handle_oauth_sasl_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__report_flow_error.html&quot;}, '*');"><code>report_flow_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L736" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__run_oauth_flow.html&quot;}, '*');"><code>run_oauth_flow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__cleanup_oauth_flow.html&quot;}, '*');"><code>cleanup_oauth_flow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__use_builtin_flow.html&quot;}, '*');"><code>use_builtin_flow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__setup_token_request.html&quot;}, '*');"><code>setup_token_request</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__setup_oauth_parameters.html&quot;}, '*');"><code>setup_oauth_parameters</code></a></li>
+<li><code>oauth_exchange</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_channel_bound.html&quot;}, '*');"><code>oauth_channel_bound</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__pqClearOAuthToken.html&quot;}, '*');"><code>pqClearOAuthToken</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>MASK_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>POISON_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__poison_req_v2.html&quot;}, '*');"><code>poison_req_v2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__do_async.html&quot;}, '*');"><code>do_async</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.c.html#L1542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-auth-oauth_c__do_cleanup.html&quot;}, '*');"><code>do_cleanup</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/dlfcn.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/dlfcn.h.html&quot;}, '*');"><code>dlfcn.h</code></a></li>
+<li><code>common/base64.h</code></li>
+<li><code>common/hmac.h</code></li>
+<li><code>common/jsonapi.h</code></li>
+<li><code>common/oauth-common.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth.h.html&quot;}, '*');"><code>fe-auth.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-auth-oauth.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-auth-oauth.h.html&quot;}, '*');"><code>fe-auth-oauth.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/oauth-debug.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/oauth-debug.h.html&quot;}, '*');"><code>oauth-debug.h</code></a></li>
+<li><code>pg_config_paths.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_init.html" target="wiki-view"><code>oauth_init</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_free.html" target="wiki-view"><code>oauth_free</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__client_initial_response.html" target="wiki-view"><code>client_initial_response</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__json_ctx.html" target="wiki-view"><code>json_ctx</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_object_start.html" target="wiki-view"><code>oauth_json_object_start</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_object_end.html" target="wiki-view"><code>oauth_json_object_end</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_object_field_start.html" target="wiki-view"><code>oauth_json_object_field_start</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_array_start.html" target="wiki-view"><code>oauth_json_array_start</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_array_end.html" target="wiki-view"><code>oauth_json_array_end</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__oauth_json_scalar.html" target="wiki-view"><code>oauth_json_scalar</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__issuer_from_well_known_uri.html" target="wiki-view"><code>issuer_from_well_known_uri</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-auth-oauth_c__libpq_gettext_func.html" target="wiki-view"><code>libpq_gettext_func</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

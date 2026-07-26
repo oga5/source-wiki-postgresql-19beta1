@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/tsrank.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');">src/backend/utils/adt/tsrank.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1043</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__word_distance.html&quot;}, '*');"><code>word_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__cnt_length.html&quot;}, '*');"><code>cnt_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__find_wordentry.html&quot;}, '*');"><code>find_wordentry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__SortAndUniqItems.html&quot;}, '*');"><code>SortAndUniqItems</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__getWeights.html&quot;}, '*');"><code>getWeights</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__DocRepresentation.html&quot;}, '*');"><code>DocRepresentation</code></a></li>
+<li><code>QueryItem</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__QueryRepresentationOperand.html&quot;}, '*');"><code>QueryRepresentationOperand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__QueryRepresentation.html&quot;}, '*');"><code>QueryRepresentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__CoverExt.html&quot;}, '*');"><code>CoverExt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__resetQueryRepresentation.html&quot;}, '*');"><code>resetQueryRepresentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__Cover.html&quot;}, '*');"><code>Cover</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>NUM_WEIGHTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>default_weights</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>wpos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NO_NORM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_LOGLENGTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_LENGTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_EXTDIST</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_UNIQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_LOGUNIQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>RANK_NORM_RDIVRPLUS1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>DEF_NORM_METHOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>WordECompareQueryItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__compareQueryOperand.html&quot;}, '*');"><code>compareQueryOperand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__calc_rank_and.html&quot;}, '*');"><code>calc_rank_and</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__calc_rank_or.html&quot;}, '*');"><code>calc_rank_or</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__calc_rank.html&quot;}, '*');"><code>calc_rank</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rank_wttf.html&quot;}, '*');"><code>ts_rank_wttf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rank_wtt.html&quot;}, '*');"><code>ts_rank_wtt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rank_ttf.html&quot;}, '*');"><code>ts_rank_ttf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rank_tt.html&quot;}, '*');"><code>ts_rank_tt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__compareDocR.html&quot;}, '*');"><code>compareDocR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>MAXQROPOS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsrank.c.html&quot;}, '*');"><code>QR_GET_OPERAND_DATA</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__checkcondition_QueryOperand.html&quot;}, '*');"><code>checkcondition_QueryOperand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__fillQueryRepresentationData.html&quot;}, '*');"><code>fillQueryRepresentationData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__get_docrep.html&quot;}, '*');"><code>get_docrep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__calc_rank_cd.html&quot;}, '*');"><code>calc_rank_cd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rankcd_wttf.html&quot;}, '*');"><code>ts_rankcd_wttf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rankcd_wtt.html&quot;}, '*');"><code>ts_rankcd_wtt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L1016" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rankcd_ttf.html&quot;}, '*');"><code>ts_rankcd_ttf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsrank.c.html#L1031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsrank_c__ts_rankcd_tt.html&quot;}, '*');"><code>ts_rankcd_tt</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>math.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>tsearch/ts_utils.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__word_distance.html" target="wiki-view"><code>word_distance</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__cnt_length.html" target="wiki-view"><code>cnt_length</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__find_wordentry.html" target="wiki-view"><code>find_wordentry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__SortAndUniqItems.html" target="wiki-view"><code>SortAndUniqItems</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__getWeights.html" target="wiki-view"><code>getWeights</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__DocRepresentation.html" target="wiki-view"><code>DocRepresentation</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__QueryItem.html" target="wiki-view"><code>QueryItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__QueryRepresentationOperand.html" target="wiki-view"><code>QueryRepresentationOperand</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__QueryRepresentation.html" target="wiki-view"><code>QueryRepresentation</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__CoverExt.html" target="wiki-view"><code>CoverExt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__resetQueryRepresentation.html" target="wiki-view"><code>resetQueryRepresentation</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsrank_c__Cover.html" target="wiki-view"><code>Cover</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/rewrite/rewriteDefine.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/rewrite/rewriteDefine.c.html&quot;}, '*');">src/backend/rewrite/rewriteDefine.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/rewrite</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 871</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__InsertRule.html&quot;}, '*');"><code>InsertRule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__DefineRule.html&quot;}, '*');"><code>DefineRule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__DefineQueryRewrite.html&quot;}, '*');"><code>DefineQueryRewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L505" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__checkRuleResultList.html&quot;}, '*');"><code>checkRuleResultList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser.html&quot;}, '*');"><code>setRuleCheckAsUser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser_walker.html&quot;}, '*');"><code>setRuleCheckAsUser_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser_Query.html&quot;}, '*');"><code>setRuleCheckAsUser_Query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__EnableDisableRule.html&quot;}, '*');"><code>EnableDisableRule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__RangeVarCallbackForRenameRule.html&quot;}, '*');"><code>RangeVarCallbackForRenameRule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteDefine.c.html#L791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteDefine_c__RenameRewriteRule.html&quot;}, '*');"><code>RenameRewriteRule</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_rewrite.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_utilcmd.h</code></li>
+<li><code>rewrite/rewriteDefine.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>rewrite/rewriteSupport.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 22</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__InsertRule.html" target="wiki-view"><code>InsertRule</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__DefineRule.html" target="wiki-view"><code>DefineRule</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__DefineQueryRewrite.html" target="wiki-view"><code>DefineQueryRewrite</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__checkRuleResultList.html" target="wiki-view"><code>checkRuleResultList</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser.html" target="wiki-view"><code>setRuleCheckAsUser</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser_walker.html" target="wiki-view"><code>setRuleCheckAsUser_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__setRuleCheckAsUser_Query.html" target="wiki-view"><code>setRuleCheckAsUser_Query</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__EnableDisableRule.html" target="wiki-view"><code>EnableDisableRule</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__RangeVarCallbackForRenameRule.html" target="wiki-view"><code>RangeVarCallbackForRenameRule</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteDefine_c__RenameRewriteRule.html" target="wiki-view"><code>RenameRewriteRule</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

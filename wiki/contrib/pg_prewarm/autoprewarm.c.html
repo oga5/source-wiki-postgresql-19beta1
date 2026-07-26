@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_prewarm/autoprewarm.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');">contrib/pg_prewarm/autoprewarm.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_prewarm</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1009</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__BlockInfoRecord.html&quot;}, '*');"><code>BlockInfoRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__AutoPrewarmSharedState.html&quot;}, '*');"><code>AutoPrewarmSharedState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__AutoPrewarmReadStreamData.html&quot;}, '*');"><code>AutoPrewarmReadStreamData</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_main.html&quot;}, '*');"><code>autoprewarm_main</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L292" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_load_buffers.html&quot;}, '*');"><code>apw_load_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_read_stream_next_block.html&quot;}, '*');"><code>apw_read_stream_next_block</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_database_main.html&quot;}, '*');"><code>autoprewarm_database_main</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_dump_now.html&quot;}, '*');"><code>apw_dump_now</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L813" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_start_worker.html&quot;}, '*');"><code>autoprewarm_start_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_init_state.html&quot;}, '*');"><code>apw_init_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_init_shmem.html&quot;}, '*');"><code>apw_init_shmem</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_detach_shmem.html&quot;}, '*');"><code>apw_detach_shmem</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');"><code>AUTOPREWARM_FILE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');"><code>apw_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');"><code>autoprewarm</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');"><code>autoprewarm_interval</code></a></li>
+<li><code>_PG_init</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_dump_now.html&quot;}, '*');"><code>autoprewarm_dump_now</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_start_leader_worker.html&quot;}, '*');"><code>apw_start_leader_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L947" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_start_database_worker.html&quot;}, '*');"><code>apw_start_database_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_prewarm/autoprewarm.c.html&quot;}, '*');"><code>cmp_member_elem</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_prewarm/autoprewarm.c.html#L996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_compare_blockinfo.html&quot;}, '*');"><code>apw_compare_blockinfo</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/bgworker.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>storage/buf_internals.h</code></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/dsm_registry.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/relfilenumbermap.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__BlockInfoRecord.html" target="wiki-view"><code>BlockInfoRecord</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__AutoPrewarmSharedState.html" target="wiki-view"><code>AutoPrewarmSharedState</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__AutoPrewarmReadStreamData.html" target="wiki-view"><code>AutoPrewarmReadStreamData</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_main.html" target="wiki-view"><code>autoprewarm_main</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_load_buffers.html" target="wiki-view"><code>apw_load_buffers</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_read_stream_next_block.html" target="wiki-view"><code>apw_read_stream_next_block</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_database_main.html" target="wiki-view"><code>autoprewarm_database_main</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_dump_now.html" target="wiki-view"><code>apw_dump_now</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__autoprewarm_start_worker.html" target="wiki-view"><code>autoprewarm_start_worker</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_init_state.html" target="wiki-view"><code>apw_init_state</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_init_shmem.html" target="wiki-view"><code>apw_init_shmem</code></a></li>
+<li><a href="../../symbols/contrib__pg_prewarm__autoprewarm_c__apw_detach_shmem.html" target="wiki-view"><code>apw_detach_shmem</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

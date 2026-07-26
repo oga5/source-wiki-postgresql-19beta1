@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_rewind/filemap.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.c.html&quot;}, '*');">src/bin/pg_rewind/filemap.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_rewind</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 955</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__keepwal_entry.html&quot;}, '*');"><code>keepwal_entry</code></a></li>
+<li><code>exclude_list_item</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__filehash_init.html&quot;}, '*');"><code>filehash_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__insert_filehash_entry.html&quot;}, '*');"><code>insert_filehash_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__lookup_filehash_entry.html&quot;}, '*');"><code>lookup_filehash_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__keepwal_init.html&quot;}, '*');"><code>keepwal_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__keepwal_entry_exists.html&quot;}, '*');"><code>keepwal_entry_exists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__process_source_file.html&quot;}, '*');"><code>process_source_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__process_target_file.html&quot;}, '*');"><code>process_target_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__process_target_wal_block_change.html&quot;}, '*');"><code>process_target_wal_block_change</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__check_file_excluded.html&quot;}, '*');"><code>check_file_excluded</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__getFileContentType.html&quot;}, '*');"><code>getFileContentType</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_RAW_ALLOCATOR</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.c.html&quot;}, '*');"><code>FILEHASH_INITIAL_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.c.html&quot;}, '*');"><code>KEEPWAL_INITIAL_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.c.html&quot;}, '*');"><code>keepwal</code></a></li>
+<li><code>excludeDirContents</code></li>
+<li><code>excludeFiles</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__keepwal_add_entry.html&quot;}, '*');"><code>keepwal_add_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__action_to_str.html&quot;}, '*');"><code>action_to_str</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__calculate_totals.html&quot;}, '*');"><code>calculate_totals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__print_filemap.html&quot;}, '*');"><code>print_filemap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__datasegpath.html&quot;}, '*');"><code>datasegpath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__final_filemap_cmp.html&quot;}, '*');"><code>final_filemap_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__decide_wal_file_action.html&quot;}, '*');"><code>decide_wal_file_action</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__decide_file_action.html&quot;}, '*');"><code>decide_file_action</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.c.html#L923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_rewind__filemap_c__decide_file_actions.html&quot;}, '*');"><code>decide_file_actions</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>catalog/pg_tablespace_d.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/hashfn_unstable.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/datapagemap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/datapagemap.h.html&quot;}, '*');"><code>datapagemap.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/filemap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/filemap.h.html&quot;}, '*');"><code>filemap.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_rewind/pg_rewind.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_rewind/pg_rewind.h.html&quot;}, '*');"><code>pg_rewind.h</code></a></li>
+<li><code>lib/simplehash.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__keepwal_entry.html" target="wiki-view"><code>keepwal_entry</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__exclude_list_item.html" target="wiki-view"><code>exclude_list_item</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__filehash_init.html" target="wiki-view"><code>filehash_init</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__insert_filehash_entry.html" target="wiki-view"><code>insert_filehash_entry</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__lookup_filehash_entry.html" target="wiki-view"><code>lookup_filehash_entry</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__keepwal_init.html" target="wiki-view"><code>keepwal_init</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__keepwal_entry_exists.html" target="wiki-view"><code>keepwal_entry_exists</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__process_source_file.html" target="wiki-view"><code>process_source_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__process_target_file.html" target="wiki-view"><code>process_target_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__process_target_wal_block_change.html" target="wiki-view"><code>process_target_wal_block_change</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__check_file_excluded.html" target="wiki-view"><code>check_file_excluded</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_rewind__filemap_c__getFileContentType.html" target="wiki-view"><code>getFileContentType</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

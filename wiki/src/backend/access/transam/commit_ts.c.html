@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/commit_ts.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');">src/backend/access/transam/commit_ts.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1035</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTimestampEntry.html&quot;}, '*');"><code>CommitTimestampEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;}, '*');"><code>TransactionIdToCTsPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTimestampShared.html&quot;}, '*');"><code>CommitTimestampShared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html&quot;}, '*');"><code>TransactionTreeSetCommitTsData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html&quot;}, '*');"><code>SetXidCommitTsInPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdSetCommitTs.html&quot;}, '*');"><code>TransactionIdSetCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdGetCommitTsData.html&quot;}, '*');"><code>TransactionIdGetCommitTsData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__GetLatestCommitTsData.html&quot;}, '*');"><code>GetLatestCommitTsData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemBuffers.html&quot;}, '*');"><code>CommitTsShmemBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemRequest.html&quot;}, '*');"><code>CommitTsShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemInit.html&quot;}, '*');"><code>CommitTsShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CompleteCommitTsInitialization.html&quot;}, '*');"><code>CompleteCommitTsInitialization</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>SizeOfCommitTimestampEntry</code></a></li>
+<li><code>COMMIT_TS_XACTS_PER_PAGE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>TransactionIdToCTsEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>CommitTsShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>CommitTsSlruDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>CommitTsCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/commit_ts.c.html&quot;}, '*');"><code>track_commit_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__error_commit_ts_disabled.html&quot;}, '*');"><code>error_commit_ts_disabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__pg_xact_commit_timestamp.html&quot;}, '*');"><code>pg_xact_commit_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__pg_last_committed_xact.html&quot;}, '*');"><code>pg_last_committed_xact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__pg_xact_commit_timestamp_origin.html&quot;}, '*');"><code>pg_xact_commit_timestamp_origin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__check_commit_ts_buffers.html&quot;}, '*');"><code>check_commit_ts_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__BootStrapCommitTs.html&quot;}, '*');"><code>BootStrapCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__StartupCommitTs.html&quot;}, '*');"><code>StartupCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTsParameterChange.html&quot;}, '*');"><code>CommitTsParameterChange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__ActivateCommitTs.html&quot;}, '*');"><code>ActivateCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__DeactivateCommitTs.html&quot;}, '*');"><code>DeactivateCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CheckPointCommitTs.html&quot;}, '*');"><code>CheckPointCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__ExtendCommitTs.html&quot;}, '*');"><code>ExtendCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TruncateCommitTs.html&quot;}, '*');"><code>TruncateCommitTs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__SetCommitTsLimit.html&quot;}, '*');"><code>SetCommitTsLimit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__AdvanceOldestCommitTsXid.html&quot;}, '*');"><code>AdvanceOldestCommitTsXid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__CommitTsPagePrecedes.html&quot;}, '*');"><code>CommitTsPagePrecedes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__commit_ts_errdetail_for_io_error.html&quot;}, '*');"><code>commit_ts_errdetail_for_io_error</code></a></li>
+<li><code>WriteTruncateXlogRec</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L994" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__commit_ts_redo.html&quot;}, '*');"><code>commit_ts_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/commit_ts.c.html#L1031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__committssyncfiletag.html&quot;}, '*');"><code>committssyncfiletag</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/slru.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CommitTimestampEntry.html" target="wiki-view"><code>CommitTimestampEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html" target="wiki-view"><code>TransactionIdToCTsPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CommitTimestampShared.html" target="wiki-view"><code>CommitTimestampShared</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html" target="wiki-view"><code>TransactionTreeSetCommitTsData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html" target="wiki-view"><code>SetXidCommitTsInPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__TransactionIdSetCommitTs.html" target="wiki-view"><code>TransactionIdSetCommitTs</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__TransactionIdGetCommitTsData.html" target="wiki-view"><code>TransactionIdGetCommitTsData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__GetLatestCommitTsData.html" target="wiki-view"><code>GetLatestCommitTsData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemBuffers.html" target="wiki-view"><code>CommitTsShmemBuffers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemRequest.html" target="wiki-view"><code>CommitTsShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CommitTsShmemInit.html" target="wiki-view"><code>CommitTsShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__commit_ts_c__CompleteCommitTsInitialization.html" target="wiki-view"><code>CompleteCommitTsInitialization</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

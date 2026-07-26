@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/execPartition.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execPartition.c.html&quot;}, '*');">src/backend/executor/execPartition.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2804</li>
+<li><code>PartitionTupleRouting</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__PartitionDispatchData.html&quot;}, '*');"><code>PartitionDispatchData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecSetupPartitionTupleRouting.html&quot;}, '*');"><code>ExecSetupPartitionTupleRouting</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindPartition.html&quot;}, '*');"><code>ExecFindPartition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecInitPartitionInfo.html&quot;}, '*');"><code>ExecInitPartitionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecInitRoutingInfo.html&quot;}, '*');"><code>ExecInitRoutingInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecInitPartitionDispatchInfo.html&quot;}, '*');"><code>ExecInitPartitionDispatchInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1994" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.html&quot;}, '*');"><code>ExecDoInitialPruning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2050" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecInitPartitionExecPruning.html&quot;}, '*');"><code>ExecInitPartitionExecPruning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__CreatePartitionPruneState.html&quot;}, '*');"><code>CreatePartitionPruneState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__InitPartitionPruneContext.html&quot;}, '*');"><code>InitPartitionPruneContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__InitExecPartitionPruneContexts.html&quot;}, '*');"><code>InitExecPartitionPruneContexts</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__IsIndexCompatibleAsArbiter.html&quot;}, '*');"><code>IsIndexCompatibleAsArbiter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecCleanupTupleRouting.html&quot;}, '*');"><code>ExecCleanupTupleRouting</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__FormPartitionKeyDatum.html&quot;}, '*');"><code>FormPartitionKeyDatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execPartition.c.html&quot;}, '*');"><code>PARTITION_CACHED_FIND_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__get_partition_for_tuple.html&quot;}, '*');"><code>get_partition_for_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecBuildSlotPartitionKeyDescription.html&quot;}, '*');"><code>ExecBuildSlotPartitionKeyDescription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__adjust_partition_colnos.html&quot;}, '*');"><code>adjust_partition_colnos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__adjust_partition_colnos_using_map.html&quot;}, '*');"><code>adjust_partition_colnos_using_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html&quot;}, '*');"><code>ExecFindMatchingSubPlans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2739" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__find_matching_subplans_recurse.html&quot;}, '*');"><code>find_matching_subplans_recurse</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/partition.h</code></li>
+<li><code>executor/execPartition.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeModifyTable.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>partitioning/partbounds.h</code></li>
+<li><code>partitioning/partdesc.h</code></li>
+<li><code>partitioning/partprune.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/partcache.h</code></li>
+<li><code>utils/rls.h</code></li>
+<li><code>utils/ruleutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 22</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__PartitionTupleRouting.html" target="wiki-view"><code>PartitionTupleRouting</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__PartitionDispatchData.html" target="wiki-view"><code>PartitionDispatchData</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecSetupPartitionTupleRouting.html" target="wiki-view"><code>ExecSetupPartitionTupleRouting</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecFindPartition.html" target="wiki-view"><code>ExecFindPartition</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecInitPartitionInfo.html" target="wiki-view"><code>ExecInitPartitionInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecInitRoutingInfo.html" target="wiki-view"><code>ExecInitRoutingInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecInitPartitionDispatchInfo.html" target="wiki-view"><code>ExecInitPartitionDispatchInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.html" target="wiki-view"><code>ExecDoInitialPruning</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__ExecInitPartitionExecPruning.html" target="wiki-view"><code>ExecInitPartitionExecPruning</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__CreatePartitionPruneState.html" target="wiki-view"><code>CreatePartitionPruneState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__InitPartitionPruneContext.html" target="wiki-view"><code>InitPartitionPruneContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execPartition_c__InitExecPartitionPruneContexts.html" target="wiki-view"><code>InitExecPartitionPruneContexts</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

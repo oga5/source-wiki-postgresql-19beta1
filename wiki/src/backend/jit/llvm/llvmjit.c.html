@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/jit/llvm/llvmjit.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');">src/backend/jit/llvm/llvmjit.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/jit/llvm</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1285</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__LLVMJitHandle.html&quot;}, '*');"><code>LLVMJitHandle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__ResourceOwnerRememberJIT.html&quot;}, '*');"><code>ResourceOwnerRememberJIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__ResourceOwnerForgetJIT.html&quot;}, '*');"><code>ResourceOwnerForgetJIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_recreate_llvm_context.html&quot;}, '*');"><code>llvm_recreate_llvm_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_context.html&quot;}, '*');"><code>llvm_create_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_release_context.html&quot;}, '*');"><code>llvm_release_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_mutable_module.html&quot;}, '*');"><code>llvm_mutable_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_get_function.html&quot;}, '*');"><code>llvm_get_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L995" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_types.html&quot;}, '*');"><code>llvm_create_types</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_object_layer.html&quot;}, '*');"><code>llvm_create_object_layer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_jit_instance.html&quot;}, '*');"><code>llvm_create_jit_instance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__ResOwnerReleaseJitContext.html&quot;}, '*');"><code>ResOwnerReleaseJitContext</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>LLVMJIT_LLVM_CONTEXT_REUSE_MAX</code></a></li>
+<li><code>TypeSizeT</code></li>
+<li><code>TypeDatum</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>TypeParamBool</code></a></li>
+<li><code>TypeStorageBool</code></li>
+<li><code>TypePGFunction</code></li>
+<li><code>StructNullableDatum</code></li>
+<li><code>StructHeapTupleData</code></li>
+<li><code>StructMinimalTupleData</code></li>
+<li><code>StructTupleDescData</code></li>
+<li><code>StructTupleTableSlot</code></li>
+<li><code>StructHeapTupleHeaderData</code></li>
+<li><code>StructHeapTupleTableSlot</code></li>
+<li><code>StructMinimalTupleTableSlot</code></li>
+<li><code>StructMemoryContextData</code></li>
+<li><code>StructFunctionCallInfoData</code></li>
+<li><code>StructExprContext</code></li>
+<li><code>StructExprEvalStep</code></li>
+<li><code>StructExprState</code></li>
+<li><code>StructAggState</code></li>
+<li><code>StructAggStatePerGroupData</code></li>
+<li><code>StructAggStatePerTransData</code></li>
+<li><code>StructPlanState</code></li>
+<li><code>AttributeTemplate</code></li>
+<li><code>ExecEvalSubroutineTemplate</code></li>
+<li><code>ExecEvalBoolSubroutineTemplate</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_types_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_session_initialized</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_generation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_jit_context_in_use_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_llvm_context_reuse_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_triple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_layout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_targetref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_ts_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_opt0_orc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvm_opt3_orc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>jit_resowner_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c___PG_jit_provider_init.html&quot;}, '*');"><code>_PG_jit_provider_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_expand_funcname.html&quot;}, '*');"><code>llvm_expand_funcname</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_pg_var_type.html&quot;}, '*');"><code>llvm_pg_var_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_pg_var_func_type.html&quot;}, '*');"><code>llvm_pg_var_func_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_pg_func.html&quot;}, '*');"><code>llvm_pg_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_copy_attributes_at_index.html&quot;}, '*');"><code>llvm_copy_attributes_at_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_copy_attributes.html&quot;}, '*');"><code>llvm_copy_attributes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_function_reference.html&quot;}, '*');"><code>llvm_function_reference</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_optimize_module.html&quot;}, '*');"><code>llvm_optimize_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_compile_module.html&quot;}, '*');"><code>llvm_compile_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_session_initialize.html&quot;}, '*');"><code>llvm_session_initialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_shutdown.html&quot;}, '*');"><code>llvm_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L956" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__load_return_type.html&quot;}, '*');"><code>load_return_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_set_target.html&quot;}, '*');"><code>llvm_set_target</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1050" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_split_symbol_name.html&quot;}, '*');"><code>llvm_split_symbol_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1084" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_resolve_symbol.html&quot;}, '*');"><code>llvm_resolve_symbol</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_resolve_symbols.html&quot;}, '*');"><code>llvm_resolve_symbols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_log_jit_error.html&quot;}, '*');"><code>llvm_log_jit_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html#L1264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c__llvm_error_message.html&quot;}, '*');"><code>llvm_error_message</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>llvm-c/Analysis.h</code></li>
+<li><code>llvm-c/BitReader.h</code></li>
+<li><code>llvm-c/BitWriter.h</code></li>
+<li><code>llvm-c/Core.h</code></li>
+<li><code>llvm-c/ExecutionEngine.h</code></li>
+<li><code>llvm-c/Transforms/PassBuilder.h</code></li>
+<li><code>llvm-c/Orc.h</code></li>
+<li><code>llvm-c/OrcEE.h</code></li>
+<li><code>llvm-c/LLJIT.h</code></li>
+<li><code>llvm-c/Support.h</code></li>
+<li><code>llvm-c/Target.h</code></li>
+<li><code>llvm-c/Transforms/IPO.h</code></li>
+<li><code>llvm-c/Transforms/PassManagerBuilder.h</code></li>
+<li><code>llvm-c/Transforms/Scalar.h</code></li>
+<li><code>llvm-c/Transforms/Utils.h</code></li>
+<li><code>jit/llvmjit.h</code></li>
+<li><code>jit/llvmjit_backport.h</code></li>
+<li><code>jit/llvmjit_emit.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__LLVMJitHandle.html" target="wiki-view"><code>LLVMJitHandle</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__ResourceOwnerRememberJIT.html" target="wiki-view"><code>ResourceOwnerRememberJIT</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__ResourceOwnerForgetJIT.html" target="wiki-view"><code>ResourceOwnerForgetJIT</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_recreate_llvm_context.html" target="wiki-view"><code>llvm_recreate_llvm_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_context.html" target="wiki-view"><code>llvm_create_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_release_context.html" target="wiki-view"><code>llvm_release_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_mutable_module.html" target="wiki-view"><code>llvm_mutable_module</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_get_function.html" target="wiki-view"><code>llvm_get_function</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_types.html" target="wiki-view"><code>llvm_create_types</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_object_layer.html" target="wiki-view"><code>llvm_create_object_layer</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__llvm_create_jit_instance.html" target="wiki-view"><code>llvm_create_jit_instance</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_c__ResOwnerReleaseJitContext.html" target="wiki-view"><code>ResOwnerReleaseJitContext</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

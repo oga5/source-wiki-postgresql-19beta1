@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/aio/aio.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');">src/backend/storage/aio/aio.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/aio</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1358</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_acquire.html&quot;}, '*');"><code>pgaio_io_acquire</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_acquire_nb.html&quot;}, '*');"><code>pgaio_io_acquire_nb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_release.html&quot;}, '*');"><code>pgaio_io_release</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_release_resowner.html&quot;}, '*');"><code>pgaio_io_release_resowner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_set_flag.html&quot;}, '*');"><code>pgaio_io_set_flag</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_get_id.html&quot;}, '*');"><code>pgaio_io_get_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_get_owner.html&quot;}, '*');"><code>pgaio_io_get_owner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_get_wref.html&quot;}, '*');"><code>pgaio_io_get_wref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_update_state.html&quot;}, '*');"><code>pgaio_io_update_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_resowner_register.html&quot;}, '*');"><code>pgaio_io_resowner_register</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_stage.html&quot;}, '*');"><code>pgaio_io_stage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__AtEOXact_Aio.html&quot;}, '*');"><code>AtEOXact_Aio</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>io_method_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>io_method</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>io_max_concurrency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>pgaio_method_ops_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_needs_synchronous_execution.html&quot;}, '*');"><code>pgaio_io_needs_synchronous_execution</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_prepare_submit.html&quot;}, '*');"><code>pgaio_io_prepare_submit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_process_completion.html&quot;}, '*');"><code>pgaio_io_process_completion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_was_recycled.html&quot;}, '*');"><code>pgaio_io_was_recycled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_wait.html&quot;}, '*');"><code>pgaio_io_wait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_reclaim.html&quot;}, '*');"><code>pgaio_io_reclaim</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_wait_for_free.html&quot;}, '*');"><code>pgaio_io_wait_for_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L890" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_from_wref.html&quot;}, '*');"><code>pgaio_io_from_wref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_state_get_name.html&quot;}, '*');"><code>pgaio_io_state_get_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>PGAIO_HS_TOSTR_CASE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L927" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_io_get_state_name.html&quot;}, '*');"><code>pgaio_io_get_state_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_result_status_string.html&quot;}, '*');"><code>pgaio_result_status_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_wref_clear.html&quot;}, '*');"><code>pgaio_wref_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L970" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_wref_valid.html&quot;}, '*');"><code>pgaio_wref_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_wref_get_id.html&quot;}, '*');"><code>pgaio_wref_get_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L990" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_wref_wait.html&quot;}, '*');"><code>pgaio_wref_wait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1004" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_wref_check_done.html&quot;}, '*');"><code>pgaio_wref_check_done</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1090" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_enter_batchmode.html&quot;}, '*');"><code>pgaio_enter_batchmode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_exit_batchmode.html&quot;}, '*');"><code>pgaio_exit_batchmode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_have_staged.html&quot;}, '*');"><code>pgaio_have_staged</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_submit_staged.html&quot;}, '*');"><code>pgaio_submit_staged</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_error_cleanup.html&quot;}, '*');"><code>pgaio_error_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_closing_fd.html&quot;}, '*');"><code>pgaio_closing_fd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__pgaio_shutdown.html&quot;}, '*');"><code>pgaio_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__assign_io_method.html&quot;}, '*');"><code>assign_io_method</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio.c.html#L1340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__check_io_max_concurrency.html&quot;}, '*');"><code>check_io_max_concurrency</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/atomics.h</code></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/aio_internal.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/wait_event_types.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_acquire.html" target="wiki-view"><code>pgaio_io_acquire</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_acquire_nb.html" target="wiki-view"><code>pgaio_io_acquire_nb</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_release.html" target="wiki-view"><code>pgaio_io_release</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_release_resowner.html" target="wiki-view"><code>pgaio_io_release_resowner</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_set_flag.html" target="wiki-view"><code>pgaio_io_set_flag</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_get_id.html" target="wiki-view"><code>pgaio_io_get_id</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_get_owner.html" target="wiki-view"><code>pgaio_io_get_owner</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_get_wref.html" target="wiki-view"><code>pgaio_io_get_wref</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_update_state.html" target="wiki-view"><code>pgaio_io_update_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_resowner_register.html" target="wiki-view"><code>pgaio_io_resowner_register</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__pgaio_io_stage.html" target="wiki-view"><code>pgaio_io_stage</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_c__AtEOXact_Aio.html" target="wiki-view"><code>AtEOXact_Aio</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

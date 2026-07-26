@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html&quot;}, '*');">src/backend/replication/libpqwalreceiver/libpqwalreceiver.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/libpqwalreceiver</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1238</li>
+<li><code>WalReceiverConn</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_connect.html&quot;}, '*');"><code>libpqrcv_connect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_check_conninfo.html&quot;}, '*');"><code>libpqrcv_check_conninfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_conninfo.html&quot;}, '*');"><code>libpqrcv_get_conninfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_senderinfo.html&quot;}, '*');"><code>libpqrcv_get_senderinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_identify_system.html&quot;}, '*');"><code>libpqrcv_identify_system</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_server_version.html&quot;}, '*');"><code>libpqrcv_server_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_dbname_from_conninfo.html&quot;}, '*');"><code>libpqrcv_get_dbname_from_conninfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_option_from_conninfo.html&quot;}, '*');"><code>libpqrcv_get_option_from_conninfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_startstreaming.html&quot;}, '*');"><code>libpqrcv_startstreaming</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_create_slot.html&quot;}, '*');"><code>libpqrcv_create_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_backend_pid.html&quot;}, '*');"><code>libpqrcv_get_backend_pid</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html&quot;}, '*');"><code>PQWalReceiverFunctions</code></a></li>
+<li><code>_PG_init</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_endstreaming.html&quot;}, '*');"><code>libpqrcv_endstreaming</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_readtimelinehistoryfile.html&quot;}, '*');"><code>libpqrcv_readtimelinehistoryfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L759" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_disconnect.html&quot;}, '*');"><code>libpqrcv_disconnect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_receive.html&quot;}, '*');"><code>libpqrcv_receive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_send.html&quot;}, '*');"><code>libpqrcv_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L1000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_alter_slot.html&quot;}, '*');"><code>libpqrcv_alter_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L1049" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_processTuples.html&quot;}, '*');"><code>libpqrcv_processTuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L1126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_exec.html&quot;}, '*');"><code>libpqrcv_exec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/libpqwalreceiver/libpqwalreceiver.c.html#L1208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__stringlist_to_identifierstr.html&quot;}, '*');"><code>stringlist_to_identifierstr</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/time.h</code></li>
+<li><code>common/connect.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><code>libpq/libpq-be-fe-helpers.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__WalReceiverConn.html" target="wiki-view"><code>WalReceiverConn</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_connect.html" target="wiki-view"><code>libpqrcv_connect</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_check_conninfo.html" target="wiki-view"><code>libpqrcv_check_conninfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_conninfo.html" target="wiki-view"><code>libpqrcv_get_conninfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_senderinfo.html" target="wiki-view"><code>libpqrcv_get_senderinfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_identify_system.html" target="wiki-view"><code>libpqrcv_identify_system</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_server_version.html" target="wiki-view"><code>libpqrcv_server_version</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_dbname_from_conninfo.html" target="wiki-view"><code>libpqrcv_get_dbname_from_conninfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_option_from_conninfo.html" target="wiki-view"><code>libpqrcv_get_option_from_conninfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_startstreaming.html" target="wiki-view"><code>libpqrcv_startstreaming</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_create_slot.html" target="wiki-view"><code>libpqrcv_create_slot</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__libpqwalreceiver__libpqwalreceiver_c__libpqrcv_get_backend_pid.html" target="wiki-view"><code>libpqrcv_get_backend_pid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

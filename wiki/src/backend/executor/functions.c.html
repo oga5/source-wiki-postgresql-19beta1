@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/functions.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/functions.c.html&quot;}, '*');">src/backend/executor/functions.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2696</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__DR_sqlfunction.html&quot;}, '*');"><code>DR_sqlfunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__ExecStatus.html&quot;}, '*');"><code>ExecStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__execution_state.html&quot;}, '*');"><code>execution_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__SQLFunctionHashEntry.html&quot;}, '*');"><code>SQLFunctionHashEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__SQLFunctionCache.html&quot;}, '*');"><code>SQLFunctionCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__SQLFunctionCachePtr.html&quot;}, '*');"><code>SQLFunctionCachePtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__prepare_sql_fn_parse_info.html&quot;}, '*');"><code>prepare_sql_fn_parse_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_parser_setup.html&quot;}, '*');"><code>sql_fn_parser_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_delete_callback.html&quot;}, '*');"><code>sql_delete_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__ShutdownSQLFunction.html&quot;}, '*');"><code>ShutdownSQLFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__RemoveSQLFunctionCache.html&quot;}, '*');"><code>RemoveSQLFunctionCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2617" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__CreateSQLFunctionDestReceiver.html&quot;}, '*');"><code>CreateSQLFunctionDestReceiver</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_post_column_ref.html&quot;}, '*');"><code>sql_fn_post_column_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_param_ref.html&quot;}, '*');"><code>sql_fn_param_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_make_param.html&quot;}, '*');"><code>sql_fn_make_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_resolve_param_name.html&quot;}, '*');"><code>sql_fn_resolve_param_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__init_sql_fcache.html&quot;}, '*');"><code>init_sql_fcache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__init_execution_state.html&quot;}, '*');"><code>init_execution_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__prepare_next_query.html&quot;}, '*');"><code>prepare_next_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_compile_callback.html&quot;}, '*');"><code>sql_compile_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_postrewrite_callback.html&quot;}, '*');"><code>sql_postrewrite_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__postquel_start.html&quot;}, '*');"><code>postquel_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__postquel_getnext.html&quot;}, '*');"><code>postquel_getnext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__postquel_end.html&quot;}, '*');"><code>postquel_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__postquel_sub_params.html&quot;}, '*');"><code>postquel_sub_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__postquel_get_single_result.html&quot;}, '*');"><code>postquel_get_single_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__fmgr_sql.html&quot;}, '*');"><code>fmgr_sql</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_compile_error_callback.html&quot;}, '*');"><code>sql_compile_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_exec_error_callback.html&quot;}, '*');"><code>sql_exec_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2035" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__check_sql_fn_statements.html&quot;}, '*');"><code>check_sql_fn_statements</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__check_sql_fn_statement.html&quot;}, '*');"><code>check_sql_fn_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__check_sql_fn_retval.html&quot;}, '*');"><code>check_sql_fn_retval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__check_sql_stmt_retval.html&quot;}, '*');"><code>check_sql_stmt_retval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__coerce_fn_result_column.html&quot;}, '*');"><code>coerce_fn_result_column</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__get_sql_fn_result_tlist.html&quot;}, '*');"><code>get_sql_fn_result_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sqlfunction_startup.html&quot;}, '*');"><code>sqlfunction_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sqlfunction_receive.html&quot;}, '*');"><code>sqlfunction_receive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sqlfunction_shutdown.html&quot;}, '*');"><code>sqlfunction_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sqlfunction_destroy.html&quot;}, '*');"><code>sqlfunction_destroy</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>executor/functions.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/funccache.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/plancache.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 25</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__functions_c__DR_sqlfunction.html" target="wiki-view"><code>DR_sqlfunction</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__ExecStatus.html" target="wiki-view"><code>ExecStatus</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__execution_state.html" target="wiki-view"><code>execution_state</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__SQLFunctionHashEntry.html" target="wiki-view"><code>SQLFunctionHashEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__SQLFunctionCache.html" target="wiki-view"><code>SQLFunctionCache</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__SQLFunctionCachePtr.html" target="wiki-view"><code>SQLFunctionCachePtr</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__prepare_sql_fn_parse_info.html" target="wiki-view"><code>prepare_sql_fn_parse_info</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__sql_fn_parser_setup.html" target="wiki-view"><code>sql_fn_parser_setup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__sql_delete_callback.html" target="wiki-view"><code>sql_delete_callback</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__ShutdownSQLFunction.html" target="wiki-view"><code>ShutdownSQLFunction</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__RemoveSQLFunctionCache.html" target="wiki-view"><code>RemoveSQLFunctionCache</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__functions_c__CreateSQLFunctionDestReceiver.html" target="wiki-view"><code>CreateSQLFunctionDestReceiver</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

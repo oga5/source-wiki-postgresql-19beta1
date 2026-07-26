@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/launcher.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');">src/backend/replication/logical/launcher.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1721</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__LogicalRepCtxStruct.html&quot;}, '*');"><code>LogicalRepCtxStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__LauncherLastStartTimesEntry.html&quot;}, '*');"><code>LauncherLastStartTimesEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__WaitForReplicationWorkerAttach.html&quot;}, '*');"><code>WaitForReplicationWorkerAttach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L881" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_reset_seqsync_start_time.html&quot;}, '*');"><code>logicalrep_reset_seqsync_start_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherShmemRequest.html&quot;}, '*');"><code>ApplyLauncherShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherRegister.html&quot;}, '*');"><code>ApplyLauncherRegister</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherShmemInit.html&quot;}, '*');"><code>ApplyLauncherShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherSetWorkerStartTime.html&quot;}, '*');"><code>ApplyLauncherSetWorkerStartTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherGetWorkerStartTime.html&quot;}, '*');"><code>ApplyLauncherGetWorkerStartTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherForgetWorkerStartTime.html&quot;}, '*');"><code>ApplyLauncherForgetWorkerStartTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__AtEOXact_ApplyLauncher.html&quot;}, '*');"><code>AtEOXact_ApplyLauncher</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__CreateConflictDetectionSlot.html&quot;}, '*');"><code>CreateConflictDetectionSlot</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>DEFAULT_NAPTIME_PER_CYCLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>max_logical_replication_workers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>max_sync_workers_per_subscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>max_parallel_apply_workers_per_subscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>MyLogicalRepWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>ApplyLauncherShmemCallbacks</code></a></li>
+<li><code>dsh_params</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>last_start_times_dsa</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>last_start_times</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>on_commit_launcher_wakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__get_subscription_list.html&quot;}, '*');"><code>get_subscription_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_find.html&quot;}, '*');"><code>logicalrep_worker_find</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_workers_find.html&quot;}, '*');"><code>logicalrep_workers_find</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_launch.html&quot;}, '*');"><code>logicalrep_worker_launch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_stop_internal.html&quot;}, '*');"><code>logicalrep_worker_stop_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_stop.html&quot;}, '*');"><code>logicalrep_worker_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_pa_worker_stop.html&quot;}, '*');"><code>logicalrep_pa_worker_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L732" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_wakeup.html&quot;}, '*');"><code>logicalrep_worker_wakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_wakeup_ptr.html&quot;}, '*');"><code>logicalrep_worker_wakeup_ptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_attach.html&quot;}, '*');"><code>logicalrep_worker_attach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L803" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_detach.html&quot;}, '*');"><code>logicalrep_worker_detach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_cleanup.html&quot;}, '*');"><code>logicalrep_worker_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_launcher_onexit.html&quot;}, '*');"><code>logicalrep_launcher_onexit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_onexit.html&quot;}, '*');"><code>logicalrep_worker_onexit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_sync_worker_count.html&quot;}, '*');"><code>logicalrep_sync_worker_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L960" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_pa_worker_count.html&quot;}, '*');"><code>logicalrep_pa_worker_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_launcher_attach_dshmem.html&quot;}, '*');"><code>logicalrep_launcher_attach_dshmem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherWakeupAtCommit.html&quot;}, '*');"><code>ApplyLauncherWakeupAtCommit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherWakeup.html&quot;}, '*');"><code>ApplyLauncherWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherMain.html&quot;}, '*');"><code>ApplyLauncherMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__compute_min_nonremovable_xid.html&quot;}, '*');"><code>compute_min_nonremovable_xid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__acquire_conflict_slot_if_exists.html&quot;}, '*');"><code>acquire_conflict_slot_if_exists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__update_conflict_slot_xmin.html&quot;}, '*');"><code>update_conflict_slot_xmin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__init_conflict_slot_xmin.html&quot;}, '*');"><code>init_conflict_slot_xmin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__IsLogicalLauncher.html&quot;}, '*');"><code>IsLogicalLauncher</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__GetLeaderApplyWorkerPid.html&quot;}, '*');"><code>GetLeaderApplyWorkerPid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__pg_stat_get_subscription.html&quot;}, '*');"><code>pg_stat_get_subscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/launcher.c.html#L1627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/launcher.c.html&quot;}, '*');"><code>PG_STAT_GET_SUBSCRIPTION_COLS</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_subscription_rel.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/dshash.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/bgworker.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>replication/worker_internal.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 30</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__LogicalRepCtxStruct.html" target="wiki-view"><code>LogicalRepCtxStruct</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__LauncherLastStartTimesEntry.html" target="wiki-view"><code>LauncherLastStartTimesEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__WaitForReplicationWorkerAttach.html" target="wiki-view"><code>WaitForReplicationWorkerAttach</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__logicalrep_reset_seqsync_start_time.html" target="wiki-view"><code>logicalrep_reset_seqsync_start_time</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherShmemRequest.html" target="wiki-view"><code>ApplyLauncherShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherRegister.html" target="wiki-view"><code>ApplyLauncherRegister</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherShmemInit.html" target="wiki-view"><code>ApplyLauncherShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherSetWorkerStartTime.html" target="wiki-view"><code>ApplyLauncherSetWorkerStartTime</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherGetWorkerStartTime.html" target="wiki-view"><code>ApplyLauncherGetWorkerStartTime</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__ApplyLauncherForgetWorkerStartTime.html" target="wiki-view"><code>ApplyLauncherForgetWorkerStartTime</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__AtEOXact_ApplyLauncher.html" target="wiki-view"><code>AtEOXact_ApplyLauncher</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__launcher_c__CreateConflictDetectionSlot.html" target="wiki-view"><code>CreateConflictDetectionSlot</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

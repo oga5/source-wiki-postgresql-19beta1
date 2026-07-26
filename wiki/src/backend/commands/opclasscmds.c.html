@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/opclasscmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/opclasscmds.c.html&quot;}, '*');">src/backend/commands/opclasscmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1885</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__OpFamilyCacheLookup.html&quot;}, '*');"><code>OpFamilyCacheLookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__get_opfamily_oid.html&quot;}, '*');"><code>get_opfamily_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__OpClassCacheLookup.html&quot;}, '*');"><code>OpClassCacheLookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__get_opclass_oid.html&quot;}, '*');"><code>get_opclass_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__CreateOpFamily.html&quot;}, '*');"><code>CreateOpFamily</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__DefineOpClass.html&quot;}, '*');"><code>DefineOpClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__DefineOpFamily.html&quot;}, '*');"><code>DefineOpFamily</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__AlterOpFamily.html&quot;}, '*');"><code>AlterOpFamily</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__AlterOpFamilyAdd.html&quot;}, '*');"><code>AlterOpFamilyAdd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1049" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__AlterOpFamilyDrop.html&quot;}, '*');"><code>AlterOpFamilyDrop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__IsThereOpClassInNamespace.html&quot;}, '*');"><code>IsThereOpClassInNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__IsThereOpFamilyInNamespace.html&quot;}, '*');"><code>IsThereOpFamilyInNamespace</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__processTypesSpec.html&quot;}, '*');"><code>processTypesSpec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__assignOperTypes.html&quot;}, '*');"><code>assignOperTypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__assignProcTypes.html&quot;}, '*');"><code>assignProcTypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__addFamilyMember.html&quot;}, '*');"><code>addFamilyMember</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__storeOperators.html&quot;}, '*');"><code>storeOperators</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__storeProcedures.html&quot;}, '*');"><code>storeProcedures</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__typeDepNeeded.html&quot;}, '*');"><code>typeDepNeeded</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__dropOperators.html&quot;}, '*');"><code>dropOperators</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/opclasscmds.c.html#L1807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__dropProcedures.html&quot;}, '*');"><code>dropProcedures</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_amop.h</code></li>
+<li><code>catalog/pg_amproc.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 32</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__OpFamilyCacheLookup.html" target="wiki-view"><code>OpFamilyCacheLookup</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__get_opfamily_oid.html" target="wiki-view"><code>get_opfamily_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__OpClassCacheLookup.html" target="wiki-view"><code>OpClassCacheLookup</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__get_opclass_oid.html" target="wiki-view"><code>get_opclass_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__CreateOpFamily.html" target="wiki-view"><code>CreateOpFamily</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__DefineOpClass.html" target="wiki-view"><code>DefineOpClass</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__DefineOpFamily.html" target="wiki-view"><code>DefineOpFamily</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__AlterOpFamily.html" target="wiki-view"><code>AlterOpFamily</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__AlterOpFamilyAdd.html" target="wiki-view"><code>AlterOpFamilyAdd</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__AlterOpFamilyDrop.html" target="wiki-view"><code>AlterOpFamilyDrop</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__IsThereOpClassInNamespace.html" target="wiki-view"><code>IsThereOpClassInNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__opclasscmds_c__IsThereOpFamilyInNamespace.html" target="wiki-view"><code>IsThereOpFamilyInNamespace</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

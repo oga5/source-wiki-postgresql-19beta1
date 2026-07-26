@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/freepage.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');">src/backend/utils/mmgr/freepage.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1886</li>
+<li><code>FreePageSpanLeader</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeHeader.html&quot;}, '*');"><code>FreePageBtreeHeader</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeInternalKey.html&quot;}, '*');"><code>FreePageBtreeInternalKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeLeafKey.html&quot;}, '*');"><code>FreePageBtreeLeafKey</code></a></li>
+<li><code>FreePageBtree</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSearchResult.html&quot;}, '*');"><code>FreePageBtreeSearchResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerInitialize.html&quot;}, '*');"><code>FreePageManagerInitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerGet.html&quot;}, '*');"><code>FreePageManagerGet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerLargestContiguous.html&quot;}, '*');"><code>FreePageManagerLargestContiguous</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerUpdateLargest.html&quot;}, '*');"><code>FreePageManagerUpdateLargest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerPut.html&quot;}, '*');"><code>FreePageManagerPut</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerDump.html&quot;}, '*');"><code>FreePageManagerDump</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');"><code>FREE_PAGE_SPAN_LEADER_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');"><code>FREE_PAGE_LEAF_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');"><code>FREE_PAGE_INTERNAL_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');"><code>FPM_ITEMS_PER_INTERNAL_PAGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/freepage.c.html&quot;}, '*');"><code>FPM_ITEMS_PER_LEAF_PAGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__sum_free_pages_recurse.html&quot;}, '*');"><code>sum_free_pages_recurse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__sum_free_pages.html&quot;}, '*');"><code>sum_free_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeAdjustAncestorKeys.html&quot;}, '*');"><code>FreePageBtreeAdjustAncestorKeys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeCleanup.html&quot;}, '*');"><code>FreePageBtreeCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeConsolidate.html&quot;}, '*');"><code>FreePageBtreeConsolidate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeFindLeftSibling.html&quot;}, '*');"><code>FreePageBtreeFindLeftSibling</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeFindRightSibling.html&quot;}, '*');"><code>FreePageBtreeFindRightSibling</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeFirstKey.html&quot;}, '*');"><code>FreePageBtreeFirstKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeGetRecycled.html&quot;}, '*');"><code>FreePageBtreeGetRecycled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeInsertInternal.html&quot;}, '*');"><code>FreePageBtreeInsertInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeInsertLeaf.html&quot;}, '*');"><code>FreePageBtreeInsertLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeRecycle.html&quot;}, '*');"><code>FreePageBtreeRecycle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L954" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeRemove.html&quot;}, '*');"><code>FreePageBtreeRemove</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeRemovePage.html&quot;}, '*');"><code>FreePageBtreeRemovePage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSearch.html&quot;}, '*');"><code>FreePageBtreeSearch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSearchInternal.html&quot;}, '*');"><code>FreePageBtreeSearchInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSearchLeaf.html&quot;}, '*');"><code>FreePageBtreeSearchLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSplitPage.html&quot;}, '*');"><code>FreePageBtreeSplitPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeUpdateParentPointers.html&quot;}, '*');"><code>FreePageBtreeUpdateParentPointers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerDumpBtree.html&quot;}, '*');"><code>FreePageManagerDumpBtree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerDumpSpans.html&quot;}, '*');"><code>FreePageManagerDumpSpans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerGetInternal.html&quot;}, '*');"><code>FreePageManagerGetInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerPutInternal.html&quot;}, '*');"><code>FreePageManagerPutInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePagePopSpanLeader.html&quot;}, '*');"><code>FreePagePopSpanLeader</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/freepage.c.html#L1870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__freepage_c__FreePagePushSpanLeader.html&quot;}, '*');"><code>FreePagePushSpanLeader</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/freepage.h</code></li>
+<li><code>utils/relptr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageSpanLeader.html" target="wiki-view"><code>FreePageSpanLeader</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeHeader.html" target="wiki-view"><code>FreePageBtreeHeader</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeInternalKey.html" target="wiki-view"><code>FreePageBtreeInternalKey</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeLeafKey.html" target="wiki-view"><code>FreePageBtreeLeafKey</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageBtree.html" target="wiki-view"><code>FreePageBtree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageBtreeSearchResult.html" target="wiki-view"><code>FreePageBtreeSearchResult</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerInitialize.html" target="wiki-view"><code>FreePageManagerInitialize</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerGet.html" target="wiki-view"><code>FreePageManagerGet</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerLargestContiguous.html" target="wiki-view"><code>FreePageManagerLargestContiguous</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerUpdateLargest.html" target="wiki-view"><code>FreePageManagerUpdateLargest</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerPut.html" target="wiki-view"><code>FreePageManagerPut</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__freepage_c__FreePageManagerDump.html" target="wiki-view"><code>FreePageManagerDump</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

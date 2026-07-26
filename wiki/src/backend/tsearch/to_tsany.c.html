@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/tsearch/to_tsany.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/to_tsany.c.html&quot;}, '*');">src/backend/tsearch/to_tsany.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/tsearch</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 727</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__MorphOpaque.html&quot;}, '*');"><code>MorphOpaque</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__TSVectorBuildState.html&quot;}, '*');"><code>TSVectorBuildState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__get_current_ts_config.html&quot;}, '*');"><code>get_current_ts_config</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__make_tsvector.html&quot;}, '*');"><code>make_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__to_tsvector_byid.html&quot;}, '*');"><code>to_tsvector_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__to_tsvector.html&quot;}, '*');"><code>to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector_worker.html&quot;}, '*');"><code>jsonb_to_tsvector_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__jsonb_string_to_tsvector_byid.html&quot;}, '*');"><code>jsonb_string_to_tsvector_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__jsonb_string_to_tsvector.html&quot;}, '*');"><code>jsonb_string_to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector_byid.html&quot;}, '*');"><code>jsonb_to_tsvector_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector.html&quot;}, '*');"><code>jsonb_to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__json_to_tsvector_worker.html&quot;}, '*');"><code>json_to_tsvector_worker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__compareWORD.html&quot;}, '*');"><code>compareWORD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__uniqueWORD.html&quot;}, '*');"><code>uniqueWORD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__json_string_to_tsvector_byid.html&quot;}, '*');"><code>json_string_to_tsvector_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__json_string_to_tsvector.html&quot;}, '*');"><code>json_string_to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__json_to_tsvector_byid.html&quot;}, '*');"><code>json_to_tsvector_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__json_to_tsvector.html&quot;}, '*');"><code>json_to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__add_to_tsvector.html&quot;}, '*');"><code>add_to_tsvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__pushval_morph.html&quot;}, '*');"><code>pushval_morph</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__to_tsquery_byid.html&quot;}, '*');"><code>to_tsquery_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__to_tsquery.html&quot;}, '*');"><code>to_tsquery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__plainto_tsquery_byid.html&quot;}, '*');"><code>plainto_tsquery_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__plainto_tsquery.html&quot;}, '*');"><code>plainto_tsquery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__phraseto_tsquery_byid.html&quot;}, '*');"><code>phraseto_tsquery_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__phraseto_tsquery.html&quot;}, '*');"><code>phraseto_tsquery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__websearch_to_tsquery_byid.html&quot;}, '*');"><code>websearch_to_tsquery_byid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/to_tsany.c.html#L717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__websearch_to_tsquery.html&quot;}, '*');"><code>websearch_to_tsquery</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>tsearch/ts_utils.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/jsonfuncs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__MorphOpaque.html" target="wiki-view"><code>MorphOpaque</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__TSVectorBuildState.html" target="wiki-view"><code>TSVectorBuildState</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__get_current_ts_config.html" target="wiki-view"><code>get_current_ts_config</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__make_tsvector.html" target="wiki-view"><code>make_tsvector</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__to_tsvector_byid.html" target="wiki-view"><code>to_tsvector_byid</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__to_tsvector.html" target="wiki-view"><code>to_tsvector</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector_worker.html" target="wiki-view"><code>jsonb_to_tsvector_worker</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__jsonb_string_to_tsvector_byid.html" target="wiki-view"><code>jsonb_string_to_tsvector_byid</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__jsonb_string_to_tsvector.html" target="wiki-view"><code>jsonb_string_to_tsvector</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector_byid.html" target="wiki-view"><code>jsonb_to_tsvector_byid</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__jsonb_to_tsvector.html" target="wiki-view"><code>jsonb_to_tsvector</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__to_tsany_c__json_to_tsvector_worker.html" target="wiki-view"><code>json_to_tsvector_worker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

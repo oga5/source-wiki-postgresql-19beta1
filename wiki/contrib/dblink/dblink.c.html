@@ -1,0 +1,161 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/dblink/dblink.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');">contrib/dblink/dblink.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/dblink</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3272</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__remoteConn.html&quot;}, '*');"><code>remoteConn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__storeInfo.html&quot;}, '*');"><code>storeInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__remoteConnHashEnt.html&quot;}, '*');"><code>remoteConnHashEnt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_conn.html&quot;}, '*');"><code>dblink_get_conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_named_conn.html&quot;}, '*');"><code>dblink_get_named_conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_init.html&quot;}, '*');"><code>dblink_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_result.html&quot;}, '*');"><code>dblink_get_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_connections.html&quot;}, '*');"><code>dblink_get_connections</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_pkey.html&quot;}, '*');"><code>dblink_get_pkey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_get_notify.html&quot;}, '*');"><code>dblink_get_notify</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__getConnectionByName.html&quot;}, '*');"><code>getConnectionByName</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__createConnHash.html&quot;}, '*');"><code>createConnHash</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>pconn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>remoteConnHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>dblink_we_connect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>dblink_we_get_conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>dblink_we_get_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>NUMCONN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_res_internalerror.html&quot;}, '*');"><code>dblink_res_internalerror</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_conn_not_avail.html&quot;}, '*');"><code>dblink_conn_not_avail</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_connect.html&quot;}, '*');"><code>dblink_connect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_disconnect.html&quot;}, '*');"><code>dblink_disconnect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_open.html&quot;}, '*');"><code>dblink_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_close.html&quot;}, '*');"><code>dblink_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_fetch.html&quot;}, '*');"><code>dblink_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L678" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_record.html&quot;}, '*');"><code>dblink_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_send_query.html&quot;}, '*');"><code>dblink_send_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_record_internal.html&quot;}, '*');"><code>dblink_record_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__prepTuplestoreResult.html&quot;}, '*');"><code>prepTuplestoreResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__materializeResult.html&quot;}, '*');"><code>materializeResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__materializeQueryResult.html&quot;}, '*');"><code>materializeQueryResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__storeQueryResult.html&quot;}, '*');"><code>storeQueryResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__storeRow.html&quot;}, '*');"><code>storeRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_is_busy.html&quot;}, '*');"><code>dblink_is_busy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_cancel_query.html&quot;}, '*');"><code>dblink_cancel_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_error_message.html&quot;}, '*');"><code>dblink_error_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_exec.html&quot;}, '*');"><code>dblink_exec</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_build_sql_insert.html&quot;}, '*');"><code>dblink_build_sql_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_build_sql_delete.html&quot;}, '*');"><code>dblink_build_sql_delete</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_build_sql_update.html&quot;}, '*');"><code>dblink_build_sql_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_current_query.html&quot;}, '*');"><code>dblink_current_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>DBLINK_NOTIFY_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L1936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_fdw_validator.html&quot;}, '*');"><code>dblink_fdw_validator</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2018" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_pkey_attnames.html&quot;}, '*');"><code>get_pkey_attnames</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2073" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_text_array_contents.html&quot;}, '*');"><code>get_text_array_contents</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_sql_insert.html&quot;}, '*');"><code>get_sql_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_sql_delete.html&quot;}, '*');"><code>get_sql_delete</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_sql_update.html&quot;}, '*');"><code>get_sql_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__quote_ident_cstr.html&quot;}, '*');"><code>quote_ident_cstr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_attnum_pk_pos.html&quot;}, '*');"><code>get_attnum_pk_pos</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_tuple_of_interest.html&quot;}, '*');"><code>get_tuple_of_interest</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__RangeVarCallbackForDblink.html&quot;}, '*');"><code>RangeVarCallbackForDblink</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_rel_from_relname.html&quot;}, '*');"><code>get_rel_from_relname</code></a></li>
+<li><code>generate_relation_name</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__createNewConnection.html&quot;}, '*');"><code>createNewConnection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__deleteConnection.html&quot;}, '*');"><code>deleteConnection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_connstr_has_required_scram_options.html&quot;}, '*');"><code>dblink_connstr_has_required_scram_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_security_check.html&quot;}, '*');"><code>dblink_security_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2727" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_connstr_has_pw.html&quot;}, '*');"><code>dblink_connstr_has_pw</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_connstr_check.html&quot;}, '*');"><code>dblink_connstr_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__dblink_res_error.html&quot;}, '*');"><code>dblink_res_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__get_connect_string.html&quot;}, '*');"><code>get_connect_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2962" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__escape_param_str.html&quot;}, '*');"><code>escape_param_str</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L2995" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__validate_pkattnums.html&quot;}, '*');"><code>validate_pkattnums</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L3066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__is_valid_dblink_option.html&quot;}, '*');"><code>is_valid_dblink_option</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L3118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__is_valid_dblink_fdw_option.html&quot;}, '*');"><code>is_valid_dblink_fdw_option</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L3145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__applyRemoteGucs.html&quot;}, '*');"><code>applyRemoteGucs</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L3197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__restoreLocalGucs.html&quot;}, '*');"><code>restoreLocalGucs</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/dblink/dblink.c.html#L3209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__dblink__dblink_c__appendSCRAMKeysInfo.html&quot;}, '*');"><code>appendSCRAMKeysInfo</code></a></li>
+<li><code>UseScramPassthrough</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>common/base64.h</code></li>
+<li><code>executor/spi.h</code></li>
+<li><code>foreign/foreign.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><code>libpq/libpq-be.h</code></li>
+<li><code>libpq/libpq-be-fe-helpers.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/scansup.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/varlena.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 34</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__dblink__dblink_c__remoteConn.html" target="wiki-view"><code>remoteConn</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__storeInfo.html" target="wiki-view"><code>storeInfo</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__remoteConnHashEnt.html" target="wiki-view"><code>remoteConnHashEnt</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_conn.html" target="wiki-view"><code>dblink_get_conn</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_named_conn.html" target="wiki-view"><code>dblink_get_named_conn</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_init.html" target="wiki-view"><code>dblink_init</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_result.html" target="wiki-view"><code>dblink_get_result</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_connections.html" target="wiki-view"><code>dblink_get_connections</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_pkey.html" target="wiki-view"><code>dblink_get_pkey</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__dblink_get_notify.html" target="wiki-view"><code>dblink_get_notify</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__getConnectionByName.html" target="wiki-view"><code>getConnectionByName</code></a></li>
+<li><a href="../../symbols/contrib__dblink__dblink_c__createConnHash.html" target="wiki-view"><code>createConnHash</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

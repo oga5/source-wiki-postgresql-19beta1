@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeIndexonlyscan.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeIndexonlyscan.c.html&quot;}, '*');">src/backend/executor/nodeIndexonlyscan.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 926</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__IndexOnlyNext.html&quot;}, '*');"><code>IndexOnlyNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__StoreIndexTuple.html&quot;}, '*');"><code>StoreIndexTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__IndexOnlyRecheck.html&quot;}, '*');"><code>IndexOnlyRecheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScan.html&quot;}, '*');"><code>ExecIndexOnlyScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecReScanIndexOnlyScan.html&quot;}, '*');"><code>ExecReScanIndexOnlyScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecEndIndexOnlyScan.html&quot;}, '*');"><code>ExecEndIndexOnlyScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L530" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecInitIndexOnlyScan.html&quot;}, '*');"><code>ExecInitIndexOnlyScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInitializeDSM.html&quot;}, '*');"><code>ExecIndexOnlyScanInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanReInitializeDSM.html&quot;}, '*');"><code>ExecIndexOnlyScanReInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInitializeWorker.html&quot;}, '*');"><code>ExecIndexOnlyScanInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInstrumentInitDSM.html&quot;}, '*');"><code>ExecIndexOnlyScanInstrumentInitDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInstrumentInitWorker.html&quot;}, '*');"><code>ExecIndexOnlyScanInstrumentInitWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyMarkPos.html&quot;}, '*');"><code>ExecIndexOnlyMarkPos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyRestrPos.html&quot;}, '*');"><code>ExecIndexOnlyRestrPos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L734" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanEstimate.html&quot;}, '*');"><code>ExecIndexOnlyScanEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInstrumentEstimate.html&quot;}, '*');"><code>ExecIndexOnlyScanInstrumentEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIndexonlyscan.c.html#L912" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanRetrieveInstrumentation.html&quot;}, '*');"><code>ExecIndexOnlyScanRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/relscan.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/tupdesc.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeIndexonlyscan.h</code></li>
+<li><code>executor/nodeIndexscan.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__IndexOnlyNext.html" target="wiki-view"><code>IndexOnlyNext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__StoreIndexTuple.html" target="wiki-view"><code>StoreIndexTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__IndexOnlyRecheck.html" target="wiki-view"><code>IndexOnlyRecheck</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScan.html" target="wiki-view"><code>ExecIndexOnlyScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecReScanIndexOnlyScan.html" target="wiki-view"><code>ExecReScanIndexOnlyScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecEndIndexOnlyScan.html" target="wiki-view"><code>ExecEndIndexOnlyScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecInitIndexOnlyScan.html" target="wiki-view"><code>ExecInitIndexOnlyScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInitializeDSM.html" target="wiki-view"><code>ExecIndexOnlyScanInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanReInitializeDSM.html" target="wiki-view"><code>ExecIndexOnlyScanReInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInitializeWorker.html" target="wiki-view"><code>ExecIndexOnlyScanInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInstrumentInitDSM.html" target="wiki-view"><code>ExecIndexOnlyScanInstrumentInitDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIndexonlyscan_c__ExecIndexOnlyScanInstrumentInitWorker.html" target="wiki-view"><code>ExecIndexOnlyScanInstrumentInitWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

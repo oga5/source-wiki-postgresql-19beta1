@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pg_locale_icu.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_icu.c.html&quot;}, '*');">src/backend/utils/adt/pg_locale_icu.c</a></h1>
+<h2>概要</h2>
+<p>/*-----------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1379</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__UErrorCode.html&quot;}, '*');"><code>UErrorCode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__toupper_icu.html&quot;}, '*');"><code>toupper_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__tolower_icu.html&quot;}, '*');"><code>tolower_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isdigit_icu.html&quot;}, '*');"><code>wc_isdigit_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isalpha_icu.html&quot;}, '*');"><code>wc_isalpha_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isalnum_icu.html&quot;}, '*');"><code>wc_isalnum_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isupper_icu.html&quot;}, '*');"><code>wc_isupper_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_islower_icu.html&quot;}, '*');"><code>wc_islower_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isgraph_icu.html&quot;}, '*');"><code>wc_isgraph_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isprint_icu.html&quot;}, '*');"><code>wc_isprint_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_ispunct_icu.html&quot;}, '*');"><code>wc_ispunct_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isspace_icu.html&quot;}, '*');"><code>wc_isspace_icu</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_icu.c.html&quot;}, '*');"><code>HAVE_UCOL_STRCOLLUTF8</code></a></li>
+<li><code>TEXTBUFLEN</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isxdigit_icu.html&quot;}, '*');"><code>wc_isxdigit_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__wc_iscased_icu.html&quot;}, '*');"><code>wc_iscased_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__make_libc_ctype_locale.html&quot;}, '*');"><code>make_libc_ctype_locale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__create_pg_locale_icu.html&quot;}, '*');"><code>create_pg_locale_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__fix_icu_locale_str.html&quot;}, '*');"><code>fix_icu_locale_str</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__pg_ucol_open.html&quot;}, '*');"><code>pg_ucol_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__pg_ucasemap_open.html&quot;}, '*');"><code>pg_ucasemap_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__make_icu_collator.html&quot;}, '*');"><code>make_icu_collator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strlower_icu.html&quot;}, '*');"><code>strlower_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strtitle_icu.html&quot;}, '*');"><code>strtitle_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strupper_icu.html&quot;}, '*');"><code>strupper_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strfold_icu.html&quot;}, '*');"><code>strfold_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strlower_icu_utf8.html&quot;}, '*');"><code>strlower_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L663" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strtitle_icu_utf8.html&quot;}, '*');"><code>strtitle_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strupper_icu_utf8.html&quot;}, '*');"><code>strupper_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strfold_icu_utf8.html&quot;}, '*');"><code>strfold_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__downcase_ident_icu.html&quot;}, '*');"><code>downcase_ident_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strncoll_icu_utf8.html&quot;}, '*');"><code>strncoll_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strcoll_icu_utf8.html&quot;}, '*');"><code>strcoll_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_icu_internal.html&quot;}, '*');"><code>strnxfrm_icu_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_icu.html&quot;}, '*');"><code>strnxfrm_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strxfrm_icu.html&quot;}, '*');"><code>strxfrm_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_prefix_icu_utf8_internal.html&quot;}, '*');"><code>strnxfrm_prefix_icu_utf8_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_prefix_icu_utf8.html&quot;}, '*');"><code>strnxfrm_prefix_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strxfrm_prefix_icu_utf8.html&quot;}, '*');"><code>strxfrm_prefix_icu_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__get_collation_actual_version_icu.html&quot;}, '*');"><code>get_collation_actual_version_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__icu_to_uchar.html&quot;}, '*');"><code>icu_to_uchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__icu_from_uchar.html&quot;}, '*');"><code>icu_from_uchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__convert_case_uchar.html&quot;}, '*');"><code>convert_case_uchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__icu_convert_case.html&quot;}, '*');"><code>icu_convert_case</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1016" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__u_strToTitle_default_BI.html&quot;}, '*');"><code>u_strToTitle_default_BI</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1026" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__u_strFoldCase_default.html&quot;}, '*');"><code>u_strFoldCase_default</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__foldcase_options.html&quot;}, '*');"><code>foldcase_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1073" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strncoll_icu_internal.html&quot;}, '*');"><code>strncoll_icu_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strncoll_icu.html&quot;}, '*');"><code>strncoll_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strcoll_icu.html&quot;}, '*');"><code>strcoll_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_prefix_icu_internal.html&quot;}, '*');"><code>strnxfrm_prefix_icu_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strnxfrm_prefix_icu.html&quot;}, '*');"><code>strnxfrm_prefix_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__strxfrm_prefix_icu.html&quot;}, '*');"><code>strxfrm_prefix_icu</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__init_icu_converter.html&quot;}, '*');"><code>init_icu_converter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__uchar_length.html&quot;}, '*');"><code>uchar_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__uchar_convert.html&quot;}, '*');"><code>uchar_convert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_icu.c.html#L1272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_icu_c__icu_set_collation_attributes.html&quot;}, '*');"><code>icu_set_collation_attributes</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>unicode/ucasemap.h</code></li>
+<li><code>unicode/ucnv.h</code></li>
+<li><code>unicode/ucol.h</code></li>
+<li><code>unicode/ustring.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/formatting.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__UErrorCode.html" target="wiki-view"><code>UErrorCode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__toupper_icu.html" target="wiki-view"><code>toupper_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__tolower_icu.html" target="wiki-view"><code>tolower_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isdigit_icu.html" target="wiki-view"><code>wc_isdigit_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isalpha_icu.html" target="wiki-view"><code>wc_isalpha_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isalnum_icu.html" target="wiki-view"><code>wc_isalnum_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isupper_icu.html" target="wiki-view"><code>wc_isupper_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_islower_icu.html" target="wiki-view"><code>wc_islower_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isgraph_icu.html" target="wiki-view"><code>wc_isgraph_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isprint_icu.html" target="wiki-view"><code>wc_isprint_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_ispunct_icu.html" target="wiki-view"><code>wc_ispunct_icu</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_icu_c__wc_isspace_icu.html" target="wiki-view"><code>wc_isspace_icu</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

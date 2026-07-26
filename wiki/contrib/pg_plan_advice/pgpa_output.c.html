@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_plan_advice/pgpa_output.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_output.c.html&quot;}, '*');">contrib/pg_plan_advice/pgpa_output.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_plan_advice</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 606</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_context.html&quot;}, '*');"><code>pgpa_output_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_advice.html&quot;}, '*');"><code>pgpa_output_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_unrolled_join.html&quot;}, '*');"><code>pgpa_output_unrolled_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_join_member.html&quot;}, '*');"><code>pgpa_output_join_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_scan_strategy.html&quot;}, '*');"><code>pgpa_output_scan_strategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_relation_name.html&quot;}, '*');"><code>pgpa_output_relation_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_query_feature.html&quot;}, '*');"><code>pgpa_output_query_feature</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_simple_strategy.html&quot;}, '*');"><code>pgpa_output_simple_strategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_no_gather.html&quot;}, '*');"><code>pgpa_output_no_gather</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_do_not_scan.html&quot;}, '*');"><code>pgpa_output_do_not_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_relations.html&quot;}, '*');"><code>pgpa_output_relations</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_cstring_join_strategy.html&quot;}, '*');"><code>pgpa_cstring_join_strategy</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_cstring_scan_strategy.html&quot;}, '*');"><code>pgpa_cstring_scan_strategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_cstring_query_feature_type.html&quot;}, '*');"><code>pgpa_cstring_query_feature_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_maybe_linebreak.html&quot;}, '*');"><code>pgpa_maybe_linebreak</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_output.h.html&quot;}, '*');"><code>pgpa_output.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_scan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_scan.h.html&quot;}, '*');"><code>pgpa_scan.h</code></a></li>
+<li><code>nodes/parsenodes.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_context.html" target="wiki-view"><code>pgpa_output_context</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_advice.html" target="wiki-view"><code>pgpa_output_advice</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_unrolled_join.html" target="wiki-view"><code>pgpa_output_unrolled_join</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_join_member.html" target="wiki-view"><code>pgpa_output_join_member</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_scan_strategy.html" target="wiki-view"><code>pgpa_output_scan_strategy</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_relation_name.html" target="wiki-view"><code>pgpa_output_relation_name</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_query_feature.html" target="wiki-view"><code>pgpa_output_query_feature</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_simple_strategy.html" target="wiki-view"><code>pgpa_output_simple_strategy</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_no_gather.html" target="wiki-view"><code>pgpa_output_no_gather</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_do_not_scan.html" target="wiki-view"><code>pgpa_output_do_not_scan</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_output_relations.html" target="wiki-view"><code>pgpa_output_relations</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_output_c__pgpa_cstring_join_strategy.html" target="wiki-view"><code>pgpa_cstring_join_strategy</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

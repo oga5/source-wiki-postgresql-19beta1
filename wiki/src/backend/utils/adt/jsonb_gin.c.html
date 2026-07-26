@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/jsonb_gin.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb_gin.c.html&quot;}, '*');">src/backend/utils/adt/jsonb_gin.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1410</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__PathHashStack.html&quot;}, '*');"><code>PathHashStack</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__GinEntries.html&quot;}, '*');"><code>GinEntries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinNodeType.html&quot;}, '*');"><code>JsonPathGinNodeType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinNode.html&quot;}, '*');"><code>JsonPathGinNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinPathItem.html&quot;}, '*');"><code>JsonPathGinPathItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinPath.html&quot;}, '*');"><code>JsonPathGinPath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinContext.html&quot;}, '*');"><code>JsonPathGinContext</code></a></li>
+<li><code>JsonPathItem</code></li>
+<li><code>List</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__init_gin_entries.html&quot;}, '*');"><code>init_gin_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__add_gin_entry.html&quot;}, '*');"><code>add_gin_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_compare_jsonb.html&quot;}, '*');"><code>gin_compare_jsonb</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_extract_jsonb.html&quot;}, '*');"><code>gin_extract_jsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__jsonb_ops__add_path_item.html&quot;}, '*');"><code>jsonb_ops__add_path_item</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__jsonb_path_ops__add_path_item.html&quot;}, '*');"><code>jsonb_path_ops__add_path_item</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_jsp_entry_node.html&quot;}, '*');"><code>make_jsp_entry_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_jsp_entry_node_scalar.html&quot;}, '*');"><code>make_jsp_entry_node_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_jsp_expr_node.html&quot;}, '*');"><code>make_jsp_expr_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_jsp_expr_node_args.html&quot;}, '*');"><code>make_jsp_expr_node_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_jsp_expr_node_binary.html&quot;}, '*');"><code>make_jsp_expr_node_binary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__jsonb_ops__extract_nodes.html&quot;}, '*');"><code>jsonb_ops__extract_nodes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__jsonb_path_ops__extract_nodes.html&quot;}, '*');"><code>jsonb_path_ops__extract_nodes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__extract_jsp_path_expr_nodes.html&quot;}, '*');"><code>extract_jsp_path_expr_nodes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__extract_jsp_path_expr.html&quot;}, '*');"><code>extract_jsp_path_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__extract_jsp_bool_expr.html&quot;}, '*');"><code>extract_jsp_bool_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__emit_jsp_gin_entries.html&quot;}, '*');"><code>emit_jsp_gin_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__extract_jsp_query.html&quot;}, '*');"><code>extract_jsp_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__execute_jsp_gin_node.html&quot;}, '*');"><code>execute_jsp_gin_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_extract_jsonb_query.html&quot;}, '*');"><code>gin_extract_jsonb_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_consistent_jsonb.html&quot;}, '*');"><code>gin_consistent_jsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1013" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_triconsistent_jsonb.html&quot;}, '*');"><code>gin_triconsistent_jsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1090" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_extract_jsonb_path.html&quot;}, '*');"><code>gin_extract_jsonb_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_extract_jsonb_query_path.html&quot;}, '*');"><code>gin_extract_jsonb_query_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_consistent_jsonb_path.html&quot;}, '*');"><code>gin_consistent_jsonb_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__gin_triconsistent_jsonb_path.html&quot;}, '*');"><code>gin_triconsistent_jsonb_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_text_key.html&quot;}, '*');"><code>make_text_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_gin.c.html#L1364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_gin_c__make_scalar_key.html&quot;}, '*');"><code>make_scalar_key</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/jsonb.h</code></li>
+<li><code>utils/jsonpath.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__PathHashStack.html" target="wiki-view"><code>PathHashStack</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__GinEntries.html" target="wiki-view"><code>GinEntries</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinNodeType.html" target="wiki-view"><code>JsonPathGinNodeType</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinNode.html" target="wiki-view"><code>JsonPathGinNode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinPathItem.html" target="wiki-view"><code>JsonPathGinPathItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinPath.html" target="wiki-view"><code>JsonPathGinPath</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathGinContext.html" target="wiki-view"><code>JsonPathGinContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__JsonPathItem.html" target="wiki-view"><code>JsonPathItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__List.html" target="wiki-view"><code>List</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__init_gin_entries.html" target="wiki-view"><code>init_gin_entries</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__add_gin_entry.html" target="wiki-view"><code>add_gin_entry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_gin_c__gin_compare_jsonb.html" target="wiki-view"><code>gin_compare_jsonb</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

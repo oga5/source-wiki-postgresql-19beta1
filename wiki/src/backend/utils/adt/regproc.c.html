@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/regproc.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/regproc.c.html&quot;}, '*');">src/backend/utils/adt/regproc.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2163</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regproc.html&quot;}, '*');"><code>to_regproc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regprocedure.html&quot;}, '*');"><code>to_regprocedure</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_procedure.html&quot;}, '*');"><code>format_procedure</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_procedure_qualified.html&quot;}, '*');"><code>format_procedure_qualified</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_procedure_extended.html&quot;}, '*');"><code>format_procedure_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_procedure_parts.html&quot;}, '*');"><code>format_procedure_parts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regoper.html&quot;}, '*');"><code>to_regoper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regoperator.html&quot;}, '*');"><code>to_regoperator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_operator_extended.html&quot;}, '*');"><code>format_operator_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_operator.html&quot;}, '*');"><code>format_operator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_operator_qualified.html&quot;}, '*');"><code>format_operator_qualified</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L813" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__format_operator_parts.html&quot;}, '*');"><code>format_operator_parts</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocin.html&quot;}, '*');"><code>regprocin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocout.html&quot;}, '*');"><code>regprocout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocrecv.html&quot;}, '*');"><code>regprocrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocsend.html&quot;}, '*');"><code>regprocsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocedurein.html&quot;}, '*');"><code>regprocedurein</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L440" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocedureout.html&quot;}, '*');"><code>regprocedureout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocedurerecv.html&quot;}, '*');"><code>regprocedurerecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regproceduresend.html&quot;}, '*');"><code>regproceduresend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperin.html&quot;}, '*');"><code>regoperin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperout.html&quot;}, '*');"><code>regoperout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperrecv.html&quot;}, '*');"><code>regoperrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regopersend.html&quot;}, '*');"><code>regopersend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperatorin.html&quot;}, '*');"><code>regoperatorin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperatorout.html&quot;}, '*');"><code>regoperatorout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperatorrecv.html&quot;}, '*');"><code>regoperatorrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L873" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperatorsend.html&quot;}, '*');"><code>regoperatorsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regclassin.html&quot;}, '*');"><code>regclassin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regclass.html&quot;}, '*');"><code>to_regclass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L950" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regclassout.html&quot;}, '*');"><code>regclassout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regclassrecv.html&quot;}, '*');"><code>regclassrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1017" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regclasssend.html&quot;}, '*');"><code>regclasssend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regcollationin.html&quot;}, '*');"><code>regcollationin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1075" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regcollation.html&quot;}, '*');"><code>to_regcollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regcollationout.html&quot;}, '*');"><code>regcollationout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regcollationrecv.html&quot;}, '*');"><code>regcollationrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regcollationsend.html&quot;}, '*');"><code>regcollationsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regtypein.html&quot;}, '*');"><code>regtypein</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regtype.html&quot;}, '*');"><code>to_regtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regtypemod.html&quot;}, '*');"><code>to_regtypemod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regtypeout.html&quot;}, '*');"><code>regtypeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regtyperecv.html&quot;}, '*');"><code>regtyperecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regtypesend.html&quot;}, '*');"><code>regtypesend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regconfigin.html&quot;}, '*');"><code>regconfigin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regconfigout.html&quot;}, '*');"><code>regconfigout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regconfigrecv.html&quot;}, '*');"><code>regconfigrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regconfigsend.html&quot;}, '*');"><code>regconfigsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdictionaryin.html&quot;}, '*');"><code>regdictionaryin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdictionaryout.html&quot;}, '*');"><code>regdictionaryout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdictionaryrecv.html&quot;}, '*');"><code>regdictionaryrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdictionarysend.html&quot;}, '*');"><code>regdictionarysend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regrolein.html&quot;}, '*');"><code>regrolein</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regrole.html&quot;}, '*');"><code>to_regrole</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regroleout.html&quot;}, '*');"><code>regroleout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regrolerecv.html&quot;}, '*');"><code>regrolerecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regrolesend.html&quot;}, '*');"><code>regrolesend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regnamespacein.html&quot;}, '*');"><code>regnamespacein</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regnamespace.html&quot;}, '*');"><code>to_regnamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1725" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regnamespaceout.html&quot;}, '*');"><code>regnamespaceout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regnamespacerecv.html&quot;}, '*');"><code>regnamespacerecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regnamespacesend.html&quot;}, '*');"><code>regnamespacesend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdatabasein.html&quot;}, '*');"><code>regdatabasein</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__to_regdatabase.html&quot;}, '*');"><code>to_regdatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdatabaseout.html&quot;}, '*');"><code>regdatabaseout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdatabaserecv.html&quot;}, '*');"><code>regdatabaserecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdatabasesend.html&quot;}, '*');"><code>regdatabasesend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__text_regclass.html&quot;}, '*');"><code>text_regclass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1921" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__stringToQualifiedNameList.html&quot;}, '*');"><code>stringToQualifiedNameList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__parseNumericOid.html&quot;}, '*');"><code>parseNumericOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L1992" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__parseDashOrOid.html&quot;}, '*');"><code>parseDashOrOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/regproc.c.html#L2019" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__parseNameAndArgTypes.html&quot;}, '*');"><code>parseNameAndArgTypes</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/miscnodes.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>parser/scansup.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__to_regproc.html" target="wiki-view"><code>to_regproc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__to_regprocedure.html" target="wiki-view"><code>to_regprocedure</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_procedure.html" target="wiki-view"><code>format_procedure</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_procedure_qualified.html" target="wiki-view"><code>format_procedure_qualified</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_procedure_extended.html" target="wiki-view"><code>format_procedure_extended</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_procedure_parts.html" target="wiki-view"><code>format_procedure_parts</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__to_regoper.html" target="wiki-view"><code>to_regoper</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__to_regoperator.html" target="wiki-view"><code>to_regoperator</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_operator_extended.html" target="wiki-view"><code>format_operator_extended</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_operator.html" target="wiki-view"><code>format_operator</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_operator_qualified.html" target="wiki-view"><code>format_operator_qualified</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__regproc_c__format_operator_parts.html" target="wiki-view"><code>format_operator_parts</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

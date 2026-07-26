@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gist/gistbuild.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistbuild.c.html&quot;}, '*');">src/backend/access/gist/gistbuild.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1581</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__GistBuildMode.html&quot;}, '*');"><code>GistBuildMode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__GISTBuildState.html&quot;}, '*');"><code>GISTBuildState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__GistSortedBuildLevelState.html&quot;}, '*');"><code>GistSortedBuildLevelState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistbuild.html&quot;}, '*');"><code>gistbuild</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild.html&quot;}, '*');"><code>gist_indexsortbuild</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild_levelstate_add.html&quot;}, '*');"><code>gist_indexsortbuild_levelstate_add</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild_levelstate_flush.html&quot;}, '*');"><code>gist_indexsortbuild_levelstate_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistInitBuffering.html&quot;}, '*');"><code>gistInitBuffering</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__calculatePagesPerBuffer.html&quot;}, '*');"><code>calculatePagesPerBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistBufferingBuildInsert.html&quot;}, '*');"><code>gistBufferingBuildInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__ParentMapEntry.html&quot;}, '*');"><code>ParentMapEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistInitParentMap.html&quot;}, '*');"><code>gistInitParentMap</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistbuild.c.html&quot;}, '*');"><code>BUFFERING_MODE_SWITCH_CHECK_STEP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistbuild.c.html&quot;}, '*');"><code>BUFFERING_MODE_TUPLE_SIZE_STATS_TARGET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistbuild.c.html&quot;}, '*');"><code>GIST_SORTED_BUILD_PAGE_NUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistSortedBuildCallback.html&quot;}, '*');"><code>gistSortedBuildCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L821" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistBuildCallback.html&quot;}, '*');"><code>gistBuildCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistProcessItup.html&quot;}, '*');"><code>gistProcessItup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1055" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistbufferinginserttuples.html&quot;}, '*');"><code>gistbufferinginserttuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistBufferingFindCorrectParent.html&quot;}, '*');"><code>gistBufferingFindCorrectParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistProcessEmptyingQueue.html&quot;}, '*');"><code>gistProcessEmptyingQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistEmptyAllBuffers.html&quot;}, '*');"><code>gistEmptyAllBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistGetMaxLevel.html&quot;}, '*');"><code>gistGetMaxLevel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistMemorizeParent.html&quot;}, '*');"><code>gistMemorizeParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistMemorizeAllDownlinks.html&quot;}, '*');"><code>gistMemorizeAllDownlinks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistbuild.c.html#L1566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistbuild_c__gistGetParent.html&quot;}, '*');"><code>gistGetParent</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/gist_private.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/execnodes.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/bulk_write.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__GistBuildMode.html" target="wiki-view"><code>GistBuildMode</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__GISTBuildState.html" target="wiki-view"><code>GISTBuildState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__GistSortedBuildLevelState.html" target="wiki-view"><code>GistSortedBuildLevelState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gistbuild.html" target="wiki-view"><code>gistbuild</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild.html" target="wiki-view"><code>gist_indexsortbuild</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild_levelstate_add.html" target="wiki-view"><code>gist_indexsortbuild_levelstate_add</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gist_indexsortbuild_levelstate_flush.html" target="wiki-view"><code>gist_indexsortbuild_levelstate_flush</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gistInitBuffering.html" target="wiki-view"><code>gistInitBuffering</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__calculatePagesPerBuffer.html" target="wiki-view"><code>calculatePagesPerBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gistBufferingBuildInsert.html" target="wiki-view"><code>gistBufferingBuildInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__ParentMapEntry.html" target="wiki-view"><code>ParentMapEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistbuild_c__gistInitParentMap.html" target="wiki-view"><code>gistInitParentMap</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

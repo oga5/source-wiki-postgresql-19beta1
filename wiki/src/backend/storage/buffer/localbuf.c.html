@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/buffer/localbuf.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');">src/backend/storage/buffer/localbuf.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/buffer</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1046</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__LocalBufferLookupEnt.html&quot;}, '*');"><code>LocalBufferLookupEnt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__PrefetchLocalBuffer.html&quot;}, '*');"><code>PrefetchLocalBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__LocalBufferAlloc.html&quot;}, '*');"><code>LocalBufferAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__FlushLocalBuffer.html&quot;}, '*');"><code>FlushLocalBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetLocalVictimBuffer.html&quot;}, '*');"><code>GetLocalVictimBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetLocalPinLimit.html&quot;}, '*');"><code>GetLocalPinLimit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetAdditionalLocalPinLimit.html&quot;}, '*');"><code>GetAdditionalLocalPinLimit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__LimitAdditionalLocalPins.html&quot;}, '*');"><code>LimitAdditionalLocalPins</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__ExtendBufferedRelLocal.html&quot;}, '*');"><code>ExtendBufferedRelLocal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__InitLocalBuffers.html&quot;}, '*');"><code>InitLocalBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L1026" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__AtEOXact_LocalBuffers.html&quot;}, '*');"><code>AtEOXact_LocalBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L1037" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__AtProcExit_LocalBuffers.html&quot;}, '*');"><code>AtProcExit_LocalBuffers</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>LocalBufHdrGetBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>NLocBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>LocalBufferDescriptors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>LocalBufferBlockPointers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>LocalRefCount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>nextFreeLocalBufId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>LocalBufHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>NLocalPinnedBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__MarkLocalBufferDirty.html&quot;}, '*');"><code>MarkLocalBufferDirty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L531" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__StartLocalBufferIO.html&quot;}, '*');"><code>StartLocalBufferIO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__TerminateLocalBufferIO.html&quot;}, '*');"><code>TerminateLocalBufferIO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__InvalidateLocalBuffer.html&quot;}, '*');"><code>InvalidateLocalBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__DropRelationLocalBuffers.html&quot;}, '*');"><code>DropRelationLocalBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L725" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__DropRelationAllLocalBuffers.html&quot;}, '*');"><code>DropRelationAllLocalBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__PinLocalBuffer.html&quot;}, '*');"><code>PinLocalBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__UnpinLocalBuffer.html&quot;}, '*');"><code>UnpinLocalBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__UnpinLocalBufferNoOwner.html&quot;}, '*');"><code>UnpinLocalBufferNoOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__check_temp_buffers.html&quot;}, '*');"><code>check_temp_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetLocalBufferStorage.html&quot;}, '*');"><code>GetLocalBufferStorage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/localbuf.c.html#L993" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__CheckForLocalBufferLeaks.html&quot;}, '*');"><code>CheckForLocalBufferLeaks</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/parallel.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/buf_internals.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/resowner.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__LocalBufferLookupEnt.html" target="wiki-view"><code>LocalBufferLookupEnt</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__PrefetchLocalBuffer.html" target="wiki-view"><code>PrefetchLocalBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__LocalBufferAlloc.html" target="wiki-view"><code>LocalBufferAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__FlushLocalBuffer.html" target="wiki-view"><code>FlushLocalBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__GetLocalVictimBuffer.html" target="wiki-view"><code>GetLocalVictimBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__GetLocalPinLimit.html" target="wiki-view"><code>GetLocalPinLimit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__GetAdditionalLocalPinLimit.html" target="wiki-view"><code>GetAdditionalLocalPinLimit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__LimitAdditionalLocalPins.html" target="wiki-view"><code>LimitAdditionalLocalPins</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__ExtendBufferedRelLocal.html" target="wiki-view"><code>ExtendBufferedRelLocal</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__InitLocalBuffers.html" target="wiki-view"><code>InitLocalBuffers</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__AtEOXact_LocalBuffers.html" target="wiki-view"><code>AtEOXact_LocalBuffers</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__localbuf_c__AtProcExit_LocalBuffers.html" target="wiki-view"><code>AtProcExit_LocalBuffers</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/xlogarchive.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogarchive.c.html&quot;}, '*');">src/backend/access/transam/xlogarchive.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 726</li>
+<li><code>RestoreArchivedFile</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__ExecuteRecoveryCommand.html&quot;}, '*');"><code>ExecuteRecoveryCommand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__KeepFileRestoredFromArchive.html&quot;}, '*');"><code>KeepFileRestoredFromArchive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveNotify.html&quot;}, '*');"><code>XLogArchiveNotify</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveNotifySeg.html&quot;}, '*');"><code>XLogArchiveNotifySeg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveForceDone.html&quot;}, '*');"><code>XLogArchiveForceDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveCheckDone.html&quot;}, '*');"><code>XLogArchiveCheckDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsBusy.html&quot;}, '*');"><code>XLogArchiveIsBusy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsReadyOrDone.html&quot;}, '*');"><code>XLogArchiveIsReadyOrDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsReady.html&quot;}, '*');"><code>XLogArchiveIsReady</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogarchive.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveCleanup.html&quot;}, '*');"><code>XLogArchiveCleanup</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/wait.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogarchive.h</code></li>
+<li><code>common/archive.h</code></li>
+<li><code>common/percentrepl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/pgarch.h</code></li>
+<li><code>postmaster/startup.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__RestoreArchivedFile.html" target="wiki-view"><code>RestoreArchivedFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__ExecuteRecoveryCommand.html" target="wiki-view"><code>ExecuteRecoveryCommand</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__KeepFileRestoredFromArchive.html" target="wiki-view"><code>KeepFileRestoredFromArchive</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveNotify.html" target="wiki-view"><code>XLogArchiveNotify</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveNotifySeg.html" target="wiki-view"><code>XLogArchiveNotifySeg</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveForceDone.html" target="wiki-view"><code>XLogArchiveForceDone</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveCheckDone.html" target="wiki-view"><code>XLogArchiveCheckDone</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsBusy.html" target="wiki-view"><code>XLogArchiveIsBusy</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsReadyOrDone.html" target="wiki-view"><code>XLogArchiveIsReadyOrDone</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveIsReady.html" target="wiki-view"><code>XLogArchiveIsReady</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogarchive_c__XLogArchiveCleanup.html" target="wiki-view"><code>XLogArchiveCleanup</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

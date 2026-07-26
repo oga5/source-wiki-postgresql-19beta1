@@ -1,0 +1,320 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/include/nodes/execnodes.h.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');">src/include/nodes/execnodes.h</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/include/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2813</li>
+<li><code>BufferUsage</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ExecRowMark.html&quot;}, '*');"><code>ExecRowMark</code></a></li>
+<li><code>ExprState</code></li>
+<li><code>ExprContext</code></li>
+<li><code>HTAB</code></li>
+<li><code>Instrumentation</code></li>
+<li><code>pairingheap</code></li>
+<li><code>PlanState</code></li>
+<li><code>QueryEnvironment</code></li>
+<li><code>Relation</code></li>
+<li><code>ScanKeyData</code></li>
+<li><code>Snapshot</code></li>
+<li><code>SortSupport</code></li>
+<li><code>TIDBitmap</code></li>
+<li><code>NodeInstrumentation</code></li>
+<li><code>TriggerInstrumentation</code></li>
+<li><code>TupleConversionMap</code></li>
+<li><code>TupleDesc</code></li>
+<li><code>Tuplesortstate</code></li>
+<li><code>Tuplestorestate</code></li>
+<li><code>TupleTableSlot</code></li>
+<li><code>TupleTableSlotOps</code></li>
+<li><code>WalUsage</code></li>
+<li><code>WorkerNodeInstrumentation</code></li>
+<li><code>IndexInfo</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ExprContext_CB.html&quot;}, '*');"><code>ExprContext_CB</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ReturnSetInfo.html&quot;}, '*');"><code>ReturnSetInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ProjectionInfo.html&quot;}, '*');"><code>ProjectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__JunkFilter.html&quot;}, '*');"><code>JunkFilter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__OnConflictActionState.html&quot;}, '*');"><code>OnConflictActionState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MergeActionState.html&quot;}, '*');"><code>MergeActionState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ForPortionOfState.html&quot;}, '*');"><code>ForPortionOfState</code></a></li>
+<li><code>ResultRelInfo</code></li>
+<li><code>AsyncRequest</code></li>
+<li><code>EState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ExecAuxRowMark.html&quot;}, '*');"><code>ExecAuxRowMark</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TupleHashEntry.html&quot;}, '*');"><code>TupleHashEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L881" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TupleHashTable.html&quot;}, '*');"><code>TupleHashTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TupleHashEntryData.html&quot;}, '*');"><code>TupleHashEntryData</code></a></li>
+<li><code>WindowFuncExprState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SetExprState.html&quot;}, '*');"><code>SetExprState</code></a></li>
+<li><code>SubPlanState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__DomainConstraintState.html&quot;}, '*');"><code>DomainConstraintState</code></a></li>
+<li><code>JsonExprState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__EPQState.html&quot;}, '*');"><code>EPQState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ResultState.html&quot;}, '*');"><code>ResultState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ProjectSetState.html&quot;}, '*');"><code>ProjectSetState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ModifyTableState.html&quot;}, '*');"><code>ModifyTableState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AppendState.html&quot;}, '*');"><code>AppendState</code></a></li>
+<li><code>ParallelAppendState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MergeAppendState.html&quot;}, '*');"><code>MergeAppendState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__RecursiveUnionState.html&quot;}, '*');"><code>RecursiveUnionState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__BitmapAndState.html&quot;}, '*');"><code>BitmapAndState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__BitmapOrState.html&quot;}, '*');"><code>BitmapOrState</code></a></li>
+<li><code>ScanState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SeqScanState.html&quot;}, '*');"><code>SeqScanState</code></a></li>
+<li><code>SampleScanState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__IndexRuntimeKeyInfo.html&quot;}, '*');"><code>IndexRuntimeKeyInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__IndexArrayKeyInfo.html&quot;}, '*');"><code>IndexArrayKeyInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__IndexScanState.html&quot;}, '*');"><code>IndexScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__IndexOnlyScanState.html&quot;}, '*');"><code>IndexOnlyScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__BitmapIndexScanState.html&quot;}, '*');"><code>BitmapIndexScanState</code></a></li>
+<li><code>ParallelBitmapHeapState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__BitmapHeapScanState.html&quot;}, '*');"><code>BitmapHeapScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TidScanState.html&quot;}, '*');"><code>TidScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TidRangeScanState.html&quot;}, '*');"><code>TidRangeScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1935" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SubqueryScanState.html&quot;}, '*');"><code>SubqueryScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1959" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__FunctionScanState.html&quot;}, '*');"><code>FunctionScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1995" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ValuesScanState.html&quot;}, '*');"><code>ValuesScanState</code></a></li>
+<li><code>TableFuncScanState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2042" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__CteScanState.html&quot;}, '*');"><code>CteScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2065" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__NamedTuplestoreScanState.html&quot;}, '*');"><code>NamedTuplestoreScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2081" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WorkTableScanState.html&quot;}, '*');"><code>WorkTableScanState</code></a></li>
+<li><code>ForeignScanState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__CustomScanState.html&quot;}, '*');"><code>CustomScanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__JoinState.html&quot;}, '*');"><code>JoinState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__NestLoopState.html&quot;}, '*');"><code>NestLoopState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MergeJoinClause.html&quot;}, '*');"><code>MergeJoinClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MergeJoinState.html&quot;}, '*');"><code>MergeJoinState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__HashJoinTuple.html&quot;}, '*');"><code>HashJoinTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__HashJoinTable.html&quot;}, '*');"><code>HashJoinTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__HashJoinState.html&quot;}, '*');"><code>HashJoinState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MaterialState.html&quot;}, '*');"><code>MaterialState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__MemoizeState.html&quot;}, '*');"><code>MemoizeState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__PresortedKeyData.html&quot;}, '*');"><code>PresortedKeyData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SortState.html&quot;}, '*');"><code>SortState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__IncrementalSortState.html&quot;}, '*');"><code>IncrementalSortState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__GroupState.html&quot;}, '*');"><code>GroupState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2424" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AggStatePerAgg.html&quot;}, '*');"><code>AggStatePerAgg</code></a></li>
+<li><code>AggStatePerTrans</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AggStatePerGroup.html&quot;}, '*');"><code>AggStatePerGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AggStatePerPhase.html&quot;}, '*');"><code>AggStatePerPhase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AggStatePerHash.html&quot;}, '*');"><code>AggStatePerHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__AggState.html&quot;}, '*');"><code>AggState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowStatePerFunc.html&quot;}, '*');"><code>WindowStatePerFunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowStatePerAgg.html&quot;}, '*');"><code>WindowStatePerAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowAggState.html&quot;}, '*');"><code>WindowAggState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2626" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__UniqueState.html&quot;}, '*');"><code>UniqueState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__GatherState.html&quot;}, '*');"><code>GatherState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__GatherMergeState.html&quot;}, '*');"><code>GatherMergeState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__HashState.html&quot;}, '*');"><code>HashState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SetOpStatePerInput.html&quot;}, '*');"><code>SetOpStatePerInput</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SetOpState.html&quot;}, '*');"><code>SetOpState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__LockRowsState.html&quot;}, '*');"><code>LockRowsState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__LimitState.html&quot;}, '*');"><code>LimitState</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EXECNODES_H</code></a></li>
+<li><code>RelationPtr</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EEO_FLAG_IS_QUAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EEO_FLAG_HAS_OLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EEO_FLAG_HAS_NEW</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EEO_FLAG_OLD_IS_NULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>EEO_FLAG_NEW_IS_NULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRSTATE_FLAGS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRSTATE_RESNULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRSTATE_RESVALUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRSTATE_RESULTSLOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRSTATE_PARENT</code></a></li>
+<li><code>Datum</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_SCANTUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_INNERTUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_OUTERTUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_AGGVALUES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_AGGNULLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_CASEDATUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_CASENULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_DOMAINDATUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_DOMAINNULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_OLDTUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_EXPRCONTEXT_NEWTUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>ExprDoneCond</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>SetFunctionReturnMode</code></a></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L904" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TupleHashTableData.html&quot;}, '*');"><code>TupleHashTableData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>TupleHashIterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L930" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>InitTupleHashIterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>TermTupleHashIterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>ResetTupleHashIterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>ScanTupleHashTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>DomainConstraintType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>innerPlanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>outerPlanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>InstrCountTuples2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>InstrCountFiltered1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>InstrCountFiltered2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>MERGE_INSERT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>MERGE_UPDATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>MERGE_DELETE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>IncrementalSortExecutionStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_AGGSTATE_CURAGGCONTEXT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_AGGSTATE_CURPERTRANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_AGGSTATE_CURRENT_SET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>FIELDNO_AGGSTATE_ALL_PERGROUPS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>WindowAggStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>LimitStateCond</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup.h</code></li>
+<li><code>executor/instrument_node.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>nodes/miscnodes.h</code></li>
+<li><code>nodes/params.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>partitioning/partdefs.h</code></li>
+<li><code>storage/buf.h</code></li>
+<li><code>utils/reltrigger.h</code></li>
+<li><code>utils/typcache.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__BufferUsage.html" target="wiki-view"><code>BufferUsage</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ExecRowMark.html" target="wiki-view"><code>ExecRowMark</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ExprState.html" target="wiki-view"><code>ExprState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ExprContext.html" target="wiki-view"><code>ExprContext</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__HTAB.html" target="wiki-view"><code>HTAB</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__Instrumentation.html" target="wiki-view"><code>Instrumentation</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__pairingheap.html" target="wiki-view"><code>pairingheap</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__PlanState.html" target="wiki-view"><code>PlanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__QueryEnvironment.html" target="wiki-view"><code>QueryEnvironment</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__Relation.html" target="wiki-view"><code>Relation</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ScanKeyData.html" target="wiki-view"><code>ScanKeyData</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__Snapshot.html" target="wiki-view"><code>Snapshot</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SortSupport.html" target="wiki-view"><code>SortSupport</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TIDBitmap.html" target="wiki-view"><code>TIDBitmap</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__NodeInstrumentation.html" target="wiki-view"><code>NodeInstrumentation</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TriggerInstrumentation.html" target="wiki-view"><code>TriggerInstrumentation</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleConversionMap.html" target="wiki-view"><code>TupleConversionMap</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleDesc.html" target="wiki-view"><code>TupleDesc</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__Tuplesortstate.html" target="wiki-view"><code>Tuplesortstate</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__Tuplestorestate.html" target="wiki-view"><code>Tuplestorestate</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleTableSlot.html" target="wiki-view"><code>TupleTableSlot</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleTableSlotOps.html" target="wiki-view"><code>TupleTableSlotOps</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WalUsage.html" target="wiki-view"><code>WalUsage</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WorkerNodeInstrumentation.html" target="wiki-view"><code>WorkerNodeInstrumentation</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IndexInfo.html" target="wiki-view"><code>IndexInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ExprContext_CB.html" target="wiki-view"><code>ExprContext_CB</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ReturnSetInfo.html" target="wiki-view"><code>ReturnSetInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ProjectionInfo.html" target="wiki-view"><code>ProjectionInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__JunkFilter.html" target="wiki-view"><code>JunkFilter</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__OnConflictActionState.html" target="wiki-view"><code>OnConflictActionState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MergeActionState.html" target="wiki-view"><code>MergeActionState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ForPortionOfState.html" target="wiki-view"><code>ForPortionOfState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ResultRelInfo.html" target="wiki-view"><code>ResultRelInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AsyncRequest.html" target="wiki-view"><code>AsyncRequest</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__EState.html" target="wiki-view"><code>EState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ExecAuxRowMark.html" target="wiki-view"><code>ExecAuxRowMark</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleHashEntry.html" target="wiki-view"><code>TupleHashEntry</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleHashTable.html" target="wiki-view"><code>TupleHashTable</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TupleHashEntryData.html" target="wiki-view"><code>TupleHashEntryData</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WindowFuncExprState.html" target="wiki-view"><code>WindowFuncExprState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SetExprState.html" target="wiki-view"><code>SetExprState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SubPlanState.html" target="wiki-view"><code>SubPlanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__DomainConstraintState.html" target="wiki-view"><code>DomainConstraintState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__JsonExprState.html" target="wiki-view"><code>JsonExprState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__EPQState.html" target="wiki-view"><code>EPQState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ResultState.html" target="wiki-view"><code>ResultState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ProjectSetState.html" target="wiki-view"><code>ProjectSetState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ModifyTableState.html" target="wiki-view"><code>ModifyTableState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AppendState.html" target="wiki-view"><code>AppendState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ParallelAppendState.html" target="wiki-view"><code>ParallelAppendState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MergeAppendState.html" target="wiki-view"><code>MergeAppendState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__RecursiveUnionState.html" target="wiki-view"><code>RecursiveUnionState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__BitmapAndState.html" target="wiki-view"><code>BitmapAndState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__BitmapOrState.html" target="wiki-view"><code>BitmapOrState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ScanState.html" target="wiki-view"><code>ScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SeqScanState.html" target="wiki-view"><code>SeqScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SampleScanState.html" target="wiki-view"><code>SampleScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IndexRuntimeKeyInfo.html" target="wiki-view"><code>IndexRuntimeKeyInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IndexArrayKeyInfo.html" target="wiki-view"><code>IndexArrayKeyInfo</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IndexScanState.html" target="wiki-view"><code>IndexScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IndexOnlyScanState.html" target="wiki-view"><code>IndexOnlyScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__BitmapIndexScanState.html" target="wiki-view"><code>BitmapIndexScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ParallelBitmapHeapState.html" target="wiki-view"><code>ParallelBitmapHeapState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__BitmapHeapScanState.html" target="wiki-view"><code>BitmapHeapScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TidScanState.html" target="wiki-view"><code>TidScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TidRangeScanState.html" target="wiki-view"><code>TidRangeScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SubqueryScanState.html" target="wiki-view"><code>SubqueryScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__FunctionScanState.html" target="wiki-view"><code>FunctionScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ValuesScanState.html" target="wiki-view"><code>ValuesScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__TableFuncScanState.html" target="wiki-view"><code>TableFuncScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__CteScanState.html" target="wiki-view"><code>CteScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__NamedTuplestoreScanState.html" target="wiki-view"><code>NamedTuplestoreScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WorkTableScanState.html" target="wiki-view"><code>WorkTableScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__ForeignScanState.html" target="wiki-view"><code>ForeignScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__CustomScanState.html" target="wiki-view"><code>CustomScanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__JoinState.html" target="wiki-view"><code>JoinState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__NestLoopState.html" target="wiki-view"><code>NestLoopState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MergeJoinClause.html" target="wiki-view"><code>MergeJoinClause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MergeJoinState.html" target="wiki-view"><code>MergeJoinState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__HashJoinTuple.html" target="wiki-view"><code>HashJoinTuple</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__HashJoinTable.html" target="wiki-view"><code>HashJoinTable</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__HashJoinState.html" target="wiki-view"><code>HashJoinState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MaterialState.html" target="wiki-view"><code>MaterialState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__MemoizeState.html" target="wiki-view"><code>MemoizeState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__PresortedKeyData.html" target="wiki-view"><code>PresortedKeyData</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SortState.html" target="wiki-view"><code>SortState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__IncrementalSortState.html" target="wiki-view"><code>IncrementalSortState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__GroupState.html" target="wiki-view"><code>GroupState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggStatePerAgg.html" target="wiki-view"><code>AggStatePerAgg</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggStatePerTrans.html" target="wiki-view"><code>AggStatePerTrans</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggStatePerGroup.html" target="wiki-view"><code>AggStatePerGroup</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggStatePerPhase.html" target="wiki-view"><code>AggStatePerPhase</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggStatePerHash.html" target="wiki-view"><code>AggStatePerHash</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__AggState.html" target="wiki-view"><code>AggState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WindowStatePerFunc.html" target="wiki-view"><code>WindowStatePerFunc</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WindowStatePerAgg.html" target="wiki-view"><code>WindowStatePerAgg</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__WindowAggState.html" target="wiki-view"><code>WindowAggState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__UniqueState.html" target="wiki-view"><code>UniqueState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__GatherState.html" target="wiki-view"><code>GatherState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__GatherMergeState.html" target="wiki-view"><code>GatherMergeState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__HashState.html" target="wiki-view"><code>HashState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SetOpStatePerInput.html" target="wiki-view"><code>SetOpStatePerInput</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__SetOpState.html" target="wiki-view"><code>SetOpState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__LockRowsState.html" target="wiki-view"><code>LockRowsState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__execnodes_h__LimitState.html" target="wiki-view"><code>LimitState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/uuid.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');">src/backend/utils/adt/uuid.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 779</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_sortsupport_state.html&quot;}, '*');"><code>uuid_sortsupport_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_in.html&quot;}, '*');"><code>uuid_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_out.html&quot;}, '*');"><code>uuid_out</code></a></li>
+<li><code>string_to_uuid</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_recv.html&quot;}, '*');"><code>uuid_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_send.html&quot;}, '*');"><code>uuid_send</code></a></li>
+<li><code>uuid_internal_cmp</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_lt.html&quot;}, '*');"><code>uuid_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_le.html&quot;}, '*');"><code>uuid_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_eq.html&quot;}, '*');"><code>uuid_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_ge.html&quot;}, '*');"><code>uuid_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_gt.html&quot;}, '*');"><code>uuid_gt</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>NS_PER_S</code></li>
+<li><code>NS_PER_MS</code></li>
+<li><code>NS_PER_US</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');"><code>US_PER_MS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');"><code>SUBMS_MINIMAL_STEP_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');"><code>SUBMS_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');"><code>SUBMS_MINIMAL_STEP_NS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_ne.html&quot;}, '*');"><code>uuid_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_cmp.html&quot;}, '*');"><code>uuid_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_sortsupport.html&quot;}, '*');"><code>uuid_sortsupport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_fast_cmp.html&quot;}, '*');"><code>uuid_fast_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_abbrev_abort.html&quot;}, '*');"><code>uuid_abbrev_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_abbrev_convert.html&quot;}, '*');"><code>uuid_abbrev_convert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_decrement.html&quot;}, '*');"><code>uuid_decrement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_increment.html&quot;}, '*');"><code>uuid_increment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_skipsupport.html&quot;}, '*');"><code>uuid_skipsupport</code></a></li>
+<li><code>uuid_hash</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_hash_extended.html&quot;}, '*');"><code>uuid_hash_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_set_version.html&quot;}, '*');"><code>uuid_set_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__gen_random_uuid.html&quot;}, '*');"><code>gen_random_uuid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__get_real_time_ns_ascending.html&quot;}, '*');"><code>get_real_time_ns_ascending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__generate_uuidv7.html&quot;}, '*');"><code>generate_uuidv7</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuidv7.html&quot;}, '*');"><code>uuidv7</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuidv7_interval.html&quot;}, '*');"><code>uuidv7_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/uuid.c.html&quot;}, '*');"><code>GREGORIAN_EPOCH_JDATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_extract_timestamp.html&quot;}, '*');"><code>uuid_extract_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/uuid.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__uuid_c__uuid_extract_version.html&quot;}, '*');"><code>uuid_extract_version</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>lib/hyperloglog.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/skipsupport.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/uuid.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_sortsupport_state.html" target="wiki-view"><code>uuid_sortsupport_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_in.html" target="wiki-view"><code>uuid_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_out.html" target="wiki-view"><code>uuid_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__string_to_uuid.html" target="wiki-view"><code>string_to_uuid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_recv.html" target="wiki-view"><code>uuid_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_send.html" target="wiki-view"><code>uuid_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_internal_cmp.html" target="wiki-view"><code>uuid_internal_cmp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_lt.html" target="wiki-view"><code>uuid_lt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_le.html" target="wiki-view"><code>uuid_le</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_eq.html" target="wiki-view"><code>uuid_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_ge.html" target="wiki-view"><code>uuid_ge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__uuid_c__uuid_gt.html" target="wiki-view"><code>uuid_gt</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

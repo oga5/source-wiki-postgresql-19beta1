@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/cache/syscache.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/syscache.c.html&quot;}, '*');">src/backend/utils/cache/syscache.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/cache</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 794</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__cachedesc.html&quot;}, '*');"><code>cachedesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__InitCatalogCache.html&quot;}, '*');"><code>InitCatalogCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__InitCatalogCachePhase2.html&quot;}, '*');"><code>InitCatalogCachePhase2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache.html&quot;}, '*');"><code>SearchSysCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html&quot;}, '*');"><code>SearchSysCache1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache2.html&quot;}, '*');"><code>SearchSysCache2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache3.html&quot;}, '*');"><code>SearchSysCache3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache4.html&quot;}, '*');"><code>SearchSysCache4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;}, '*');"><code>ReleaseSysCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheLocked1.html&quot;}, '*');"><code>SearchSysCacheLocked1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopy.html&quot;}, '*');"><code>SearchSysCacheCopy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheLockedCopy1.html&quot;}, '*');"><code>SearchSysCacheLockedCopy1</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>KEY</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/syscache.c.html&quot;}, '*');"><code>CacheInitialized</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/syscache.c.html&quot;}, '*');"><code>SysCacheRelationOidSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/syscache.c.html&quot;}, '*');"><code>SysCacheSupportingRelOidSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheExists.html&quot;}, '*');"><code>SearchSysCacheExists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__GetSysCacheOid.html&quot;}, '*');"><code>GetSysCacheOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheAttName.html&quot;}, '*');"><code>SearchSysCacheAttName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttName.html&quot;}, '*');"><code>SearchSysCacheCopyAttName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheExistsAttName.html&quot;}, '*');"><code>SearchSysCacheExistsAttName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheAttNum.html&quot;}, '*');"><code>SearchSysCacheAttNum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttNum.html&quot;}, '*');"><code>SearchSysCacheCopyAttNum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttr.html&quot;}, '*');"><code>SysCacheGetAttr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttrNotNull.html&quot;}, '*');"><code>SysCacheGetAttrNotNull</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__GetSysCacheHashValue.html&quot;}, '*');"><code>GetSysCacheHashValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheList.html&quot;}, '*');"><code>SearchSysCacheList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheInvalidate.html&quot;}, '*');"><code>SysCacheInvalidate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L714" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__RelationInvalidatesSnapshotsOnly.html&quot;}, '*');"><code>RelationInvalidatesSnapshotsOnly</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__RelationHasSysCache.html&quot;}, '*');"><code>RelationHasSysCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__RelationSupportsSysCache.html&quot;}, '*');"><code>RelationSupportsSysCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/syscache.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__oid_compare.html&quot;}, '*');"><code>oid_compare</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_db_role_setting_d.h</code></li>
+<li><code>catalog/pg_depend_d.h</code></li>
+<li><code>catalog/pg_description_d.h</code></li>
+<li><code>catalog/pg_seclabel_d.h</code></li>
+<li><code>catalog/pg_shdepend_d.h</code></li>
+<li><code>catalog/pg_shdescription_d.h</code></li>
+<li><code>catalog/pg_shseclabel_d.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>lib/qunique.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/lock.h</code></li>
+<li><code>utils/catcache.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>catalog/syscache_info.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 20</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__cachedesc.html" target="wiki-view"><code>cachedesc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__InitCatalogCache.html" target="wiki-view"><code>InitCatalogCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__InitCatalogCachePhase2.html" target="wiki-view"><code>InitCatalogCachePhase2</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCache.html" target="wiki-view"><code>SearchSysCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html" target="wiki-view"><code>SearchSysCache1</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCache2.html" target="wiki-view"><code>SearchSysCache2</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCache3.html" target="wiki-view"><code>SearchSysCache3</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCache4.html" target="wiki-view"><code>SearchSysCache4</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html" target="wiki-view"><code>ReleaseSysCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCacheLocked1.html" target="wiki-view"><code>SearchSysCacheLocked1</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopy.html" target="wiki-view"><code>SearchSysCacheCopy</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__syscache_c__SearchSysCacheLockedCopy1.html" target="wiki-view"><code>SearchSysCacheLockedCopy1</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

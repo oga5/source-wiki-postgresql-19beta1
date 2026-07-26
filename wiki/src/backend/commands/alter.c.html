@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/alter.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/alter.c.html&quot;}, '*');">src/backend/commands/alter.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1075</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__report_name_conflict.html&quot;}, '*');"><code>report_name_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__report_namespace_conflict.html&quot;}, '*');"><code>report_namespace_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__AlterObjectRename_internal.html&quot;}, '*');"><code>AlterObjectRename_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__ExecRenameStmt.html&quot;}, '*');"><code>ExecRenameStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L465" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__ExecAlterObjectDependsStmt.html&quot;}, '*');"><code>ExecAlterObjectDependsStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__ExecAlterObjectSchemaStmt.html&quot;}, '*');"><code>ExecAlterObjectSchemaStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__AlterObjectNamespace_oid.html&quot;}, '*');"><code>AlterObjectNamespace_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__AlterObjectNamespace_internal.html&quot;}, '*');"><code>AlterObjectNamespace_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__ExecAlterOwnerStmt.html&quot;}, '*');"><code>ExecAlterOwnerStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/alter.c.html#L937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__alter_c__AlterObjectOwner_internal.html&quot;}, '*');"><code>AlterObjectOwner_internal</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_conversion.h</code></li>
+<li><code>catalog/pg_database_d.h</code></li>
+<li><code>catalog/pg_event_trigger.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>catalog/pg_largeobject_metadata.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_ts_parser.h</code></li>
+<li><code>catalog/pg_ts_template.h</code></li>
+<li><code>commands/alter.h</code></li>
+<li><code>commands/collationcmds.h</code></li>
+<li><code>commands/dbcommands.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/policy.h</code></li>
+<li><code>commands/publicationcmds.h</code></li>
+<li><code>commands/schemacmds.h</code></li>
+<li><code>commands/subscriptioncmds.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>commands/typecmds.h</code></li>
+<li><code>commands/user.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>replication/logicalworker.h</code></li>
+<li><code>rewrite/rewriteDefine.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 52</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__alter_c__report_name_conflict.html" target="wiki-view"><code>report_name_conflict</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__report_namespace_conflict.html" target="wiki-view"><code>report_namespace_conflict</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__AlterObjectRename_internal.html" target="wiki-view"><code>AlterObjectRename_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__ExecRenameStmt.html" target="wiki-view"><code>ExecRenameStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__ExecAlterObjectDependsStmt.html" target="wiki-view"><code>ExecAlterObjectDependsStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__ExecAlterObjectSchemaStmt.html" target="wiki-view"><code>ExecAlterObjectSchemaStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__AlterObjectNamespace_oid.html" target="wiki-view"><code>AlterObjectNamespace_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__AlterObjectNamespace_internal.html" target="wiki-view"><code>AlterObjectNamespace_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__ExecAlterOwnerStmt.html" target="wiki-view"><code>ExecAlterOwnerStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__alter_c__AlterObjectOwner_internal.html" target="wiki-view"><code>AlterObjectOwner_internal</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

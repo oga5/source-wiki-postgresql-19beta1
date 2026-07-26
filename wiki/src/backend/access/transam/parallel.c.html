@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/parallel.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');">src/backend/access/transam/parallel.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1673</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__FixedParallelState.html&quot;}, '*');"><code>FixedParallelState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__parallel_worker_main_type.html&quot;}, '*');"><code>parallel_worker_main_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__CreateParallelContext.html&quot;}, '*');"><code>CreateParallelContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__InitializeParallelDSM.html&quot;}, '*');"><code>InitializeParallelDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ReinitializeParallelDSM.html&quot;}, '*');"><code>ReinitializeParallelDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ReinitializeParallelWorkers.html&quot;}, '*');"><code>ReinitializeParallelWorkers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__LaunchParallelWorkers.html&quot;}, '*');"><code>LaunchParallelWorkers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToAttach.html&quot;}, '*');"><code>WaitForParallelWorkersToAttach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToFinish.html&quot;}, '*');"><code>WaitForParallelWorkersToFinish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToExit.html&quot;}, '*');"><code>WaitForParallelWorkersToExit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__AtEOSubXact_Parallel.html&quot;}, '*');"><code>AtEOSubXact_Parallel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__AtEOXact_Parallel.html&quot;}, '*');"><code>AtEOXact_Parallel</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_ERROR_QUEUE_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_FIXED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_ERROR_QUEUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_LIBRARY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_GUC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_COMBO_CID</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_TRANSACTION_SNAPSHOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_ACTIVE_SNAPSHOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_TRANSACTION_STATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_ENTRYPOINT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_SESSION_DSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_PENDING_SYNCS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_REINDEX_STATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_RELMAPPER_STATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_UNCOMMITTEDENUMS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_CLIENTCONNINFO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>ParallelWorkerNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>ParallelMessagePending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>InitializingParallelWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>pcxt_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>ParallelLeaderPid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/parallel.c.html&quot;}, '*');"><code>InternalParallelWorkers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L958" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__DestroyParallelContext.html&quot;}, '*');"><code>DestroyParallelContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ParallelContextActive.html&quot;}, '*');"><code>ParallelContextActive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__HandleParallelMessageInterrupt.html&quot;}, '*');"><code>HandleParallelMessageInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ProcessParallelMessages.html&quot;}, '*');"><code>ProcessParallelMessages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ProcessParallelMessage.html&quot;}, '*');"><code>ProcessParallelMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ParallelWorkerMain.html&quot;}, '*');"><code>ParallelWorkerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ParallelWorkerReportLastRecEnd.html&quot;}, '*');"><code>ParallelWorkerReportLastRecEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__ParallelWorkerShutdown.html&quot;}, '*');"><code>ParallelWorkerShutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/parallel.c.html#L1649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__parallel_c__LookupParallelWorkerFunction.html&quot;}, '*');"><code>LookupParallelWorkerFunction</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/brin.h</code></li>
+<li><code>access/gin.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>access/session.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_enum.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><code>commands/async.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>executor/execParallel.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>libpq/pqmq.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/combocid.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/relmapper.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 33</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__FixedParallelState.html" target="wiki-view"><code>FixedParallelState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__parallel_worker_main_type.html" target="wiki-view"><code>parallel_worker_main_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__CreateParallelContext.html" target="wiki-view"><code>CreateParallelContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__InitializeParallelDSM.html" target="wiki-view"><code>InitializeParallelDSM</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__ReinitializeParallelDSM.html" target="wiki-view"><code>ReinitializeParallelDSM</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__ReinitializeParallelWorkers.html" target="wiki-view"><code>ReinitializeParallelWorkers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__LaunchParallelWorkers.html" target="wiki-view"><code>LaunchParallelWorkers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToAttach.html" target="wiki-view"><code>WaitForParallelWorkersToAttach</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToFinish.html" target="wiki-view"><code>WaitForParallelWorkersToFinish</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__WaitForParallelWorkersToExit.html" target="wiki-view"><code>WaitForParallelWorkersToExit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__AtEOSubXact_Parallel.html" target="wiki-view"><code>AtEOSubXact_Parallel</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__parallel_c__AtEOXact_Parallel.html" target="wiki-view"><code>AtEOXact_Parallel</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

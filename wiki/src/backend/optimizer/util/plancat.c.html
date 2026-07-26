@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/plancat.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/plancat.c.html&quot;}, '*');">src/backend/optimizer/util/plancat.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2914</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__NotnullHashEntry.html&quot;}, '*');"><code>NotnullHashEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_info.html&quot;}, '*');"><code>get_relation_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_foreign_keys.html&quot;}, '*');"><code>get_relation_foreign_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_notnullatts.html&quot;}, '*');"><code>get_relation_notnullatts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__find_relation_notnullatts.html&quot;}, '*');"><code>find_relation_notnullatts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__infer_arbiter_indexes.html&quot;}, '*');"><code>infer_arbiter_indexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__infer_collation_opclass_match.html&quot;}, '*');"><code>infer_collation_opclass_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__estimate_rel_size.html&quot;}, '*');"><code>estimate_rel_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_rel_data_width.html&quot;}, '*');"><code>get_rel_data_width</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_data_width.html&quot;}, '*');"><code>get_relation_data_width</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_constraints.html&quot;}, '*');"><code>get_relation_constraints</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_statistics_worker.html&quot;}, '*');"><code>get_relation_statistics_worker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/plancat.c.html&quot;}, '*');"><code>constraint_exclusion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_relation_statistics.html&quot;}, '*');"><code>get_relation_statistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L1851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__relation_excluded_by_constraints.html&quot;}, '*');"><code>relation_excluded_by_constraints</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__build_physical_tlist.html&quot;}, '*');"><code>build_physical_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__build_index_tlist.html&quot;}, '*');"><code>build_index_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__restriction_selectivity.html&quot;}, '*');"><code>restriction_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__join_selectivity.html&quot;}, '*');"><code>join_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__function_selectivity.html&quot;}, '*');"><code>function_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__add_function_cost.html&quot;}, '*');"><code>add_function_cost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_function_rows.html&quot;}, '*');"><code>get_function_rows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__has_unique_index.html&quot;}, '*');"><code>has_unique_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__has_row_triggers.html&quot;}, '*');"><code>has_row_triggers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__has_transition_tables.html&quot;}, '*');"><code>has_transition_tables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__has_stored_generated_columns.html&quot;}, '*');"><code>has_stored_generated_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__get_dependent_generated_columns.html&quot;}, '*');"><code>get_dependent_generated_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__set_relation_partition_info.html&quot;}, '*');"><code>set_relation_partition_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__find_partition_scheme.html&quot;}, '*');"><code>find_partition_scheme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2823" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__set_baserel_partition_key_exprs.html&quot;}, '*');"><code>set_baserel_partition_key_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/plancat.c.html#L2891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__plancat_c__set_baserel_partition_constraint.html&quot;}, '*');"><code>set_baserel_partition_constraint</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/heap.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_statistic_ext_data.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/supportnodes.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/plancat.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>partitioning/partdesc.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/partcache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 38</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__NotnullHashEntry.html" target="wiki-view"><code>NotnullHashEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_info.html" target="wiki-view"><code>get_relation_info</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_foreign_keys.html" target="wiki-view"><code>get_relation_foreign_keys</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_notnullatts.html" target="wiki-view"><code>get_relation_notnullatts</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__find_relation_notnullatts.html" target="wiki-view"><code>find_relation_notnullatts</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__infer_arbiter_indexes.html" target="wiki-view"><code>infer_arbiter_indexes</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__infer_collation_opclass_match.html" target="wiki-view"><code>infer_collation_opclass_match</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__estimate_rel_size.html" target="wiki-view"><code>estimate_rel_size</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_rel_data_width.html" target="wiki-view"><code>get_rel_data_width</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_data_width.html" target="wiki-view"><code>get_relation_data_width</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_constraints.html" target="wiki-view"><code>get_relation_constraints</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__plancat_c__get_relation_statistics_worker.html" target="wiki-view"><code>get_relation_statistics_worker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

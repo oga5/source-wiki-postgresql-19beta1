@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_dump/pg_backup_db.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_db.c.html&quot;}, '*');">src/bin/pg_dump/pg_backup_db.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_dump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 619</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ReconnectToServer.html&quot;}, '*');"><code>ReconnectToServer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html&quot;}, '*');"><code>ConnectDatabaseAhx</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__DisconnectDatabase.html&quot;}, '*');"><code>DisconnectDatabase</code></a></li>
+<li><code>GetConnection</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlStatement.html&quot;}, '*');"><code>ExecuteSqlStatement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlQuery.html&quot;}, '*');"><code>ExecuteSqlQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlQueryForSingleRow.html&quot;}, '*');"><code>ExecuteSqlQueryForSingleRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlCommand.html&quot;}, '*');"><code>ExecuteSqlCommand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSimpleCommands.html&quot;}, '*');"><code>ExecuteSimpleCommands</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlCommandBuf.html&quot;}, '*');"><code>ExecuteSqlCommandBuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__EndDBCopyMode.html&quot;}, '*');"><code>EndDBCopyMode</code></a></li>
+<li><code>StartTransaction</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c___check_database_version.html&quot;}, '*');"><code>_check_database_version</code></a></li>
+<li><code>notice_processor</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__die_on_query_failure.html&quot;}, '*');"><code>die_on_query_failure</code></a></li>
+<li><code>CommitTransaction</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueCommandPerBlob.html&quot;}, '*');"><code>IssueCommandPerBlob</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueACLPerBlob.html&quot;}, '*');"><code>IssueACLPerBlob</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__DropLOIfExists.html&quot;}, '*');"><code>DropLOIfExists</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>termios.h</code></li>
+<li><code>common/connect.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/connectdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/connectdb.h.html&quot;}, '*');"><code>connectdb.h</code></a></li>
+<li><code>parallel.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_archiver.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_archiver.h.html&quot;}, '*');"><code>pg_backup_archiver.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_db.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_db.h.html&quot;}, '*');"><code>pg_backup_db.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_utils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_utils.h.html&quot;}, '*');"><code>pg_backup_utils.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ReconnectToServer.html" target="wiki-view"><code>ReconnectToServer</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html" target="wiki-view"><code>ConnectDatabaseAhx</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__DisconnectDatabase.html" target="wiki-view"><code>DisconnectDatabase</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__GetConnection.html" target="wiki-view"><code>GetConnection</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlStatement.html" target="wiki-view"><code>ExecuteSqlStatement</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlQuery.html" target="wiki-view"><code>ExecuteSqlQuery</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlQueryForSingleRow.html" target="wiki-view"><code>ExecuteSqlQueryForSingleRow</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlCommand.html" target="wiki-view"><code>ExecuteSqlCommand</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSimpleCommands.html" target="wiki-view"><code>ExecuteSimpleCommands</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__ExecuteSqlCommandBuf.html" target="wiki-view"><code>ExecuteSqlCommandBuf</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__EndDBCopyMode.html" target="wiki-view"><code>EndDBCopyMode</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_db_c__StartTransaction.html" target="wiki-view"><code>StartTransaction</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

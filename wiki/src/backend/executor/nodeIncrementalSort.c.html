@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeIncrementalSort.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeIncrementalSort.c.html&quot;}, '*');">src/backend/executor/nodeIncrementalSort.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1246</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__instrumentSortedGroup.html&quot;}, '*');"><code>instrumentSortedGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__preparePresortedCols.html&quot;}, '*');"><code>preparePresortedCols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__isCurrentGroup.html&quot;}, '*');"><code>isCurrentGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__switchToPresortedPrefixMode.html&quot;}, '*');"><code>switchToPresortedPrefixMode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSort.html&quot;}, '*');"><code>ExecIncrementalSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecInitIncrementalSort.html&quot;}, '*');"><code>ExecInitIncrementalSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1076" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecEndIncrementalSort.html&quot;}, '*');"><code>ExecEndIncrementalSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecReScanIncrementalSort.html&quot;}, '*');"><code>ExecReScanIncrementalSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortEstimate.html&quot;}, '*');"><code>ExecIncrementalSortEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortInitializeDSM.html&quot;}, '*');"><code>ExecIncrementalSortInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortInitializeWorker.html&quot;}, '*');"><code>ExecIncrementalSortInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L1232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortRetrieveInstrumentation.html&quot;}, '*');"><code>ExecIncrementalSortRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeIncrementalSort.c.html&quot;}, '*');"><code>INSTRUMENT_SORT_GROUP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeIncrementalSort.c.html&quot;}, '*');"><code>DEFAULT_MIN_GROUP_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeIncrementalSort.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeIncrementalSort.c.html&quot;}, '*');"><code>DEFAULT_MAX_FULL_SORT_GROUP_SIZE</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>executor/execdebug.h</code></li>
+<li><code>executor/nodeIncrementalSort.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__instrumentSortedGroup.html" target="wiki-view"><code>instrumentSortedGroup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__preparePresortedCols.html" target="wiki-view"><code>preparePresortedCols</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__isCurrentGroup.html" target="wiki-view"><code>isCurrentGroup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__switchToPresortedPrefixMode.html" target="wiki-view"><code>switchToPresortedPrefixMode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSort.html" target="wiki-view"><code>ExecIncrementalSort</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecInitIncrementalSort.html" target="wiki-view"><code>ExecInitIncrementalSort</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecEndIncrementalSort.html" target="wiki-view"><code>ExecEndIncrementalSort</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecReScanIncrementalSort.html" target="wiki-view"><code>ExecReScanIncrementalSort</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortEstimate.html" target="wiki-view"><code>ExecIncrementalSortEstimate</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortInitializeDSM.html" target="wiki-view"><code>ExecIncrementalSortInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortInitializeWorker.html" target="wiki-view"><code>ExecIncrementalSortInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeIncrementalSort_c__ExecIncrementalSortRetrieveInstrumentation.html" target="wiki-view"><code>ExecIncrementalSortRetrieveInstrumentation</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

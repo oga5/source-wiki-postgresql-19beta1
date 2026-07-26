@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/large_object/inv_api.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/large_object/inv_api.c.html&quot;}, '*');">src/backend/storage/large_object/inv_api.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/large_object</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 911</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__open_lo_relation.html&quot;}, '*');"><code>open_lo_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__close_lo_relation.html&quot;}, '*');"><code>close_lo_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_create.html&quot;}, '*');"><code>inv_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_open.html&quot;}, '*');"><code>inv_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_close.html&quot;}, '*');"><code>inv_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_drop.html&quot;}, '*');"><code>inv_drop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_getsize.html&quot;}, '*');"><code>inv_getsize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_seek.html&quot;}, '*');"><code>inv_seek</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_tell.html&quot;}, '*');"><code>inv_tell</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_read.html&quot;}, '*');"><code>inv_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_write.html&quot;}, '*');"><code>inv_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__inv_truncate.html&quot;}, '*');"><code>inv_truncate</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/large_object/inv_api.c.html&quot;}, '*');"><code>lo_compat_privileges</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/large_object/inv_api.c.html&quot;}, '*');"><code>lo_heap_r</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/large_object/inv_api.c.html&quot;}, '*');"><code>lo_index_r</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/large_object/inv_api.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__large_object__inv_api_c__getdatafield.html&quot;}, '*');"><code>getdatafield</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>libpq/libpq-fs.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/large_object.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__open_lo_relation.html" target="wiki-view"><code>open_lo_relation</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__close_lo_relation.html" target="wiki-view"><code>close_lo_relation</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_create.html" target="wiki-view"><code>inv_create</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_open.html" target="wiki-view"><code>inv_open</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_close.html" target="wiki-view"><code>inv_close</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_drop.html" target="wiki-view"><code>inv_drop</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_getsize.html" target="wiki-view"><code>inv_getsize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_seek.html" target="wiki-view"><code>inv_seek</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_tell.html" target="wiki-view"><code>inv_tell</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_read.html" target="wiki-view"><code>inv_read</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_write.html" target="wiki-view"><code>inv_write</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__large_object__inv_api_c__inv_truncate.html" target="wiki-view"><code>inv_truncate</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

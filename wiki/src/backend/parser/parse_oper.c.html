@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_oper.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_oper.c.html&quot;}, '*');">src/backend/parser/parse_oper.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1105</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__OprCacheKey.html&quot;}, '*');"><code>OprCacheKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__OprCacheEntry.html&quot;}, '*');"><code>OprCacheEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__LookupOperName.html&quot;}, '*');"><code>LookupOperName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__LookupOperWithArgs.html&quot;}, '*');"><code>LookupOperWithArgs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__get_sort_group_operators.html&quot;}, '*');"><code>get_sort_group_operators</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__binary_oper_exact.html&quot;}, '*');"><code>binary_oper_exact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper_select_candidate.html&quot;}, '*');"><code>oper_select_candidate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__compatible_oper.html&quot;}, '*');"><code>compatible_oper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__compatible_oper_opid.html&quot;}, '*');"><code>compatible_oper_opid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__left_oper.html&quot;}, '*');"><code>left_oper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__op_signature_string.html&quot;}, '*');"><code>op_signature_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L1086" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__InvalidateOprCacheCallBack.html&quot;}, '*');"><code>InvalidateOprCacheCallBack</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_oper.c.html&quot;}, '*');"><code>MAX_CACHED_PATH_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprid.html&quot;}, '*');"><code>oprid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprfuncid.html&quot;}, '*');"><code>oprfuncid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper.html&quot;}, '*');"><code>oper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__op_error.html&quot;}, '*');"><code>op_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper_lookup_failure_details.html&quot;}, '*');"><code>oper_lookup_failure_details</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_op.html&quot;}, '*');"><code>make_op</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_scalar_array_op.html&quot;}, '*');"><code>make_scalar_array_op</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_oper.c.html&quot;}, '*');"><code>OprCacheHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_oper_cache_key.html&quot;}, '*');"><code>make_oper_cache_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L1031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__find_oper_cache_entry.html&quot;}, '*');"><code>find_oper_cache_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L1070" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_oper_cache_entry.html&quot;}, '*');"><code>make_oper_cache_entry</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__OprCacheKey.html" target="wiki-view"><code>OprCacheKey</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__OprCacheEntry.html" target="wiki-view"><code>OprCacheEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__LookupOperName.html" target="wiki-view"><code>LookupOperName</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__LookupOperWithArgs.html" target="wiki-view"><code>LookupOperWithArgs</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__get_sort_group_operators.html" target="wiki-view"><code>get_sort_group_operators</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__binary_oper_exact.html" target="wiki-view"><code>binary_oper_exact</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__oper_select_candidate.html" target="wiki-view"><code>oper_select_candidate</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__compatible_oper.html" target="wiki-view"><code>compatible_oper</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__compatible_oper_opid.html" target="wiki-view"><code>compatible_oper_opid</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__left_oper.html" target="wiki-view"><code>left_oper</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__op_signature_string.html" target="wiki-view"><code>op_signature_string</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_oper_c__InvalidateOprCacheCallBack.html" target="wiki-view"><code>InvalidateOprCacheCallBack</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

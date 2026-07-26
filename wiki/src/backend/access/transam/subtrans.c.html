@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/subtrans.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/subtrans.c.html&quot;}, '*');">src/backend/access/transam/subtrans.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 448</li>
+<li><code>TransactionIdToPage</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SubTransSetParent.html&quot;}, '*');"><code>SubTransSetParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SubTransGetParent.html&quot;}, '*');"><code>SubTransGetParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SubTransGetTopmostTransaction.html&quot;}, '*');"><code>SubTransGetTopmostTransaction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemBuffers.html&quot;}, '*');"><code>SUBTRANSShmemBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemRequest.html&quot;}, '*');"><code>SUBTRANSShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemInit.html&quot;}, '*');"><code>SUBTRANSShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__BootStrapSUBTRANS.html&quot;}, '*');"><code>BootStrapSUBTRANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__StartupSUBTRANS.html&quot;}, '*');"><code>StartupSUBTRANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__CheckPointSUBTRANS.html&quot;}, '*');"><code>CheckPointSUBTRANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__ExtendSUBTRANS.html&quot;}, '*');"><code>ExtendSUBTRANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__TruncateSUBTRANS.html&quot;}, '*');"><code>TruncateSUBTRANS</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SUBTRANS_XACTS_PER_PAGE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/subtrans.c.html&quot;}, '*');"><code>TransactionIdToEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/subtrans.c.html&quot;}, '*');"><code>SUBTRANSShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/subtrans.c.html&quot;}, '*');"><code>SubTransSlruDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/subtrans.c.html&quot;}, '*');"><code>SubTransCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__check_subtrans_buffers.html&quot;}, '*');"><code>check_subtrans_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__SubTransPagePrecedes.html&quot;}, '*');"><code>SubTransPagePrecedes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/subtrans.c.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__subtrans_c__subtrans_errdetail_for_io_error.html&quot;}, '*');"><code>subtrans_errdetail_for_io_error</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/slru.h</code></li>
+<li><code>access/subtrans.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__TransactionIdToPage.html" target="wiki-view"><code>TransactionIdToPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SubTransSetParent.html" target="wiki-view"><code>SubTransSetParent</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SubTransGetParent.html" target="wiki-view"><code>SubTransGetParent</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SubTransGetTopmostTransaction.html" target="wiki-view"><code>SubTransGetTopmostTransaction</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemBuffers.html" target="wiki-view"><code>SUBTRANSShmemBuffers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemRequest.html" target="wiki-view"><code>SUBTRANSShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__SUBTRANSShmemInit.html" target="wiki-view"><code>SUBTRANSShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__BootStrapSUBTRANS.html" target="wiki-view"><code>BootStrapSUBTRANS</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__StartupSUBTRANS.html" target="wiki-view"><code>StartupSUBTRANS</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__CheckPointSUBTRANS.html" target="wiki-view"><code>CheckPointSUBTRANS</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__ExtendSUBTRANS.html" target="wiki-view"><code>ExtendSUBTRANS</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__subtrans_c__TruncateSUBTRANS.html" target="wiki-view"><code>TruncateSUBTRANS</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

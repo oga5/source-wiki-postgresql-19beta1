@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/pg_lzcompress.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');">src/common/pg_lzcompress.c</a></h1>
+<h2>概要</h2>
+<p>/* ----------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 887</li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_lzcompress_c__PGLZ_HistEntry.html&quot;}, '*');"><code>PGLZ_HistEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_lzcompress_c__pglz_find_match.html&quot;}, '*');"><code>pglz_find_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_lzcompress_c__pglz_compress.html&quot;}, '*');"><code>pglz_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_lzcompress_c__pglz_decompress.html&quot;}, '*');"><code>pglz_decompress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_lzcompress_c__pglz_maximum_compressed_size.html&quot;}, '*');"><code>pglz_maximum_compressed_size</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>PGLZ_MAX_HISTORY_LISTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>PGLZ_HISTORY_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>PGLZ_MAX_MATCH</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>strategy_default_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>PGLZ_strategy_default</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>strategy_always_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>PGLZ_strategy_always</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>INVALID_ENTRY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>INVALID_ENTRY_PTR</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>pglz_hist_idx</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>pglz_hist_add</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>pglz_out_ctrl</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>pglz_out_literal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_lzcompress.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_lzcompress.c.html&quot;}, '*');"><code>pglz_out_tag</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>common/pg_lzcompress.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__pg_lzcompress_c__PGLZ_HistEntry.html" target="wiki-view"><code>PGLZ_HistEntry</code></a></li>
+<li><a href="../../symbols/src__common__pg_lzcompress_c__pglz_find_match.html" target="wiki-view"><code>pglz_find_match</code></a></li>
+<li><a href="../../symbols/src__common__pg_lzcompress_c__pglz_compress.html" target="wiki-view"><code>pglz_compress</code></a></li>
+<li><a href="../../symbols/src__common__pg_lzcompress_c__pglz_decompress.html" target="wiki-view"><code>pglz_decompress</code></a></li>
+<li><a href="../../symbols/src__common__pg_lzcompress_c__pglz_maximum_compressed_size.html" target="wiki-view"><code>pglz_maximum_compressed_size</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

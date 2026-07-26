@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/sepgsql/relation.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/relation.c.html&quot;}, '*');">contrib/sepgsql/relation.c</a></h1>
+<h2>概要</h2>
+<p>/* -------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/sepgsql</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 773</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_attribute_post_create.html&quot;}, '*');"><code>sepgsql_attribute_post_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_attribute_drop.html&quot;}, '*');"><code>sepgsql_attribute_drop</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_attribute_relabel.html&quot;}, '*');"><code>sepgsql_attribute_relabel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_attribute_setattr.html&quot;}, '*');"><code>sepgsql_attribute_setattr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_post_create.html&quot;}, '*');"><code>sepgsql_relation_post_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_drop.html&quot;}, '*');"><code>sepgsql_relation_drop</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_truncate.html&quot;}, '*');"><code>sepgsql_relation_truncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_relabel.html&quot;}, '*');"><code>sepgsql_relation_relabel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_setattr.html&quot;}, '*');"><code>sepgsql_relation_setattr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_relation_setattr_extra.html&quot;}, '*');"><code>sepgsql_relation_setattr_extra</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/relation.c.html#L761" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__relation_c__sepgsql_index_modify.html&quot;}, '*');"><code>sepgsql_index_modify</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/pg_attribute.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>commands/seclabel.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/sepgsql.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/sepgsql.h.html&quot;}, '*');"><code>sepgsql.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/catcache.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_attribute_post_create.html" target="wiki-view"><code>sepgsql_attribute_post_create</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_attribute_drop.html" target="wiki-view"><code>sepgsql_attribute_drop</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_attribute_relabel.html" target="wiki-view"><code>sepgsql_attribute_relabel</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_attribute_setattr.html" target="wiki-view"><code>sepgsql_attribute_setattr</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_post_create.html" target="wiki-view"><code>sepgsql_relation_post_create</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_drop.html" target="wiki-view"><code>sepgsql_relation_drop</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_truncate.html" target="wiki-view"><code>sepgsql_relation_truncate</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_relabel.html" target="wiki-view"><code>sepgsql_relation_relabel</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_setattr.html" target="wiki-view"><code>sepgsql_relation_setattr</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_relation_setattr_extra.html" target="wiki-view"><code>sepgsql_relation_setattr_extra</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__relation_c__sepgsql_index_modify.html" target="wiki-view"><code>sepgsql_index_modify</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

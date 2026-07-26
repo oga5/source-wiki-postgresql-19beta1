@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/lmgr/proc.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');">src/backend/storage/lmgr/proc.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/lmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2139</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__CalculateFastPathLockShmemSize.html&quot;}, '*');"><code>CalculateFastPathLockShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcGlobalSemas.html&quot;}, '*');"><code>ProcGlobalSemas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcGlobalShmemRequest.html&quot;}, '*');"><code>ProcGlobalShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcGlobalShmemInit.html&quot;}, '*');"><code>ProcGlobalShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__InitProcess.html&quot;}, '*');"><code>InitProcess</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__InitProcessPhase2.html&quot;}, '*');"><code>InitProcessPhase2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L617" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__InitAuxiliaryProcess.html&quot;}, '*');"><code>InitAuxiliaryProcess</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__SetStartupBufferPinWaitBufId.html&quot;}, '*');"><code>SetStartupBufferPinWaitBufId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__GetStartupBufferPinWaitBufId.html&quot;}, '*');"><code>GetStartupBufferPinWaitBufId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__HaveNFreeProcs.html&quot;}, '*');"><code>HaveNFreeProcs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__LockErrorCleanup.html&quot;}, '*');"><code>LockErrorCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcReleaseLocks.html&quot;}, '*');"><code>ProcReleaseLocks</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>DeadlockTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>StatementTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>LockTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>IdleInTransactionSessionTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>TransactionTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>IdleSessionTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>log_lock_waits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>MyProc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>ProcGlobal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>AuxiliaryProcs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>PreparedXactProcs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>ProcGlobalShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>TotalProcs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>ProcGlobalAllProcsShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>FastPathLockArrayShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>got_deadlock_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L912" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__RemoveProcFromArray.html&quot;}, '*');"><code>RemoveProcFromArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcKill.html&quot;}, '*');"><code>ProcKill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1078" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__AuxiliaryProcKill.html&quot;}, '*');"><code>AuxiliaryProcKill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__AuxiliaryPidGetProc.html&quot;}, '*');"><code>AuxiliaryPidGetProc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__JoinWaitQueue.html&quot;}, '*');"><code>JoinWaitQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcSleep.html&quot;}, '*');"><code>ProcSleep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcWakeup.html&quot;}, '*');"><code>ProcWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1808" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcLockWakeup.html&quot;}, '*');"><code>ProcLockWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__CheckDeadLock.html&quot;}, '*');"><code>CheckDeadLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__CheckDeadLockAlert.html&quot;}, '*');"><code>CheckDeadLockAlert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L1973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__GetLockHoldersAndWaiters.html&quot;}, '*');"><code>GetLockHoldersAndWaiters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L2047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcWaitForSignal.html&quot;}, '*');"><code>ProcWaitForSignal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L2059" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcSendSignal.html&quot;}, '*');"><code>ProcSendSignal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L2074" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__BecomeLockGroupLeader.html&quot;}, '*');"><code>BecomeLockGroupLeader</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/proc.c.html#L2104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__BecomeLockGroupMember.html&quot;}, '*');"><code>BecomeLockGroupMember</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/time.h</code></li>
+<li><code>access/clog.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>access/xlogwait.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>storage/standby.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/timeout.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 28</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__CalculateFastPathLockShmemSize.html" target="wiki-view"><code>CalculateFastPathLockShmemSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__ProcGlobalSemas.html" target="wiki-view"><code>ProcGlobalSemas</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__ProcGlobalShmemRequest.html" target="wiki-view"><code>ProcGlobalShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__ProcGlobalShmemInit.html" target="wiki-view"><code>ProcGlobalShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__InitProcess.html" target="wiki-view"><code>InitProcess</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__InitProcessPhase2.html" target="wiki-view"><code>InitProcessPhase2</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__InitAuxiliaryProcess.html" target="wiki-view"><code>InitAuxiliaryProcess</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__SetStartupBufferPinWaitBufId.html" target="wiki-view"><code>SetStartupBufferPinWaitBufId</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__GetStartupBufferPinWaitBufId.html" target="wiki-view"><code>GetStartupBufferPinWaitBufId</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__HaveNFreeProcs.html" target="wiki-view"><code>HaveNFreeProcs</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__LockErrorCleanup.html" target="wiki-view"><code>LockErrorCleanup</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__proc_c__ProcReleaseLocks.html" target="wiki-view"><code>ProcReleaseLocks</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeGatherMerge.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeGatherMerge.c.html&quot;}, '*');">src/backend/executor/nodeGatherMerge.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 788</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__GMReaderTupleBuffer.html&quot;}, '*');"><code>GMReaderTupleBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecInitGatherMerge.html&quot;}, '*');"><code>ExecInitGatherMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecGatherMerge.html&quot;}, '*');"><code>ExecGatherMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecEndGatherMerge.html&quot;}, '*');"><code>ExecEndGatherMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecShutdownGatherMerge.html&quot;}, '*');"><code>ExecShutdownGatherMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecShutdownGatherMergeWorkers.html&quot;}, '*');"><code>ExecShutdownGatherMergeWorkers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__ExecReScanGatherMerge.html&quot;}, '*');"><code>ExecReScanGatherMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_setup.html&quot;}, '*');"><code>gather_merge_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_init.html&quot;}, '*');"><code>gather_merge_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_clear_tuples.html&quot;}, '*');"><code>gather_merge_clear_tuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_getnext.html&quot;}, '*');"><code>gather_merge_getnext</code></a></li>
+<li><code>SlotNumber</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeGatherMerge.c.html&quot;}, '*');"><code>MAX_TUPLE_STORE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__load_tuple_array.html&quot;}, '*');"><code>load_tuple_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_readnext.html&quot;}, '*');"><code>gather_merge_readnext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeGatherMerge.c.html#L713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeGatherMerge_c__gm_readnext_tuple.html&quot;}, '*');"><code>gm_readnext_tuple</code></a></li>
+<li><code>heap_compare_slots</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/execParallel.h</code></li>
+<li><code>executor/nodeGatherMerge.h</code></li>
+<li><code>executor/tqueue.h</code></li>
+<li><code>lib/binaryheap.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__GMReaderTupleBuffer.html" target="wiki-view"><code>GMReaderTupleBuffer</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecInitGatherMerge.html" target="wiki-view"><code>ExecInitGatherMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecGatherMerge.html" target="wiki-view"><code>ExecGatherMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecEndGatherMerge.html" target="wiki-view"><code>ExecEndGatherMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecShutdownGatherMerge.html" target="wiki-view"><code>ExecShutdownGatherMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecShutdownGatherMergeWorkers.html" target="wiki-view"><code>ExecShutdownGatherMergeWorkers</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__ExecReScanGatherMerge.html" target="wiki-view"><code>ExecReScanGatherMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_setup.html" target="wiki-view"><code>gather_merge_setup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_init.html" target="wiki-view"><code>gather_merge_init</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_clear_tuples.html" target="wiki-view"><code>gather_merge_clear_tuples</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__gather_merge_getnext.html" target="wiki-view"><code>gather_merge_getnext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeGatherMerge_c__SlotNumber.html" target="wiki-view"><code>SlotNumber</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

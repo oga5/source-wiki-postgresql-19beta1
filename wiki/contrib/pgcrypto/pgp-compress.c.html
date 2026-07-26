@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgcrypto/pgp-compress.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-compress.c.html&quot;}, '*');">contrib/pgcrypto/pgp-compress.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgcrypto</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 346</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__ZipStat.html&quot;}, '*');"><code>ZipStat</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__z_alloc.html&quot;}, '*');"><code>z_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__z_free.html&quot;}, '*');"><code>z_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__compress_init.html&quot;}, '*');"><code>compress_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__compress_process.html&quot;}, '*');"><code>compress_process</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__compress_flush.html&quot;}, '*');"><code>compress_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__compress_free.html&quot;}, '*');"><code>compress_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__pgp_compress_filter.html&quot;}, '*');"><code>pgp_compress_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__DecomprData.html&quot;}, '*');"><code>DecomprData</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__decompress_init.html&quot;}, '*');"><code>decompress_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__decompress_read.html&quot;}, '*');"><code>decompress_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__decompress_free.html&quot;}, '*');"><code>decompress_free</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-compress.c.html&quot;}, '*');"><code>ZIP_OUT_BUF</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-compress.c.html&quot;}, '*');"><code>ZIP_IN_BLOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-compress.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-compress_c__pgp_decompress_filter.html&quot;}, '*');"><code>pgp_decompress_filter</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp.h.html&quot;}, '*');"><code>pgp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px.h</code></a></li>
+<li><code>zlib.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__ZipStat.html" target="wiki-view"><code>ZipStat</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__z_alloc.html" target="wiki-view"><code>z_alloc</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__z_free.html" target="wiki-view"><code>z_free</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__compress_init.html" target="wiki-view"><code>compress_init</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__compress_process.html" target="wiki-view"><code>compress_process</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__compress_flush.html" target="wiki-view"><code>compress_flush</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__compress_free.html" target="wiki-view"><code>compress_free</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__pgp_compress_filter.html" target="wiki-view"><code>pgp_compress_filter</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__DecomprData.html" target="wiki-view"><code>DecomprData</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__decompress_init.html" target="wiki-view"><code>decompress_init</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__decompress_read.html" target="wiki-view"><code>decompress_read</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-compress_c__decompress_free.html" target="wiki-view"><code>decompress_free</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

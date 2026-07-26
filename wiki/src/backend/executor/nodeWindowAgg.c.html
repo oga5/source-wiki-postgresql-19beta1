@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeWindowAgg.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');">src/backend/executor/nodeWindowAgg.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4209</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WindowObjectData.html&quot;}, '*');"><code>WindowObjectData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WindowStatePerFuncData.html&quot;}, '*');"><code>WindowStatePerFuncData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WindowStatePerAggData.html&quot;}, '*');"><code>WindowStatePerAggData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecWindowAgg.html&quot;}, '*');"><code>ExecWindowAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecInitWindowAgg.html&quot;}, '*');"><code>ExecInitWindowAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecEndWindowAgg.html&quot;}, '*');"><code>ExecEndWindowAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecReScanWindowAgg.html&quot;}, '*');"><code>ExecReScanWindowAgg</code></a></li>
+<li><code>GetAggInitVal</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinCheckAndInitializeNullTreatment.html&quot;}, '*');"><code>WinCheckAndInitializeNullTreatment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetPartitionLocalMemory.html&quot;}, '*');"><code>WinGetPartitionLocalMemory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3698" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetCurrentPosition.html&quot;}, '*');"><code>WinGetCurrentPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetPartitionRowCount.html&quot;}, '*');"><code>WinGetPartitionRowCount</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_UNKNOWN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_NULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_NOTNULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_BITS_PER_MEMBER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_ITEM_PER_VAR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_POS_TO_BYTES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_BYTES_TO_POS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>NN_SHIFT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__initialize_windowaggregate.html&quot;}, '*');"><code>initialize_windowaggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__advance_windowaggregate.html&quot;}, '*');"><code>advance_windowaggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L465" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__advance_windowaggregate_base.html&quot;}, '*');"><code>advance_windowaggregate_base</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__finalize_windowaggregate.html&quot;}, '*');"><code>finalize_windowaggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__eval_windowaggregates.html&quot;}, '*');"><code>eval_windowaggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__eval_windowfunction.html&quot;}, '*');"><code>eval_windowfunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__prepare_tuplestore.html&quot;}, '*');"><code>prepare_tuplestore</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__begin_partition.html&quot;}, '*');"><code>begin_partition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__spool_tuples.html&quot;}, '*');"><code>spool_tuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__release_partition.html&quot;}, '*');"><code>release_partition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1489" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__row_is_in_frame.html&quot;}, '*');"><code>row_is_in_frame</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1605" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__update_frameheadpos.html&quot;}, '*');"><code>update_frameheadpos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L1873" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__update_frametailpos.html&quot;}, '*');"><code>update_frametailpos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__update_grouptailpos.html&quot;}, '*');"><code>update_grouptailpos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__calculate_frame_offsets.html&quot;}, '*');"><code>calculate_frame_offsets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__initialize_peragg.html&quot;}, '*');"><code>initialize_peragg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__are_peers.html&quot;}, '*');"><code>are_peers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__window_gettupleslot.html&quot;}, '*');"><code>window_gettupleslot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__gettuple_eval_partition.html&quot;}, '*');"><code>gettuple_eval_partition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ignorenulls_getfuncarginframe.html&quot;}, '*');"><code>ignorenulls_getfuncarginframe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__init_notnull_info.html&quot;}, '*');"><code>init_notnull_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__grow_notnull_info.html&quot;}, '*');"><code>grow_notnull_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>INIT_NOT_NULL_INFO_NUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__get_notnull_info.html&quot;}, '*');"><code>get_notnull_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__put_notnull_info.html&quot;}, '*');"><code>put_notnull_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinSetMarkPosition.html&quot;}, '*');"><code>WinSetMarkPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinRowsArePeers.html&quot;}, '*');"><code>WinRowsArePeers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3823" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetFuncArgInPartition.html&quot;}, '*');"><code>WinGetFuncArgInPartition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L3996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetFuncArgInFrame.html&quot;}, '*');"><code>WinGetFuncArgInFrame</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L4195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WinGetFuncArgCurrent.html&quot;}, '*');"><code>WinGetFuncArgCurrent</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeWindowAgg.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/expandeddatum.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/windowapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/windowapi.h.html&quot;}, '*');"><code>windowapi.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 25</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WindowObjectData.html" target="wiki-view"><code>WindowObjectData</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WindowStatePerFuncData.html" target="wiki-view"><code>WindowStatePerFuncData</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WindowStatePerAggData.html" target="wiki-view"><code>WindowStatePerAggData</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__ExecWindowAgg.html" target="wiki-view"><code>ExecWindowAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__ExecInitWindowAgg.html" target="wiki-view"><code>ExecInitWindowAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__ExecEndWindowAgg.html" target="wiki-view"><code>ExecEndWindowAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__ExecReScanWindowAgg.html" target="wiki-view"><code>ExecReScanWindowAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__GetAggInitVal.html" target="wiki-view"><code>GetAggInitVal</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WinCheckAndInitializeNullTreatment.html" target="wiki-view"><code>WinCheckAndInitializeNullTreatment</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WinGetPartitionLocalMemory.html" target="wiki-view"><code>WinGetPartitionLocalMemory</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WinGetCurrentPosition.html" target="wiki-view"><code>WinGetCurrentPosition</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeWindowAgg_c__WinGetPartitionRowCount.html" target="wiki-view"><code>WinGetPartitionRowCount</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/aset.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');">src/backend/utils/mmgr/aset.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1805</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocBlock.html&quot;}, '*');"><code>AllocBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocPointer.html&quot;}, '*');"><code>AllocPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocFreeListLink.html&quot;}, '*');"><code>AllocFreeListLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetContext.html&quot;}, '*');"><code>AllocSetContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');"><code>AllocSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocBlockData.html&quot;}, '*');"><code>AllocBlockData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeList.html&quot;}, '*');"><code>AllocSetFreeList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeIndex.html&quot;}, '*');"><code>AllocSetFreeIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetReset.html&quot;}, '*');"><code>AllocSetReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetDelete.html&quot;}, '*');"><code>AllocSetDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAlloc.html&quot;}, '*');"><code>AllocSetAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFree.html&quot;}, '*');"><code>AllocSetFree</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOC_MINBITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOCSET_NUM_FREELISTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOC_CHUNK_LIMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOC_CHUNK_FRACTION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOC_BLOCKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>ALLOC_CHUNKHDRSZ</code></a></li>
+<li><code>FIRST_BLOCKHDRSZ</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>GetFreeListLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>FreeListIdxIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>GetChunkSizeFromFreeListIdx</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>AllocSetIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>AllocBlockIsValid</code></a></li>
+<li><code>ExternalChunkGetBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>MAX_FREE_CONTEXTS</code></a></li>
+<li><code>KeeperBlock</code></li>
+<li><code>IsKeeperBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>context_freelists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetContextCreateInternal.html&quot;}, '*');"><code>AllocSetContextCreateInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocLarge.html&quot;}, '*');"><code>AllocSetAllocLarge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L815" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocChunkFromBlock.html&quot;}, '*');"><code>AllocSetAllocChunkFromBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocFromNewBlock.html&quot;}, '*');"><code>AllocSetAllocFromNewBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetRealloc.html&quot;}, '*');"><code>AllocSetRealloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetGetChunkContext.html&quot;}, '*');"><code>AllocSetGetChunkContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetGetChunkSpace.html&quot;}, '*');"><code>AllocSetGetChunkSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetIsEmpty.html&quot;}, '*');"><code>AllocSetIsEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetStats.html&quot;}, '*');"><code>AllocSetStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetCheck.html&quot;}, '*');"><code>AllocSetCheck</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocBlock.html" target="wiki-view"><code>AllocBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocPointer.html" target="wiki-view"><code>AllocPointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocFreeListLink.html" target="wiki-view"><code>AllocFreeListLink</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetContext.html" target="wiki-view"><code>AllocSetContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSet.html" target="wiki-view"><code>AllocSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocBlockData.html" target="wiki-view"><code>AllocBlockData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeList.html" target="wiki-view"><code>AllocSetFreeList</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeIndex.html" target="wiki-view"><code>AllocSetFreeIndex</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetReset.html" target="wiki-view"><code>AllocSetReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetDelete.html" target="wiki-view"><code>AllocSetDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetAlloc.html" target="wiki-view"><code>AllocSetAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFree.html" target="wiki-view"><code>AllocSetFree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

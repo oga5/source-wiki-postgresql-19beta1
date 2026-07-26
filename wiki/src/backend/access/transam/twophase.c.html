@@ -1,0 +1,154 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/twophase.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');">src/backend/access/transam/twophase.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2878</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__GlobalTransactionData.html&quot;}, '*');"><code>GlobalTransactionData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseStateData.html&quot;}, '*');"><code>TwoPhaseStateData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseShmemRequest.html&quot;}, '*');"><code>TwoPhaseShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseShmemInit.html&quot;}, '*');"><code>TwoPhaseShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__AtProcExit_Twophase.html&quot;}, '*');"><code>AtProcExit_Twophase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__AtAbort_Twophase.html&quot;}, '*');"><code>AtAbort_Twophase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__PostPrepare_Twophase.html&quot;}, '*');"><code>PostPrepare_Twophase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__Working_State.html&quot;}, '*');"><code>Working_State</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseFileHeader.html&quot;}, '*');"><code>TwoPhaseFileHeader</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L992" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseRecordOnDisk.html&quot;}, '*');"><code>TwoPhaseRecordOnDisk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1004" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__StateFileChunk.html&quot;}, '*');"><code>StateFileChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__xllist.html&quot;}, '*');"><code>xllist</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>TWOPHASE_DIR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>max_prepared_xacts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>TwoPhaseShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>MyLockedGxact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>twophaseExitRegistered</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPreparing.html&quot;}, '*');"><code>MarkAsPreparing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPreparingGuts.html&quot;}, '*');"><code>MarkAsPreparingGuts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__GXactLoadSubxactData.html&quot;}, '*');"><code>GXactLoadSubxactData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPrepared.html&quot;}, '*');"><code>MarkAsPrepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__LockGXact.html&quot;}, '*');"><code>LockGXact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RemoveGXact.html&quot;}, '*');"><code>RemoveGXact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__GetPreparedTransactionList.html&quot;}, '*');"><code>GetPreparedTransactionList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__pg_prepared_xact.html&quot;}, '*');"><code>pg_prepared_xact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L808" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseGetGXact.html&quot;}, '*');"><code>TwoPhaseGetGXact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseGetXidByVirtualXID.html&quot;}, '*');"><code>TwoPhaseGetXidByVirtualXID</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L913" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseGetDummyProcNumber.html&quot;}, '*');"><code>TwoPhaseGetDummyProcNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L928" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseGetDummyProc.html&quot;}, '*');"><code>TwoPhaseGetDummyProc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__AdjustToFullTransactionId.html&quot;}, '*');"><code>AdjustToFullTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseFilePath.html&quot;}, '*');"><code>TwoPhaseFilePath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>TWOPHASE_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/twophase.c.html&quot;}, '*');"><code>records</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__save_state_data.html&quot;}, '*');"><code>save_state_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__StartPrepare.html&quot;}, '*');"><code>StartPrepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__EndPrepare.html&quot;}, '*');"><code>EndPrepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RegisterTwoPhaseRecord.html&quot;}, '*');"><code>RegisterTwoPhaseRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__ReadTwoPhaseFile.html&quot;}, '*');"><code>ReadTwoPhaseFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__XlogReadTwoPhaseData.html&quot;}, '*');"><code>XlogReadTwoPhaseData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__StandbyTransactionIdIsPrepared.html&quot;}, '*');"><code>StandbyTransactionIdIsPrepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__FinishPreparedTransaction.html&quot;}, '*');"><code>FinishPreparedTransaction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__ProcessRecords.html&quot;}, '*');"><code>ProcessRecords</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RemoveTwoPhaseFile.html&quot;}, '*');"><code>RemoveTwoPhaseFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecreateTwoPhaseFile.html&quot;}, '*');"><code>RecreateTwoPhaseFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__CheckPointTwoPhase.html&quot;}, '*');"><code>CheckPointTwoPhase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1909" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__restoreTwoPhaseData.html&quot;}, '*');"><code>restoreTwoPhaseData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L1971" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__PrescanPreparedTransactions.html&quot;}, '*');"><code>PrescanPreparedTransactions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2050" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__StandbyRecoverPreparedTransactions.html&quot;}, '*');"><code>StandbyRecoverPreparedTransactions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2088" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecoverPreparedTransactions.html&quot;}, '*');"><code>RecoverPreparedTransactions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__ProcessTwoPhaseBuffer.html&quot;}, '*');"><code>ProcessTwoPhaseBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecordTransactionCommitPrepared.html&quot;}, '*');"><code>RecordTransactionCommitPrepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecordTransactionAbortPrepared.html&quot;}, '*');"><code>RecordTransactionAbortPrepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__PrepareRedoAdd.html&quot;}, '*');"><code>PrepareRedoAdd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__PrepareRedoRemoveFull.html&quot;}, '*');"><code>PrepareRedoRemoveFull</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__PrepareRedoRemove.html&quot;}, '*');"><code>PrepareRedoRemove</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2693" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__LookupGXact.html&quot;}, '*');"><code>LookupGXact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseTransactionGid.html&quot;}, '*');"><code>TwoPhaseTransactionGid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__IsTwoPhaseTransactionGidForSubid.html&quot;}, '*');"><code>IsTwoPhaseTransactionGidForSubid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__LookupGXactBySubid.html&quot;}, '*');"><code>LookupGXactBySubid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/twophase.c.html#L2834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseGetOldestXidInCommit.html&quot;}, '*');"><code>TwoPhaseGetOldestXidInCommit</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/subtrans.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/twophase_rmgr.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogreader.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/md.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 37</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__GlobalTransactionData.html" target="wiki-view"><code>GlobalTransactionData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__TwoPhaseStateData.html" target="wiki-view"><code>TwoPhaseStateData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__TwoPhaseShmemRequest.html" target="wiki-view"><code>TwoPhaseShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__TwoPhaseShmemInit.html" target="wiki-view"><code>TwoPhaseShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__AtProcExit_Twophase.html" target="wiki-view"><code>AtProcExit_Twophase</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__AtAbort_Twophase.html" target="wiki-view"><code>AtAbort_Twophase</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__PostPrepare_Twophase.html" target="wiki-view"><code>PostPrepare_Twophase</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__Working_State.html" target="wiki-view"><code>Working_State</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__TwoPhaseFileHeader.html" target="wiki-view"><code>TwoPhaseFileHeader</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__TwoPhaseRecordOnDisk.html" target="wiki-view"><code>TwoPhaseRecordOnDisk</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__StateFileChunk.html" target="wiki-view"><code>StateFileChunk</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__twophase_c__xllist.html" target="wiki-view"><code>xllist</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

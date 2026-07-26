@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/psql/input.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.c.html&quot;}, '*');">src/bin/psql/input.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/psql</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 550</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__gets_interactive.html&quot;}, '*');"><code>gets_interactive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__pg_append_history.html&quot;}, '*');"><code>pg_append_history</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__pg_send_history.html&quot;}, '*');"><code>pg_send_history</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__gets_fromFile.html&quot;}, '*');"><code>gets_fromFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__encode_history.html&quot;}, '*');"><code>encode_history</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__decode_history.html&quot;}, '*');"><code>decode_history</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__initializeInput.html&quot;}, '*');"><code>initializeInput</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__saveHistory.html&quot;}, '*');"><code>saveHistory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__printHistory.html&quot;}, '*');"><code>printHistory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__input_c__finishInput.html&quot;}, '*');"><code>finishInput</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.c.html&quot;}, '*');"><code>PSQLHISTORY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.c.html&quot;}, '*');"><code>NL_IN_HISTORY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.c.html&quot;}, '*');"><code>BEGIN_ITERATE_HISTORY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.c.html&quot;}, '*');"><code>END_ITERATE_HISTORY</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>common.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/input.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/input.h.html&quot;}, '*');"><code>input.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/settings.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/settings.h.html&quot;}, '*');"><code>settings.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/tab-complete.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/tab-complete.h.html&quot;}, '*');"><code>tab-complete.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__psql__input_c__gets_interactive.html" target="wiki-view"><code>gets_interactive</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__pg_append_history.html" target="wiki-view"><code>pg_append_history</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__pg_send_history.html" target="wiki-view"><code>pg_send_history</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__gets_fromFile.html" target="wiki-view"><code>gets_fromFile</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__encode_history.html" target="wiki-view"><code>encode_history</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__decode_history.html" target="wiki-view"><code>decode_history</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__initializeInput.html" target="wiki-view"><code>initializeInput</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__saveHistory.html" target="wiki-view"><code>saveHistory</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__printHistory.html" target="wiki-view"><code>printHistory</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__input_c__finishInput.html" target="wiki-view"><code>finishInput</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

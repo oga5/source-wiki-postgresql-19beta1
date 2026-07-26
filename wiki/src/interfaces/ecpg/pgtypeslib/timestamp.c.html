@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/interfaces/ecpg/pgtypeslib/timestamp.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/pgtypeslib/timestamp.c.html&quot;}, '*');">src/interfaces/ecpg/pgtypeslib/timestamp.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/interfaces/ecpg/pgtypeslib</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 921</li>
+<li><code>time2t</code></li>
+<li><code>SetEpochTimestamp</code></li>
+<li><code>EncodeSpecialTimestamp</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_from_asc.html&quot;}, '*');"><code>PGTYPEStimestamp_from_asc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_to_asc.html&quot;}, '*');"><code>PGTYPEStimestamp_to_asc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_current.html&quot;}, '*');"><code>PGTYPEStimestamp_current</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__dttofmtasc_replace.html&quot;}, '*');"><code>dttofmtasc_replace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_fmt_asc.html&quot;}, '*');"><code>PGTYPEStimestamp_fmt_asc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_sub.html&quot;}, '*');"><code>PGTYPEStimestamp_sub</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L805" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_defmt_asc.html&quot;}, '*');"><code>PGTYPEStimestamp_defmt_asc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_add_interval.html&quot;}, '*');"><code>PGTYPEStimestamp_add_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/timestamp.c.html#L912" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_sub_interval.html&quot;}, '*');"><code>PGTYPEStimestamp_sub_interval</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>dt2local</code></li>
+<li><code>tm2timestamp</code></li>
+<li><code>timestamp2tm</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>math.h</code></li>
+<li><code>common/int.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/dt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/pgtypeslib/dt.h.html&quot;}, '*');"><code>dt.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/include/pgtypes_date.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/include/pgtypes_date.h.html&quot;}, '*');"><code>pgtypes_date.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/include/pgtypes_timestamp.h.html&quot;}, '*');"><code>pgtypes_timestamp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/pgtypeslib/pgtypeslib_extern.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/pgtypeslib/pgtypeslib_extern.h.html&quot;}, '*');"><code>pgtypeslib_extern.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__time2t.html" target="wiki-view"><code>time2t</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__SetEpochTimestamp.html" target="wiki-view"><code>SetEpochTimestamp</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__EncodeSpecialTimestamp.html" target="wiki-view"><code>EncodeSpecialTimestamp</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_from_asc.html" target="wiki-view"><code>PGTYPEStimestamp_from_asc</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_to_asc.html" target="wiki-view"><code>PGTYPEStimestamp_to_asc</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_current.html" target="wiki-view"><code>PGTYPEStimestamp_current</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__dttofmtasc_replace.html" target="wiki-view"><code>dttofmtasc_replace</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_fmt_asc.html" target="wiki-view"><code>PGTYPEStimestamp_fmt_asc</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_sub.html" target="wiki-view"><code>PGTYPEStimestamp_sub</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_defmt_asc.html" target="wiki-view"><code>PGTYPEStimestamp_defmt_asc</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_add_interval.html" target="wiki-view"><code>PGTYPEStimestamp_add_interval</code></a></li>
+<li><a href="../../../../symbols/src__interfaces__ecpg__pgtypeslib__timestamp_c__PGTYPEStimestamp_sub_interval.html" target="wiki-view"><code>PGTYPEStimestamp_sub_interval</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_plan_advice/pgpa_trove.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_trove.c.html&quot;}, '*');">contrib/pg_plan_advice/pgpa_trove.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_plan_advice</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 518</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_slice.html&quot;}, '*');"><code>pgpa_trove_slice</code></a></li>
+<li><code>pgpa_trove</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_key.html&quot;}, '*');"><code>pgpa_trove_entry_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_element.html&quot;}, '*');"><code>pgpa_trove_entry_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_compare_key.html&quot;}, '*');"><code>pgpa_trove_entry_compare_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_build_trove.html&quot;}, '*');"><code>pgpa_build_trove</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_lookup.html&quot;}, '*');"><code>pgpa_trove_lookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_lookup_all.html&quot;}, '*');"><code>pgpa_trove_lookup_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_cstring_trove_entry.html&quot;}, '*');"><code>pgpa_cstring_trove_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_append_flags.html&quot;}, '*');"><code>pgpa_trove_append_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_init_trove_slice.html&quot;}, '*');"><code>pgpa_init_trove_slice</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_add_to_slice.html&quot;}, '*');"><code>pgpa_trove_add_to_slice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_add_to_hash.html&quot;}, '*');"><code>pgpa_trove_add_to_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_hash_key.html&quot;}, '*');"><code>pgpa_trove_entry_hash_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_slice_lookup.html&quot;}, '*');"><code>pgpa_trove_slice_lookup</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.h.html&quot;}, '*');"><code>pg_plan_advice.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_trove.h.html&quot;}, '*');"><code>pgpa_trove.h</code></a></li>
+<li><code>common/hashfn_unstable.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_slice.html" target="wiki-view"><code>pgpa_trove_slice</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove.html" target="wiki-view"><code>pgpa_trove</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_key.html" target="wiki-view"><code>pgpa_trove_entry_key</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_element.html" target="wiki-view"><code>pgpa_trove_entry_element</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_entry_compare_key.html" target="wiki-view"><code>pgpa_trove_entry_compare_key</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_build_trove.html" target="wiki-view"><code>pgpa_build_trove</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_lookup.html" target="wiki-view"><code>pgpa_trove_lookup</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_lookup_all.html" target="wiki-view"><code>pgpa_trove_lookup_all</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_cstring_trove_entry.html" target="wiki-view"><code>pgpa_cstring_trove_entry</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html" target="wiki-view"><code>pgpa_trove_set_flags</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_append_flags.html" target="wiki-view"><code>pgpa_trove_append_flags</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_init_trove_slice.html" target="wiki-view"><code>pgpa_init_trove_slice</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

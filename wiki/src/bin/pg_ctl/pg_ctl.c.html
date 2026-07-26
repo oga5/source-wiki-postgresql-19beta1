@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_ctl/pg_ctl.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');">src/bin/pg_ctl/pg_ctl.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_ctl</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2516</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__ShutdownMode.html&quot;}, '*');"><code>ShutdownMode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__WaitPMResult.html&quot;}, '*');"><code>WaitPMResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__CtlCommand.html&quot;}, '*');"><code>CtlCommand</code></a></li>
+<li><code>write_eventlog</code></li>
+<li><code>write_stderr</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__print_msg.html&quot;}, '*');"><code>print_msg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__get_pgpid.html&quot;}, '*');"><code>get_pgpid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__free_readfile.html&quot;}, '*');"><code>free_readfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_init.html&quot;}, '*');"><code>do_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__InheritStdHandles.html&quot;}, '*');"><code>InheritStdHandles</code></a></li>
+<li><code>CreateRestrictedProcess</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__GetPrivilegesToDelete.html&quot;}, '*');"><code>GetPrivilegesToDelete</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>DEFAULT_WAIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>WAITS_PER_SEC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>do_wait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>wait_seconds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>wait_seconds_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>silent_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>shutdown_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>sig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>ctl_command</code></a></li>
+<li><code>pg_data</code></li>
+<li><code>pg_config</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>pgdata_opt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>post_opts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>log_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>exec_path</code></a></li>
+<li><code>event_source</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>register_servicename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>register_username</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>register_password</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>argv0</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>allow_core_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>postmasterPID</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>shutdownEvent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>postmasterProcess</code></a></li>
+<li><code>readfile</code></li>
+<li><code>start_postmaster</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__wait_for_postmaster_start.html&quot;}, '*');"><code>wait_for_postmaster_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__wait_for_postmaster_stop.html&quot;}, '*');"><code>wait_for_postmaster_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__wait_for_postmaster_promote.html&quot;}, '*');"><code>wait_for_postmaster_promote</code></a></li>
+<li><code>unlimit_core_size</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__read_post_opts.html&quot;}, '*');"><code>read_post_opts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__trap_sigint_during_startup.html&quot;}, '*');"><code>trap_sigint_during_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__find_other_exec_or_die.html&quot;}, '*');"><code>find_other_exec_or_die</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_start.html&quot;}, '*');"><code>do_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_stop.html&quot;}, '*');"><code>do_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_restart.html&quot;}, '*');"><code>do_restart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_reload.html&quot;}, '*');"><code>do_reload</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_promote.html&quot;}, '*');"><code>do_promote</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_logrotate.html&quot;}, '*');"><code>do_logrotate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__postmaster_is_alive.html&quot;}, '*');"><code>postmaster_is_alive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_status.html&quot;}, '*');"><code>do_status</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_kill.html&quot;}, '*');"><code>do_kill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_IsInstalled.html&quot;}, '*');"><code>pgwin32_IsInstalled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_CommandLine.html&quot;}, '*');"><code>pgwin32_CommandLine</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_doRegister.html&quot;}, '*');"><code>pgwin32_doRegister</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_doUnregister.html&quot;}, '*');"><code>pgwin32_doUnregister</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_SetServiceStatus.html&quot;}, '*');"><code>pgwin32_SetServiceStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_ServiceHandler.html&quot;}, '*');"><code>pgwin32_ServiceHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_ServiceMain.html&quot;}, '*');"><code>pgwin32_ServiceMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_doRunAsService.html&quot;}, '*');"><code>pgwin32_doRunAsService</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_advice.html&quot;}, '*');"><code>do_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L1972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__do_help.html&quot;}, '*');"><code>do_help</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L2046" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__set_mode.html&quot;}, '*');"><code>set_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L2074" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__set_sig.html&quot;}, '*');"><code>set_sig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L2103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__set_starttype.html&quot;}, '*');"><code>set_starttype</code></a></li>
+<li><code>adjust_data_dir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_ctl/pg_ctl.c.html#L2182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__get_control_dbstate.html&quot;}, '*');"><code>get_control_dbstate</code></a></li>
+<li><code>main</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>sys/resource.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><code>sys/wait.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>catalog/pg_control.h</code></li>
+<li><code>common/controldata_utils.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>datatype/timestamp.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><code>utils/pidfile.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><code>versionhelpers.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__ShutdownMode.html" target="wiki-view"><code>ShutdownMode</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__WaitPMResult.html" target="wiki-view"><code>WaitPMResult</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__CtlCommand.html" target="wiki-view"><code>CtlCommand</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__write_eventlog.html" target="wiki-view"><code>write_eventlog</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__write_stderr.html" target="wiki-view"><code>write_stderr</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__print_msg.html" target="wiki-view"><code>print_msg</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__get_pgpid.html" target="wiki-view"><code>get_pgpid</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__free_readfile.html" target="wiki-view"><code>free_readfile</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__do_init.html" target="wiki-view"><code>do_init</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__InheritStdHandles.html" target="wiki-view"><code>InheritStdHandles</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__CreateRestrictedProcess.html" target="wiki-view"><code>CreateRestrictedProcess</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_ctl__pg_ctl_c__GetPrivilegesToDelete.html" target="wiki-view"><code>GetPrivilegesToDelete</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

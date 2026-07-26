@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/sepgsql/uavc.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');">contrib/sepgsql/uavc.c</a></h1>
+<h2>概要</h2>
+<p>/* -------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/sepgsql</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 521</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__avc_cache.html&quot;}, '*');"><code>avc_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_hash.html&quot;}, '*');"><code>sepgsql_avc_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_reset.html&quot;}, '*');"><code>sepgsql_avc_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_reclaim.html&quot;}, '*');"><code>sepgsql_avc_reclaim</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_valid.html&quot;}, '*');"><code>sepgsql_avc_check_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_unlabeled.html&quot;}, '*');"><code>sepgsql_avc_unlabeled</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_compute.html&quot;}, '*');"><code>sepgsql_avc_compute</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_lookup.html&quot;}, '*');"><code>sepgsql_avc_lookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_perms_label.html&quot;}, '*');"><code>sepgsql_avc_check_perms_label</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_perms.html&quot;}, '*');"><code>sepgsql_avc_check_perms</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_trusted_proc.html&quot;}, '*');"><code>sepgsql_avc_trusted_proc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_exit.html&quot;}, '*');"><code>sepgsql_avc_exit</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>AVC_NUM_SLOTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>AVC_NUM_RECLAIM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>AVC_DEF_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>avc_mem_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>avc_num_caches</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>avc_lru_hint</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>avc_threshold</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/uavc.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__uavc_c__sepgsql_avc_init.html&quot;}, '*');"><code>sepgsql_avc_init</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>commands/seclabel.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/sepgsql/sepgsql.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/sepgsql.h.html&quot;}, '*');"><code>sepgsql.h</code></a></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__avc_cache.html" target="wiki-view"><code>avc_cache</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_hash.html" target="wiki-view"><code>sepgsql_avc_hash</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_reset.html" target="wiki-view"><code>sepgsql_avc_reset</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_reclaim.html" target="wiki-view"><code>sepgsql_avc_reclaim</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_valid.html" target="wiki-view"><code>sepgsql_avc_check_valid</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_unlabeled.html" target="wiki-view"><code>sepgsql_avc_unlabeled</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_compute.html" target="wiki-view"><code>sepgsql_avc_compute</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_lookup.html" target="wiki-view"><code>sepgsql_avc_lookup</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_perms_label.html" target="wiki-view"><code>sepgsql_avc_check_perms_label</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_check_perms.html" target="wiki-view"><code>sepgsql_avc_check_perms</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_trusted_proc.html" target="wiki-view"><code>sepgsql_avc_trusted_proc</code></a></li>
+<li><a href="../../symbols/contrib__sepgsql__uavc_c__sepgsql_avc_exit.html" target="wiki-view"><code>sepgsql_avc_exit</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/interfaces/libpq/fe-protocol3.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-protocol3.c.html&quot;}, '*');">src/interfaces/libpq/fe-protocol3.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/interfaces/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2553</li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqParseInput3.html&quot;}, '*');"><code>pqParseInput3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__handleFatalError.html&quot;}, '*');"><code>handleFatalError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getRowDescriptions.html&quot;}, '*');"><code>getRowDescriptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getParamDescriptions.html&quot;}, '*');"><code>getParamDescriptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L776" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getAnotherTuple.html&quot;}, '*');"><code>getAnotherTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1589" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getParameterStatus.html&quot;}, '*');"><code>getParameterStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getBackendKeyData.html&quot;}, '*');"><code>getBackendKeyData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1684" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getNotify.html&quot;}, '*');"><code>getNotify</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getCopyStart.html&quot;}, '*');"><code>getCopyStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1811" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getReadyForQuery.html&quot;}, '*');"><code>getReadyForQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html&quot;}, '*');"><code>getCopyDataMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__build_startup_packet.html&quot;}, '*');"><code>build_startup_packet</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-protocol3.c.html&quot;}, '*');"><code>VALID_LONG_MESSAGE_TYPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__handleSyncLoss.html&quot;}, '*');"><code>handleSyncLoss</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetErrorNotice3.html&quot;}, '*');"><code>pqGetErrorNotice3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqBuildErrorMessage3.html&quot;}, '*');"><code>pqBuildErrorMessage3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__reportErrorPosition.html&quot;}, '*');"><code>reportErrorPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-protocol3.c.html&quot;}, '*');"><code>DISPLAY_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-protocol3.c.html&quot;}, '*');"><code>MIN_RIGHT_CUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetNegotiateProtocolVersion3.html&quot;}, '*');"><code>pqGetNegotiateProtocolVersion3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L1948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetCopyData3.html&quot;}, '*');"><code>pqGetCopyData3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetline3.html&quot;}, '*');"><code>pqGetline3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetlineAsync3.html&quot;}, '*');"><code>pqGetlineAsync3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqEndcopy3.html&quot;}, '*');"><code>pqEndcopy3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqFunctionCall3.html&quot;}, '*');"><code>pqFunctionCall3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqBuildStartupPacket3.html&quot;}, '*');"><code>pqBuildStartupPacket3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-protocol3.c.html#L2497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-protocol3.c.html&quot;}, '*');"><code>ADD_STARTUP_OPTION</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>win32.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>netinet/tcp.h</code></li>
+<li><code>common/int.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-int.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-int.h.html&quot;}, '*');"><code>libpq-int.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>port/pg_bswap.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__pqParseInput3.html" target="wiki-view"><code>pqParseInput3</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__handleFatalError.html" target="wiki-view"><code>handleFatalError</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getRowDescriptions.html" target="wiki-view"><code>getRowDescriptions</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getParamDescriptions.html" target="wiki-view"><code>getParamDescriptions</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getAnotherTuple.html" target="wiki-view"><code>getAnotherTuple</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getParameterStatus.html" target="wiki-view"><code>getParameterStatus</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getBackendKeyData.html" target="wiki-view"><code>getBackendKeyData</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getNotify.html" target="wiki-view"><code>getNotify</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getCopyStart.html" target="wiki-view"><code>getCopyStart</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getReadyForQuery.html" target="wiki-view"><code>getReadyForQuery</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html" target="wiki-view"><code>getCopyDataMessage</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-protocol3_c__build_startup_packet.html" target="wiki-view"><code>build_startup_packet</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

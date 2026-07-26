@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/placeholder.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/placeholder.c.html&quot;}, '*');">src/backend/optimizer/util/placeholder.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 678</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_context.html&quot;}, '*');"><code>contain_placeholder_references_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__make_placeholder_expr.html&quot;}, '*');"><code>make_placeholder_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__find_placeholder_info.html&quot;}, '*');"><code>find_placeholder_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_in_jointree.html&quot;}, '*');"><code>find_placeholders_in_jointree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_recurse.html&quot;}, '*');"><code>find_placeholders_recurse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_in_expr.html&quot;}, '*');"><code>find_placeholders_in_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__fix_placeholder_input_needed_levels.html&quot;}, '*');"><code>fix_placeholder_input_needed_levels</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__rebuild_placeholder_attr_needed.html&quot;}, '*');"><code>rebuild_placeholder_attr_needed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__add_placeholders_to_base_rels.html&quot;}, '*');"><code>add_placeholders_to_base_rels</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__add_placeholders_to_joinrel.html&quot;}, '*');"><code>add_placeholders_to_joinrel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_to.html&quot;}, '*');"><code>contain_placeholder_references_to</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_walker.html&quot;}, '*');"><code>contain_placeholder_references_walker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__get_placeholder_nulling_relids.html&quot;}, '*');"><code>get_placeholder_nulling_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;}, '*');"><code>strip_noop_phvs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__contain_noop_phv_walker.html&quot;}, '*');"><code>contain_noop_phv_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/placeholder.c.html#L656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs_mutator.html&quot;}, '*');"><code>strip_noop_phvs_mutator</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/placeholder.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_context.html" target="wiki-view"><code>contain_placeholder_references_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__make_placeholder_expr.html" target="wiki-view"><code>make_placeholder_expr</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__find_placeholder_info.html" target="wiki-view"><code>find_placeholder_info</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_in_jointree.html" target="wiki-view"><code>find_placeholders_in_jointree</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_recurse.html" target="wiki-view"><code>find_placeholders_recurse</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__find_placeholders_in_expr.html" target="wiki-view"><code>find_placeholders_in_expr</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__fix_placeholder_input_needed_levels.html" target="wiki-view"><code>fix_placeholder_input_needed_levels</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__rebuild_placeholder_attr_needed.html" target="wiki-view"><code>rebuild_placeholder_attr_needed</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__add_placeholders_to_base_rels.html" target="wiki-view"><code>add_placeholders_to_base_rels</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__add_placeholders_to_joinrel.html" target="wiki-view"><code>add_placeholders_to_joinrel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_to.html" target="wiki-view"><code>contain_placeholder_references_to</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__placeholder_c__contain_placeholder_references_walker.html" target="wiki-view"><code>contain_placeholder_references_walker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

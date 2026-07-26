@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/postmaster/syslogger.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');">src/backend/postmaster/syslogger.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/postmaster</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1599</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__save_buffer.html&quot;}, '*');"><code>save_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__SysloggerStartupData.html&quot;}, '*');"><code>SysloggerStartupData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__SysLoggerMain.html&quot;}, '*');"><code>SysLoggerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__SysLogger_Start.html&quot;}, '*');"><code>SysLogger_Start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__syslogger_fdget.html&quot;}, '*');"><code>syslogger_fdget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__syslogger_fdopen.html&quot;}, '*');"><code>syslogger_fdopen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__process_pipe_input.html&quot;}, '*');"><code>process_pipe_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__flush_pipe_input.html&quot;}, '*');"><code>flush_pipe_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__write_syslogger_file.html&quot;}, '*');"><code>write_syslogger_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__logfile_open.html&quot;}, '*');"><code>logfile_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__CheckLogrotateSignal.html&quot;}, '*');"><code>CheckLogrotateSignal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__RemoveLogrotateSignalFiles.html&quot;}, '*');"><code>RemoveLogrotateSignalFiles</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>READ_BUF_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>LOGROTATE_SIGNAL_FILE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Logging_collector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_RotationAge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_RotationSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_truncate_on_rotation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>Log_file_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>next_rotation_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>pipe_eof_seen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>rotation_disabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>syslogFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>csvlogFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>jsonlogFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>first_syslogger_file_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>last_sys_file_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>last_csv_file_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>last_json_file_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>NBUFFER_LISTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/syslogger.c.html&quot;}, '*');"><code>rotation_requested</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__pipeThread.html&quot;}, '*');"><code>pipeThread</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__logfile_rotate_dest.html&quot;}, '*');"><code>logfile_rotate_dest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__logfile_rotate.html&quot;}, '*');"><code>logfile_rotate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__logfile_getname.html&quot;}, '*');"><code>logfile_getname</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__set_next_rotation_time.html&quot;}, '*');"><code>set_next_rotation_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__update_metainfo_datafile.html&quot;}, '*');"><code>update_metainfo_datafile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/syslogger.c.html#L1594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__syslogger_c__sigUsr1Handler.html&quot;}, '*');"><code>sigUsr1Handler</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgtime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtime.h.html&quot;}, '*');"><code>pgtime.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>postmaster/syslogger.h</code></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 29</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__save_buffer.html" target="wiki-view"><code>save_buffer</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__SysloggerStartupData.html" target="wiki-view"><code>SysloggerStartupData</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__SysLoggerMain.html" target="wiki-view"><code>SysLoggerMain</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__SysLogger_Start.html" target="wiki-view"><code>SysLogger_Start</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__syslogger_fdget.html" target="wiki-view"><code>syslogger_fdget</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__syslogger_fdopen.html" target="wiki-view"><code>syslogger_fdopen</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__process_pipe_input.html" target="wiki-view"><code>process_pipe_input</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__flush_pipe_input.html" target="wiki-view"><code>flush_pipe_input</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__write_syslogger_file.html" target="wiki-view"><code>write_syslogger_file</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__logfile_open.html" target="wiki-view"><code>logfile_open</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__CheckLogrotateSignal.html" target="wiki-view"><code>CheckLogrotateSignal</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__syslogger_c__RemoveLogrotateSignalFiles.html" target="wiki-view"><code>RemoveLogrotateSignalFiles</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

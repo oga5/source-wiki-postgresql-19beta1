@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/dsa.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');">src/backend/utils/mmgr/dsa.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2421</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_segment_header.html&quot;}, '*');"><code>dsa_segment_header</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_area_span.html&quot;}, '*');"><code>dsa_area_span</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_area_pool.html&quot;}, '*');"><code>dsa_area_pool</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_area_control.html&quot;}, '*');"><code>dsa_area_control</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_segment_map.html&quot;}, '*');"><code>dsa_segment_map</code></a></li>
+<li><code>dsa_area</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_create_ext.html&quot;}, '*');"><code>dsa_create_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L470" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_create_in_place_ext.html&quot;}, '*');"><code>dsa_create_in_place_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_get_handle.html&quot;}, '*');"><code>dsa_get_handle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_attach.html&quot;}, '*');"><code>dsa_attach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_allocate_extended.html&quot;}, '*');"><code>dsa_allocate_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_free.html&quot;}, '*');"><code>dsa_free</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_NUM_SEGMENTS_AT_EACH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_MAX_SEGMENTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_OFFSET_BITMASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_PAGES_PER_SUPERBLOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SEGMENT_HEADER_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_MAKE_POINTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_EXTRACT_SEGMENT_NUMBER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_EXTRACT_OFFSET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>dsa_segment_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SEGMENT_INDEX_NONE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_NUM_SEGMENT_BINS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__contiguous_pages_to_segment_bin.html&quot;}, '*');"><code>contiguous_pages_to_segment_bin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_AREA_LOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SCLASS_LOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>NextFreeObjectIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>dsa_size_classes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_NUM_SIZE_CLASSES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SCLASS_BLOCK_OF_SPANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SCLASS_SPAN_LARGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>dsa_size_class_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SIZE_CLASS_MAP_QUANTUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_FULLNESS_CLASSES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DsaAreaPoolToDsaPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SPAN_NOTHING_FREE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>DSA_SUPERBLOCK_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/dsa.c.html&quot;}, '*');"><code>get_segment_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_is_attached.html&quot;}, '*');"><code>dsa_is_attached</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_attach_in_place.html&quot;}, '*');"><code>dsa_attach_in_place</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_on_dsm_detach_release_in_place.html&quot;}, '*');"><code>dsa_on_dsm_detach_release_in_place</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_on_shmem_exit_release_in_place.html&quot;}, '*');"><code>dsa_on_shmem_exit_release_in_place</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_release_in_place.html&quot;}, '*');"><code>dsa_release_in_place</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_pin_mapping.html&quot;}, '*');"><code>dsa_pin_mapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L956" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_get_address.html&quot;}, '*');"><code>dsa_get_address</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_pin.html&quot;}, '*');"><code>dsa_pin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_unpin.html&quot;}, '*');"><code>dsa_unpin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_set_size_limit.html&quot;}, '*');"><code>dsa_set_size_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_get_total_size.html&quot;}, '*');"><code>dsa_get_total_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_get_total_size_from_handle.html&quot;}, '*');"><code>dsa_get_total_size_from_handle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_trim.html&quot;}, '*');"><code>dsa_trim</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_dump.html&quot;}, '*');"><code>dsa_dump</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_minimum_size.html&quot;}, '*');"><code>dsa_minimum_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__create_internal.html&quot;}, '*');"><code>create_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__attach_internal.html&quot;}, '*');"><code>attach_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__init_span.html&quot;}, '*');"><code>init_span</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__transfer_first_span.html&quot;}, '*');"><code>transfer_first_span</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__alloc_object.html&quot;}, '*');"><code>alloc_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__ensure_active_superblock.html&quot;}, '*');"><code>ensure_active_superblock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__get_segment_by_index.html&quot;}, '*');"><code>get_segment_by_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1886" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__destroy_superblock.html&quot;}, '*');"><code>destroy_superblock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__unlink_span.html&quot;}, '*');"><code>unlink_span</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L1978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__add_span_to_fullness_class.html&quot;}, '*');"><code>add_span_to_fullness_class</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__dsa_detach.html&quot;}, '*');"><code>dsa_detach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__unlink_segment.html&quot;}, '*');"><code>unlink_segment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2059" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__get_best_segment.html&quot;}, '*');"><code>get_best_segment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__make_new_segment.html&quot;}, '*');"><code>make_new_segment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__check_for_freed_segments.html&quot;}, '*');"><code>check_for_freed_segments</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__check_for_freed_segments_locked.html&quot;}, '*');"><code>check_for_freed_segments_locked</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/dsa.c.html#L2394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__dsa_c__rebin_segment.html&quot;}, '*');"><code>rebin_segment</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>port/atomics.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/dsa.h</code></li>
+<li><code>utils/freepage.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_segment_header.html" target="wiki-view"><code>dsa_segment_header</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_area_span.html" target="wiki-view"><code>dsa_area_span</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_area_pool.html" target="wiki-view"><code>dsa_area_pool</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_area_control.html" target="wiki-view"><code>dsa_area_control</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_segment_map.html" target="wiki-view"><code>dsa_segment_map</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_area.html" target="wiki-view"><code>dsa_area</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_create_ext.html" target="wiki-view"><code>dsa_create_ext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_create_in_place_ext.html" target="wiki-view"><code>dsa_create_in_place_ext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_get_handle.html" target="wiki-view"><code>dsa_get_handle</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_attach.html" target="wiki-view"><code>dsa_attach</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_allocate_extended.html" target="wiki-view"><code>dsa_allocate_extended</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__dsa_c__dsa_free.html" target="wiki-view"><code>dsa_free</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

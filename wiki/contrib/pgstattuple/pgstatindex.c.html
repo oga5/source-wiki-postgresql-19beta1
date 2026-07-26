@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgstattuple/pgstatindex.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgstattuple/pgstatindex.c.html&quot;}, '*');">contrib/pgstattuple/pgstatindex.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgstattuple</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 810</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__BTIndexStat.html&quot;}, '*');"><code>BTIndexStat</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__GinIndexStat.html&quot;}, '*');"><code>GinIndexStat</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__HashIndexStat.html&quot;}, '*');"><code>HashIndexStat</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatindex_v1_5.html&quot;}, '*');"><code>pgstatindex_v1_5</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatindexbyid_v1_5.html&quot;}, '*');"><code>pgstatindexbyid_v1_5</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatindex_impl.html&quot;}, '*');"><code>pgstatindex_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages.html&quot;}, '*');"><code>pg_relpages</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages_v1_5.html&quot;}, '*');"><code>pg_relpages_v1_5</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pg_relpagesbyid.html&quot;}, '*');"><code>pg_relpagesbyid</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pg_relpagesbyid_v1_5.html&quot;}, '*');"><code>pg_relpagesbyid_v1_5</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages_impl.html&quot;}, '*');"><code>pg_relpages_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__GetHashPageStats.html&quot;}, '*');"><code>GetHashPageStats</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>IS_INDEX</code></li>
+<li><code>IS_BTREE</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgstattuple/pgstatindex.c.html&quot;}, '*');"><code>IS_GIN</code></a></li>
+<li><code>IS_HASH</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatindex.html&quot;}, '*');"><code>pgstatindex</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatindexbyid.html&quot;}, '*');"><code>pgstatindexbyid</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatginindex.html&quot;}, '*');"><code>pgstatginindex</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatginindex_v1_5.html&quot;}, '*');"><code>pgstatginindex_v1_5</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstatginindex_internal.html&quot;}, '*');"><code>pgstatginindex_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgstattuple/pgstatindex.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgstattuple__pgstatindex_c__pgstathashindex.html&quot;}, '*');"><code>pgstathashindex</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin_private.h</code></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__BTIndexStat.html" target="wiki-view"><code>BTIndexStat</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__GinIndexStat.html" target="wiki-view"><code>GinIndexStat</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__HashIndexStat.html" target="wiki-view"><code>HashIndexStat</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pgstatindex_v1_5.html" target="wiki-view"><code>pgstatindex_v1_5</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pgstatindexbyid_v1_5.html" target="wiki-view"><code>pgstatindexbyid_v1_5</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pgstatindex_impl.html" target="wiki-view"><code>pgstatindex_impl</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages.html" target="wiki-view"><code>pg_relpages</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages_v1_5.html" target="wiki-view"><code>pg_relpages_v1_5</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pg_relpagesbyid.html" target="wiki-view"><code>pg_relpagesbyid</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pg_relpagesbyid_v1_5.html" target="wiki-view"><code>pg_relpagesbyid_v1_5</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__pg_relpages_impl.html" target="wiki-view"><code>pg_relpages_impl</code></a></li>
+<li><a href="../../symbols/contrib__pgstattuple__pgstatindex_c__GetHashPageStats.html" target="wiki-view"><code>GetHashPageStats</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

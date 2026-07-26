@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/execUtils.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execUtils.c.html&quot;}, '*');">src/backend/executor/execUtils.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1525</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExecutorState.html&quot;}, '*');"><code>CreateExecutorState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__FreeExecutorState.html&quot;}, '*');"><code>FreeExecutorState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExprContextInternal.html&quot;}, '*');"><code>CreateExprContextInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExprContext.html&quot;}, '*');"><code>CreateExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateWorkExprContext.html&quot;}, '*');"><code>CreateWorkExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateStandaloneExprContext.html&quot;}, '*');"><code>CreateStandaloneExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__FreeExprContext.html&quot;}, '*');"><code>FreeExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ReScanExprContext.html&quot;}, '*');"><code>ReScanExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__MakePerTupleExprContext.html&quot;}, '*');"><code>MakePerTupleExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecCreateScanSlotFromOuterPlan.html&quot;}, '*');"><code>ExecCreateScanSlotFromOuterPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecInitRangeTable.html&quot;}, '*');"><code>ExecInitRangeTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L905" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecInitResultRelation.html&quot;}, '*');"><code>ExecInitResultRelation</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L489" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecAssignExprContext.html&quot;}, '*');"><code>ExecAssignExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetResultType.html&quot;}, '*');"><code>ExecGetResultType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetResultSlotOps.html&quot;}, '*');"><code>ExecGetResultSlotOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetCommonSlotOps.html&quot;}, '*');"><code>ExecGetCommonSlotOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetCommonChildSlotOps.html&quot;}, '*');"><code>ExecGetCommonChildSlotOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecAssignProjectionInfo.html&quot;}, '*');"><code>ExecAssignProjectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecConditionalAssignProjectionInfo.html&quot;}, '*');"><code>ExecConditionalAssignProjectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__tlist_matches_tupdesc.html&quot;}, '*');"><code>tlist_matches_tupdesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L696" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecAssignScanType.html&quot;}, '*');"><code>ExecAssignScanType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecRelationIsTargetRelation.html&quot;}, '*');"><code>ExecRelationIsTargetRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L750" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ScanRelIsReadOnly.html&quot;}, '*');"><code>ScanRelIsReadOnly</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecOpenScanRelation.html&quot;}, '*');"><code>ExecOpenScanRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L850" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetRangeTableRelation.html&quot;}, '*');"><code>ExecGetRangeTableRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L935" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__UpdateChangedParamSet.html&quot;}, '*');"><code>UpdateChangedParamSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__executor_errposition.html&quot;}, '*');"><code>executor_errposition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__RegisterExprContextCallback.html&quot;}, '*');"><code>RegisterExprContextCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__UnregisterExprContextCallback.html&quot;}, '*');"><code>UnregisterExprContextCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ShutdownExprContext.html&quot;}, '*');"><code>ShutdownExprContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1086" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__GetAttributeByName.html&quot;}, '*');"><code>GetAttributeByName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__GetAttributeByNum.html&quot;}, '*');"><code>GetAttributeByNum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecTargetListLength.html&quot;}, '*');"><code>ExecTargetListLength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecCleanTargetListLength.html&quot;}, '*');"><code>ExecCleanTargetListLength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetTriggerOldSlot.html&quot;}, '*');"><code>ExecGetTriggerOldSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetTriggerNewSlot.html&quot;}, '*');"><code>ExecGetTriggerNewSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetReturningSlot.html&quot;}, '*');"><code>ExecGetReturningSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetAllNullSlot.html&quot;}, '*');"><code>ExecGetAllNullSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetChildToRootMap.html&quot;}, '*');"><code>ExecGetChildToRootMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetRootToChildMap.html&quot;}, '*');"><code>ExecGetRootToChildMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetInsertedCols.html&quot;}, '*');"><code>ExecGetInsertedCols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetUpdatedCols.html&quot;}, '*');"><code>ExecGetUpdatedCols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetExtraUpdatedCols.html&quot;}, '*');"><code>ExecGetExtraUpdatedCols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetAllUpdatedCols.html&quot;}, '*');"><code>ExecGetAllUpdatedCols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__GetResultRTEPermissionInfo.html&quot;}, '*');"><code>GetResultRTEPermissionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execUtils.c.html#L1514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__ExecGetResultRelCheckAsUser.html&quot;}, '*');"><code>ExecGetResultRelCheckAsUser</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/parallel.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeModifyTable.h</code></li>
+<li><code>jit/jit.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>partitioning/partdesc.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__CreateExecutorState.html" target="wiki-view"><code>CreateExecutorState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__FreeExecutorState.html" target="wiki-view"><code>FreeExecutorState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__CreateExprContextInternal.html" target="wiki-view"><code>CreateExprContextInternal</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__CreateExprContext.html" target="wiki-view"><code>CreateExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__CreateWorkExprContext.html" target="wiki-view"><code>CreateWorkExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__CreateStandaloneExprContext.html" target="wiki-view"><code>CreateStandaloneExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__FreeExprContext.html" target="wiki-view"><code>FreeExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__ReScanExprContext.html" target="wiki-view"><code>ReScanExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__MakePerTupleExprContext.html" target="wiki-view"><code>MakePerTupleExprContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__ExecCreateScanSlotFromOuterPlan.html" target="wiki-view"><code>ExecCreateScanSlotFromOuterPlan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__ExecInitRangeTable.html" target="wiki-view"><code>ExecInitRangeTable</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execUtils_c__ExecInitResultRelation.html" target="wiki-view"><code>ExecInitResultRelation</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/btree_gist/btree_cash.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_cash.c.html&quot;}, '*');">contrib/btree_gist/btree_cash.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/btree_gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 243</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L13" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__cashKEY.html&quot;}, '*');"><code>cashKEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cashgt.html&quot;}, '*');"><code>gbt_cashgt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cashge.html&quot;}, '*');"><code>gbt_cashge</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_casheq.html&quot;}, '*');"><code>gbt_casheq</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cashle.html&quot;}, '*');"><code>gbt_cashle</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cashlt.html&quot;}, '*');"><code>gbt_cashlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cashkey_cmp.html&quot;}, '*');"><code>gbt_cashkey_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_dist.html&quot;}, '*');"><code>gbt_cash_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__cash_dist.html&quot;}, '*');"><code>cash_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_compress.html&quot;}, '*');"><code>gbt_cash_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_fetch.html&quot;}, '*');"><code>gbt_cash_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_consistent.html&quot;}, '*');"><code>gbt_cash_consistent</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>tinfo</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_distance.html&quot;}, '*');"><code>gbt_cash_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_union.html&quot;}, '*');"><code>gbt_cash_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_penalty.html&quot;}, '*');"><code>gbt_cash_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_picksplit.html&quot;}, '*');"><code>gbt_cash_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_same.html&quot;}, '*');"><code>gbt_cash_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_ssup_cmp.html&quot;}, '*');"><code>gbt_cash_ssup_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_cash.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_cash_c__gbt_cash_sortsupport.html&quot;}, '*');"><code>gbt_cash_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_gist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_gist.h.html&quot;}, '*');"><code>btree_gist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_num.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_num.h.html&quot;}, '*');"><code>btree_utils_num.h</code></a></li>
+<li><code>common/int.h</code></li>
+<li><code>utils/cash.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__cashKEY.html" target="wiki-view"><code>cashKEY</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cashgt.html" target="wiki-view"><code>gbt_cashgt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cashge.html" target="wiki-view"><code>gbt_cashge</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_casheq.html" target="wiki-view"><code>gbt_casheq</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cashle.html" target="wiki-view"><code>gbt_cashle</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cashlt.html" target="wiki-view"><code>gbt_cashlt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cashkey_cmp.html" target="wiki-view"><code>gbt_cashkey_cmp</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cash_dist.html" target="wiki-view"><code>gbt_cash_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__cash_dist.html" target="wiki-view"><code>cash_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cash_compress.html" target="wiki-view"><code>gbt_cash_compress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cash_fetch.html" target="wiki-view"><code>gbt_cash_fetch</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_cash_c__gbt_cash_consistent.html" target="wiki-view"><code>gbt_cash_consistent</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/path/joinrels.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinrels.c.html&quot;}, '*');">src/backend/optimizer/path/joinrels.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/path</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2114</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__join_search_one_level.html&quot;}, '*');"><code>join_search_one_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__make_rels_by_clause_joins.html&quot;}, '*');"><code>make_rels_by_clause_joins</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__make_rels_by_clauseless_joins.html&quot;}, '*');"><code>make_rels_by_clauseless_joins</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__join_is_legal.html&quot;}, '*');"><code>join_is_legal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L663" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__init_dummy_sjinfo.html&quot;}, '*');"><code>init_dummy_sjinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L698" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__make_join_rel.html&quot;}, '*');"><code>make_join_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__add_outer_joins_to_relids.html&quot;}, '*');"><code>add_outer_joins_to_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__make_grouped_join_rel.html&quot;}, '*');"><code>make_grouped_join_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__populate_joinrel_with_paths.html&quot;}, '*');"><code>populate_joinrel_with_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__have_join_order_restriction.html&quot;}, '*');"><code>have_join_order_restriction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__has_join_restriction.html&quot;}, '*');"><code>has_join_restriction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__has_legal_joinclause.html&quot;}, '*');"><code>has_legal_joinclause</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__is_dummy_rel.html&quot;}, '*');"><code>is_dummy_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__mark_dummy_rel.html&quot;}, '*');"><code>mark_dummy_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__restriction_is_constant_false.html&quot;}, '*');"><code>restriction_is_constant_false</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__try_partitionwise_join.html&quot;}, '*');"><code>try_partitionwise_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__build_child_join_sjinfo.html&quot;}, '*');"><code>build_child_join_sjinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__free_child_join_sjinfo.html&quot;}, '*');"><code>free_child_join_sjinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L1933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__compute_partition_bounds.html&quot;}, '*');"><code>compute_partition_bounds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinrels.c.html#L2023" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__get_matching_part_pairs.html&quot;}, '*');"><code>get_matching_part_pairs</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>optimizer/appendinfo.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/joininfo.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>partitioning/partbounds.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__join_search_one_level.html" target="wiki-view"><code>join_search_one_level</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__make_rels_by_clause_joins.html" target="wiki-view"><code>make_rels_by_clause_joins</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__make_rels_by_clauseless_joins.html" target="wiki-view"><code>make_rels_by_clauseless_joins</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__join_is_legal.html" target="wiki-view"><code>join_is_legal</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__init_dummy_sjinfo.html" target="wiki-view"><code>init_dummy_sjinfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__make_join_rel.html" target="wiki-view"><code>make_join_rel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__add_outer_joins_to_relids.html" target="wiki-view"><code>add_outer_joins_to_relids</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__make_grouped_join_rel.html" target="wiki-view"><code>make_grouped_join_rel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__populate_joinrel_with_paths.html" target="wiki-view"><code>populate_joinrel_with_paths</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__have_join_order_restriction.html" target="wiki-view"><code>have_join_order_restriction</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__has_join_restriction.html" target="wiki-view"><code>has_join_restriction</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinrels_c__has_legal_joinclause.html" target="wiki-view"><code>has_legal_joinclause</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

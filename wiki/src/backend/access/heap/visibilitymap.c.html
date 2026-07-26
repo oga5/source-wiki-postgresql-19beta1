@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/heap/visibilitymap.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');">src/backend/access/heap/visibilitymap.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/heap</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 630</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_clear.html&quot;}, '*');"><code>visibilitymap_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_pin.html&quot;}, '*');"><code>visibilitymap_pin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_pin_ok.html&quot;}, '*');"><code>visibilitymap_pin_ok</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_set.html&quot;}, '*');"><code>visibilitymap_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_get_status.html&quot;}, '*');"><code>visibilitymap_get_status</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_count.html&quot;}, '*');"><code>visibilitymap_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_prepare_truncate.html&quot;}, '*');"><code>visibilitymap_prepare_truncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html&quot;}, '*');"><code>visibilitymap_truncation_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__vm_readbuf.html&quot;}, '*');"><code>vm_readbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__vm_extend.html&quot;}, '*');"><code>vm_extend</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>MAPSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLOCKS_PER_BYTE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLOCKS_PER_PAGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLK_TO_MAPBLOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLK_TO_MAPBLOCK_LIMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLK_TO_MAPBYTE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>HEAPBLK_TO_OFFSET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>VISIBLE_MASK8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/visibilitymap.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/visibilitymap.c.html&quot;}, '*');"><code>FROZEN_MASK8</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heapam_xlog.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_clear.html" target="wiki-view"><code>visibilitymap_clear</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_pin.html" target="wiki-view"><code>visibilitymap_pin</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_pin_ok.html" target="wiki-view"><code>visibilitymap_pin_ok</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_set.html" target="wiki-view"><code>visibilitymap_set</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_get_status.html" target="wiki-view"><code>visibilitymap_get_status</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_count.html" target="wiki-view"><code>visibilitymap_count</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_prepare_truncate.html" target="wiki-view"><code>visibilitymap_prepare_truncate</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html" target="wiki-view"><code>visibilitymap_truncation_length</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__vm_readbuf.html" target="wiki-view"><code>vm_readbuf</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__visibilitymap_c__vm_extend.html" target="wiki-view"><code>vm_extend</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

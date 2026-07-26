@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_plan_advice/pg_plan_advice.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');">contrib/pg_plan_advice/pg_plan_advice.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_plan_advice</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 457</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_get_mcxt.html&quot;}, '*');"><code>pg_plan_advice_get_mcxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_should_explain.html&quot;}, '*');"><code>pg_plan_advice_should_explain</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_get_supplied_query_advice.html&quot;}, '*');"><code>pg_plan_advice_get_supplied_query_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_add_advisor.html&quot;}, '*');"><code>pg_plan_advice_add_advisor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_remove_advisor.html&quot;}, '*');"><code>pg_plan_advice_remove_advisor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_request_advice_generation.html&quot;}, '*');"><code>pg_plan_advice_request_advice_generation</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_option_handler.html&quot;}, '*');"><code>pg_plan_advice_explain_option_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_text_multiline.html&quot;}, '*');"><code>pg_plan_advice_explain_text_multiline</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_feedback.html&quot;}, '*');"><code>pg_plan_advice_explain_feedback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_per_plan_hook.html&quot;}, '*');"><code>pg_plan_advice_explain_per_plan_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_advice_check_hook.html&quot;}, '*');"><code>pg_plan_advice_advice_check_hook</code></a></li>
+<li><code>find_defelem_by_defname</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pg_plan_advice_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pg_plan_advice_always_store_advice_details</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pg_plan_advice_always_explain_supplied_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pg_plan_advice_feedback_warnings</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pg_plan_advice_trace_mask</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>prev_explain_per_plan</code></a></li>
+<li><code>es_extension_id</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>pgpa_memory_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>advisor_hook_list</code></a></li>
+<li><code>_PG_init</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.h.html&quot;}, '*');"><code>pg_plan_advice.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_ast.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_ast.h.html&quot;}, '*');"><code>pgpa_ast.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_identifier.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_identifier.h.html&quot;}, '*');"><code>pgpa_identifier.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_output.h.html&quot;}, '*');"><code>pgpa_output.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.h.html&quot;}, '*');"><code>pgpa_planner.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_trove.h.html&quot;}, '*');"><code>pgpa_trove.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_walker.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_walker.h.html&quot;}, '*');"><code>pgpa_walker.h</code></a></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/explain.h</code></li>
+<li><code>commands/explain_format.h</code></li>
+<li><code>commands/explain_state.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>storage/dsm_registry.h</code></li>
+<li><code>utils/guc.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_get_mcxt.html" target="wiki-view"><code>pg_plan_advice_get_mcxt</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_should_explain.html" target="wiki-view"><code>pg_plan_advice_should_explain</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_get_supplied_query_advice.html" target="wiki-view"><code>pg_plan_advice_get_supplied_query_advice</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_add_advisor.html" target="wiki-view"><code>pg_plan_advice_add_advisor</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_remove_advisor.html" target="wiki-view"><code>pg_plan_advice_remove_advisor</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_request_advice_generation.html" target="wiki-view"><code>pg_plan_advice_request_advice_generation</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_option_handler.html" target="wiki-view"><code>pg_plan_advice_explain_option_handler</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_text_multiline.html" target="wiki-view"><code>pg_plan_advice_explain_text_multiline</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_feedback.html" target="wiki-view"><code>pg_plan_advice_explain_feedback</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_explain_per_plan_hook.html" target="wiki-view"><code>pg_plan_advice_explain_per_plan_hook</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__pg_plan_advice_advice_check_hook.html" target="wiki-view"><code>pg_plan_advice_advice_check_hook</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pg_plan_advice_c__find_defelem_by_defname.html" target="wiki-view"><code>find_defelem_by_defname</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

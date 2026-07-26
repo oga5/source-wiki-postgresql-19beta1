@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/typecmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/typecmds.c.html&quot;}, '*');">src/backend/commands/typecmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4757</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__RelToCheck.html&quot;}, '*');"><code>RelToCheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeRecurseParams.html&quot;}, '*');"><code>AlterTypeRecurseParams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__DefineType.html&quot;}, '*');"><code>DefineType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__RemoveTypeById.html&quot;}, '*');"><code>RemoveTypeById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L698" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__DefineDomain.html&quot;}, '*');"><code>DefineDomain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__DefineEnum.html&quot;}, '*');"><code>DefineEnum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterEnum.html&quot;}, '*');"><code>AlterEnum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__DefineRange.html&quot;}, '*');"><code>DefineRange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AssignTypeArrayOid.html&quot;}, '*');"><code>AssignTypeArrayOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AssignTypeMultirangeOid.html&quot;}, '*');"><code>AssignTypeMultirangeOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeOwner_oid.html&quot;}, '*');"><code>AlterTypeOwner_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeNamespace_oid.html&quot;}, '*');"><code>AlterTypeNamespace_oid</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/typecmds.c.html&quot;}, '*');"><code>binary_upgrade_next_array_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/typecmds.c.html&quot;}, '*');"><code>binary_upgrade_next_mrng_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/typecmds.c.html&quot;}, '*');"><code>binary_upgrade_next_mrng_array_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__checkEnumOwner.html&quot;}, '*');"><code>checkEnumOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__makeRangeConstructors.html&quot;}, '*');"><code>makeRangeConstructors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L1875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__makeMultirangeConstructors.html&quot;}, '*');"><code>makeMultirangeConstructors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2022" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeInputFunction.html&quot;}, '*');"><code>findTypeInputFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeOutputFunction.html&quot;}, '*');"><code>findTypeOutputFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeReceiveFunction.html&quot;}, '*');"><code>findTypeReceiveFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeSendFunction.html&quot;}, '*');"><code>findTypeSendFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeTypmodinFunction.html&quot;}, '*');"><code>findTypeTypmodinFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeTypmodoutFunction.html&quot;}, '*');"><code>findTypeTypmodoutFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeAnalyzeFunction.html&quot;}, '*');"><code>findTypeAnalyzeFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findTypeSubscriptingFunction.html&quot;}, '*');"><code>findTypeSubscriptingFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findRangeSubOpclass.html&quot;}, '*');"><code>findRangeSubOpclass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findRangeCanonicalFunction.html&quot;}, '*');"><code>findRangeCanonicalFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__findRangeSubtypeDiffFunction.html&quot;}, '*');"><code>findRangeSubtypeDiffFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AssignTypeMultirangeArrayOid.html&quot;}, '*');"><code>AssignTypeMultirangeArrayOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__DefineCompositeType.html&quot;}, '*');"><code>DefineCompositeType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterDomainDefault.html&quot;}, '*');"><code>AlterDomainDefault</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2774" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterDomainNotNull.html&quot;}, '*');"><code>AlterDomainNotNull</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterDomainDropConstraint.html&quot;}, '*');"><code>AlterDomainDropConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L2966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterDomainAddConstraint.html&quot;}, '*');"><code>AlterDomainAddConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterDomainValidateConstraint.html&quot;}, '*');"><code>AlterDomainValidateConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__validateDomainNotNullConstraint.html&quot;}, '*');"><code>validateDomainNotNullConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__validateDomainCheckConstraint.html&quot;}, '*');"><code>validateDomainCheckConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__get_rels_with_domain.html&quot;}, '*');"><code>get_rels_with_domain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__checkDomainOwner.html&quot;}, '*');"><code>checkDomainOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__domainAddCheckConstraint.html&quot;}, '*');"><code>domainAddCheckConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3684" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__replace_domain_constraint_value.html&quot;}, '*');"><code>replace_domain_constraint_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__domainAddNotNullConstraint.html&quot;}, '*');"><code>domainAddNotNullConstraint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__RenameType.html&quot;}, '*');"><code>RenameType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L3871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeOwner.html&quot;}, '*');"><code>AlterTypeOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeOwnerInternal.html&quot;}, '*');"><code>AlterTypeOwnerInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeNamespace.html&quot;}, '*');"><code>AlterTypeNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeNamespaceInternal.html&quot;}, '*');"><code>AlterTypeNamespaceInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterType.html&quot;}, '*');"><code>AlterType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/typecmds.c.html#L4612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__typecmds_c__AlterTypeRecurse.html&quot;}, '*');"><code>AlterTypeRecurse</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/binary_upgrade.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/heap.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_cast.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_depend.h</code></li>
+<li><code>catalog/pg_enum.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_range.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/typecmds.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/ruleutils.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 43</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__RelToCheck.html" target="wiki-view"><code>RelToCheck</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AlterTypeRecurseParams.html" target="wiki-view"><code>AlterTypeRecurseParams</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__DefineType.html" target="wiki-view"><code>DefineType</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__RemoveTypeById.html" target="wiki-view"><code>RemoveTypeById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__DefineDomain.html" target="wiki-view"><code>DefineDomain</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__DefineEnum.html" target="wiki-view"><code>DefineEnum</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AlterEnum.html" target="wiki-view"><code>AlterEnum</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__DefineRange.html" target="wiki-view"><code>DefineRange</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AssignTypeArrayOid.html" target="wiki-view"><code>AssignTypeArrayOid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AssignTypeMultirangeOid.html" target="wiki-view"><code>AssignTypeMultirangeOid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AlterTypeOwner_oid.html" target="wiki-view"><code>AlterTypeOwner_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__typecmds_c__AlterTypeNamespace_oid.html" target="wiki-view"><code>AlterTypeNamespace_oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

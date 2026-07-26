@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/interfaces/libpq/fe-cancel.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/fe-cancel.c.html&quot;}, '*');">src/interfaces/libpq/fe-cancel.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/interfaces/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 793</li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__pg_cancel_conn.html&quot;}, '*');"><code>pg_cancel_conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__pg_cancel.html&quot;}, '*');"><code>pg_cancel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelCreate.html&quot;}, '*');"><code>PQcancelCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelBlocking.html&quot;}, '*');"><code>PQcancelBlocking</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelStart.html&quot;}, '*');"><code>PQcancelStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelPoll.html&quot;}, '*');"><code>PQcancelPoll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelStatus.html&quot;}, '*');"><code>PQcancelStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelSocket.html&quot;}, '*');"><code>PQcancelSocket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelErrorMessage.html&quot;}, '*');"><code>PQcancelErrorMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelReset.html&quot;}, '*');"><code>PQcancelReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancelFinish.html&quot;}, '*');"><code>PQcancelFinish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQgetCancel.html&quot;}, '*');"><code>PQgetCancel</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQsendCancelRequest.html&quot;}, '*');"><code>PQsendCancelRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQfreeCancel.html&quot;}, '*');"><code>PQfreeCancel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__optional_setsockopt.html&quot;}, '*');"><code>optional_setsockopt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;}, '*');"><code>PQcancel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/fe-cancel.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQrequestCancel.html&quot;}, '*');"><code>PQrequestCancel</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-int.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-int.h.html&quot;}, '*');"><code>libpq-int.h</code></a></li>
+<li><code>port/pg_bswap.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__pg_cancel_conn.html" target="wiki-view"><code>pg_cancel_conn</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__pg_cancel.html" target="wiki-view"><code>pg_cancel</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelCreate.html" target="wiki-view"><code>PQcancelCreate</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelBlocking.html" target="wiki-view"><code>PQcancelBlocking</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelStart.html" target="wiki-view"><code>PQcancelStart</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelPoll.html" target="wiki-view"><code>PQcancelPoll</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelStatus.html" target="wiki-view"><code>PQcancelStatus</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelSocket.html" target="wiki-view"><code>PQcancelSocket</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelErrorMessage.html" target="wiki-view"><code>PQcancelErrorMessage</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelReset.html" target="wiki-view"><code>PQcancelReset</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQcancelFinish.html" target="wiki-view"><code>PQcancelFinish</code></a></li>
+<li><a href="../../../symbols/src__interfaces__libpq__fe-cancel_c__PQgetCancel.html" target="wiki-view"><code>PQgetCancel</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/dbcommands.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/dbcommands.c.html&quot;}, '*');">src/backend/commands/dbcommands.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3470</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__CreateDBStrategy.html&quot;}, '*');"><code>CreateDBStrategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__createdb_failure_params.html&quot;}, '*');"><code>createdb_failure_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__movedb_failure_params.html&quot;}, '*');"><code>movedb_failure_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__CreateDBRelInfo.html&quot;}, '*');"><code>CreateDBRelInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__CreateDatabaseUsingWalLog.html&quot;}, '*');"><code>CreateDatabaseUsingWalLog</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClass.html&quot;}, '*');"><code>ScanSourceDatabasePgClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClassPage.html&quot;}, '*');"><code>ScanSourceDatabasePgClassPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClassTuple.html&quot;}, '*');"><code>ScanSourceDatabasePgClassTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__CreateDirAndVersionFile.html&quot;}, '*');"><code>CreateDirAndVersionFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__CreateDatabaseUsingFileCopy.html&quot;}, '*');"><code>CreateDatabaseUsingFileCopy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L1917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__RenameDatabase.html&quot;}, '*');"><code>RenameDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__DropDatabase.html&quot;}, '*');"><code>DropDatabase</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__createdb.html&quot;}, '*');"><code>createdb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L1611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__check_encoding_locale_matches.html&quot;}, '*');"><code>check_encoding_locale_matches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L1649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__createdb_failure_callback.html&quot;}, '*');"><code>createdb_failure_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L1688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__dropdb.html&quot;}, '*');"><code>dropdb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2024" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__movedb.html&quot;}, '*');"><code>movedb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__movedb_failure_callback.html&quot;}, '*');"><code>movedb_failure_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__AlterDatabase.html&quot;}, '*');"><code>AlterDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__AlterDatabaseRefreshColl.html&quot;}, '*');"><code>AlterDatabaseRefreshColl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__AlterDatabaseSet.html&quot;}, '*');"><code>AlterDatabaseSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__AlterDatabaseOwner.html&quot;}, '*');"><code>AlterDatabaseOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__pg_database_collation_actual_version.html&quot;}, '*');"><code>pg_database_collation_actual_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L2842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__get_db_info.html&quot;}, '*');"><code>get_db_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__have_createdb_privilege.html&quot;}, '*');"><code>have_createdb_privilege</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__remove_dbtablespaces.html&quot;}, '*');"><code>remove_dbtablespaces</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__check_db_file_conflict.html&quot;}, '*');"><code>check_db_file_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__errdetail_busy_db.html&quot;}, '*');"><code>errdetail_busy_db</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__get_database_oid.html&quot;}, '*');"><code>get_database_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__database_is_invalid_form.html&quot;}, '*');"><code>database_is_invalid_form</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__database_is_invalid_oid.html&quot;}, '*');"><code>database_is_invalid_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__recovery_create_dbdir.html&quot;}, '*');"><code>recovery_create_dbdir</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/dbcommands.c.html#L3307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__dbase_redo.html&quot;}, '*');"><code>dbase_redo</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_db_role_setting.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/dbcommands.h</code></li>
+<li><code>commands/dbcommands_xlog.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/seclabel.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>storage/copydir.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/md.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/relmapper.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 52</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__CreateDBStrategy.html" target="wiki-view"><code>CreateDBStrategy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__createdb_failure_params.html" target="wiki-view"><code>createdb_failure_params</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__movedb_failure_params.html" target="wiki-view"><code>movedb_failure_params</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__CreateDBRelInfo.html" target="wiki-view"><code>CreateDBRelInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__CreateDatabaseUsingWalLog.html" target="wiki-view"><code>CreateDatabaseUsingWalLog</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClass.html" target="wiki-view"><code>ScanSourceDatabasePgClass</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClassPage.html" target="wiki-view"><code>ScanSourceDatabasePgClassPage</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__ScanSourceDatabasePgClassTuple.html" target="wiki-view"><code>ScanSourceDatabasePgClassTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__CreateDirAndVersionFile.html" target="wiki-view"><code>CreateDirAndVersionFile</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__CreateDatabaseUsingFileCopy.html" target="wiki-view"><code>CreateDatabaseUsingFileCopy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__RenameDatabase.html" target="wiki-view"><code>RenameDatabase</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__dbcommands_c__DropDatabase.html" target="wiki-view"><code>DropDatabase</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

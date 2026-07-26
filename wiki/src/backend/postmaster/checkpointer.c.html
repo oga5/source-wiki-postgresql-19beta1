@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/postmaster/checkpointer.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');">src/backend/postmaster/checkpointer.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/postmaster</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1550</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerRequest.html&quot;}, '*');"><code>CheckpointerRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemStruct.html&quot;}, '*');"><code>CheckpointerShmemStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerMain.html&quot;}, '*');"><code>CheckpointerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__ProcessCheckpointerInterrupts.html&quot;}, '*');"><code>ProcessCheckpointerInterrupts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckArchiveTimeout.html&quot;}, '*');"><code>CheckArchiveTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L772" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__FastCheckpointRequested.html&quot;}, '*');"><code>FastCheckpointRequested</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointWriteDelay.html&quot;}, '*');"><code>CheckpointWriteDelay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__IsCheckpointOnSchedule.html&quot;}, '*');"><code>IsCheckpointOnSchedule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__ReqShutdownXLOG.html&quot;}, '*');"><code>ReqShutdownXLOG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L965" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemRequest.html&quot;}, '*');"><code>CheckpointerShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemInit.html&quot;}, '*');"><code>CheckpointerShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CheckpointerSlotMapping.html&quot;}, '*');"><code>CheckpointerSlotMapping</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>CheckpointerShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>WRITES_PER_ABSORB</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>CKPT_REQ_BATCH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>MAX_CHECKPOINT_REQUESTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>CheckPointTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>CheckPointWarning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>CheckPointCompletionTarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>ckpt_active</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>ShutdownXLOGPending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>ckpt_start_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>ckpt_start_recptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>ckpt_cached_elapsed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>last_checkpoint_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>last_xlog_switch_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1005" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__ExecCheckpoint.html&quot;}, '*');"><code>ExecCheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__RequestCheckpoint.html&quot;}, '*');"><code>RequestCheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/checkpointer.c.html&quot;}, '*');"><code>MAX_SIGNAL_TRIES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__ForwardSyncRequest.html&quot;}, '*');"><code>ForwardSyncRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__CompactCheckpointerRequestQueue.html&quot;}, '*');"><code>CompactCheckpointerRequestQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__AbsorbSyncRequests.html&quot;}, '*');"><code>AbsorbSyncRequests</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__UpdateSharedMemoryConfig.html&quot;}, '*');"><code>UpdateSharedMemoryConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__FirstCallSinceLastCheckpoint.html&quot;}, '*');"><code>FirstCallSinceLastCheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/checkpointer.c.html#L1542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__checkpointer_c__WakeupCheckpointer.html&quot;}, '*');"><code>WakeupCheckpointer</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/time.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/auxprocess.h</code></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 33</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerRequest.html" target="wiki-view"><code>CheckpointerRequest</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemStruct.html" target="wiki-view"><code>CheckpointerShmemStruct</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerMain.html" target="wiki-view"><code>CheckpointerMain</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__ProcessCheckpointerInterrupts.html" target="wiki-view"><code>ProcessCheckpointerInterrupts</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckArchiveTimeout.html" target="wiki-view"><code>CheckArchiveTimeout</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__FastCheckpointRequested.html" target="wiki-view"><code>FastCheckpointRequested</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointWriteDelay.html" target="wiki-view"><code>CheckpointWriteDelay</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__IsCheckpointOnSchedule.html" target="wiki-view"><code>IsCheckpointOnSchedule</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__ReqShutdownXLOG.html" target="wiki-view"><code>ReqShutdownXLOG</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemRequest.html" target="wiki-view"><code>CheckpointerShmemRequest</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerShmemInit.html" target="wiki-view"><code>CheckpointerShmemInit</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__checkpointer_c__CheckpointerSlotMapping.html" target="wiki-view"><code>CheckpointerSlotMapping</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

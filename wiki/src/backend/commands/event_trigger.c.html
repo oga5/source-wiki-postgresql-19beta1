@@ -1,0 +1,154 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/event_trigger.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/event_trigger.c.html&quot;}, '*');">src/backend/commands/event_trigger.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2424</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerQueryState.html&quot;}, '*');"><code>EventTriggerQueryState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__SQLDropObject.html&quot;}, '*');"><code>SQLDropObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__CreateEventTrigger.html&quot;}, '*');"><code>CreateEventTrigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__SetDatabaseHasLoginEventTriggers.html&quot;}, '*');"><code>SetDatabaseHasLoginEventTriggers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__AlterEventTrigger.html&quot;}, '*');"><code>AlterEventTrigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner.html&quot;}, '*');"><code>AlterEventTriggerOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner_oid.html&quot;}, '*');"><code>AlterEventTriggerOwner_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner_internal.html&quot;}, '*');"><code>AlterEventTriggerOwner_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerGetTag.html&quot;}, '*');"><code>EventTriggerGetTag</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCommonSetup.html&quot;}, '*');"><code>EventTriggerCommonSetup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerDDLCommandStart.html&quot;}, '*');"><code>EventTriggerDDLCommandStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectCreateOpClass.html&quot;}, '*');"><code>EventTriggerCollectCreateOpClass</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/event_trigger.c.html&quot;}, '*');"><code>currentEventTriggerState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/event_trigger.c.html&quot;}, '*');"><code>event_triggers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__validate_ddl_tags.html&quot;}, '*');"><code>validate_ddl_tags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__validate_table_rewrite_tags.html&quot;}, '*');"><code>validate_table_rewrite_tags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__error_duplicate_filter_variable.html&quot;}, '*');"><code>error_duplicate_filter_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__insert_event_trigger_tuple.html&quot;}, '*');"><code>insert_event_trigger_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__filter_list_to_array.html&quot;}, '*');"><code>filter_list_to_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__get_event_trigger_oid.html&quot;}, '*');"><code>get_event_trigger_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__filter_event_trigger.html&quot;}, '*');"><code>filter_event_trigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerDDLCommandEnd.html&quot;}, '*');"><code>EventTriggerDDLCommandEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerSQLDrop.html&quot;}, '*');"><code>EventTriggerSQLDrop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerOnLogin.html&quot;}, '*');"><code>EventTriggerOnLogin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1012" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerTableRewrite.html&quot;}, '*');"><code>EventTriggerTableRewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1077" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerInvoke.html&quot;}, '*');"><code>EventTriggerInvoke</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerSupportsObjectType.html&quot;}, '*');"><code>EventTriggerSupportsObjectType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerSupportsObject.html&quot;}, '*');"><code>EventTriggerSupportsObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerBeginCompleteQuery.html&quot;}, '*');"><code>EventTriggerBeginCompleteQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerEndCompleteQuery.html&quot;}, '*');"><code>EventTriggerEndCompleteQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__trackDroppedObjectsNeeded.html&quot;}, '*');"><code>trackDroppedObjectsNeeded</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerSQLDropAddObject.html&quot;}, '*');"><code>EventTriggerSQLDropAddObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__obtain_object_name_namespace.html&quot;}, '*');"><code>obtain_object_name_namespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__pg_event_trigger_dropped_objects.html&quot;}, '*');"><code>pg_event_trigger_dropped_objects</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__pg_event_trigger_table_rewrite_oid.html&quot;}, '*');"><code>pg_event_trigger_table_rewrite_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__pg_event_trigger_table_rewrite_reason.html&quot;}, '*');"><code>pg_event_trigger_table_rewrite_reason</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerInhibitCommandCollection.html&quot;}, '*');"><code>EventTriggerInhibitCommandCollection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerUndoInhibitCommandCollection.html&quot;}, '*');"><code>EventTriggerUndoInhibitCommandCollection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1724" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectSimpleCommand.html&quot;}, '*');"><code>EventTriggerCollectSimpleCommand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerAlterTableStart.html&quot;}, '*');"><code>EventTriggerAlterTableStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerAlterTableRelid.html&quot;}, '*');"><code>EventTriggerAlterTableRelid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectAlterTableSubcmd.html&quot;}, '*');"><code>EventTriggerCollectAlterTableSubcmd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerAlterTableEnd.html&quot;}, '*');"><code>EventTriggerAlterTableEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectGrant.html&quot;}, '*');"><code>EventTriggerCollectGrant</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectAlterOpFam.html&quot;}, '*');"><code>EventTriggerCollectAlterOpFam</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L1998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectAlterTSConfig.html&quot;}, '*');"><code>EventTriggerCollectAlterTSConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L2036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__EventTriggerCollectAlterDefPrivs.html&quot;}, '*');"><code>EventTriggerCollectAlterDefPrivs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L2064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__pg_event_trigger_ddl_commands.html&quot;}, '*');"><code>pg_event_trigger_ddl_commands</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L2260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__stringify_grant_objtype.html&quot;}, '*');"><code>stringify_grant_objtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/event_trigger.c.html#L2346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__event_trigger_c__stringify_adefprivs_objtype.html&quot;}, '*');"><code>stringify_adefprivs_objtype</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_attrdef.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_auth_members.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_event_trigger.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_parameter_acl.h</code></li>
+<li><code>catalog/pg_policy.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_trigger.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_func.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>tcop/deparse_utility.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/evtcache.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 47</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__EventTriggerQueryState.html" target="wiki-view"><code>EventTriggerQueryState</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__SQLDropObject.html" target="wiki-view"><code>SQLDropObject</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__CreateEventTrigger.html" target="wiki-view"><code>CreateEventTrigger</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__SetDatabaseHasLoginEventTriggers.html" target="wiki-view"><code>SetDatabaseHasLoginEventTriggers</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__AlterEventTrigger.html" target="wiki-view"><code>AlterEventTrigger</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner.html" target="wiki-view"><code>AlterEventTriggerOwner</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner_oid.html" target="wiki-view"><code>AlterEventTriggerOwner_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__AlterEventTriggerOwner_internal.html" target="wiki-view"><code>AlterEventTriggerOwner_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__EventTriggerGetTag.html" target="wiki-view"><code>EventTriggerGetTag</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__EventTriggerCommonSetup.html" target="wiki-view"><code>EventTriggerCommonSetup</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__EventTriggerDDLCommandStart.html" target="wiki-view"><code>EventTriggerDDLCommandStart</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__event_trigger_c__EventTriggerCollectCreateOpClass.html" target="wiki-view"><code>EventTriggerCollectCreateOpClass</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/logicalctl.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');">src/backend/replication/logical/logicalctl.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 637</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__LogicalDecodingCtlData.html&quot;}, '*');"><code>LogicalDecodingCtlData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__LogicalDecodingCtlShmemRequest.html&quot;}, '*');"><code>LogicalDecodingCtlShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__StartupLogicalDecodingStatus.html&quot;}, '*');"><code>StartupLogicalDecodingStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__InitializeProcessXLogLogicalInfo.html&quot;}, '*');"><code>InitializeProcessXLogLogicalInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__ProcessBarrierUpdateXLogLogicalInfo.html&quot;}, '*');"><code>ProcessBarrierUpdateXLogLogicalInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__IsLogicalDecodingEnabled.html&quot;}, '*');"><code>IsLogicalDecodingEnabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__IsXLogLogicalInfoEnabled.html&quot;}, '*');"><code>IsXLogLogicalInfoEnabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__AtEOXact_LogicalCtl.html&quot;}, '*');"><code>AtEOXact_LogicalCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__EnsureLogicalDecodingEnabled.html&quot;}, '*');"><code>EnsureLogicalDecodingEnabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__EnableLogicalDecoding.html&quot;}, '*');"><code>EnableLogicalDecoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__RequestDisableLogicalDecoding.html&quot;}, '*');"><code>RequestDisableLogicalDecoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__DisableLogicalDecodingIfNecessary.html&quot;}, '*');"><code>DisableLogicalDecodingIfNecessary</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>LogicalDecodingCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>LogicalDecodingCtlShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>XLogLogicalInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>XLogLogicalInfoUpdatePending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__update_xlog_logical_info.html&quot;}, '*');"><code>update_xlog_logical_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__write_logical_decoding_status_update_record.html&quot;}, '*');"><code>write_logical_decoding_status_update_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__abort_logical_decoding_activation.html&quot;}, '*');"><code>abort_logical_decoding_activation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__DisableLogicalDecoding.html&quot;}, '*');"><code>DisableLogicalDecoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/logicalctl.c.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.html&quot;}, '*');"><code>UpdateLogicalDecodingStatusEndOfRecovery</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/pg_control.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>replication/slot.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__LogicalDecodingCtlData.html" target="wiki-view"><code>LogicalDecodingCtlData</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__LogicalDecodingCtlShmemRequest.html" target="wiki-view"><code>LogicalDecodingCtlShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__StartupLogicalDecodingStatus.html" target="wiki-view"><code>StartupLogicalDecodingStatus</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__InitializeProcessXLogLogicalInfo.html" target="wiki-view"><code>InitializeProcessXLogLogicalInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__ProcessBarrierUpdateXLogLogicalInfo.html" target="wiki-view"><code>ProcessBarrierUpdateXLogLogicalInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__IsLogicalDecodingEnabled.html" target="wiki-view"><code>IsLogicalDecodingEnabled</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__IsXLogLogicalInfoEnabled.html" target="wiki-view"><code>IsXLogLogicalInfoEnabled</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__AtEOXact_LogicalCtl.html" target="wiki-view"><code>AtEOXact_LogicalCtl</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__EnsureLogicalDecodingEnabled.html" target="wiki-view"><code>EnsureLogicalDecodingEnabled</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__EnableLogicalDecoding.html" target="wiki-view"><code>EnableLogicalDecoding</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__RequestDisableLogicalDecoding.html" target="wiki-view"><code>RequestDisableLogicalDecoding</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__logicalctl_c__DisableLogicalDecodingIfNecessary.html" target="wiki-view"><code>DisableLogicalDecodingIfNecessary</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/slotfuncs.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slotfuncs.c.html&quot;}, '*');">src/backend/replication/slotfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 963</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__create_physical_replication_slot.html&quot;}, '*');"><code>create_physical_replication_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_create_physical_replication_slot.html&quot;}, '*');"><code>pg_create_physical_replication_slot</code></a></li>
+<li><code>create_logical_replication_slot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_create_logical_replication_slot.html&quot;}, '*');"><code>pg_create_logical_replication_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_drop_replication_slot.html&quot;}, '*');"><code>pg_drop_replication_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_get_replication_slots.html&quot;}, '*');"><code>pg_get_replication_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L489" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_physical_replication_slot_advance.html&quot;}, '*');"><code>pg_physical_replication_slot_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_logical_replication_slot_advance.html&quot;}, '*');"><code>pg_logical_replication_slot_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_replication_slot_advance.html&quot;}, '*');"><code>pg_replication_slot_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__copy_replication_slot.html&quot;}, '*');"><code>copy_replication_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L885" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_copy_logical_replication_slot_a.html&quot;}, '*');"><code>pg_copy_logical_replication_slot_a</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_copy_logical_replication_slot_b.html&quot;}, '*');"><code>pg_copy_logical_replication_slot_b</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slotfuncs.c.html&quot;}, '*');"><code>SlotSyncSkipReasonNames</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slotfuncs.c.html&quot;}, '*');"><code>PG_GET_REPLICATION_SLOTS_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_copy_logical_replication_slot_c.html&quot;}, '*');"><code>pg_copy_logical_replication_slot_c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_copy_physical_replication_slot_a.html&quot;}, '*');"><code>pg_copy_physical_replication_slot_a</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L909" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_copy_physical_replication_slot_b.html&quot;}, '*');"><code>pg_copy_physical_replication_slot_b</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slotfuncs.c.html#L919" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slotfuncs_c__pg_sync_replication_slots.html&quot;}, '*');"><code>pg_sync_replication_slots</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__create_physical_replication_slot.html" target="wiki-view"><code>create_physical_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_create_physical_replication_slot.html" target="wiki-view"><code>pg_create_physical_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__create_logical_replication_slot.html" target="wiki-view"><code>create_logical_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_create_logical_replication_slot.html" target="wiki-view"><code>pg_create_logical_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_drop_replication_slot.html" target="wiki-view"><code>pg_drop_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_get_replication_slots.html" target="wiki-view"><code>pg_get_replication_slots</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_physical_replication_slot_advance.html" target="wiki-view"><code>pg_physical_replication_slot_advance</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_logical_replication_slot_advance.html" target="wiki-view"><code>pg_logical_replication_slot_advance</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_replication_slot_advance.html" target="wiki-view"><code>pg_replication_slot_advance</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__copy_replication_slot.html" target="wiki-view"><code>copy_replication_slot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_copy_logical_replication_slot_a.html" target="wiki-view"><code>pg_copy_logical_replication_slot_a</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slotfuncs_c__pg_copy_logical_replication_slot_b.html" target="wiki-view"><code>pg_copy_logical_replication_slot_b</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

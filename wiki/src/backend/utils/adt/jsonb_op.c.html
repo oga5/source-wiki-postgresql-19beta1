@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/jsonb_op.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb_op.c.html&quot;}, '*');">src/backend/utils/adt/jsonb_op.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 335</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists.html&quot;}, '*');"><code>jsonb_exists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists_any.html&quot;}, '*');"><code>jsonb_exists_any</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists_all.html&quot;}, '*');"><code>jsonb_exists_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_contains.html&quot;}, '*');"><code>jsonb_contains</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_contained.html&quot;}, '*');"><code>jsonb_contained</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_ne.html&quot;}, '*');"><code>jsonb_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_lt.html&quot;}, '*');"><code>jsonb_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_gt.html&quot;}, '*');"><code>jsonb_gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_le.html&quot;}, '*');"><code>jsonb_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_ge.html&quot;}, '*');"><code>jsonb_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_eq.html&quot;}, '*');"><code>jsonb_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_cmp.html&quot;}, '*');"><code>jsonb_cmp</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_hash.html&quot;}, '*');"><code>jsonb_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_op.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_op_c__jsonb_hash_extended.html&quot;}, '*');"><code>jsonb_hash_extended</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/jsonb.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists.html" target="wiki-view"><code>jsonb_exists</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists_any.html" target="wiki-view"><code>jsonb_exists_any</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_exists_all.html" target="wiki-view"><code>jsonb_exists_all</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_contains.html" target="wiki-view"><code>jsonb_contains</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_contained.html" target="wiki-view"><code>jsonb_contained</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_ne.html" target="wiki-view"><code>jsonb_ne</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_lt.html" target="wiki-view"><code>jsonb_lt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_gt.html" target="wiki-view"><code>jsonb_gt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_le.html" target="wiki-view"><code>jsonb_le</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_ge.html" target="wiki-view"><code>jsonb_ge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_eq.html" target="wiki-view"><code>jsonb_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_op_c__jsonb_cmp.html" target="wiki-view"><code>jsonb_cmp</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/file_fdw/file_fdw.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/file_fdw/file_fdw.c.html&quot;}, '*');">contrib/file_fdw/file_fdw.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/file_fdw</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1340</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__FileFdwOption.html&quot;}, '*');"><code>FileFdwOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__FileFdwPlanState.html&quot;}, '*');"><code>FileFdwPlanState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__FileFdwExecutionState.html&quot;}, '*');"><code>FileFdwExecutionState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__file_fdw_handler.html&quot;}, '*');"><code>file_fdw_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__file_fdw_validator.html&quot;}, '*');"><code>file_fdw_validator</code></a></li>
+<li><code>is_valid_option</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileGetOptions.html&quot;}, '*');"><code>fileGetOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__get_file_fdw_attribute_options.html&quot;}, '*');"><code>get_file_fdw_attribute_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__check_selective_binary_conversion.html&quot;}, '*');"><code>check_selective_binary_conversion</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L1060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__estimate_size.html&quot;}, '*');"><code>estimate_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__estimate_costs.html&quot;}, '*');"><code>estimate_costs</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L1185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__file_acquire_sample_rows.html&quot;}, '*');"><code>file_acquire_sample_rows</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/file_fdw/file_fdw.c.html&quot;}, '*');"><code>valid_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileGetForeignRelSize.html&quot;}, '*');"><code>fileGetForeignRelSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileGetForeignPaths.html&quot;}, '*');"><code>fileGetForeignPaths</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileGetForeignPlan.html&quot;}, '*');"><code>fileGetForeignPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L643" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileExplainForeignScan.html&quot;}, '*');"><code>fileExplainForeignScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L675" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileBeginForeignScan.html&quot;}, '*');"><code>fileBeginForeignScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileIterateForeignScan.html&quot;}, '*');"><code>fileIterateForeignScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileReScanForeignScan.html&quot;}, '*');"><code>fileReScanForeignScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileEndForeignScan.html&quot;}, '*');"><code>fileEndForeignScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileAnalyzeForeignTable.html&quot;}, '*');"><code>fileAnalyzeForeignTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/file_fdw/file_fdw.c.html#L921" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__file_fdw__file_fdw_c__fileIsForeignScanParallelSafe.html&quot;}, '*');"><code>fileIsForeignScanParallelSafe</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_foreign_table.h</code></li>
+<li><code>commands/copy.h</code></li>
+<li><code>commands/copyfrom_internal.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/explain_format.h</code></li>
+<li><code>commands/explain_state.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><code>foreign/foreign.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/sampling.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 29</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__FileFdwOption.html" target="wiki-view"><code>FileFdwOption</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__FileFdwPlanState.html" target="wiki-view"><code>FileFdwPlanState</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__FileFdwExecutionState.html" target="wiki-view"><code>FileFdwExecutionState</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__file_fdw_handler.html" target="wiki-view"><code>file_fdw_handler</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__file_fdw_validator.html" target="wiki-view"><code>file_fdw_validator</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__is_valid_option.html" target="wiki-view"><code>is_valid_option</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__fileGetOptions.html" target="wiki-view"><code>fileGetOptions</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__get_file_fdw_attribute_options.html" target="wiki-view"><code>get_file_fdw_attribute_options</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__check_selective_binary_conversion.html" target="wiki-view"><code>check_selective_binary_conversion</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__estimate_size.html" target="wiki-view"><code>estimate_size</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__estimate_costs.html" target="wiki-view"><code>estimate_costs</code></a></li>
+<li><a href="../../symbols/contrib__file_fdw__file_fdw_c__file_acquire_sample_rows.html" target="wiki-view"><code>file_acquire_sample_rows</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

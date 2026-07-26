@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/execProcnode.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execProcnode.c.html&quot;}, '*');">src/backend/executor/execProcnode.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 968</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecInitNode.html&quot;}, '*');"><code>ExecInitNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecSetExecProcNode.html&quot;}, '*');"><code>ExecSetExecProcNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecProcNodeFirst.html&quot;}, '*');"><code>ExecProcNodeFirst</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__MultiExecProcNode.html&quot;}, '*');"><code>MultiExecProcNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecEndNode.html&quot;}, '*');"><code>ExecEndNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecShutdownNode.html&quot;}, '*');"><code>ExecShutdownNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecShutdownNode_walker.html&quot;}, '*');"><code>ExecShutdownNode_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecSetTupleBound.html&quot;}, '*');"><code>ExecSetTupleBound</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeAgg.h</code></li>
+<li><code>executor/nodeAppend.h</code></li>
+<li><code>executor/nodeBitmapAnd.h</code></li>
+<li><code>executor/nodeBitmapHeapscan.h</code></li>
+<li><code>executor/nodeBitmapIndexscan.h</code></li>
+<li><code>executor/nodeBitmapOr.h</code></li>
+<li><code>executor/nodeCtescan.h</code></li>
+<li><code>executor/nodeCustom.h</code></li>
+<li><code>executor/nodeForeignscan.h</code></li>
+<li><code>executor/nodeFunctionscan.h</code></li>
+<li><code>executor/nodeGather.h</code></li>
+<li><code>executor/nodeGatherMerge.h</code></li>
+<li><code>executor/nodeGroup.h</code></li>
+<li><code>executor/nodeHash.h</code></li>
+<li><code>executor/nodeHashjoin.h</code></li>
+<li><code>executor/nodeIncrementalSort.h</code></li>
+<li><code>executor/nodeIndexonlyscan.h</code></li>
+<li><code>executor/nodeIndexscan.h</code></li>
+<li><code>executor/nodeLimit.h</code></li>
+<li><code>executor/nodeLockRows.h</code></li>
+<li><code>executor/nodeMaterial.h</code></li>
+<li><code>executor/nodeMemoize.h</code></li>
+<li><code>executor/nodeMergeAppend.h</code></li>
+<li><code>executor/nodeMergejoin.h</code></li>
+<li><code>executor/nodeModifyTable.h</code></li>
+<li><code>executor/nodeNamedtuplestorescan.h</code></li>
+<li><code>executor/nodeNestloop.h</code></li>
+<li><code>executor/nodeProjectSet.h</code></li>
+<li><code>executor/nodeRecursiveunion.h</code></li>
+<li><code>executor/nodeResult.h</code></li>
+<li><code>executor/nodeSamplescan.h</code></li>
+<li><code>executor/nodeSeqscan.h</code></li>
+<li><code>executor/nodeSetOp.h</code></li>
+<li><code>executor/nodeSort.h</code></li>
+<li><code>executor/nodeSubplan.h</code></li>
+<li><code>executor/nodeSubqueryscan.h</code></li>
+<li><code>executor/nodeTableFuncscan.h</code></li>
+<li><code>executor/nodeTidrangescan.h</code></li>
+<li><code>executor/nodeTidscan.h</code></li>
+<li><code>executor/nodeUnique.h</code></li>
+<li><code>executor/nodeValuesscan.h</code></li>
+<li><code>executor/nodeWindowAgg.h</code></li>
+<li><code>executor/nodeWorktablescan.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 48</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecInitNode.html" target="wiki-view"><code>ExecInitNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecSetExecProcNode.html" target="wiki-view"><code>ExecSetExecProcNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecProcNodeFirst.html" target="wiki-view"><code>ExecProcNodeFirst</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__MultiExecProcNode.html" target="wiki-view"><code>MultiExecProcNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecEndNode.html" target="wiki-view"><code>ExecEndNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecShutdownNode.html" target="wiki-view"><code>ExecShutdownNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecShutdownNode_walker.html" target="wiki-view"><code>ExecShutdownNode_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execProcnode_c__ExecSetTupleBound.html" target="wiki-view"><code>ExecSetTupleBound</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

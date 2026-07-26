@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_dump/pg_backup_directory.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_directory.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_directory.c.html&quot;}, '*');">src/bin/pg_dump/pg_backup_directory.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_dump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 820</li>
+<li><code>lclContext</code></li>
+<li><code>lclTocEntry</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_directory.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_directory_c__InitArchiveFmt_Directory.html&quot;}, '*');"><code>InitArchiveFmt_Directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_directory.c.html#L681" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_directory_c__setFilePath.html&quot;}, '*');"><code>setFilePath</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>_ArchiveEntry</code></li>
+<li><code>_WriteExtraToc</code></li>
+<li><code>_ReadExtraToc</code></li>
+<li><code>_PrintExtraToc</code></li>
+<li><code>_StartData</code></li>
+<li><code>_WriteData</code></li>
+<li><code>_EndData</code></li>
+<li><code>_PrintFileData</code></li>
+<li><code>_PrintTocData</code></li>
+<li><code>_LoadLOs</code></li>
+<li><code>_WriteByte</code></li>
+<li><code>_ReadByte</code></li>
+<li><code>_WriteBuf</code></li>
+<li><code>_ReadBuf</code></li>
+<li><code>_CloseArchive</code></li>
+<li><code>_ReopenArchive</code></li>
+<li><code>_StartLOs</code></li>
+<li><code>_StartLO</code></li>
+<li><code>_EndLO</code></li>
+<li><code>_EndLOs</code></li>
+<li><code>_PrepParallelRestore</code></li>
+<li><code>_Clone</code></li>
+<li><code>_DeClone</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_directory.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_directory_c___WorkerJobDumpDirectory.html&quot;}, '*');"><code>_WorkerJobDumpDirectory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_directory.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_directory_c___WorkerJobRestoreDirectory.html&quot;}, '*');"><code>_WorkerJobRestoreDirectory</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_io.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_io.h.html&quot;}, '*');"><code>compress_io.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/dumputils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/dumputils.h.html&quot;}, '*');"><code>dumputils.h</code></a></li>
+<li><code>parallel.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_utils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_utils.h.html&quot;}, '*');"><code>pg_backup_utils.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_directory_c__lclContext.html" target="wiki-view"><code>lclContext</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_directory_c__lclTocEntry.html" target="wiki-view"><code>lclTocEntry</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_directory_c__InitArchiveFmt_Directory.html" target="wiki-view"><code>InitArchiveFmt_Directory</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_directory_c__setFilePath.html" target="wiki-view"><code>setFilePath</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

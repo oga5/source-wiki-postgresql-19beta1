@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/array_typanalyze.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/array_typanalyze.c.html&quot;}, '*');">src/backend/utils/adt/array_typanalyze.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 807</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__ArrayAnalyzeExtraData.html&quot;}, '*');"><code>ArrayAnalyzeExtraData</code></a></li>
+<li><code>TrackItem</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__DECountItem.html&quot;}, '*');"><code>DECountItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__array_typanalyze.html&quot;}, '*');"><code>array_typanalyze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__compute_array_stats.html&quot;}, '*');"><code>compute_array_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L696" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__prune_element_hashtable.html&quot;}, '*');"><code>prune_element_hashtable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L725" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__element_hash.html&quot;}, '*');"><code>element_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__element_match.html&quot;}, '*');"><code>element_match</code></a></li>
+<li><code>element_compare</code></li>
+<li><code>trackitem_compare_frequencies_desc</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__trackitem_compare_element.html&quot;}, '*');"><code>trackitem_compare_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_typanalyze_c__countitem_compare_count.html&quot;}, '*');"><code>countitem_compare_count</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/array_typanalyze.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/array_typanalyze.c.html&quot;}, '*');"><code>ARRAY_WIDTH_THRESHOLD</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/detoast.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__ArrayAnalyzeExtraData.html" target="wiki-view"><code>ArrayAnalyzeExtraData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__TrackItem.html" target="wiki-view"><code>TrackItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__DECountItem.html" target="wiki-view"><code>DECountItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__array_typanalyze.html" target="wiki-view"><code>array_typanalyze</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__compute_array_stats.html" target="wiki-view"><code>compute_array_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__prune_element_hashtable.html" target="wiki-view"><code>prune_element_hashtable</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__element_hash.html" target="wiki-view"><code>element_hash</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__element_match.html" target="wiki-view"><code>element_match</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__element_compare.html" target="wiki-view"><code>element_compare</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__trackitem_compare_frequencies_desc.html" target="wiki-view"><code>trackitem_compare_frequencies_desc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__trackitem_compare_element.html" target="wiki-view"><code>trackitem_compare_element</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__array_typanalyze_c__countitem_compare_count.html" target="wiki-view"><code>countitem_compare_count</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/statscmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/statscmds.c.html&quot;}, '*');">src/backend/commands/statscmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 973</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__compare_int16.html&quot;}, '*');"><code>compare_int16</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__CreateStatistics.html&quot;}, '*');"><code>CreateStatistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__AlterStatistics.html&quot;}, '*');"><code>AlterStatistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__RemoveStatisticsDataById.html&quot;}, '*');"><code>RemoveStatisticsDataById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__RemoveStatisticsById.html&quot;}, '*');"><code>RemoveStatisticsById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__ChooseExtendedStatisticName.html&quot;}, '*');"><code>ChooseExtendedStatisticName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__ChooseExtendedStatisticNameAddition.html&quot;}, '*');"><code>ChooseExtendedStatisticNameAddition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/statscmds.c.html#L953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__statscmds_c__StatisticsGetRelation.html&quot;}, '*');"><code>StatisticsGetRelation</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_statistic_ext_data.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 26</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__compare_int16.html" target="wiki-view"><code>compare_int16</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__CreateStatistics.html" target="wiki-view"><code>CreateStatistics</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__AlterStatistics.html" target="wiki-view"><code>AlterStatistics</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__RemoveStatisticsDataById.html" target="wiki-view"><code>RemoveStatisticsDataById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__RemoveStatisticsById.html" target="wiki-view"><code>RemoveStatisticsById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__ChooseExtendedStatisticName.html" target="wiki-view"><code>ChooseExtendedStatisticName</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__ChooseExtendedStatisticNameAddition.html" target="wiki-view"><code>ChooseExtendedStatisticNameAddition</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__statscmds_c__StatisticsGetRelation.html" target="wiki-view"><code>StatisticsGetRelation</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

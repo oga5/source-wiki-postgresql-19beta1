@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/nodes/bitmapset.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/bitmapset.c.html&quot;}, '*');">src/backend/nodes/bitmapset.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1439</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_valid_set.html&quot;}, '*');"><code>bms_is_valid_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_copy_and_free.html&quot;}, '*');"><code>bms_copy_and_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_copy.html&quot;}, '*');"><code>bms_copy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_equal.html&quot;}, '*');"><code>bms_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_compare.html&quot;}, '*');"><code>bms_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_free.html&quot;}, '*');"><code>bms_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_union.html&quot;}, '*');"><code>bms_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_intersect.html&quot;}, '*');"><code>bms_intersect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_difference.html&quot;}, '*');"><code>bms_difference</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_subset.html&quot;}, '*');"><code>bms_is_subset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_subset_compare.html&quot;}, '*');"><code>bms_subset_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_get_singleton_member.html&quot;}, '*');"><code>bms_get_singleton_member</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>WORDNUM</code></li>
+<li><code>BITNUM</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/bitmapset.c.html&quot;}, '*');"><code>BITMAPSET_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/bitmapset.c.html&quot;}, '*');"><code>RIGHTMOST_ONE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/bitmapset.c.html&quot;}, '*');"><code>HAS_MULTIPLE_ONES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_make_singleton.html&quot;}, '*');"><code>bms_make_singleton</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_member_index.html&quot;}, '*');"><code>bms_member_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;}, '*');"><code>bms_overlap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap_list.html&quot;}, '*');"><code>bms_overlap_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_nonempty_difference.html&quot;}, '*');"><code>bms_nonempty_difference</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_singleton_member.html&quot;}, '*');"><code>bms_singleton_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L743" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_num_members.html&quot;}, '*');"><code>bms_num_members</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_membership.html&quot;}, '*');"><code>bms_membership</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_del_member.html&quot;}, '*');"><code>bms_del_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_members.html&quot;}, '*');"><code>bms_add_members</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_replace_members.html&quot;}, '*');"><code>bms_replace_members</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1002" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_range.html&quot;}, '*');"><code>bms_add_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_int_members.html&quot;}, '*');"><code>bms_int_members</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_del_members.html&quot;}, '*');"><code>bms_del_members</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_join.html&quot;}, '*');"><code>bms_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_prev_member.html&quot;}, '*');"><code>bms_prev_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_hash_value.html&quot;}, '*');"><code>bms_hash_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bitmap_hash.html&quot;}, '*');"><code>bitmap_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/bitmapset.c.html#L1433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bitmap_match.html&quot;}, '*');"><code>bitmap_match</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_is_valid_set.html" target="wiki-view"><code>bms_is_valid_set</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_copy_and_free.html" target="wiki-view"><code>bms_copy_and_free</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_copy.html" target="wiki-view"><code>bms_copy</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_equal.html" target="wiki-view"><code>bms_equal</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_compare.html" target="wiki-view"><code>bms_compare</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_free.html" target="wiki-view"><code>bms_free</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_union.html" target="wiki-view"><code>bms_union</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_intersect.html" target="wiki-view"><code>bms_intersect</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_difference.html" target="wiki-view"><code>bms_difference</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_is_subset.html" target="wiki-view"><code>bms_is_subset</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_subset_compare.html" target="wiki-view"><code>bms_subset_compare</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__bitmapset_c__bms_get_singleton_member.html" target="wiki-view"><code>bms_get_singleton_member</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

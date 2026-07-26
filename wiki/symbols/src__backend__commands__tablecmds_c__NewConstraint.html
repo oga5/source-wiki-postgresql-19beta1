@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__commands__tablecmds_c__NewConstraint.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewConstraint.html&quot;}, '*');">NewConstraint</a></h1>
+<h2>現在のソース事実</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/backend/commands/tablecmds.c:218</code></li>
+<li>シグネチャ: <code>typedef struct NewConstraint</code></li>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+<li>関連型: <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__Constraint.html&quot;}, '*');"><code>Constraint</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ConstrType</code></a>, <code>ExprState</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>Node</code>, <code>Oid</code>, <code>state</code></li>
+</ul>
+<h3>ソース抜粋</h3>
+<p>~~~c typedef struct <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewConstraint.html&quot;}, '*');">NewConstraint</a> { char	   *name;			/* <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__Constraint.html&quot;}, '*');">Constraint</a> name, or NULL if <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/predtest.c.html#L1672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/predtest.c.html&quot;}, '*');">none</a> */ <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');">ConstrType</a>	contype;		/* CHECK or FOREIGN */ Oid			refrelid;		/* PK rel, if FOREIGN */ Oid			refindid;		/* OID of PK&#x27;s <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');">index</a>, if FOREIGN */ bool		conwithperiod;	/* Whether the new FOREIGN KEY uses PERIOD */ Oid			conid;			/* OID of pg_constraint entry, if FOREIGN */ Node	   *qual;			/* Check expr or CONSTR_FOREIGN <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__Constraint.html&quot;}, '*');">Constraint</a> */ ExprState  *qualstate;		/* Execution state for CHECK expr */ } <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewConstraint.html&quot;}, '*');">NewConstraint</a>; ~~~</p>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/backend/commands/tablecmds.c:218</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>新しく作成または追加される制約（CHECK制約やFOREIGN KEY制約など）の情報を保持し、テーブル構築や変更処理の間で受け渡すために使用される構造体です。</p>
+<h2>シグネチャまたは形状</h2>
+<pre><code>typedef struct NewConstraint
+{
+	char	   *name;			/* Constraint name, or NULL if none */
+	ConstrType	contype;		/* CHECK or FOREIGN */
+	Oid			refrelid;		/* PK rel, if FOREIGN */
+	Oid			refindid;		/* OID of PK&#x27;s index, if FOREIGN */
+	bool		conwithperiod;	/* Whether the new FOREIGN KEY uses PERIOD */
+	Oid			conid;			/* OID of pg_constraint entry, if FOREIGN */
+	Node	   *qual;			/* Check expr or CONSTR_FOREIGN Constraint */
+	ExprState  *qualstate;		/* Execution state for CHECK expr */
+} NewConstraint;</code></pre>
+<h2>入力と出力</h2>
+<ul>
+<li>入力/パラメータ: 該当なし（データ構造の定義のため）</li>
+<li>出力/戻り値: 該当なし</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li>制約名 <code>name</code> には、制約名文字列または名前がない場合は <code>NULL</code> が設定される。</li>
+<li><code>contype</code> にはCHECK制約またはFOREIGN制約の種類が指定される。</li>
+<li>FOREIGN制約の場合は <code>refrelid</code>、<code>refindid</code>、<code>conid</code> などの参照先関連のOIDが適切に管理される。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>構造体は関数内の処理において <code>palloc0_object(NewConstraint)</code> などを通じてメモリ上に確保され、制約のパース結果や検証中の状態を格納するために利用される。直接的な関数アルゴリズムは持たない。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: 証拠として利用可能な正確な呼び出し元関数の情報源は、提供されたソース文脈からは特定できません。ただし、<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内の複数箇所（例: 行 6155、6272、6573、10061、11190、12632など）でリストやポインタ型として参照されています。</li>
+<li>呼び出し先: なし（データ構造のため）</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__Constraint.html&quot;}, '*');"><code>Constraint</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L2906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ConstrType</code></a>, <code>ExprState</code>, <code>Node</code>, <code>Oid</code></p>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>構造体の初期化時にポインタフィールドやOidフィールドが未初期化のまま参照されないように、<code>palloc0_object</code> 等でゼロ初期化して利用する必要がある。メモリ割り当て失敗時の振る舞いはPostgreSQLの標準的なメモリ管理機構に依存する。</li>
+</ul>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/include/commands/tablecmds.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/commands/tablecmds.h.html&quot;}, '*');"><code>src/include/commands/tablecmds.h</code></a> にも関連する宣言が存在する可能性があるため、フィールドを追加または変更する際は整合性に注意すること。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

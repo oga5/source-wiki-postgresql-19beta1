@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/xid8funcs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/xid8funcs.c.html&quot;}, '*');">src/backend/utils/adt/xid8funcs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 684</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot.html&quot;}, '*');"><code>pg_snapshot</code></a></li>
+<li><code>TransactionIdInRecentPast</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__cmp_fxid.html&quot;}, '*');"><code>cmp_fxid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__sort_snapshot.html&quot;}, '*');"><code>sort_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__is_visible_fxid.html&quot;}, '*');"><code>is_visible_fxid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__buf_init.html&quot;}, '*');"><code>buf_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__buf_add_txid.html&quot;}, '*');"><code>buf_add_txid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__buf_finalize.html&quot;}, '*');"><code>buf_finalize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__parse_snapshot.html&quot;}, '*');"><code>parse_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_current_xact_id.html&quot;}, '*');"><code>pg_current_xact_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_current_xact_id_if_assigned.html&quot;}, '*');"><code>pg_current_xact_id_if_assigned</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_current_snapshot.html&quot;}, '*');"><code>pg_current_snapshot</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/xid8funcs.c.html&quot;}, '*');"><code>USE_BSEARCH_IF_NXIP_GREATER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/xid8funcs.c.html&quot;}, '*');"><code>PG_SNAPSHOT_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/xid8funcs.c.html&quot;}, '*');"><code>PG_SNAPSHOT_MAX_NXIP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_in.html&quot;}, '*');"><code>pg_snapshot_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_out.html&quot;}, '*');"><code>pg_snapshot_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_recv.html&quot;}, '*');"><code>pg_snapshot_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_send.html&quot;}, '*');"><code>pg_snapshot_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_visible_in_snapshot.html&quot;}, '*');"><code>pg_visible_in_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_xmin.html&quot;}, '*');"><code>pg_snapshot_xmin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_xmax.html&quot;}, '*');"><code>pg_snapshot_xmax</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot_xip.html&quot;}, '*');"><code>pg_snapshot_xip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/xid8funcs.c.html#L640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xid8funcs_c__pg_xact_status.html&quot;}, '*');"><code>pg_xact_status</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/qunique.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/xid8.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__pg_snapshot.html" target="wiki-view"><code>pg_snapshot</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__TransactionIdInRecentPast.html" target="wiki-view"><code>TransactionIdInRecentPast</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__cmp_fxid.html" target="wiki-view"><code>cmp_fxid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__sort_snapshot.html" target="wiki-view"><code>sort_snapshot</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__is_visible_fxid.html" target="wiki-view"><code>is_visible_fxid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__buf_init.html" target="wiki-view"><code>buf_init</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__buf_add_txid.html" target="wiki-view"><code>buf_add_txid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__buf_finalize.html" target="wiki-view"><code>buf_finalize</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__parse_snapshot.html" target="wiki-view"><code>parse_snapshot</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__pg_current_xact_id.html" target="wiki-view"><code>pg_current_xact_id</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__pg_current_xact_id_if_assigned.html" target="wiki-view"><code>pg_current_xact_id_if_assigned</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__xid8funcs_c__pg_current_snapshot.html" target="wiki-view"><code>pg_current_snapshot</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

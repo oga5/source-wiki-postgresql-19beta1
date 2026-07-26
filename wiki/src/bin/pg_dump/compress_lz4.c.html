@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_dump/compress_lz4.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_lz4.c.html&quot;}, '*');">src/bin/pg_dump/compress_lz4.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_dump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 804</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4State.html&quot;}, '*');"><code>LZ4State</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4State_compression_init.html&quot;}, '*');"><code>LZ4State_compression_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__InitCompressorLZ4.html&quot;}, '*');"><code>InitCompressorLZ4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_eof.html&quot;}, '*');"><code>LZ4Stream_eof</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_get_error.html&quot;}, '*');"><code>LZ4Stream_get_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_init.html&quot;}, '*');"><code>LZ4Stream_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_read_internal.html&quot;}, '*');"><code>LZ4Stream_read_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_write.html&quot;}, '*');"><code>LZ4Stream_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_read.html&quot;}, '*');"><code>LZ4Stream_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_getc.html&quot;}, '*');"><code>LZ4Stream_getc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_gets.html&quot;}, '*');"><code>LZ4Stream_gets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__InitCompressFileHandleLZ4.html&quot;}, '*');"><code>InitCompressFileHandleLZ4</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_lz4.c.html&quot;}, '*');"><code>LZ4F_HEADER_SIZE_MAX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__ReadDataFromArchiveLZ4.html&quot;}, '*');"><code>ReadDataFromArchiveLZ4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__WriteDataToArchiveLZ4.html&quot;}, '*');"><code>WriteDataToArchiveLZ4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__EndCompressorLZ4.html&quot;}, '*');"><code>EndCompressorLZ4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_close.html&quot;}, '*');"><code>LZ4Stream_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_open.html&quot;}, '*');"><code>LZ4Stream_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.c.html#L747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_open_write.html&quot;}, '*');"><code>LZ4Stream_open_write</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/compress_lz4.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/compress_lz4.h.html&quot;}, '*');"><code>compress_lz4.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_utils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_utils.h.html&quot;}, '*');"><code>pg_backup_utils.h</code></a></li>
+<li><code>lz4frame.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4State.html" target="wiki-view"><code>LZ4State</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4State_compression_init.html" target="wiki-view"><code>LZ4State_compression_init</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__InitCompressorLZ4.html" target="wiki-view"><code>InitCompressorLZ4</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_eof.html" target="wiki-view"><code>LZ4Stream_eof</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_get_error.html" target="wiki-view"><code>LZ4Stream_get_error</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_init.html" target="wiki-view"><code>LZ4Stream_init</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_read_internal.html" target="wiki-view"><code>LZ4Stream_read_internal</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_write.html" target="wiki-view"><code>LZ4Stream_write</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_read.html" target="wiki-view"><code>LZ4Stream_read</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_getc.html" target="wiki-view"><code>LZ4Stream_getc</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__LZ4Stream_gets.html" target="wiki-view"><code>LZ4Stream_gets</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__compress_lz4_c__InitCompressFileHandleLZ4.html" target="wiki-view"><code>InitCompressFileHandleLZ4</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

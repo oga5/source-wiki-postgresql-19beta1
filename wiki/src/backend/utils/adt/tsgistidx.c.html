@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/tsgistidx.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsgistidx.c.html&quot;}, '*');">src/backend/utils/adt/tsgistidx.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 811</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__GistTsVectorOptions.html&quot;}, '*');"><code>GistTsVectorOptions</code></a></li>
+<li><code>BITVECP</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__SignTSVector.html&quot;}, '*');"><code>SignTSVector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_alloc.html&quot;}, '*');"><code>gtsvector_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_compress.html&quot;}, '*');"><code>gtsvector_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_decompress.html&quot;}, '*');"><code>gtsvector_decompress</code></a></li>
+<li><code>CHKVAL</code></li>
+<li><code>checkcondition_arr</code></li>
+<li><code>checkcondition_bit</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_consistent.html&quot;}, '*');"><code>gtsvector_consistent</code></a></li>
+<li><code>CACHESIGN</code></li>
+<li><code>SPLITCOST</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SIGLEN_DEFAULT</code></li>
+<li><code>SIGLEN_MAX</code></li>
+<li><code>GET_SIGLEN</code></li>
+<li><code>SIGLENBIT</code></li>
+<li><code>LOOPBYTE</code></li>
+<li><code>GETBYTE</code></li>
+<li><code>GETBITBYTE</code></li>
+<li><code>CLRBIT</code></li>
+<li><code>SETBIT</code></li>
+<li><code>GETBIT</code></li>
+<li><code>HASHVAL</code></li>
+<li><code>HASH</code></li>
+<li><code>GETENTRY</code></li>
+<li><code>ARRKEY</code></li>
+<li><code>SIGNKEY</code></li>
+<li><code>ALLISTRUE</code></li>
+<li><code>ISARRKEY</code></li>
+<li><code>ISSIGNKEY</code></li>
+<li><code>ISALLTRUE</code></li>
+<li><code>GTHDRSIZE</code></li>
+<li><code>CALCGTSIZE</code></li>
+<li><code>GETSIGN</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsgistidx.c.html&quot;}, '*');"><code>GETSIGLEN</code></a></li>
+<li><code>GETARR</code></li>
+<li><code>ARRNELEM</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvectorin.html&quot;}, '*');"><code>gtsvectorin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvectorout.html&quot;}, '*');"><code>gtsvectorout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__compareint.html&quot;}, '*');"><code>compareint</code></a></li>
+<li><code>makesign</code></li>
+<li><code>unionkey</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_union.html&quot;}, '*');"><code>gtsvector_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_same.html&quot;}, '*');"><code>gtsvector_same</code></a></li>
+<li><code>sizebitvec</code></li>
+<li><code>hemdistsign</code></li>
+<li><code>hemdist</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_penalty.html&quot;}, '*');"><code>gtsvector_penalty</code></a></li>
+<li><code>fillcache</code></li>
+<li><code>WISH_F</code></li>
+<li><code>comparecost</code></li>
+<li><code>hemdistcache</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_picksplit.html&quot;}, '*');"><code>gtsvector_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_consistent_oldsig.html&quot;}, '*');"><code>gtsvector_consistent_oldsig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/tsgistidx.c.html#L800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_options.html&quot;}, '*');"><code>gtsvector_options</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gist.h</code></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>lib/qunique.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>tsearch/ts_utils.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/pg_crc.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__GistTsVectorOptions.html" target="wiki-view"><code>GistTsVectorOptions</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__BITVECP.html" target="wiki-view"><code>BITVECP</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__SignTSVector.html" target="wiki-view"><code>SignTSVector</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_alloc.html" target="wiki-view"><code>gtsvector_alloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_compress.html" target="wiki-view"><code>gtsvector_compress</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_decompress.html" target="wiki-view"><code>gtsvector_decompress</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__CHKVAL.html" target="wiki-view"><code>CHKVAL</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__checkcondition_arr.html" target="wiki-view"><code>checkcondition_arr</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__checkcondition_bit.html" target="wiki-view"><code>checkcondition_bit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__gtsvector_consistent.html" target="wiki-view"><code>gtsvector_consistent</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__CACHESIGN.html" target="wiki-view"><code>CACHESIGN</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__tsgistidx_c__SPLITCOST.html" target="wiki-view"><code>SPLITCOST</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

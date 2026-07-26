@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_stash_advice/stashfuncs.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_stash_advice/stashfuncs.c.html&quot;}, '*');">contrib/pg_stash_advice/stashfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_stash_advice</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 347</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pgsa_stash_count.html&quot;}, '*');"><code>pgsa_stash_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_create_advice_stash.html&quot;}, '*');"><code>pg_create_advice_stash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_drop_advice_stash.html&quot;}, '*');"><code>pg_drop_advice_stash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_get_advice_stashes.html&quot;}, '*');"><code>pg_get_advice_stashes</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_get_advice_stash_contents.html&quot;}, '*');"><code>pg_get_advice_stash_contents</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_set_stashed_advice.html&quot;}, '*');"><code>pg_set_stashed_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/stashfuncs.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__stashfuncs_c__pg_start_stash_advice_worker.html&quot;}, '*');"><code>pg_start_stash_advice_worker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><code>SH_DECLARE</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/hashfn.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_stash_advice/pg_stash_advice.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_stash_advice/pg_stash_advice.h.html&quot;}, '*');"><code>pg_stash_advice.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pgsa_stash_count.html" target="wiki-view"><code>pgsa_stash_count</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_create_advice_stash.html" target="wiki-view"><code>pg_create_advice_stash</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_drop_advice_stash.html" target="wiki-view"><code>pg_drop_advice_stash</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_get_advice_stashes.html" target="wiki-view"><code>pg_get_advice_stashes</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_get_advice_stash_contents.html" target="wiki-view"><code>pg_get_advice_stash_contents</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_set_stashed_advice.html" target="wiki-view"><code>pg_set_stashed_advice</code></a></li>
+<li><a href="../../symbols/contrib__pg_stash_advice__stashfuncs_c__pg_start_stash_advice_worker.html" target="wiki-view"><code>pg_start_stash_advice_worker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

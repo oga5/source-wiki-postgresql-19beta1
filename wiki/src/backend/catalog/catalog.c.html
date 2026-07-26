@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/catalog.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/catalog.c.html&quot;}, '*');">src/backend/catalog/catalog.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 735</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsSystemRelation.html&quot;}, '*');"><code>IsSystemRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsSystemClass.html&quot;}, '*');"><code>IsSystemClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsCatalogRelation.html&quot;}, '*');"><code>IsCatalogRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsCatalogRelationOid.html&quot;}, '*');"><code>IsCatalogRelationOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsCatalogTextUniqueIndexOid.html&quot;}, '*');"><code>IsCatalogTextUniqueIndexOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsInplaceUpdateRelation.html&quot;}, '*');"><code>IsInplaceUpdateRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsInplaceUpdateOid.html&quot;}, '*');"><code>IsInplaceUpdateOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsToastRelation.html&quot;}, '*');"><code>IsToastRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsToastClass.html&quot;}, '*');"><code>IsToastClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsCatalogNamespace.html&quot;}, '*');"><code>IsCatalogNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsToastNamespace.html&quot;}, '*');"><code>IsToastNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsReservedName.html&quot;}, '*');"><code>IsReservedName</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/catalog.c.html&quot;}, '*');"><code>GETNEWOID_LOG_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/catalog.c.html&quot;}, '*');"><code>GETNEWOID_LOG_MAX_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsSharedRelation.html&quot;}, '*');"><code>IsSharedRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;}, '*');"><code>IsPinnedObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__GetNewOidWithIndex.html&quot;}, '*');"><code>GetNewOidWithIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__GetNewRelFileNumber.html&quot;}, '*');"><code>GetNewRelFileNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__pg_nextoid.html&quot;}, '*');"><code>pg_nextoid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/catalog.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__pg_stop_making_pinned_objects.html&quot;}, '*');"><code>pg_stop_making_pinned_objects</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_auth_members.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_db_role_setting.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_parameter_acl.h</code></li>
+<li><code>catalog/pg_replication_origin.h</code></li>
+<li><code>catalog/pg_seclabel.h</code></li>
+<li><code>catalog/pg_shdepend.h</code></li>
+<li><code>catalog/pg_shdescription.h</code></li>
+<li><code>catalog/pg_shseclabel.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 30</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsSystemRelation.html" target="wiki-view"><code>IsSystemRelation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsSystemClass.html" target="wiki-view"><code>IsSystemClass</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsCatalogRelation.html" target="wiki-view"><code>IsCatalogRelation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsCatalogRelationOid.html" target="wiki-view"><code>IsCatalogRelationOid</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsCatalogTextUniqueIndexOid.html" target="wiki-view"><code>IsCatalogTextUniqueIndexOid</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsInplaceUpdateRelation.html" target="wiki-view"><code>IsInplaceUpdateRelation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsInplaceUpdateOid.html" target="wiki-view"><code>IsInplaceUpdateOid</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsToastRelation.html" target="wiki-view"><code>IsToastRelation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsToastClass.html" target="wiki-view"><code>IsToastClass</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsCatalogNamespace.html" target="wiki-view"><code>IsCatalogNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsToastNamespace.html" target="wiki-view"><code>IsToastNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__catalog_c__IsReservedName.html" target="wiki-view"><code>IsReservedName</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

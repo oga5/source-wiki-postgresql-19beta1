@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gist/gistproc.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');">src/backend/access/gist/gistproc.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1763</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__rt_box_union.html&quot;}, '*');"><code>rt_box_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__size_box.html&quot;}, '*');"><code>size_box</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__box_penalty.html&quot;}, '*');"><code>box_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_consistent.html&quot;}, '*');"><code>gist_box_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_union.html&quot;}, '*');"><code>gist_box_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_penalty.html&quot;}, '*');"><code>gist_box_penalty</code></a></li>
+<li><code>CommonEntry</code></li>
+<li><code>ConsiderSplitContext</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__SplitInterval.html&quot;}, '*');"><code>SplitInterval</code></a></li>
+<li><code>interval_cmp_lower</code></li>
+<li><code>interval_cmp_upper</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__non_negative.html&quot;}, '*');"><code>non_negative</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>LIMIT_RATIO</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__adjustBox.html&quot;}, '*');"><code>adjustBox</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__fallbackSplit.html&quot;}, '*');"><code>fallbackSplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__g_box_consider_split.html&quot;}, '*');"><code>g_box_consider_split</code></a></li>
+<li><code>common_entry_cmp</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_picksplit.html&quot;}, '*');"><code>gist_box_picksplit</code></a></li>
+<li><code>PLACE_LEFT</code></li>
+<li><code>PLACE_RIGHT</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_same.html&quot;}, '*');"><code>gist_box_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_leaf_consistent.html&quot;}, '*');"><code>gist_box_leaf_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L957" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__rtree_internal_consistent.html&quot;}, '*');"><code>rtree_internal_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1035" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_poly_compress.html&quot;}, '*');"><code>gist_poly_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_poly_consistent.html&quot;}, '*');"><code>gist_poly_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_circle_compress.html&quot;}, '*');"><code>gist_circle_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_circle_consistent.html&quot;}, '*');"><code>gist_circle_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_compress.html&quot;}, '*');"><code>gist_point_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_fetch.html&quot;}, '*');"><code>gist_point_fetch</code></a></li>
+<li><code>point_point_distance</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__computeDistance.html&quot;}, '*');"><code>computeDistance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_consistent_internal.html&quot;}, '*');"><code>gist_point_consistent_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');"><code>GeoStrategyNumberOffset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');"><code>PointStrategyNumberGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');"><code>BoxStrategyNumberGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');"><code>PolygonStrategyNumberGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistproc.c.html&quot;}, '*');"><code>CircleStrategyNumberGroup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_consistent.html&quot;}, '*');"><code>gist_point_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_distance.html&quot;}, '*');"><code>gist_point_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_bbox_distance.html&quot;}, '*');"><code>gist_bbox_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_box_distance.html&quot;}, '*');"><code>gist_box_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_circle_distance.html&quot;}, '*');"><code>gist_circle_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_poly_distance.html&quot;}, '*');"><code>gist_poly_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__point_zorder_internal.html&quot;}, '*');"><code>point_zorder_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__part_bits32_by2.html&quot;}, '*');"><code>part_bits32_by2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__ieee_float32_to_uint32.html&quot;}, '*');"><code>ieee_float32_to_uint32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_bbox_zorder_cmp.html&quot;}, '*');"><code>gist_bbox_zorder_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_bbox_zorder_abbrev_convert.html&quot;}, '*');"><code>gist_bbox_zorder_abbrev_convert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_bbox_zorder_abbrev_abort.html&quot;}, '*');"><code>gist_bbox_zorder_abbrev_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistproc.c.html#L1746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistproc_c__gist_point_sortsupport.html&quot;}, '*');"><code>gist_point_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/gist.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>utils/float.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/geo_decls.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__rt_box_union.html" target="wiki-view"><code>rt_box_union</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__size_box.html" target="wiki-view"><code>size_box</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__box_penalty.html" target="wiki-view"><code>box_penalty</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__gist_box_consistent.html" target="wiki-view"><code>gist_box_consistent</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__gist_box_union.html" target="wiki-view"><code>gist_box_union</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__gist_box_penalty.html" target="wiki-view"><code>gist_box_penalty</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__CommonEntry.html" target="wiki-view"><code>CommonEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__ConsiderSplitContext.html" target="wiki-view"><code>ConsiderSplitContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__SplitInterval.html" target="wiki-view"><code>SplitInterval</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__interval_cmp_lower.html" target="wiki-view"><code>interval_cmp_lower</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__interval_cmp_upper.html" target="wiki-view"><code>interval_cmp_upper</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistproc_c__non_negative.html" target="wiki-view"><code>non_negative</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

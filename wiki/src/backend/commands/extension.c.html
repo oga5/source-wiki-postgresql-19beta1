@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/extension.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/extension.c.html&quot;}, '*');">src/backend/commands/extension.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4123</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExtensionControlFile.html&quot;}, '*');"><code>ExtensionControlFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExtensionVersionInfo.html&quot;}, '*');"><code>ExtensionVersionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__script_error_callback_arg.html&quot;}, '*');"><code>script_error_callback_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExtensionLocation.html&quot;}, '*');"><code>ExtensionLocation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExtensionSiblingCache.html&quot;}, '*');"><code>ExtensionSiblingCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__CreateExtensionInternal.html&quot;}, '*');"><code>CreateExtensionInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__CreateExtension.html&quot;}, '*');"><code>CreateExtension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__InsertExtensionTuple.html&quot;}, '*');"><code>InsertExtensionTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__RemoveExtensionById.html&quot;}, '*');"><code>RemoveExtensionById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__AlterExtensionNamespace.html&quot;}, '*');"><code>AlterExtensionNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExecAlterExtensionStmt.html&quot;}, '*');"><code>ExecAlterExtensionStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ApplyExtensionUpdates.html&quot;}, '*');"><code>ApplyExtensionUpdates</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/extension.c.html&quot;}, '*');"><code>creating_extension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/extension.c.html&quot;}, '*');"><code>CurrentExtensionObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/extension.c.html&quot;}, '*');"><code>ext_sibling_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_location.html&quot;}, '*');"><code>get_extension_location</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_oid.html&quot;}, '*');"><code>get_extension_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_name.html&quot;}, '*');"><code>get_extension_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_schema.html&quot;}, '*');"><code>get_extension_schema</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_function_sibling_type.html&quot;}, '*');"><code>get_function_sibling_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ext_sibling_callback.html&quot;}, '*');"><code>ext_sibling_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__check_valid_extension_name.html&quot;}, '*');"><code>check_valid_extension_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__check_valid_version_name.html&quot;}, '*');"><code>check_valid_version_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__is_extension_control_filename.html&quot;}, '*');"><code>is_extension_control_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__is_extension_script_filename.html&quot;}, '*');"><code>is_extension_script_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_control_directories.html&quot;}, '*');"><code>get_extension_control_directories</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/extension.c.html&quot;}, '*');"><code>EXTENSION_SYSTEM_MACRO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__find_extension_control_filename.html&quot;}, '*');"><code>find_extension_control_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_script_directory.html&quot;}, '*');"><code>get_extension_script_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_aux_control_filename.html&quot;}, '*');"><code>get_extension_aux_control_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L657" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_extension_script_filename.html&quot;}, '*');"><code>get_extension_script_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__parse_extension_control_file.html&quot;}, '*');"><code>parse_extension_control_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__read_extension_control_file.html&quot;}, '*');"><code>read_extension_control_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__read_extension_aux_control_file.html&quot;}, '*');"><code>read_extension_aux_control_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L922" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__read_extension_script_file.html&quot;}, '*');"><code>read_extension_script_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__script_error_callback.html&quot;}, '*');"><code>script_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__execute_sql_string.html&quot;}, '*');"><code>execute_sql_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__extension_is_trusted.html&quot;}, '*');"><code>extension_is_trusted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__execute_extension_script.html&quot;}, '*');"><code>execute_extension_script</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_ext_ver_info.html&quot;}, '*');"><code>get_ext_ver_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_nearest_unprocessed_vertex.html&quot;}, '*');"><code>get_nearest_unprocessed_vertex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_ext_ver_list.html&quot;}, '*');"><code>get_ext_ver_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__identify_update_path.html&quot;}, '*');"><code>identify_update_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__find_update_path.html&quot;}, '*');"><code>find_update_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L1780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__find_install_path.html&quot;}, '*');"><code>find_install_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2077" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_required_extension.html&quot;}, '*');"><code>get_required_extension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__pg_available_extensions.html&quot;}, '*');"><code>pg_available_extensions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__pg_available_extension_versions.html&quot;}, '*');"><code>pg_available_extension_versions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__get_available_versions_for_extension.html&quot;}, '*');"><code>get_available_versions_for_extension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__extension_file_exists.html&quot;}, '*');"><code>extension_file_exists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__convert_requires_to_datum.html&quot;}, '*');"><code>convert_requires_to_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__pg_extension_update_paths.html&quot;}, '*');"><code>pg_extension_update_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L2856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__pg_extension_config_dump.html&quot;}, '*');"><code>pg_extension_config_dump</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__pg_get_loaded_modules.html&quot;}, '*');"><code>pg_get_loaded_modules</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__extension_config_remove.html&quot;}, '*');"><code>extension_config_remove</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExecAlterExtensionContentsStmt.html&quot;}, '*');"><code>ExecAlterExtensionContentsStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L3863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__ExecAlterExtensionContentsRecurse.html&quot;}, '*');"><code>ExecAlterExtensionContentsRecurse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L4003" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__read_whole_file.html&quot;}, '*');"><code>read_whole_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L4068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__new_ExtensionControlFile.html&quot;}, '*');"><code>new_ExtensionControlFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/extension.c.html#L4091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__extension_c__find_in_paths.html&quot;}, '*');"><code>find_in_paths</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>sys/file.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_depend.h</code></li>
+<li><code>catalog/pg_extension.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/alter.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/schemacmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>nodes/queryjumble.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/conffiles.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 48</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ExtensionControlFile.html" target="wiki-view"><code>ExtensionControlFile</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ExtensionVersionInfo.html" target="wiki-view"><code>ExtensionVersionInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__script_error_callback_arg.html" target="wiki-view"><code>script_error_callback_arg</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ExtensionLocation.html" target="wiki-view"><code>ExtensionLocation</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ExtensionSiblingCache.html" target="wiki-view"><code>ExtensionSiblingCache</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__CreateExtensionInternal.html" target="wiki-view"><code>CreateExtensionInternal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__CreateExtension.html" target="wiki-view"><code>CreateExtension</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__InsertExtensionTuple.html" target="wiki-view"><code>InsertExtensionTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__RemoveExtensionById.html" target="wiki-view"><code>RemoveExtensionById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__AlterExtensionNamespace.html" target="wiki-view"><code>AlterExtensionNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ExecAlterExtensionStmt.html" target="wiki-view"><code>ExecAlterExtensionStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__extension_c__ApplyExtensionUpdates.html" target="wiki-view"><code>ApplyExtensionUpdates</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

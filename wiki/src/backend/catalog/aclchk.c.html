@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/aclchk.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/aclchk.c.html&quot;}, '*');">src/backend/catalog/aclchk.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 5038</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__InternalDefaultACL.html&quot;}, '*');"><code>InternalDefaultACL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecuteGrantStmt.html&quot;}, '*');"><code>ExecuteGrantStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrantStmt_oids.html&quot;}, '*');"><code>ExecGrantStmt_oids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Attribute.html&quot;}, '*');"><code>ExecGrant_Attribute</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Relation.html&quot;}, '*');"><code>ExecGrant_Relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_common.html&quot;}, '*');"><code>ExecGrant_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Language_check.html&quot;}, '*');"><code>ExecGrant_Language_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Largeobject.html&quot;}, '*');"><code>ExecGrant_Largeobject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Type_check.html&quot;}, '*');"><code>ExecGrant_Type_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2440" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecGrant_Parameter.html&quot;}, '*');"><code>ExecGrant_Parameter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ReplaceRoleInInitPriv.html&quot;}, '*');"><code>ReplaceRoleInInitPriv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__RemoveRoleFromInitPriv.html&quot;}, '*');"><code>RemoveRoleFromInitPriv</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>binary_upgrade_record_init_privs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__merge_acl_with_grant.html&quot;}, '*');"><code>merge_acl_with_grant</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__restrict_and_check_grant.html&quot;}, '*');"><code>restrict_and_check_grant</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__objectNamesToOids.html&quot;}, '*');"><code>objectNamesToOids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__objectsInSchemaToOids.html&quot;}, '*');"><code>objectsInSchemaToOids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__getRelationsInNamespace.html&quot;}, '*');"><code>getRelationsInNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__ExecAlterDefaultPrivilegesStmt.html&quot;}, '*');"><code>ExecAlterDefaultPrivilegesStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__SetDefaultACLsInSchemas.html&quot;}, '*');"><code>SetDefaultACLsInSchemas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__SetDefaultACL.html&quot;}, '*');"><code>SetDefaultACL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__RemoveRoleFromObjectACL.html&quot;}, '*');"><code>RemoveRoleFromObjectACL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__expand_col_privileges.html&quot;}, '*');"><code>expand_col_privileges</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L1598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__expand_all_col_privileges.html&quot;}, '*');"><code>expand_all_col_privileges</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__string_to_privilege.html&quot;}, '*');"><code>string_to_privilege</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__privilege_to_string.html&quot;}, '*');"><code>privilege_to_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error.html&quot;}, '*');"><code>aclcheck_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error_col.html&quot;}, '*');"><code>aclcheck_error_col</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L2996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error_type.html&quot;}, '*');"><code>aclcheck_error_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_aclmask.html&quot;}, '*');"><code>pg_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclmask.html&quot;}, '*');"><code>object_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclmask_ext.html&quot;}, '*');"><code>object_aclmask_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclmask.html&quot;}, '*');"><code>pg_attribute_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclmask_ext.html&quot;}, '*');"><code>pg_attribute_aclmask_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_class_aclmask.html&quot;}, '*');"><code>pg_class_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_class_aclmask_ext.html&quot;}, '*');"><code>pg_class_aclmask_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_parameter_aclmask.html&quot;}, '*');"><code>pg_parameter_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_parameter_acl_aclmask.html&quot;}, '*');"><code>pg_parameter_acl_aclmask</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_largeobject_aclmask_snapshot.html&quot;}, '*');"><code>pg_largeobject_aclmask_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3651" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_namespace_aclmask_ext.html&quot;}, '*');"><code>pg_namespace_aclmask_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_type_aclmask_ext.html&quot;}, '*');"><code>pg_type_aclmask_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclcheck.html&quot;}, '*');"><code>object_aclcheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclcheck_ext.html&quot;}, '*');"><code>object_aclcheck_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclcheck.html&quot;}, '*');"><code>pg_attribute_aclcheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclcheck_ext.html&quot;}, '*');"><code>pg_attribute_aclcheck_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclcheck_all.html&quot;}, '*');"><code>pg_attribute_aclcheck_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L3964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_attribute_aclcheck_all_ext.html&quot;}, '*');"><code>pg_attribute_aclcheck_all_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_class_aclcheck.html&quot;}, '*');"><code>pg_class_aclcheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_class_aclcheck_ext.html&quot;}, '*');"><code>pg_class_aclcheck_ext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_parameter_aclcheck.html&quot;}, '*');"><code>pg_parameter_aclcheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_largeobject_aclcheck_snapshot.html&quot;}, '*');"><code>pg_largeobject_aclcheck_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_ownercheck.html&quot;}, '*');"><code>object_ownercheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__has_createrole_privilege.html&quot;}, '*');"><code>has_createrole_privilege</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__has_bypassrls_privilege.html&quot;}, '*');"><code>has_bypassrls_privilege</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__get_default_acl_internal.html&quot;}, '*');"><code>get_default_acl_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__get_user_default_acl.html&quot;}, '*');"><code>get_user_default_acl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__recordDependencyOnNewAcl.html&quot;}, '*');"><code>recordDependencyOnNewAcl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__recordExtObjInitPriv.html&quot;}, '*');"><code>recordExtObjInitPriv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__removeExtObjInitPriv.html&quot;}, '*');"><code>removeExtObjInitPriv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__recordExtensionInitPriv.html&quot;}, '*');"><code>recordExtensionInitPriv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/aclchk.c.html#L4673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__recordExtensionInitPrivWorker.html&quot;}, '*');"><code>recordExtensionInitPrivWorker</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/binary_upgrade.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_default_acl.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_init_privs.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>catalog/pg_largeobject_metadata.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_parameter_acl.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/proclang.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>foreign/foreign.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/aclchk_internal.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 46</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__InternalDefaultACL.html" target="wiki-view"><code>InternalDefaultACL</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecuteGrantStmt.html" target="wiki-view"><code>ExecuteGrantStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrantStmt_oids.html" target="wiki-view"><code>ExecGrantStmt_oids</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Attribute.html" target="wiki-view"><code>ExecGrant_Attribute</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Relation.html" target="wiki-view"><code>ExecGrant_Relation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_common.html" target="wiki-view"><code>ExecGrant_common</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Language_check.html" target="wiki-view"><code>ExecGrant_Language_check</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Largeobject.html" target="wiki-view"><code>ExecGrant_Largeobject</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Type_check.html" target="wiki-view"><code>ExecGrant_Type_check</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ExecGrant_Parameter.html" target="wiki-view"><code>ExecGrant_Parameter</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__ReplaceRoleInInitPriv.html" target="wiki-view"><code>ReplaceRoleInInitPriv</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__aclchk_c__RemoveRoleFromInitPriv.html" target="wiki-view"><code>RemoveRoleFromInitPriv</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

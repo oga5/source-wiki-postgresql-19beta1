@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_basebackup/pg_recvlogical.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');">src/bin/pg_basebackup/pg_recvlogical.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_basebackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1098</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__StreamStopReason.html&quot;}, '*');"><code>StreamStopReason</code></a></li>
+<li><code>usage</code></li>
+<li><code>sendFeedback</code></li>
+<li><code>disconnect_atexit</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__OutputFsync.html&quot;}, '*');"><code>OutputFsync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__StreamLogicalLog.html&quot;}, '*');"><code>StreamLogicalLog</code></a></li>
+<li><code>sigexit_handler</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L684" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__sighup_handler.html&quot;}, '*');"><code>sighup_handler</code></a></li>
+<li><code>main</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__flushAndSendFeedback.html&quot;}, '*');"><code>flushAndSendFeedback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L1070" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_recvlogical_c__prepareToTerminate.html&quot;}, '*');"><code>prepareToTerminate</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>RECONNECT_SLEEP_TIME</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>outfile</code></a></li>
+<li><code>verbose</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>two_phase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>failover</code></a></li>
+<li><code>noloop</code></li>
+<li><code>standby_message_timeout</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>fsync_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>startpos</code></a></li>
+<li><code>endpos</code></li>
+<li><code>do_create_slot</code></li>
+<li><code>slot_exists_ok</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>do_start_slot</code></a></li>
+<li><code>do_drop_slot</code></li>
+<li><code>replication_slot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>noptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>plugin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>outfd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>time_to_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>stop_reason</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_reopen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_isfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_last_fsync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_needs_fsync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_written_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_recvlogical.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_recvlogical.c.html&quot;}, '*');"><code>output_fsync_lsn</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>sys/select.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>fe_utils/option_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><code>libpq/protocol.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.h.html&quot;}, '*');"><code>streamutil.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__StreamStopReason.html" target="wiki-view"><code>StreamStopReason</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__usage.html" target="wiki-view"><code>usage</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__sendFeedback.html" target="wiki-view"><code>sendFeedback</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__disconnect_atexit.html" target="wiki-view"><code>disconnect_atexit</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__OutputFsync.html" target="wiki-view"><code>OutputFsync</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__StreamLogicalLog.html" target="wiki-view"><code>StreamLogicalLog</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__sigexit_handler.html" target="wiki-view"><code>sigexit_handler</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__sighup_handler.html" target="wiki-view"><code>sighup_handler</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__main.html" target="wiki-view"><code>main</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__flushAndSendFeedback.html" target="wiki-view"><code>flushAndSendFeedback</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_recvlogical_c__prepareToTerminate.html" target="wiki-view"><code>prepareToTerminate</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

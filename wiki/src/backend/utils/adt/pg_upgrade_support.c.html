@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pg_upgrade_support.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_upgrade_support.c.html&quot;}, '*');">src/backend/utils/adt/pg_upgrade_support.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 437</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_tablespace_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_pg_tablespace_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_type_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_array_pg_type_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_array_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_multirange_pg_type_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_multirange_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_multirange_array_pg_type_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_multirange_array_pg_type_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_heap_pg_class_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_heap_pg_class_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_heap_relfilenode.html&quot;}, '*');"><code>binary_upgrade_set_next_heap_relfilenode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_index_pg_class_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_index_pg_class_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_index_relfilenode.html&quot;}, '*');"><code>binary_upgrade_set_next_index_relfilenode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_toast_pg_class_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_toast_pg_class_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_toast_relfilenode.html&quot;}, '*');"><code>binary_upgrade_set_next_toast_relfilenode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_enum_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_pg_enum_oid</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_upgrade_support.c.html&quot;}, '*');"><code>CHECK_IS_BINARY_UPGRADE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_authid_oid.html&quot;}, '*');"><code>binary_upgrade_set_next_pg_authid_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_create_empty_extension.html&quot;}, '*');"><code>binary_upgrade_create_empty_extension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_record_init_privs.html&quot;}, '*');"><code>binary_upgrade_set_record_init_privs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_missing_value.html&quot;}, '*');"><code>binary_upgrade_set_missing_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_check_logical_slot_pending_wal.html&quot;}, '*');"><code>binary_upgrade_check_logical_slot_pending_wal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_add_sub_rel_state.html&quot;}, '*');"><code>binary_upgrade_add_sub_rel_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_replorigin_advance.html&quot;}, '*');"><code>binary_upgrade_replorigin_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_upgrade_support.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_create_conflict_detection_slot.html&quot;}, '*');"><code>binary_upgrade_create_conflict_detection_slot</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/binary_upgrade.h</code></li>
+<li><code>catalog/heap.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_subscription_rel.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/worker_internal.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_tablespace_oid.html" target="wiki-view"><code>binary_upgrade_set_next_pg_tablespace_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_type_oid.html" target="wiki-view"><code>binary_upgrade_set_next_pg_type_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_array_pg_type_oid.html" target="wiki-view"><code>binary_upgrade_set_next_array_pg_type_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_multirange_pg_type_oid.html" target="wiki-view"><code>binary_upgrade_set_next_multirange_pg_type_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_multirange_array_pg_type_oid.html" target="wiki-view"><code>binary_upgrade_set_next_multirange_array_pg_type_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_heap_pg_class_oid.html" target="wiki-view"><code>binary_upgrade_set_next_heap_pg_class_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_heap_relfilenode.html" target="wiki-view"><code>binary_upgrade_set_next_heap_relfilenode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_index_pg_class_oid.html" target="wiki-view"><code>binary_upgrade_set_next_index_pg_class_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_index_relfilenode.html" target="wiki-view"><code>binary_upgrade_set_next_index_relfilenode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_toast_pg_class_oid.html" target="wiki-view"><code>binary_upgrade_set_next_toast_pg_class_oid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_toast_relfilenode.html" target="wiki-view"><code>binary_upgrade_set_next_toast_relfilenode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_upgrade_support_c__binary_upgrade_set_next_pg_enum_oid.html" target="wiki-view"><code>binary_upgrade_set_next_pg_enum_oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

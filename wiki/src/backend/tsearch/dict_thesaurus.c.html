@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/tsearch/dict_thesaurus.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');">src/backend/tsearch/dict_thesaurus.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/tsearch</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 880</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__LexemeInfo.html&quot;}, '*');"><code>LexemeInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__TheLexeme.html&quot;}, '*');"><code>TheLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__TheSubstitute.html&quot;}, '*');"><code>TheSubstitute</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__DictThesaurus.html&quot;}, '*');"><code>DictThesaurus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__newLexeme.html&quot;}, '*');"><code>newLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__addWrd.html&quot;}, '*');"><code>addWrd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__thesaurusRead.html&quot;}, '*');"><code>thesaurusRead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__addCompiledLexeme.html&quot;}, '*');"><code>addCompiledLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__cmpLexemeInfo.html&quot;}, '*');"><code>cmpLexemeInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__cmpLexeme.html&quot;}, '*');"><code>cmpLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__thesaurus_init.html&quot;}, '*');"><code>thesaurus_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__thesaurus_lexize.html&quot;}, '*');"><code>thesaurus_lexize</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');"><code>DT_USEASIS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');"><code>TR_WAITLEX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');"><code>TR_INLEX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');"><code>TR_WAITSUBS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/dict_thesaurus.c.html&quot;}, '*');"><code>TR_INSUBS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__cmpLexemeQ.html&quot;}, '*');"><code>cmpLexemeQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__cmpTheLexeme.html&quot;}, '*');"><code>cmpTheLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__compileTheLexeme.html&quot;}, '*');"><code>compileTheLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__compileTheSubstitute.html&quot;}, '*');"><code>compileTheSubstitute</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L657" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__findTheLexeme.html&quot;}, '*');"><code>findTheLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__matchIdSubst.html&quot;}, '*');"><code>matchIdSubst</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L696" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__findVariant.html&quot;}, '*');"><code>findVariant</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__copyTSLexeme.html&quot;}, '*');"><code>copyTSLexeme</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/dict_thesaurus.c.html#L771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__dict_thesaurus_c__checkMatch.html&quot;}, '*');"><code>checkMatch</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>tsearch/ts_locale.h</code></li>
+<li><code>tsearch/ts_public.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/regproc.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__LexemeInfo.html" target="wiki-view"><code>LexemeInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__TheLexeme.html" target="wiki-view"><code>TheLexeme</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__TheSubstitute.html" target="wiki-view"><code>TheSubstitute</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__DictThesaurus.html" target="wiki-view"><code>DictThesaurus</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__newLexeme.html" target="wiki-view"><code>newLexeme</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__addWrd.html" target="wiki-view"><code>addWrd</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__thesaurusRead.html" target="wiki-view"><code>thesaurusRead</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__addCompiledLexeme.html" target="wiki-view"><code>addCompiledLexeme</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__cmpLexemeInfo.html" target="wiki-view"><code>cmpLexemeInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__cmpLexeme.html" target="wiki-view"><code>cmpLexeme</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__thesaurus_init.html" target="wiki-view"><code>thesaurus_init</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__dict_thesaurus_c__thesaurus_lexize.html" target="wiki-view"><code>thesaurus_lexize</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/varsup.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/varsup.c.html&quot;}, '*');">src/backend/access/transam/varsup.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 704</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__VarsupShmemRequest.html&quot;}, '*');"><code>VarsupShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__GetNewTransactionId.html&quot;}, '*');"><code>GetNewTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__ReadNextFullTransactionId.html&quot;}, '*');"><code>ReadNextFullTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__AdvanceNextFullTransactionIdPastXid.html&quot;}, '*');"><code>AdvanceNextFullTransactionIdPastXid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__AdvanceOldestClogXid.html&quot;}, '*');"><code>AdvanceOldestClogXid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__SetTransactionIdLimit.html&quot;}, '*');"><code>SetTransactionIdLimit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__ForceTransactionIdLimitUpdate.html&quot;}, '*');"><code>ForceTransactionIdLimitUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__GetNewObjectId.html&quot;}, '*');"><code>GetNewObjectId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__SetNextObjectId.html&quot;}, '*');"><code>SetNextObjectId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__varsup_c__StopGeneratingPinnedObjectIds.html&quot;}, '*');"><code>StopGeneratingPinnedObjectIds</code></a></li>
+<li><code>AssertTransactionIdInAllowableRange</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/varsup.c.html&quot;}, '*');"><code>VAR_OID_PREFETCH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/varsup.c.html&quot;}, '*');"><code>TransamVariables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/varsup.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/varsup.c.html&quot;}, '*');"><code>VarsupShmemCallbacks</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/clog.h</code></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/subtrans.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__VarsupShmemRequest.html" target="wiki-view"><code>VarsupShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__GetNewTransactionId.html" target="wiki-view"><code>GetNewTransactionId</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__ReadNextFullTransactionId.html" target="wiki-view"><code>ReadNextFullTransactionId</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__AdvanceNextFullTransactionIdPastXid.html" target="wiki-view"><code>AdvanceNextFullTransactionIdPastXid</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__AdvanceOldestClogXid.html" target="wiki-view"><code>AdvanceOldestClogXid</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__SetTransactionIdLimit.html" target="wiki-view"><code>SetTransactionIdLimit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__ForceTransactionIdLimitUpdate.html" target="wiki-view"><code>ForceTransactionIdLimitUpdate</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__GetNewObjectId.html" target="wiki-view"><code>GetNewObjectId</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__SetNextObjectId.html" target="wiki-view"><code>SetNextObjectId</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__StopGeneratingPinnedObjectIds.html" target="wiki-view"><code>StopGeneratingPinnedObjectIds</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__varsup_c__AssertTransactionIdInAllowableRange.html" target="wiki-view"><code>AssertTransactionIdInAllowableRange</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

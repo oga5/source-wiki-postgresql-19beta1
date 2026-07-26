@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_waldump/pg_waldump.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_waldump/pg_waldump.c.html&quot;}, '*');">src/bin/pg_waldump/pg_waldump.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_waldump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1546</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpConfig.html&quot;}, '*');"><code>XLogDumpConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpOpenSegment.html&quot;}, '*');"><code>WALDumpOpenSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpCloseSegment.html&quot;}, '*');"><code>WALDumpCloseSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpReadPage.html&quot;}, '*');"><code>WALDumpReadPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpOpenSegment.html&quot;}, '*');"><code>TarWALDumpOpenSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpCloseSegment.html&quot;}, '*');"><code>TarWALDumpCloseSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpReadPage.html&quot;}, '*');"><code>TarWALDumpReadPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogRecordHasFPW.html&quot;}, '*');"><code>XLogRecordHasFPW</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L605" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogRecordSaveFPWs.html&quot;}, '*');"><code>XLogRecordSaveFPWs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpDisplayRecord.html&quot;}, '*');"><code>XLogDumpDisplayRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpStatsRow.html&quot;}, '*');"><code>XLogDumpStatsRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpDisplayStats.html&quot;}, '*');"><code>XLogDumpDisplayStats</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>FRONTEND</code></li>
+<li><code>time_to_stop</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_waldump/pg_waldump.c.html&quot;}, '*');"><code>xlogreader_state_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_waldump/pg_waldump.c.html&quot;}, '*');"><code>emptyRelFileLocator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__sigint_handler.html&quot;}, '*');"><code>sigint_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__print_rmgr_list.html&quot;}, '*');"><code>print_rmgr_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__verify_directory.html&quot;}, '*');"><code>verify_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__create_fullpage_directory.html&quot;}, '*');"><code>create_fullpage_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__split_path.html&quot;}, '*');"><code>split_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__open_file_in_directory.html&quot;}, '*');"><code>open_file_in_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__search_directory.html&quot;}, '*');"><code>search_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__identify_target_directory.html&quot;}, '*');"><code>identify_target_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__required_read_len.html&quot;}, '*');"><code>required_read_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__XLogRecordMatchesRelationBlock.html&quot;}, '*');"><code>XLogRecordMatchesRelationBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.c.html#L874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__cleanup_tmpwal_dir_atexit.html&quot;}, '*');"><code>cleanup_tmpwal_dir_atexit</code></a></li>
+<li><code>usage</code></li>
+<li><code>main</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>signal.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogreader.h</code></li>
+<li><code>access/xlogrecord.h</code></li>
+<li><code>access/xlogstats.h</code></li>
+<li><code>common/fe_memutils.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/relpath.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/pg_waldump.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_waldump/pg_waldump.h.html&quot;}, '*');"><code>pg_waldump.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_waldump/rmgrdesc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_waldump/rmgrdesc.h.html&quot;}, '*');"><code>rmgrdesc.h</code></a></li>
+<li><code>storage/bufpage.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 20</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpConfig.html" target="wiki-view"><code>XLogDumpConfig</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpOpenSegment.html" target="wiki-view"><code>WALDumpOpenSegment</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpCloseSegment.html" target="wiki-view"><code>WALDumpCloseSegment</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__WALDumpReadPage.html" target="wiki-view"><code>WALDumpReadPage</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpOpenSegment.html" target="wiki-view"><code>TarWALDumpOpenSegment</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpCloseSegment.html" target="wiki-view"><code>TarWALDumpCloseSegment</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__TarWALDumpReadPage.html" target="wiki-view"><code>TarWALDumpReadPage</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogRecordHasFPW.html" target="wiki-view"><code>XLogRecordHasFPW</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogRecordSaveFPWs.html" target="wiki-view"><code>XLogRecordSaveFPWs</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpDisplayRecord.html" target="wiki-view"><code>XLogDumpDisplayRecord</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpStatsRow.html" target="wiki-view"><code>XLogDumpStatsRow</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_waldump__pg_waldump_c__XLogDumpDisplayStats.html" target="wiki-view"><code>XLogDumpDisplayStats</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

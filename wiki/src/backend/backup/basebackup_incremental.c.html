@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/backup/basebackup_incremental.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_incremental.c.html&quot;}, '*');">src/backend/backup/basebackup_incremental.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/backup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1054</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__backup_wal_range.html&quot;}, '*');"><code>backup_wal_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__backup_file_entry.html&quot;}, '*');"><code>backup_file_entry</code></a></li>
+<li><code>IncrementalBackupInfo</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__CreateIncrementalBackupInfo.html&quot;}, '*');"><code>CreateIncrementalBackupInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__AppendIncrementalManifestData.html&quot;}, '*');"><code>AppendIncrementalManifestData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__FinalizeIncrementalManifest.html&quot;}, '*');"><code>FinalizeIncrementalManifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__PrepareForIncrementalBackup.html&quot;}, '*');"><code>PrepareForIncrementalBackup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalFilePath.html&quot;}, '*');"><code>GetIncrementalFilePath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__GetFileBackupMethod.html&quot;}, '*');"><code>GetFileBackupMethod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalHeaderSize.html&quot;}, '*');"><code>GetIncrementalHeaderSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalFileSize.html&quot;}, '*');"><code>GetIncrementalFileSize</code></a></li>
+<li><code>hash_string_pointer</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_incremental.c.html&quot;}, '*');"><code>BLOCKS_PER_READ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_incremental.c.html&quot;}, '*');"><code>MIN_CHUNK</code></a></li>
+<li><code>MAX_CHUNK</code></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__manifest_process_version.html&quot;}, '*');"><code>manifest_process_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__manifest_process_system_identifier.html&quot;}, '*');"><code>manifest_process_system_identifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__manifest_process_file.html&quot;}, '*');"><code>manifest_process_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L1002" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__manifest_process_wal_range.html&quot;}, '*');"><code>manifest_process_wal_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_incremental.c.html#L1020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_incremental_c__manifest_report_error.html&quot;}, '*');"><code>manifest_report_error</code></a></li>
+<li><code>compare_block_numbers</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/timeline.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>backup/basebackup_incremental.h</code></li>
+<li><code>backup/walsummary.h</code></li>
+<li><code>common/blkreftable.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>common/parse_manifest.h</code></li>
+<li><code>postmaster/walsummarizer.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__backup_wal_range.html" target="wiki-view"><code>backup_wal_range</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__backup_file_entry.html" target="wiki-view"><code>backup_file_entry</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__IncrementalBackupInfo.html" target="wiki-view"><code>IncrementalBackupInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__CreateIncrementalBackupInfo.html" target="wiki-view"><code>CreateIncrementalBackupInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__AppendIncrementalManifestData.html" target="wiki-view"><code>AppendIncrementalManifestData</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__FinalizeIncrementalManifest.html" target="wiki-view"><code>FinalizeIncrementalManifest</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__PrepareForIncrementalBackup.html" target="wiki-view"><code>PrepareForIncrementalBackup</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalFilePath.html" target="wiki-view"><code>GetIncrementalFilePath</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__GetFileBackupMethod.html" target="wiki-view"><code>GetFileBackupMethod</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalHeaderSize.html" target="wiki-view"><code>GetIncrementalHeaderSize</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__GetIncrementalFileSize.html" target="wiki-view"><code>GetIncrementalFileSize</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_incremental_c__hash_string_pointer.html" target="wiki-view"><code>hash_string_pointer</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

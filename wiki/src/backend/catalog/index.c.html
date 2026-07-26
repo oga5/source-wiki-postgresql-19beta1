@@ -1,0 +1,163 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/index.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');">src/backend/catalog/index.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4311</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__SerializedReindexState.html&quot;}, '*');"><code>SerializedReindexState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_check_primary_key.html&quot;}, '*');"><code>index_check_primary_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ConstructTupleDescriptor.html&quot;}, '*');"><code>ConstructTupleDescriptor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__InitializeAttributeOids.html&quot;}, '*');"><code>InitializeAttributeOids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__AppendAttributeTuples.html&quot;}, '*');"><code>AppendAttributeTuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__UpdateIndexRelation.html&quot;}, '*');"><code>UpdateIndexRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_create.html&quot;}, '*');"><code>index_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L1305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_create_copy.html&quot;}, '*');"><code>index_create_copy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__BuildIndexInfo.html&quot;}, '*');"><code>BuildIndexInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2826" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_update_stats.html&quot;}, '*');"><code>index_update_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ResetReindexProcessing.html&quot;}, '*');"><code>ResetReindexProcessing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ResetReindexState.html&quot;}, '*');"><code>ResetReindexState</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>binary_upgrade_next_index_pg_class_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>binary_upgrade_next_index_pg_class_relfilenumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__relationHasPrimaryKey.html&quot;}, '*');"><code>relationHasPrimaryKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L1502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_build.html&quot;}, '*');"><code>index_concurrently_build</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L1569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_swap.html&quot;}, '*');"><code>index_concurrently_swap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L1840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_set_dead.html&quot;}, '*');"><code>index_concurrently_set_dead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L1902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_constraint_create.html&quot;}, '*');"><code>index_constraint_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_drop.html&quot;}, '*');"><code>index_drop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2505" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__BuildDummyIndexInfo.html&quot;}, '*');"><code>BuildDummyIndexInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__CompareIndexInfo.html&quot;}, '*');"><code>CompareIndexInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__BuildSpeculativeIndexInfo.html&quot;}, '*');"><code>BuildSpeculativeIndexInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L2747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__FormIndexDatum.html&quot;}, '*');"><code>FormIndexDatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_build.html&quot;}, '*');"><code>index_build</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__IndexCheckExclusion.html&quot;}, '*');"><code>IndexCheckExclusion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__validate_index.html&quot;}, '*');"><code>validate_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__validate_index_callback.html&quot;}, '*');"><code>validate_index_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_set_state_flags.html&quot;}, '*');"><code>index_set_state_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__IndexGetRelation.html&quot;}, '*');"><code>IndexGetRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__reindex_index.html&quot;}, '*');"><code>reindex_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L3968" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__reindex_relation.html&quot;}, '*');"><code>reindex_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>currentlyReindexedHeap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>currentlyReindexedIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>pendingReindexedIndexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/index.c.html&quot;}, '*');"><code>reindexingNestLevel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ReindexIsProcessingHeap.html&quot;}, '*');"><code>ReindexIsProcessingHeap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ReindexIsCurrentlyProcessingIndex.html&quot;}, '*');"><code>ReindexIsCurrentlyProcessingIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__ReindexIsProcessingIndex.html&quot;}, '*');"><code>ReindexIsProcessingIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__SetReindexProcessing.html&quot;}, '*');"><code>SetReindexProcessing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__SetReindexPending.html&quot;}, '*');"><code>SetReindexPending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__RemoveReindexPending.html&quot;}, '*');"><code>RemoveReindexPending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__EstimateReindexStateSpace.html&quot;}, '*');"><code>EstimateReindexStateSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__SerializeReindexState.html&quot;}, '*');"><code>SerializeReindexState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/index.c.html#L4291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__RestoreReindexState.html&quot;}, '*');"><code>RestoreReindexState</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/amapi.h</code></li>
+<li><code>access/attmap.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/relscan.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/toast_compression.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>bootstrap/bootstrap.h</code></li>
+<li><code>catalog/binary_upgrade.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/heap.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/partition.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_description.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_trigger.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><code>catalog/storage_xlog.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parser.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_rusage.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+<li><code>from = TupleDescAttr(heapTupDesc,</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 61</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__index_c__SerializedReindexState.html" target="wiki-view"><code>SerializedReindexState</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__index_check_primary_key.html" target="wiki-view"><code>index_check_primary_key</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__ConstructTupleDescriptor.html" target="wiki-view"><code>ConstructTupleDescriptor</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__InitializeAttributeOids.html" target="wiki-view"><code>InitializeAttributeOids</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__AppendAttributeTuples.html" target="wiki-view"><code>AppendAttributeTuples</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__UpdateIndexRelation.html" target="wiki-view"><code>UpdateIndexRelation</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__index_create.html" target="wiki-view"><code>index_create</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__index_create_copy.html" target="wiki-view"><code>index_create_copy</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__BuildIndexInfo.html" target="wiki-view"><code>BuildIndexInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__index_update_stats.html" target="wiki-view"><code>index_update_stats</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__ResetReindexProcessing.html" target="wiki-view"><code>ResetReindexProcessing</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__index_c__ResetReindexState.html" target="wiki-view"><code>ResetReindexState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

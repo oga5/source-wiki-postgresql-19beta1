@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/postmaster/walsummarizer.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');">src/backend/postmaster/walsummarizer.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/postmaster</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1744</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerData.html&quot;}, '*');"><code>WalSummarizerData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizerReadLocalXLogPrivate.html&quot;}, '*');"><code>SummarizerReadLocalXLogPrivate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShmemRequest.html&quot;}, '*');"><code>WalSummarizerShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShmemInit.html&quot;}, '*');"><code>WalSummarizerShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerMain.html&quot;}, '*');"><code>WalSummarizerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__GetWalSummarizerState.html&quot;}, '*');"><code>GetWalSummarizerState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__GetOldestUnsummarizedLSN.html&quot;}, '*');"><code>GetOldestUnsummarizedLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WakeupWalSummarizer.html&quot;}, '*');"><code>WakeupWalSummarizer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WaitForWalSummarization.html&quot;}, '*');"><code>WaitForWalSummarization</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShutdown.html&quot;}, '*');"><code>WalSummarizerShutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__GetLatestLSN.html&quot;}, '*');"><code>GetLatestLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__ProcessWalSummarizerInterrupts.html&quot;}, '*');"><code>ProcessWalSummarizerInterrupts</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>WalSummarizerShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>sleep_quanta</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>MAX_SLEEP_QUANTA</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>MS_PER_SLEEP_QUANTUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>pages_read_since_last_sleep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>redo_pointer_at_last_summary_removal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>summarize_wal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/walsummarizer.c.html&quot;}, '*');"><code>wal_summary_keep_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L905" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeWAL.html&quot;}, '*');"><code>SummarizeWAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeDbaseRecord.html&quot;}, '*');"><code>SummarizeDbaseRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeSmgrRecord.html&quot;}, '*');"><code>SummarizeSmgrRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeXactRecord.html&quot;}, '*');"><code>SummarizeXactRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeXlogRecord.html&quot;}, '*');"><code>SummarizeXlogRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__summarizer_read_local_xlog_page.html&quot;}, '*');"><code>summarizer_read_local_xlog_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__summarizer_wait_for_wal.html&quot;}, '*');"><code>summarizer_wait_for_wal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/walsummarizer.c.html#L1666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__MaybeRemoveOldWalSummaries.html&quot;}, '*');"><code>MaybeRemoveOldWalSummaries</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/timeline.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>backup/walsummary.h</code></li>
+<li><code>catalog/storage_xlog.h</code></li>
+<li><code>commands/dbcommands_xlog.h</code></li>
+<li><code>common/blkreftable.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/auxprocess.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>postmaster/walsummarizer.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 30</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerData.html" target="wiki-view"><code>WalSummarizerData</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__SummarizerReadLocalXLogPrivate.html" target="wiki-view"><code>SummarizerReadLocalXLogPrivate</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShmemRequest.html" target="wiki-view"><code>WalSummarizerShmemRequest</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShmemInit.html" target="wiki-view"><code>WalSummarizerShmemInit</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerMain.html" target="wiki-view"><code>WalSummarizerMain</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__GetWalSummarizerState.html" target="wiki-view"><code>GetWalSummarizerState</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__GetOldestUnsummarizedLSN.html" target="wiki-view"><code>GetOldestUnsummarizedLSN</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WakeupWalSummarizer.html" target="wiki-view"><code>WakeupWalSummarizer</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WaitForWalSummarization.html" target="wiki-view"><code>WaitForWalSummarization</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerShutdown.html" target="wiki-view"><code>WalSummarizerShutdown</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__GetLatestLSN.html" target="wiki-view"><code>GetLatestLSN</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__walsummarizer_c__ProcessWalSummarizerInterrupts.html" target="wiki-view"><code>ProcessWalSummarizerInterrupts</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

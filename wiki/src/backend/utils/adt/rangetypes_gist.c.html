@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/rangetypes_gist.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');">src/backend/utils/adt/rangetypes_gist.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1798</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__SingleBoundSortItem.html&quot;}, '*');"><code>SingleBoundSortItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__SplitLR.html&quot;}, '*');"><code>SplitLR</code></a></li>
+<li><code>ConsiderSplitContext</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__NonEmptyRange.html&quot;}, '*');"><code>NonEmptyRange</code></a></li>
+<li><code>CommonEntry</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent.html&quot;}, '*');"><code>range_gist_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__multirange_gist_compress.html&quot;}, '*');"><code>multirange_gist_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__multirange_gist_consistent.html&quot;}, '*');"><code>multirange_gist_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_union.html&quot;}, '*');"><code>range_gist_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_penalty.html&quot;}, '*');"><code>range_gist_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_picksplit.html&quot;}, '*');"><code>range_gist_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_same.html&quot;}, '*');"><code>range_gist_same</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_NORMAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_LOWER_INF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_UPPER_INF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_CONTAIN_EMPTY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_EMPTY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CLS_COUNT</code></a></li>
+<li><code>LIMIT_RATIO</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>INFINITE_BOUND_PENALTY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>CONTAIN_EMPTY_PENALTY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>DEFAULT_SUBTYPE_DIFF_PENALTY</code></a></li>
+<li><code>PLACE_LEFT</code></li>
+<li><code>PLACE_RIGHT</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rangetypes_gist.c.html&quot;}, '*');"><code>rangeCopy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_super_union.html&quot;}, '*');"><code>range_super_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__multirange_union_range_equal.html&quot;}, '*');"><code>multirange_union_range_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_int_range.html&quot;}, '*');"><code>range_gist_consistent_int_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_int_multirange.html&quot;}, '*');"><code>range_gist_consistent_int_multirange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_int_element.html&quot;}, '*');"><code>range_gist_consistent_int_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_leaf_range.html&quot;}, '*');"><code>range_gist_consistent_leaf_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_leaf_multirange.html&quot;}, '*');"><code>range_gist_consistent_leaf_multirange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent_leaf_element.html&quot;}, '*');"><code>range_gist_consistent_leaf_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_fallback_split.html&quot;}, '*');"><code>range_gist_fallback_split</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_class_split.html&quot;}, '*');"><code>range_gist_class_split</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_single_sorting_split.html&quot;}, '*');"><code>range_gist_single_sorting_split</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_double_sorting_split.html&quot;}, '*');"><code>range_gist_double_sorting_split</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consider_split.html&quot;}, '*');"><code>range_gist_consider_split</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__get_gist_range_class.html&quot;}, '*');"><code>get_gist_range_class</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__single_bound_cmp.html&quot;}, '*');"><code>single_bound_cmp</code></a></li>
+<li><code>interval_cmp_lower</code></li>
+<li><code>interval_cmp_upper</code></li>
+<li><code>common_entry_cmp</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rangetypes_gist.c.html#L1786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_gist_c__call_subtype_diff.html&quot;}, '*');"><code>call_subtype_diff</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gist.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/float.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/multirangetypes.h</code></li>
+<li><code>utils/rangetypes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__SingleBoundSortItem.html" target="wiki-view"><code>SingleBoundSortItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__SplitLR.html" target="wiki-view"><code>SplitLR</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__ConsiderSplitContext.html" target="wiki-view"><code>ConsiderSplitContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__NonEmptyRange.html" target="wiki-view"><code>NonEmptyRange</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__CommonEntry.html" target="wiki-view"><code>CommonEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_consistent.html" target="wiki-view"><code>range_gist_consistent</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__multirange_gist_compress.html" target="wiki-view"><code>multirange_gist_compress</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__multirange_gist_consistent.html" target="wiki-view"><code>multirange_gist_consistent</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_union.html" target="wiki-view"><code>range_gist_union</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_penalty.html" target="wiki-view"><code>range_gist_penalty</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_picksplit.html" target="wiki-view"><code>range_gist_picksplit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rangetypes_gist_c__range_gist_same.html" target="wiki-view"><code>range_gist_same</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

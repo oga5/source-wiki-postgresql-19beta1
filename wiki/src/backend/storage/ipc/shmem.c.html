@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/ipc/shmem.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');">src/backend/storage/ipc/shmem.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/ipc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1298</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemRequest.html&quot;}, '*');"><code>ShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__shmem_request_state.html&quot;}, '*');"><code>shmem_request_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAllocatorData.html&quot;}, '*');"><code>ShmemAllocatorData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemIndexEnt.html&quot;}, '*');"><code>ShmemIndexEnt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemInitRequested.html&quot;}, '*');"><code>ShmemInitRequested</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__InitShmemIndexEntry.html&quot;}, '*');"><code>InitShmemIndexEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__InitShmemAllocator.html&quot;}, '*');"><code>InitShmemAllocator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ResetShmemAllocator.html&quot;}, '*');"><code>ResetShmemAllocator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAlloc.html&quot;}, '*');"><code>ShmemAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_allocations.html&quot;}, '*');"><code>pg_get_shmem_allocations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_allocations_numa.html&quot;}, '*');"><code>pg_get_shmem_allocations_numa</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_pagesize.html&quot;}, '*');"><code>pg_get_shmem_pagesize</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');"><code>ShmemIndexLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');"><code>SHMEM_INDEX_KEYSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');"><code>SHMEM_INDEX_ADDITIONAL_SIZE</code></a></li>
+<li><code>firstNumaTouch</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemRequestStructWithOpts.html&quot;}, '*');"><code>ShmemRequestStructWithOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemRequestInternal.html&quot;}, '*');"><code>ShmemRequestInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemGetRequestedSize.html&quot;}, '*');"><code>ShmemGetRequestedSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAttachRequested.html&quot;}, '*');"><code>ShmemAttachRequested</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__AttachShmemIndexEntry.html&quot;}, '*');"><code>AttachShmemIndexEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAllocNoError.html&quot;}, '*');"><code>ShmemAllocNoError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAllocRaw.html&quot;}, '*');"><code>ShmemAllocRaw</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemAddrIsValid.html&quot;}, '*');"><code>ShmemAddrIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__RegisterShmemCallbacks.html&quot;}, '*');"><code>RegisterShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__CallShmemCallbacksAfterStartup.html&quot;}, '*');"><code>CallShmemCallbacksAfterStartup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemCallRequestCallbacks.html&quot;}, '*');"><code>ShmemCallRequestCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__ShmemInitStruct.html&quot;}, '*');"><code>ShmemInitStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');"><code>PG_GET_SHMEM_SIZES_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/shmem.c.html&quot;}, '*');"><code>PG_GET_SHMEM_NUMA_SIZES_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/shmem.c.html#L1294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shmem_c__pg_numa_available.html&quot;}, '*');"><code>pg_numa_available</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/slru.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>port/pg_numa.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/shmem_internal.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ShmemRequest.html" target="wiki-view"><code>ShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__shmem_request_state.html" target="wiki-view"><code>shmem_request_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ShmemAllocatorData.html" target="wiki-view"><code>ShmemAllocatorData</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ShmemIndexEnt.html" target="wiki-view"><code>ShmemIndexEnt</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ShmemInitRequested.html" target="wiki-view"><code>ShmemInitRequested</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__InitShmemIndexEntry.html" target="wiki-view"><code>InitShmemIndexEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__InitShmemAllocator.html" target="wiki-view"><code>InitShmemAllocator</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ResetShmemAllocator.html" target="wiki-view"><code>ResetShmemAllocator</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__ShmemAlloc.html" target="wiki-view"><code>ShmemAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_allocations.html" target="wiki-view"><code>pg_get_shmem_allocations</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_allocations_numa.html" target="wiki-view"><code>pg_get_shmem_allocations_numa</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__shmem_c__pg_get_shmem_pagesize.html" target="wiki-view"><code>pg_get_shmem_pagesize</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/postgres_fdw/connection.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');">contrib/postgres_fdw/connection.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/postgres_fdw</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2756</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ConnCacheKey.html&quot;}, '*');"><code>ConnCacheKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ConnCacheEntry.html&quot;}, '*');"><code>ConnCacheEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdwVersion.html&quot;}, '*');"><code>pgfdwVersion</code></a></li>
+<li><code>GetConnection</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__UserMappingPasswordRequired.html&quot;}, '*');"><code>UserMappingPasswordRequired</code></a></li>
+<li><code>UseScramPassthrough</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ReleaseConnection.html&quot;}, '*');"><code>ReleaseConnection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__GetCursorNumber.html&quot;}, '*');"><code>GetCursorNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1055" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__GetPrepStmtNumber.html&quot;}, '*');"><code>GetPrepStmtNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1087" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_get_result.html&quot;}, '*');"><code>pgfdw_get_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html&quot;}, '*');"><code>pgfdw_reset_xact_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1768" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_get_cleanup_result.html&quot;}, '*');"><code>pgfdw_get_cleanup_result</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>ConnectionHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>cursor_number</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>prep_stmt_number</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>xact_got_connection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>read_only_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>pgfdw_we_cleanup_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>pgfdw_we_connect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>pgfdw_we_get_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>CONNECTION_CLEANUP_TIMEOUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>RETRY_CANCEL_TIMEOUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>CONSTRUCT_ABORT_COMMAND</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__make_new_connection.html&quot;}, '*');"><code>make_new_connection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_security_check.html&quot;}, '*');"><code>pgfdw_security_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__construct_connection_params.html&quot;}, '*');"><code>construct_connection_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__connect_pg_server.html&quot;}, '*');"><code>connect_pg_server</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_pg_server.html&quot;}, '*');"><code>disconnect_pg_server</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__check_conn_params.html&quot;}, '*');"><code>check_conn_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__configure_remote_session.html&quot;}, '*');"><code>configure_remote_session</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command.html&quot;}, '*');"><code>do_sql_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command_begin.html&quot;}, '*');"><code>do_sql_command_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command_end.html&quot;}, '*');"><code>do_sql_command_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__begin_remote_xact.html&quot;}, '*');"><code>begin_remote_xact</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1070" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_exec_query.html&quot;}, '*');"><code>pgfdw_exec_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report_error.html&quot;}, '*');"><code>pgfdw_report_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report.html&quot;}, '*');"><code>pgfdw_report</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report_internal.html&quot;}, '*');"><code>pgfdw_report_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_xact_callback.html&quot;}, '*');"><code>pgfdw_xact_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_subxact_callback.html&quot;}, '*');"><code>pgfdw_subxact_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_inval_callback.html&quot;}, '*');"><code>pgfdw_inval_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reject_incomplete_xact_state_change.html&quot;}, '*');"><code>pgfdw_reject_incomplete_xact_state_change</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_cancel_query.html&quot;}, '*');"><code>pgfdw_cancel_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_cancel_query_begin.html&quot;}, '*');"><code>pgfdw_cancel_query_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_cancel_query_end.html&quot;}, '*');"><code>pgfdw_cancel_query_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_exec_cleanup_query.html&quot;}, '*');"><code>pgfdw_exec_cleanup_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_exec_cleanup_query_begin.html&quot;}, '*');"><code>pgfdw_exec_cleanup_query_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_exec_cleanup_query_end.html&quot;}, '*');"><code>pgfdw_exec_cleanup_query_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1873" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup.html&quot;}, '*');"><code>pgfdw_abort_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L1947" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup_begin.html&quot;}, '*');"><code>pgfdw_abort_cleanup_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2005" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_pre_commit_cleanup.html&quot;}, '*');"><code>pgfdw_finish_pre_commit_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_pre_subcommit_cleanup.html&quot;}, '*');"><code>pgfdw_finish_pre_subcommit_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_abort_cleanup.html&quot;}, '*');"><code>pgfdw_finish_abort_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>POSTGRES_FDW_GET_CONNECTIONS_COLS_V1_1</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>POSTGRES_FDW_GET_CONNECTIONS_COLS_V1_2</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>POSTGRES_FDW_GET_CONNECTIONS_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_get_connections_internal.html&quot;}, '*');"><code>postgres_fdw_get_connections_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__appendEscapedValue.html&quot;}, '*');"><code>appendEscapedValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_connection.html&quot;}, '*');"><code>postgres_fdw_connection</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_get_connections_1_2.html&quot;}, '*');"><code>postgres_fdw_get_connections_1_2</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_get_connections.html&quot;}, '*');"><code>postgres_fdw_get_connections</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect.html&quot;}, '*');"><code>postgres_fdw_disconnect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect_all.html&quot;}, '*');"><code>postgres_fdw_disconnect_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_cached_connections.html&quot;}, '*');"><code>disconnect_cached_connections</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_conn_check.html&quot;}, '*');"><code>pgfdw_conn_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2695" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_conn_checkable.html&quot;}, '*');"><code>pgfdw_conn_checkable</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/connection.c.html#L2713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_has_required_scram_options.html&quot;}, '*');"><code>pgfdw_has_required_scram_options</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>poll.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>common/base64.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/libpq-be.h</code></li>
+<li><code>libpq/libpq-be-fe-helpers.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/postgres_fdw.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/postgres_fdw.h.html&quot;}, '*');"><code>postgres_fdw.h</code></a></li>
+<li><code>storage/latch.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 20</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__ConnCacheKey.html" target="wiki-view"><code>ConnCacheKey</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__ConnCacheEntry.html" target="wiki-view"><code>ConnCacheEntry</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__pgfdwVersion.html" target="wiki-view"><code>pgfdwVersion</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__GetConnection.html" target="wiki-view"><code>GetConnection</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__UserMappingPasswordRequired.html" target="wiki-view"><code>UserMappingPasswordRequired</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__UseScramPassthrough.html" target="wiki-view"><code>UseScramPassthrough</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__ReleaseConnection.html" target="wiki-view"><code>ReleaseConnection</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__GetCursorNumber.html" target="wiki-view"><code>GetCursorNumber</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__GetPrepStmtNumber.html" target="wiki-view"><code>GetPrepStmtNumber</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__pgfdw_get_result.html" target="wiki-view"><code>pgfdw_get_result</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html" target="wiki-view"><code>pgfdw_reset_xact_state</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__connection_c__pgfdw_get_cleanup_result.html" target="wiki-view"><code>pgfdw_get_cleanup_result</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

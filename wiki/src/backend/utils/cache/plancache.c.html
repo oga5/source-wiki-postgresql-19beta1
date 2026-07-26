@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/cache/plancache.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/plancache.c.html&quot;}, '*');">src/backend/utils/cache/plancache.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/cache</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2386</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ResourceOwnerRememberPlanCacheRef.html&quot;}, '*');"><code>ResourceOwnerRememberPlanCacheRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ResourceOwnerForgetPlanCacheRef.html&quot;}, '*');"><code>ResourceOwnerForgetPlanCacheRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__InitPlanCache.html&quot;}, '*');"><code>InitPlanCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CreateCachedPlan.html&quot;}, '*');"><code>CreateCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CreateCachedPlanForQuery.html&quot;}, '*');"><code>CreateCachedPlanForQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CreateOneShotCachedPlan.html&quot;}, '*');"><code>CreateOneShotCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CompleteCachedPlan.html&quot;}, '*');"><code>CompleteCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__SetPostRewriteHook.html&quot;}, '*');"><code>SetPostRewriteHook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__SaveCachedPlan.html&quot;}, '*');"><code>SaveCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__DropCachedPlan.html&quot;}, '*');"><code>DropCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__FreeCachedExpression.html&quot;}, '*');"><code>FreeCachedExpression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ResetPlanCache.html&quot;}, '*');"><code>ResetPlanCache</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/plancache.c.html&quot;}, '*');"><code>saved_plan_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/plancache.c.html&quot;}, '*');"><code>cached_expression_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/plancache.c.html&quot;}, '*');"><code>planref_resowner_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/plancache.c.html&quot;}, '*');"><code>plan_cache_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ReleaseGenericPlan.html&quot;}, '*');"><code>ReleaseGenericPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__StmtPlanRequiresRevalidation.html&quot;}, '*');"><code>StmtPlanRequiresRevalidation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__BuildingPlanRequiresSnapshot.html&quot;}, '*');"><code>BuildingPlanRequiresSnapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__RevalidateCachedQuery.html&quot;}, '*');"><code>RevalidateCachedQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CheckCachedPlan.html&quot;}, '*');"><code>CheckCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1035" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__BuildCachedPlan.html&quot;}, '*');"><code>BuildCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__choose_custom_plan.html&quot;}, '*');"><code>choose_custom_plan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__cached_plan_cost.html&quot;}, '*');"><code>cached_plan_cost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__GetCachedPlan.html&quot;}, '*');"><code>GetCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ReleaseCachedPlan.html&quot;}, '*');"><code>ReleaseCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CachedPlanAllowsSimpleValidityCheck.html&quot;}, '*');"><code>CachedPlanAllowsSimpleValidityCheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CachedPlanIsSimplyValid.html&quot;}, '*');"><code>CachedPlanIsSimplyValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CachedPlanSetParentContext.html&quot;}, '*');"><code>CachedPlanSetParentContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CopyCachedPlan.html&quot;}, '*');"><code>CopyCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CachedPlanIsValid.html&quot;}, '*');"><code>CachedPlanIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1778" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__CachedPlanGetTargetList.html&quot;}, '*');"><code>CachedPlanGetTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1815" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__GetCachedExpression.html&quot;}, '*');"><code>GetCachedExpression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__QueryListGetPrimaryStmt.html&quot;}, '*');"><code>QueryListGetPrimaryStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__AcquireExecutorLocks.html&quot;}, '*');"><code>AcquireExecutorLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__AcquirePlannerLocks.html&quot;}, '*');"><code>AcquirePlannerLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L1991" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ScanQueryForLocks.html&quot;}, '*');"><code>ScanQueryForLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2061" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ScanQueryWalker.html&quot;}, '*');"><code>ScanQueryWalker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__PlanCacheComputeResultDesc.html&quot;}, '*');"><code>PlanCacheComputeResultDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__PlanCacheRelCallback.html&quot;}, '*');"><code>PlanCacheRelCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__PlanCacheObjectCallback.html&quot;}, '*');"><code>PlanCacheObjectCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__PlanCacheSysCallback.html&quot;}, '*');"><code>PlanCacheSysCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ReleaseAllPlanCacheRefsInOwner.html&quot;}, '*');"><code>ReleaseAllPlanCacheRefsInOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/plancache.c.html#L2382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__plancache_c__ResOwnerReleaseCachedPlan.html&quot;}, '*');"><code>ResOwnerReleaseCachedPlan</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>tcop/pquery.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/rls.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__ResourceOwnerRememberPlanCacheRef.html" target="wiki-view"><code>ResourceOwnerRememberPlanCacheRef</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__ResourceOwnerForgetPlanCacheRef.html" target="wiki-view"><code>ResourceOwnerForgetPlanCacheRef</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__InitPlanCache.html" target="wiki-view"><code>InitPlanCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__CreateCachedPlan.html" target="wiki-view"><code>CreateCachedPlan</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__CreateCachedPlanForQuery.html" target="wiki-view"><code>CreateCachedPlanForQuery</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__CreateOneShotCachedPlan.html" target="wiki-view"><code>CreateOneShotCachedPlan</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__CompleteCachedPlan.html" target="wiki-view"><code>CompleteCachedPlan</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__SetPostRewriteHook.html" target="wiki-view"><code>SetPostRewriteHook</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__SaveCachedPlan.html" target="wiki-view"><code>SaveCachedPlan</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__DropCachedPlan.html" target="wiki-view"><code>DropCachedPlan</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__FreeCachedExpression.html" target="wiki-view"><code>FreeCachedExpression</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__plancache_c__ResetPlanCache.html" target="wiki-view"><code>ResetPlanCache</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

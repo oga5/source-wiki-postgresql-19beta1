@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeBitmapIndexscan.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeBitmapIndexscan.c.html&quot;}, '*');">src/backend/executor/nodeBitmapIndexscan.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 448</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScan.html&quot;}, '*');"><code>ExecBitmapIndexScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__MultiExecBitmapIndexScan.html&quot;}, '*');"><code>MultiExecBitmapIndexScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecReScanBitmapIndexScan.html&quot;}, '*');"><code>ExecReScanBitmapIndexScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecEndBitmapIndexScan.html&quot;}, '*');"><code>ExecEndBitmapIndexScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecInitBitmapIndexScan.html&quot;}, '*');"><code>ExecInitBitmapIndexScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanEstimate.html&quot;}, '*');"><code>ExecBitmapIndexScanEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanInitializeDSM.html&quot;}, '*');"><code>ExecBitmapIndexScanInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanInitializeWorker.html&quot;}, '*');"><code>ExecBitmapIndexScanInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapIndexscan.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanRetrieveInstrumentation.html&quot;}, '*');"><code>ExecBitmapIndexScanRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeBitmapIndexscan.h</code></li>
+<li><code>executor/nodeIndexscan.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/tidbitmap.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScan.html" target="wiki-view"><code>ExecBitmapIndexScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__MultiExecBitmapIndexScan.html" target="wiki-view"><code>MultiExecBitmapIndexScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecReScanBitmapIndexScan.html" target="wiki-view"><code>ExecReScanBitmapIndexScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecEndBitmapIndexScan.html" target="wiki-view"><code>ExecEndBitmapIndexScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecInitBitmapIndexScan.html" target="wiki-view"><code>ExecInitBitmapIndexScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanEstimate.html" target="wiki-view"><code>ExecBitmapIndexScanEstimate</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanInitializeDSM.html" target="wiki-view"><code>ExecBitmapIndexScanInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanInitializeWorker.html" target="wiki-view"><code>ExecBitmapIndexScanInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapIndexscan_c__ExecBitmapIndexScanRetrieveInstrumentation.html" target="wiki-view"><code>ExecBitmapIndexScanRetrieveInstrumentation</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

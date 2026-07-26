@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/slot.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');">src/backend/replication/slot.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3291</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotOnDisk.html&quot;}, '*');"><code>ReplicationSlotOnDisk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__SyncStandbySlotsConfigData.html&quot;}, '*');"><code>SyncStandbySlotsConfigData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__SlotInvalidationCauseMap.html&quot;}, '*');"><code>SlotInvalidationCauseMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsShmemRequest.html&quot;}, '*');"><code>ReplicationSlotsShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsShmemInit.html&quot;}, '*');"><code>ReplicationSlotsShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotInitialize.html&quot;}, '*');"><code>ReplicationSlotInitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotShmemExit.html&quot;}, '*');"><code>ReplicationSlotShmemExit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotValidateName.html&quot;}, '*');"><code>ReplicationSlotValidateName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__IsSlotForConflictCheck.html&quot;}, '*');"><code>IsSlotForConflictCheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotCreate.html&quot;}, '*');"><code>ReplicationSlotCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__SearchNamedReplicationSlot.html&quot;}, '*');"><code>SearchNamedReplicationSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CreateSlotOnDisk.html&quot;}, '*');"><code>CreateSlotOnDisk</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>SlotInvalidationCauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotOnDiskConstantSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotOnDiskNotChecksummedSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotOnDiskChecksummedSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotOnDiskV2Size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>SLOT_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>SLOT_VERSION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ReplicationSlotsShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>MyReplicationSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>max_replication_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>max_repack_replication_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>idle_replication_slot_timeout_secs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/slot.c.html&quot;}, '*');"><code>ss_oldest_flush_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotValidateNameInternal.html&quot;}, '*');"><code>ReplicationSlotValidateNameInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotIndex.html&quot;}, '*');"><code>ReplicationSlotIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotName.html&quot;}, '*');"><code>ReplicationSlotName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotAcquire.html&quot;}, '*');"><code>ReplicationSlotAcquire</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L768" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotRelease.html&quot;}, '*');"><code>ReplicationSlotRelease</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotCleanup.html&quot;}, '*');"><code>ReplicationSlotCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L912" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotDrop.html&quot;}, '*');"><code>ReplicationSlotDrop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotAlter.html&quot;}, '*');"><code>ReplicationSlotAlter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1028" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotDropAcquired.html&quot;}, '*');"><code>ReplicationSlotDropAcquired</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotDropPtr.html&quot;}, '*');"><code>ReplicationSlotDropPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotSave.html&quot;}, '*');"><code>ReplicationSlotSave</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotMarkDirty.html&quot;}, '*');"><code>ReplicationSlotMarkDirty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotPersist.html&quot;}, '*');"><code>ReplicationSlotPersist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsComputeRequiredXmin.html&quot;}, '*');"><code>ReplicationSlotsComputeRequiredXmin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsComputeRequiredLSN.html&quot;}, '*');"><code>ReplicationSlotsComputeRequiredLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsComputeLogicalRestartLSN.html&quot;}, '*');"><code>ReplicationSlotsComputeLogicalRestartLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsCountDBSlots.html&quot;}, '*');"><code>ReplicationSlotsCountDBSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotsDropDBSlots.html&quot;}, '*');"><code>ReplicationSlotsDropDBSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckLogicalSlotExists.html&quot;}, '*');"><code>CheckLogicalSlotExists</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckSlotRequirements.html&quot;}, '*');"><code>CheckSlotRequirements</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckSlotPermissions.html&quot;}, '*');"><code>CheckSlotPermissions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReplicationSlotReserveWal.html&quot;}, '*');"><code>ReplicationSlotReserveWal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__ReportSlotInvalidation.html&quot;}, '*');"><code>ReportSlotInvalidation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CanInvalidateIdleSlot.html&quot;}, '*');"><code>CanInvalidateIdleSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1881" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__DetermineSlotInvalidationCause.html&quot;}, '*');"><code>DetermineSlotInvalidationCause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L1973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__InvalidatePossiblyObsoleteSlot.html&quot;}, '*');"><code>InvalidatePossiblyObsoleteSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__InvalidateObsoleteReplicationSlots.html&quot;}, '*');"><code>InvalidateObsoleteReplicationSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckPointReplicationSlots.html&quot;}, '*');"><code>CheckPointReplicationSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__StartupReplicationSlots.html&quot;}, '*');"><code>StartupReplicationSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__SaveSlotToPath.html&quot;}, '*');"><code>SaveSlotToPath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__RestoreSlotFromDisk.html&quot;}, '*');"><code>RestoreSlotFromDisk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__GetSlotInvalidationCause.html&quot;}, '*');"><code>GetSlotInvalidationCause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__GetSlotInvalidationCauseName.html&quot;}, '*');"><code>GetSlotInvalidationCauseName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L2968" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__validate_sync_standby_slots.html&quot;}, '*');"><code>validate_sync_standby_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L3002" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__check_synchronized_standby_slots.html&quot;}, '*');"><code>check_synchronized_standby_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L3058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__assign_synchronized_standby_slots.html&quot;}, '*');"><code>assign_synchronized_standby_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L3073" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__SlotExistsInSyncStandbySlots.html&quot;}, '*');"><code>SlotExistsInSyncStandbySlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L3106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__StandbySlotsHaveCaughtup.html&quot;}, '*');"><code>StandbySlotsHaveCaughtup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/slot.c.html#L3254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__WaitForStandbyConfirmation.html&quot;}, '*');"><code>WaitForStandbyConfirmation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/walsender_private.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/varlena.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 25</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotOnDisk.html" target="wiki-view"><code>ReplicationSlotOnDisk</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__SyncStandbySlotsConfigData.html" target="wiki-view"><code>SyncStandbySlotsConfigData</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__SlotInvalidationCauseMap.html" target="wiki-view"><code>SlotInvalidationCauseMap</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotsShmemRequest.html" target="wiki-view"><code>ReplicationSlotsShmemRequest</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotsShmemInit.html" target="wiki-view"><code>ReplicationSlotsShmemInit</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotInitialize.html" target="wiki-view"><code>ReplicationSlotInitialize</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotShmemExit.html" target="wiki-view"><code>ReplicationSlotShmemExit</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotValidateName.html" target="wiki-view"><code>ReplicationSlotValidateName</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__IsSlotForConflictCheck.html" target="wiki-view"><code>IsSlotForConflictCheck</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__ReplicationSlotCreate.html" target="wiki-view"><code>ReplicationSlotCreate</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__SearchNamedReplicationSlot.html" target="wiki-view"><code>SearchNamedReplicationSlot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__slot_c__CreateSlotOnDisk.html" target="wiki-view"><code>CreateSlotOnDisk</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

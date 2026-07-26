@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gin/ginvacuum.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/ginvacuum.c.html&quot;}, '*');">src/backend/access/gin/ginvacuum.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 882</li>
+<li><code>GinVacuumState</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginVacuumItemPointers.html&quot;}, '*');"><code>ginVacuumItemPointers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__xlogVacuumPage.html&quot;}, '*');"><code>xlogVacuumPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__DataPageDeleteStack.html&quot;}, '*');"><code>DataPageDeleteStack</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginDeletePostingPage.html&quot;}, '*');"><code>ginDeletePostingPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginScanPostingTreeToDelete.html&quot;}, '*');"><code>ginScanPostingTreeToDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginVacuumPostingTreeLeaves.html&quot;}, '*');"><code>ginVacuumPostingTreeLeaves</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginVacuumPostingTree.html&quot;}, '*');"><code>ginVacuumPostingTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginVacuumEntryPage.html&quot;}, '*');"><code>ginVacuumEntryPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginbulkdelete.html&quot;}, '*');"><code>ginbulkdelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L724" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__ginvacuumcleanup.html&quot;}, '*');"><code>ginvacuumcleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginvacuum.c.html#L861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginvacuum_c__GinPageIsRecyclable.html&quot;}, '*');"><code>GinPageIsRecyclable</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin_private.h</code></li>
+<li><code>access/ginxlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/indexfsm.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__GinVacuumState.html" target="wiki-view"><code>GinVacuumState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginVacuumItemPointers.html" target="wiki-view"><code>ginVacuumItemPointers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__xlogVacuumPage.html" target="wiki-view"><code>xlogVacuumPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__DataPageDeleteStack.html" target="wiki-view"><code>DataPageDeleteStack</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginDeletePostingPage.html" target="wiki-view"><code>ginDeletePostingPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginScanPostingTreeToDelete.html" target="wiki-view"><code>ginScanPostingTreeToDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginVacuumPostingTreeLeaves.html" target="wiki-view"><code>ginVacuumPostingTreeLeaves</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginVacuumPostingTree.html" target="wiki-view"><code>ginVacuumPostingTree</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginVacuumEntryPage.html" target="wiki-view"><code>ginVacuumEntryPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginbulkdelete.html" target="wiki-view"><code>ginbulkdelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__ginvacuumcleanup.html" target="wiki-view"><code>ginvacuumcleanup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginvacuum_c__GinPageIsRecyclable.html" target="wiki-view"><code>GinPageIsRecyclable</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

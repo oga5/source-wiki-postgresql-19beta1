@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_basebackup/walmethods.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');">src/bin/pg_basebackup/walmethods.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_basebackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1388</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__DirectoryMethodData.html&quot;}, '*');"><code>DirectoryMethodData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__DirectoryMethodFile.html&quot;}, '*');"><code>DirectoryMethodFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_get_file_name.html&quot;}, '*');"><code>dir_get_file_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_open_for_write.html&quot;}, '*');"><code>dir_open_for_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__CreateWalDirectoryMethod.html&quot;}, '*');"><code>CreateWalDirectoryMethod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__TarMethodFile.html&quot;}, '*');"><code>TarMethodFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__TarMethodData.html&quot;}, '*');"><code>TarMethodData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html&quot;}, '*');"><code>tar_get_file_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_size.html&quot;}, '*');"><code>tar_get_file_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_free.html&quot;}, '*');"><code>tar_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__CreateWalTarMethod.html&quot;}, '*');"><code>CreateWalTarMethod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__GetLastWalMethodError.html&quot;}, '*');"><code>GetLastWalMethodError</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>ZLIB_OUT_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>LZ4_IN_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>WalDirectoryMethodOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>clear_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_write.html&quot;}, '*');"><code>dir_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_close.html&quot;}, '*');"><code>dir_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_sync.html&quot;}, '*');"><code>dir_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_get_file_size.html&quot;}, '*');"><code>dir_get_file_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_existsfile.html&quot;}, '*');"><code>dir_existsfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_finish.html&quot;}, '*');"><code>dir_finish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_free.html&quot;}, '*');"><code>dir_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>WalTarMethodOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;}, '*');"><code>tar_write_compressed_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write.html&quot;}, '*');"><code>tar_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_padding_data.html&quot;}, '*');"><code>tar_write_padding_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_open_for_write.html&quot;}, '*');"><code>tar_open_for_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1016" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_sync.html&quot;}, '*');"><code>tar_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_close.html&quot;}, '*');"><code>tar_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_existsfile.html&quot;}, '*');"><code>tar_existsfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.c.html#L1226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_finish.html&quot;}, '*');"><code>tar_finish</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>lz4frame.h</code></li>
+<li><code>zlib.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgtar.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtar.h.html&quot;}, '*');"><code>pgtar.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/walmethods.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/walmethods.h.html&quot;}, '*');"><code>walmethods.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__DirectoryMethodData.html" target="wiki-view"><code>DirectoryMethodData</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__DirectoryMethodFile.html" target="wiki-view"><code>DirectoryMethodFile</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__dir_get_file_name.html" target="wiki-view"><code>dir_get_file_name</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__dir_open_for_write.html" target="wiki-view"><code>dir_open_for_write</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__CreateWalDirectoryMethod.html" target="wiki-view"><code>CreateWalDirectoryMethod</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__TarMethodFile.html" target="wiki-view"><code>TarMethodFile</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__TarMethodData.html" target="wiki-view"><code>TarMethodData</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html" target="wiki-view"><code>tar_get_file_name</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_size.html" target="wiki-view"><code>tar_get_file_size</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__tar_free.html" target="wiki-view"><code>tar_free</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__CreateWalTarMethod.html" target="wiki-view"><code>CreateWalTarMethod</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__walmethods_c__GetLastWalMethodError.html" target="wiki-view"><code>GetLastWalMethodError</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_basebackup/receivelog.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.c.html&quot;}, '*');">src/bin/pg_basebackup/receivelog.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_basebackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1275</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__mark_file_as_archived.html&quot;}, '*');"><code>mark_file_as_archived</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__CheckServerVersionForStreaming.html&quot;}, '*');"><code>CheckServerVersionForStreaming</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__ReceiveXlogStream.html&quot;}, '*');"><code>ReceiveXlogStream</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L698" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__ReadEndOfStreamingResult.html&quot;}, '*');"><code>ReadEndOfStreamingResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__HandleCopyStream.html&quot;}, '*');"><code>HandleCopyStream</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__CopyStreamPoll.html&quot;}, '*');"><code>CopyStreamPoll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__CopyStreamReceive.html&quot;}, '*');"><code>CopyStreamReceive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L993" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__ProcessKeepaliveMsg.html&quot;}, '*');"><code>ProcessKeepaliveMsg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L1047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__ProcessWALDataMsg.html&quot;}, '*');"><code>ProcessWALDataMsg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L1178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__HandleEndOfCopyStream.html&quot;}, '*');"><code>HandleEndOfCopyStream</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L1217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__CheckCopyStreamStop.html&quot;}, '*');"><code>CheckCopyStreamStop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L1242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__CalculateCopyStreamSleeptime.html&quot;}, '*');"><code>CalculateCopyStreamSleeptime</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.c.html&quot;}, '*');"><code>walfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.c.html&quot;}, '*');"><code>reportFlushPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.c.html&quot;}, '*');"><code>lastFlushPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.c.html&quot;}, '*');"><code>still_sending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__open_walfile.html&quot;}, '*');"><code>open_walfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__close_walfile.html&quot;}, '*');"><code>close_walfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__receivelog_c__existsTimeLineHistoryFile.html&quot;}, '*');"><code>existsTimeLineHistoryFile</code></a></li>
+<li><code>writeTimeLineHistoryFile</code></li>
+<li><code>sendFeedback</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>sys/select.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/libpq-fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/libpq-fe.h.html&quot;}, '*');"><code>libpq-fe.h</code></a></li>
+<li><code>libpq/protocol.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.h.html&quot;}, '*');"><code>receivelog.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.h.html&quot;}, '*');"><code>streamutil.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__mark_file_as_archived.html" target="wiki-view"><code>mark_file_as_archived</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__CheckServerVersionForStreaming.html" target="wiki-view"><code>CheckServerVersionForStreaming</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__ReceiveXlogStream.html" target="wiki-view"><code>ReceiveXlogStream</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__ReadEndOfStreamingResult.html" target="wiki-view"><code>ReadEndOfStreamingResult</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__HandleCopyStream.html" target="wiki-view"><code>HandleCopyStream</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__CopyStreamPoll.html" target="wiki-view"><code>CopyStreamPoll</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__CopyStreamReceive.html" target="wiki-view"><code>CopyStreamReceive</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__ProcessKeepaliveMsg.html" target="wiki-view"><code>ProcessKeepaliveMsg</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__ProcessWALDataMsg.html" target="wiki-view"><code>ProcessWALDataMsg</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__HandleEndOfCopyStream.html" target="wiki-view"><code>HandleEndOfCopyStream</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__CheckCopyStreamStop.html" target="wiki-view"><code>CheckCopyStreamStop</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__receivelog_c__CalculateCopyStreamSleeptime.html" target="wiki-view"><code>CalculateCopyStreamSleeptime</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/fmgr/funcapi.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/fmgr/funcapi.c.html&quot;}, '*');">src/backend/utils/fmgr/funcapi.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/fmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2107</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__polymorphic_actuals.html&quot;}, '*');"><code>polymorphic_actuals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__InitMaterializedSRF.html&quot;}, '*');"><code>InitMaterializedSRF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__init_MultiFuncCall.html&quot;}, '*');"><code>init_MultiFuncCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__per_MultiFuncCall.html&quot;}, '*');"><code>per_MultiFuncCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__end_MultiFuncCall.html&quot;}, '*');"><code>end_MultiFuncCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__shutdown_MultiFuncCall.html&quot;}, '*');"><code>shutdown_MultiFuncCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_call_result_type.html&quot;}, '*');"><code>get_call_result_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_expr_result_type.html&quot;}, '*');"><code>get_expr_result_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_func_result_type.html&quot;}, '*');"><code>get_func_result_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__internal_get_result_type.html&quot;}, '*');"><code>internal_get_result_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__RelationNameGetTupleDesc.html&quot;}, '*');"><code>RelationNameGetTupleDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__TypeGetTupleDesc.html&quot;}, '*');"><code>TypeGetTupleDesc</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_expr_result_tupdesc.html&quot;}, '*');"><code>get_expr_result_tupdesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_anyelement_from_others.html&quot;}, '*');"><code>resolve_anyelement_from_others</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_anyarray_from_others.html&quot;}, '*');"><code>resolve_anyarray_from_others</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_anyrange_from_others.html&quot;}, '*');"><code>resolve_anyrange_from_others</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_anymultirange_from_others.html&quot;}, '*');"><code>resolve_anymultirange_from_others</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_polymorphic_tupdesc.html&quot;}, '*');"><code>resolve_polymorphic_tupdesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__resolve_polymorphic_argtypes.html&quot;}, '*');"><code>resolve_polymorphic_argtypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_type_func_class.html&quot;}, '*');"><code>get_type_func_class</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_func_arg_info.html&quot;}, '*');"><code>get_func_arg_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_func_trftypes.html&quot;}, '*');"><code>get_func_trftypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_func_input_arg_names.html&quot;}, '*');"><code>get_func_input_arg_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_func_result_name.html&quot;}, '*');"><code>get_func_result_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__build_function_result_tupdesc_t.html&quot;}, '*');"><code>build_function_result_tupdesc_t</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L1753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__build_function_result_tupdesc_d.html&quot;}, '*');"><code>build_function_result_tupdesc_d</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html#L2010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__extract_variadic_args.html&quot;}, '*');"><code>extract_variadic_args</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__polymorphic_actuals.html" target="wiki-view"><code>polymorphic_actuals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__InitMaterializedSRF.html" target="wiki-view"><code>InitMaterializedSRF</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__init_MultiFuncCall.html" target="wiki-view"><code>init_MultiFuncCall</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__per_MultiFuncCall.html" target="wiki-view"><code>per_MultiFuncCall</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__end_MultiFuncCall.html" target="wiki-view"><code>end_MultiFuncCall</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__shutdown_MultiFuncCall.html" target="wiki-view"><code>shutdown_MultiFuncCall</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__get_call_result_type.html" target="wiki-view"><code>get_call_result_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__get_expr_result_type.html" target="wiki-view"><code>get_expr_result_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__get_func_result_type.html" target="wiki-view"><code>get_func_result_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__internal_get_result_type.html" target="wiki-view"><code>internal_get_result_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__RelationNameGetTupleDesc.html" target="wiki-view"><code>RelationNameGetTupleDesc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__funcapi_c__TypeGetTupleDesc.html" target="wiki-view"><code>TypeGetTupleDesc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

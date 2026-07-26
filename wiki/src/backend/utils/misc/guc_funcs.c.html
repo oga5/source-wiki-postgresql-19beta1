@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/misc/guc_funcs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_funcs.c.html&quot;}, '*');">src/backend/utils/misc/guc_funcs.c</a></h1>
+<h2>概要</h2>
+<p>/*--------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/misc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1079</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__ExecSetVariableStmt.html&quot;}, '*');"><code>ExecSetVariableStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__ExtractSetVariableArgs.html&quot;}, '*');"><code>ExtractSetVariableArgs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__flatten_set_variable_args.html&quot;}, '*');"><code>flatten_set_variable_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__SetPGVariable.html&quot;}, '*');"><code>SetPGVariable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__set_config_by_name.html&quot;}, '*');"><code>set_config_by_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__GetPGVariable.html&quot;}, '*');"><code>GetPGVariable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__GetPGVariableResultDesc.html&quot;}, '*');"><code>GetPGVariableResultDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__ShowGUCConfigOption.html&quot;}, '*');"><code>ShowGUCConfigOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__ShowAllGUCConfig.html&quot;}, '*');"><code>ShowAllGUCConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__pg_settings_get_flags.html&quot;}, '*');"><code>pg_settings_get_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__ConfigOptionIsVisible.html&quot;}, '*');"><code>ConfigOptionIsVisible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__GetConfigOptionValues.html&quot;}, '*');"><code>GetConfigOptionValues</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_funcs.c.html&quot;}, '*');"><code>MAX_GUC_FLAGS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__show_config_by_name.html&quot;}, '*');"><code>show_config_by_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__show_config_by_name_missing_ok.html&quot;}, '*');"><code>show_config_by_name_missing_ok</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_funcs.c.html&quot;}, '*');"><code>NUM_PG_SETTINGS_ATTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__show_all_settings.html&quot;}, '*');"><code>show_all_settings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L1016" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_funcs_c__show_all_file_settings.html&quot;}, '*');"><code>show_all_file_settings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_funcs.c.html#L1019" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_funcs.c.html&quot;}, '*');"><code>NUM_PG_FILE_SETTINGS_ATTS</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_parameter_acl.h</code></li>
+<li><code>catalog/pg_type_d.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_internal.h.html&quot;}, '*');"><code>guc_internal.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc_tables.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__ExecSetVariableStmt.html" target="wiki-view"><code>ExecSetVariableStmt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__ExtractSetVariableArgs.html" target="wiki-view"><code>ExtractSetVariableArgs</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__flatten_set_variable_args.html" target="wiki-view"><code>flatten_set_variable_args</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__SetPGVariable.html" target="wiki-view"><code>SetPGVariable</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__set_config_by_name.html" target="wiki-view"><code>set_config_by_name</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__GetPGVariable.html" target="wiki-view"><code>GetPGVariable</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__GetPGVariableResultDesc.html" target="wiki-view"><code>GetPGVariableResultDesc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__ShowGUCConfigOption.html" target="wiki-view"><code>ShowGUCConfigOption</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__ShowAllGUCConfig.html" target="wiki-view"><code>ShowAllGUCConfig</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__pg_settings_get_flags.html" target="wiki-view"><code>pg_settings_get_flags</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__ConfigOptionIsVisible.html" target="wiki-view"><code>ConfigOptionIsVisible</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__guc_funcs_c__GetConfigOptionValues.html" target="wiki-view"><code>GetConfigOptionValues</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/include/storage/lock.h.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');">src/include/storage/lock.h</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/include/storage</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 458</li>
+<li><code>PGPROC</code></li>
+<li><code>VirtualTransactionId</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCK.html&quot;}, '*');"><code>LOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__PROCLOCKTAG.html&quot;}, '*');"><code>PROCLOCKTAG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__PROCLOCK.html&quot;}, '*');"><code>PROCLOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCALLOCKTAG.html&quot;}, '*');"><code>LOCALLOCKTAG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCALLOCKOWNER.html&quot;}, '*');"><code>LOCALLOCKOWNER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCALLOCK.html&quot;}, '*');"><code>LOCALLOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LockInstanceData.html&quot;}, '*');"><code>LockInstanceData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LockData.html&quot;}, '*');"><code>LockData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__BlockedProcData.html&quot;}, '*');"><code>BlockedProcData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__BlockedProcsData.html&quot;}, '*');"><code>BlockedProcsData</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCK_H_</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>InvalidLocalTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LocalTransactionIdIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>VirtualTransactionIdIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>VirtualTransactionIdIsRecoveredPreparedXact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>VirtualTransactionIdEquals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>SetInvalidVirtualTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>GET_VXID_FROM_PGPROC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>MAX_LOCKMODES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCKBIT_ON</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCKBIT_OFF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LockMethodData.html&quot;}, '*');"><code>LockMethodData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockMethod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCK_LOCKMETHOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCK_LOCKTAG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>PROCLOCK_LOCKMETHOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCALLOCK_LOCKMETHOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LOCALLOCK_LOCKTAG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockAcquireResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>DeadLockState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockHashPartition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockHashPartitionLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockHashPartitionLockByIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lock.h.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lock.h.html&quot;}, '*');"><code>LockHashPartitionLockByProc</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/transam.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>storage/lockdefs.h</code></li>
+<li><code>storage/locktag.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__lock_h__PGPROC.html" target="wiki-view"><code>PGPROC</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__VirtualTransactionId.html" target="wiki-view"><code>VirtualTransactionId</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LOCK.html" target="wiki-view"><code>LOCK</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__PROCLOCKTAG.html" target="wiki-view"><code>PROCLOCKTAG</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__PROCLOCK.html" target="wiki-view"><code>PROCLOCK</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LOCALLOCKTAG.html" target="wiki-view"><code>LOCALLOCKTAG</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LOCALLOCKOWNER.html" target="wiki-view"><code>LOCALLOCKOWNER</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LOCALLOCK.html" target="wiki-view"><code>LOCALLOCK</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LockInstanceData.html" target="wiki-view"><code>LockInstanceData</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__LockData.html" target="wiki-view"><code>LockData</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__BlockedProcData.html" target="wiki-view"><code>BlockedProcData</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lock_h__BlockedProcsData.html" target="wiki-view"><code>BlockedProcsData</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/partitioning/partprune.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/partitioning/partprune.c.html&quot;}, '*');">src/backend/partitioning/partprune.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/partitioning</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3830</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PartClauseInfo.html&quot;}, '*');"><code>PartClauseInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PartClauseMatchStatus.html&quot;}, '*');"><code>PartClauseMatchStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PartClauseTarget.html&quot;}, '*');"><code>PartClauseTarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__GeneratePruningStepsContext.html&quot;}, '*');"><code>GeneratePruningStepsContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PruneStepResult.html&quot;}, '*');"><code>PruneStepResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__make_partition_pruneinfo.html&quot;}, '*');"><code>make_partition_pruneinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__add_part_relids.html&quot;}, '*');"><code>add_part_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__make_partitionedrel_pruneinfo.html&quot;}, '*');"><code>make_partitionedrel_pruneinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L743" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__gen_partprune_steps.html&quot;}, '*');"><code>gen_partprune_steps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L779" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__prune_append_rel_partitions.html&quot;}, '*');"><code>prune_append_rel_partitions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_partitions.html&quot;}, '*');"><code>get_matching_partitions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__gen_partprune_steps_internal.html&quot;}, '*');"><code>gen_partprune_steps_internal</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L1341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__gen_prune_step_op.html&quot;}, '*');"><code>gen_prune_step_op</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L1374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__gen_prune_step_combine.html&quot;}, '*');"><code>gen_prune_step_combine</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L1411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__gen_prune_steps_from_opexps.html&quot;}, '*');"><code>gen_prune_steps_from_opexps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L1784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/partitioning/partprune.c.html&quot;}, '*');"><code>PartCollMatchesExprColl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L1827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_clause_to_partition_key.html&quot;}, '*');"><code>match_clause_to_partition_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L2479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_steps_using_prefix.html&quot;}, '*');"><code>get_steps_using_prefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L2537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_steps_using_prefix_recurse.html&quot;}, '*');"><code>get_steps_using_prefix_recurse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L2704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_hash_bounds.html&quot;}, '*');"><code>get_matching_hash_bounds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L2781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_list_bounds.html&quot;}, '*');"><code>get_matching_list_bounds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L2992" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_range_bounds.html&quot;}, '*');"><code>get_matching_range_bounds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__pull_exec_paramids.html&quot;}, '*');"><code>pull_exec_paramids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__pull_exec_paramids_walker.html&quot;}, '*');"><code>pull_exec_paramids_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_partkey_exec_paramids.html&quot;}, '*');"><code>get_partkey_exec_paramids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__perform_pruning_base_step.html&quot;}, '*');"><code>perform_pruning_base_step</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__perform_pruning_combine_step.html&quot;}, '*');"><code>perform_pruning_combine_step</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_boolean_partition_clause.html&quot;}, '*');"><code>match_boolean_partition_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L3802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__partkey_datum_from_expr.html&quot;}, '*');"><code>partkey_datum_from_expr</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/appendinfo.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/placeholder.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>partitioning/partbounds.h</code></li>
+<li><code>partitioning/partprune.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 21</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__PartClauseInfo.html" target="wiki-view"><code>PartClauseInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__PartClauseMatchStatus.html" target="wiki-view"><code>PartClauseMatchStatus</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__PartClauseTarget.html" target="wiki-view"><code>PartClauseTarget</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__GeneratePruningStepsContext.html" target="wiki-view"><code>GeneratePruningStepsContext</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__PruneStepResult.html" target="wiki-view"><code>PruneStepResult</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__make_partition_pruneinfo.html" target="wiki-view"><code>make_partition_pruneinfo</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__add_part_relids.html" target="wiki-view"><code>add_part_relids</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__make_partitionedrel_pruneinfo.html" target="wiki-view"><code>make_partitionedrel_pruneinfo</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__gen_partprune_steps.html" target="wiki-view"><code>gen_partprune_steps</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__prune_append_rel_partitions.html" target="wiki-view"><code>prune_append_rel_partitions</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__get_matching_partitions.html" target="wiki-view"><code>get_matching_partitions</code></a></li>
+<li><a href="../../../symbols/src__backend__partitioning__partprune_c__gen_partprune_steps_internal.html" target="wiki-view"><code>gen_partprune_steps_internal</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/varchar.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varchar.c.html&quot;}, '*');">src/backend/utils/adt/varchar.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1227</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__anychar_typmodin.html&quot;}, '*');"><code>anychar_typmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__anychar_typmodout.html&quot;}, '*');"><code>anychar_typmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_input.html&quot;}, '*');"><code>bpchar_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__char_bpchar.html&quot;}, '*');"><code>char_bpchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_name.html&quot;}, '*');"><code>bpchar_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__name_bpchar.html&quot;}, '*');"><code>name_bpchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varchar_input.html&quot;}, '*');"><code>varchar_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varchar_support.html&quot;}, '*');"><code>varchar_support</code></a></li>
+<li><code>check_collation_set</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_sortsupport.html&quot;}, '*');"><code>bpchar_sortsupport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_larger.html&quot;}, '*');"><code>bpchar_larger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_smaller.html&quot;}, '*');"><code>bpchar_smaller</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharin.html&quot;}, '*');"><code>bpcharin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharout.html&quot;}, '*');"><code>bpcharout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharrecv.html&quot;}, '*');"><code>bpcharrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharsend.html&quot;}, '*');"><code>bpcharsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar.html&quot;}, '*');"><code>bpchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchartypmodin.html&quot;}, '*');"><code>bpchartypmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchartypmodout.html&quot;}, '*');"><code>bpchartypmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varcharin.html&quot;}, '*');"><code>varcharin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varcharout.html&quot;}, '*');"><code>varcharout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varcharrecv.html&quot;}, '*');"><code>varcharrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varcharsend.html&quot;}, '*');"><code>varcharsend</code></a></li>
+<li><code>varchar</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varchartypmodin.html&quot;}, '*');"><code>varchartypmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__varchartypmodout.html&quot;}, '*');"><code>varchartypmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bcTruelen.html&quot;}, '*');"><code>bcTruelen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L678" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchartruelen.html&quot;}, '*');"><code>bpchartruelen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L695" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharlen.html&quot;}, '*');"><code>bpcharlen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharoctetlen.html&quot;}, '*');"><code>bpcharoctetlen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchareq.html&quot;}, '*');"><code>bpchareq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharne.html&quot;}, '*');"><code>bpcharne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharlt.html&quot;}, '*');"><code>bpcharlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharle.html&quot;}, '*');"><code>bpcharle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchargt.html&quot;}, '*');"><code>bpchargt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L890" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharge.html&quot;}, '*');"><code>bpcharge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharcmp.html&quot;}, '*');"><code>bpcharcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L990" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__hashbpchar.html&quot;}, '*');"><code>hashbpchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1046" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__hashbpcharextended.html&quot;}, '*');"><code>hashbpcharextended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__internal_bpchar_pattern_compare.html&quot;}, '*');"><code>internal_bpchar_pattern_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_pattern_lt.html&quot;}, '*');"><code>bpchar_pattern_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_pattern_le.html&quot;}, '*');"><code>bpchar_pattern_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_pattern_ge.html&quot;}, '*');"><code>bpchar_pattern_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchar_pattern_gt.html&quot;}, '*');"><code>bpchar_pattern_gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__btbpchar_pattern_cmp.html&quot;}, '*');"><code>btbpchar_pattern_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varchar.c.html#L1213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__btbpchar_pattern_sortsupport.html&quot;}, '*');"><code>btbpchar_pattern_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/supportnodes.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__anychar_typmodin.html" target="wiki-view"><code>anychar_typmodin</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__anychar_typmodout.html" target="wiki-view"><code>anychar_typmodout</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__bpchar_input.html" target="wiki-view"><code>bpchar_input</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__char_bpchar.html" target="wiki-view"><code>char_bpchar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__bpchar_name.html" target="wiki-view"><code>bpchar_name</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__name_bpchar.html" target="wiki-view"><code>name_bpchar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__varchar_input.html" target="wiki-view"><code>varchar_input</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__varchar_support.html" target="wiki-view"><code>varchar_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__check_collation_set.html" target="wiki-view"><code>check_collation_set</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__bpchar_sortsupport.html" target="wiki-view"><code>bpchar_sortsupport</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__bpchar_larger.html" target="wiki-view"><code>bpchar_larger</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varchar_c__bpchar_smaller.html" target="wiki-view"><code>bpchar_smaller</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

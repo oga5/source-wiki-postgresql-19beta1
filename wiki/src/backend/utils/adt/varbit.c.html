@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/varbit.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varbit.c.html&quot;}, '*');">src/backend/utils/adt/varbit.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1894</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__anybit_typmodin.html&quot;}, '*');"><code>anybit_typmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__anybit_typmodout.html&quot;}, '*');"><code>anybit_typmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_in.html&quot;}, '*');"><code>bit_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_out.html&quot;}, '*');"><code>bit_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_recv.html&quot;}, '*');"><code>bit_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_send.html&quot;}, '*');"><code>bit_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit_in.html&quot;}, '*');"><code>varbit_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit_out.html&quot;}, '*');"><code>varbit_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit_recv.html&quot;}, '*');"><code>varbit_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit_send.html&quot;}, '*');"><code>varbit_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit_support.html&quot;}, '*');"><code>varbit_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_cmp.html&quot;}, '*');"><code>bit_cmp</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varbit.c.html&quot;}, '*');"><code>HEXDIG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varbit.c.html&quot;}, '*');"><code>VARBIT_PAD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varbit.c.html&quot;}, '*');"><code>VARBIT_PAD_LAST</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varbit.c.html&quot;}, '*');"><code>VARBIT_CORRECTLY_PADDED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit.html&quot;}, '*');"><code>bit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bittypmodin.html&quot;}, '*');"><code>bittypmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bittypmodout.html&quot;}, '*');"><code>bittypmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbit.html&quot;}, '*');"><code>varbit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbittypmodin.html&quot;}, '*');"><code>varbittypmodin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__varbittypmodout.html&quot;}, '*');"><code>varbittypmodout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__biteq.html&quot;}, '*');"><code>biteq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitne.html&quot;}, '*');"><code>bitne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitlt.html&quot;}, '*');"><code>bitlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitle.html&quot;}, '*');"><code>bitle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitgt.html&quot;}, '*');"><code>bitgt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitge.html&quot;}, '*');"><code>bitge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitcmp.html&quot;}, '*');"><code>bitcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitcat.html&quot;}, '*');"><code>bitcat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_catenate.html&quot;}, '*');"><code>bit_catenate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1037" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitsubstr.html&quot;}, '*');"><code>bitsubstr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1046" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitsubstr_no_len.html&quot;}, '*');"><code>bitsubstr_no_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitsubstring.html&quot;}, '*');"><code>bitsubstring</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitoverlay.html&quot;}, '*');"><code>bitoverlay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitoverlay_no_len.html&quot;}, '*');"><code>bitoverlay_no_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_overlay.html&quot;}, '*');"><code>bit_overlay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_bit_count.html&quot;}, '*');"><code>bit_bit_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitlength.html&quot;}, '*');"><code>bitlength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitoctetlength.html&quot;}, '*');"><code>bitoctetlength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_and.html&quot;}, '*');"><code>bit_and</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit_or.html&quot;}, '*');"><code>bit_or</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitxor.html&quot;}, '*');"><code>bitxor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitnot.html&quot;}, '*');"><code>bitnot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitshiftleft.html&quot;}, '*');"><code>bitshiftleft</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitshiftright.html&quot;}, '*');"><code>bitshiftright</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1530" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitfromint4.html&quot;}, '*');"><code>bitfromint4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bittoint4.html&quot;}, '*');"><code>bittoint4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitfromint8.html&quot;}, '*');"><code>bitfromint8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bittoint8.html&quot;}, '*');"><code>bittoint8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitposition.html&quot;}, '*');"><code>bitposition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitsetbit.html&quot;}, '*');"><code>bitsetbit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/varbit.c.html#L1868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bitgetbit.html&quot;}, '*');"><code>bitgetbit</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/supportnodes.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/varbit.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__anybit_typmodin.html" target="wiki-view"><code>anybit_typmodin</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__anybit_typmodout.html" target="wiki-view"><code>anybit_typmodout</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__bit_in.html" target="wiki-view"><code>bit_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__bit_out.html" target="wiki-view"><code>bit_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__bit_recv.html" target="wiki-view"><code>bit_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__bit_send.html" target="wiki-view"><code>bit_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__varbit_in.html" target="wiki-view"><code>varbit_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__varbit_out.html" target="wiki-view"><code>varbit_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__varbit_recv.html" target="wiki-view"><code>varbit_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__varbit_send.html" target="wiki-view"><code>varbit_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__varbit_support.html" target="wiki-view"><code>varbit_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__varbit_c__bit_cmp.html" target="wiki-view"><code>bit_cmp</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

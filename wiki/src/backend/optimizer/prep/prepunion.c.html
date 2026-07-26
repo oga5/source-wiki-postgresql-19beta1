@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/prep/prepunion.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/prep/prepunion.c.html&quot;}, '*');">src/backend/optimizer/prep/prepunion.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/prep</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1788</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__plan_set_operations.html&quot;}, '*');"><code>plan_set_operations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__recurse_set_operations.html&quot;}, '*');"><code>recurse_set_operations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_recursion_path.html&quot;}, '*');"><code>generate_recursion_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__build_setop_child_paths.html&quot;}, '*');"><code>build_setop_child_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html&quot;}, '*');"><code>generate_union_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_nonunion_paths.html&quot;}, '*');"><code>generate_nonunion_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__plan_union_children.html&quot;}, '*');"><code>plan_union_children</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__postprocess_setop_rel.html&quot;}, '*');"><code>postprocess_setop_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_setop_tlist.html&quot;}, '*');"><code>generate_setop_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_append_tlist.html&quot;}, '*');"><code>generate_append_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1725" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_setop_grouplist.html&quot;}, '*');"><code>generate_setop_grouplist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html#L1765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__create_setop_pathtarget.html&quot;}, '*');"><code>create_setop_pathtarget</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>optimizer/tlist.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/selfuncs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__plan_set_operations.html" target="wiki-view"><code>plan_set_operations</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__recurse_set_operations.html" target="wiki-view"><code>recurse_set_operations</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_recursion_path.html" target="wiki-view"><code>generate_recursion_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__build_setop_child_paths.html" target="wiki-view"><code>build_setop_child_paths</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html" target="wiki-view"><code>generate_union_paths</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_nonunion_paths.html" target="wiki-view"><code>generate_nonunion_paths</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__plan_union_children.html" target="wiki-view"><code>plan_union_children</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__postprocess_setop_rel.html" target="wiki-view"><code>postprocess_setop_rel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_setop_tlist.html" target="wiki-view"><code>generate_setop_tlist</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_append_tlist.html" target="wiki-view"><code>generate_append_tlist</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__generate_setop_grouplist.html" target="wiki-view"><code>generate_setop_grouplist</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepunion_c__create_setop_pathtarget.html" target="wiki-view"><code>create_setop_pathtarget</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

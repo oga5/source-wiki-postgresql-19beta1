@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/sort/tuplestore.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplestore.c.html&quot;}, '*');">src/backend/utils/sort/tuplestore.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/sort</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1680</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__TupStoreStatus.html&quot;}, '*');"><code>TupStoreStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__TSReadPointer.html&quot;}, '*');"><code>TSReadPointer</code></a></li>
+<li><code>Tuplestorestate</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_begin_common.html&quot;}, '*');"><code>tuplestore_begin_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_begin_heap.html&quot;}, '*');"><code>tuplestore_begin_heap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_set_eflags.html&quot;}, '*');"><code>tuplestore_set_eflags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_alloc_read_pointer.html&quot;}, '*');"><code>tuplestore_alloc_read_pointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_clear.html&quot;}, '*');"><code>tuplestore_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_end.html&quot;}, '*');"><code>tuplestore_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_select_read_pointer.html&quot;}, '*');"><code>tuplestore_select_read_pointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_trim.html&quot;}, '*');"><code>tuplestore_trim</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_get_stats.html&quot;}, '*');"><code>tuplestore_get_stats</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplestore.c.html&quot;}, '*');"><code>COPYTUP</code></a></li>
+<li><code>WRITETUP</code></li>
+<li><code>READTUP</code></li>
+<li><code>LACKMEM</code></li>
+<li><code>USEMEM</code></li>
+<li><code>FREEMEM</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_tuple_count.html&quot;}, '*');"><code>tuplestore_tuple_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_ateof.html&quot;}, '*');"><code>tuplestore_ateof</code></a></li>
+<li><code>grow_memtuples</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L742" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_puttupleslot.html&quot;}, '*');"><code>tuplestore_puttupleslot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_puttuple.html&quot;}, '*');"><code>tuplestore_puttuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_putvalues.html&quot;}, '*');"><code>tuplestore_putvalues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_puttuple_common.html&quot;}, '*');"><code>tuplestore_puttuple_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_gettuple.html&quot;}, '*');"><code>tuplestore_gettuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_gettupleslot.html&quot;}, '*');"><code>tuplestore_gettupleslot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_gettupleslot_force.html&quot;}, '*');"><code>tuplestore_gettupleslot_force</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_advance.html&quot;}, '*');"><code>tuplestore_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_skiptuples.html&quot;}, '*');"><code>tuplestore_skiptuples</code></a></li>
+<li><code>dumptuples</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_rescan.html&quot;}, '*');"><code>tuplestore_rescan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_copy_read_pointer.html&quot;}, '*');"><code>tuplestore_copy_read_pointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_updatemax.html&quot;}, '*');"><code>tuplestore_updatemax</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_in_memory.html&quot;}, '*');"><code>tuplestore_in_memory</code></a></li>
+<li><code>getlen</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplestore.c.html#L1635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__copytup_heap.html&quot;}, '*');"><code>copytup_heap</code></a></li>
+<li><code>writetup_heap</code></li>
+<li><code>readtup_heap</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/buffile.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__TupStoreStatus.html" target="wiki-view"><code>TupStoreStatus</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__TSReadPointer.html" target="wiki-view"><code>TSReadPointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__Tuplestorestate.html" target="wiki-view"><code>Tuplestorestate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_begin_common.html" target="wiki-view"><code>tuplestore_begin_common</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_begin_heap.html" target="wiki-view"><code>tuplestore_begin_heap</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_set_eflags.html" target="wiki-view"><code>tuplestore_set_eflags</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_alloc_read_pointer.html" target="wiki-view"><code>tuplestore_alloc_read_pointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_clear.html" target="wiki-view"><code>tuplestore_clear</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_end.html" target="wiki-view"><code>tuplestore_end</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_select_read_pointer.html" target="wiki-view"><code>tuplestore_select_read_pointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_trim.html" target="wiki-view"><code>tuplestore_trim</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplestore_c__tuplestore_get_stats.html" target="wiki-view"><code>tuplestore_get_stats</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

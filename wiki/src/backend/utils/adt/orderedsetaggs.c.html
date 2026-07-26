@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/orderedsetaggs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/orderedsetaggs.c.html&quot;}, '*');">src/backend/utils/adt/orderedsetaggs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1431</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__OSAPerQueryState.html&quot;}, '*');"><code>OSAPerQueryState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__OSAPerGroupState.html&quot;}, '*');"><code>OSAPerGroupState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_startup.html&quot;}, '*');"><code>ordered_set_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_shutdown.html&quot;}, '*');"><code>ordered_set_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_transition.html&quot;}, '*');"><code>ordered_set_transition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_transition_multi.html&quot;}, '*');"><code>ordered_set_transition_multi</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_disc_final.html&quot;}, '*');"><code>percentile_disc_final</code></a></li>
+<li><code>Datum</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__float8_lerp.html&quot;}, '*');"><code>float8_lerp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__interval_lerp.html&quot;}, '*');"><code>interval_lerp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_final_common.html&quot;}, '*');"><code>percentile_cont_final_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L635" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__pct_info.html&quot;}, '*');"><code>pct_info</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_float8_final.html&quot;}, '*');"><code>percentile_cont_float8_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_interval_final.html&quot;}, '*');"><code>percentile_cont_interval_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__pct_info_cmp.html&quot;}, '*');"><code>pct_info_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__setup_pct_info.html&quot;}, '*');"><code>setup_pct_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_disc_multi_final.html&quot;}, '*');"><code>percentile_disc_multi_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_multi_final_common.html&quot;}, '*');"><code>percentile_cont_multi_final_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1004" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_float8_multi_final.html&quot;}, '*');"><code>percentile_cont_float8_multi_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1019" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_interval_multi_final.html&quot;}, '*');"><code>percentile_cont_interval_multi_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__mode_final.html&quot;}, '*');"><code>mode_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_check_argtypes.html&quot;}, '*');"><code>hypothetical_check_argtypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_rank_common.html&quot;}, '*');"><code>hypothetical_rank_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_rank_final.html&quot;}, '*');"><code>hypothetical_rank_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_percent_rank_final.html&quot;}, '*');"><code>hypothetical_percent_rank_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_cume_dist_final.html&quot;}, '*');"><code>hypothetical_cume_dist_final</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/orderedsetaggs.c.html#L1295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__hypothetical_dense_rank_final.html&quot;}, '*');"><code>hypothetical_dense_rank_final</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__OSAPerQueryState.html" target="wiki-view"><code>OSAPerQueryState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__OSAPerGroupState.html" target="wiki-view"><code>OSAPerGroupState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_startup.html" target="wiki-view"><code>ordered_set_startup</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_shutdown.html" target="wiki-view"><code>ordered_set_shutdown</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_transition.html" target="wiki-view"><code>ordered_set_transition</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_transition_multi.html" target="wiki-view"><code>ordered_set_transition_multi</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_disc_final.html" target="wiki-view"><code>percentile_disc_final</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__Datum.html" target="wiki-view"><code>Datum</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__float8_lerp.html" target="wiki-view"><code>float8_lerp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__interval_lerp.html" target="wiki-view"><code>interval_lerp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__percentile_cont_final_common.html" target="wiki-view"><code>percentile_cont_final_common</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__orderedsetaggs_c__pct_info.html" target="wiki-view"><code>pct_info</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

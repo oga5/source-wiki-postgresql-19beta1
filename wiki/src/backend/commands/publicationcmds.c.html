@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/publicationcmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/publicationcmds.c.html&quot;}, '*');">src/backend/commands/publicationcmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2314</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__rf_context.html&quot;}, '*');"><code>rf_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__ObjectsInPublicationToOids.html&quot;}, '*');"><code>ObjectsInPublicationToOids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__InvalidatePubRelSyncCache.html&quot;}, '*');"><code>InvalidatePubRelSyncCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__TransformPubWhereClauses.html&quot;}, '*');"><code>TransformPubWhereClauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__CheckPubRelationColumnList.html&quot;}, '*');"><code>CheckPubRelationColumnList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__CreatePublication.html&quot;}, '*');"><code>CreatePublication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1016" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationOptions.html&quot;}, '*');"><code>AlterPublicationOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__InvalidatePublicationRels.html&quot;}, '*');"><code>InvalidatePublicationRels</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationTables.html&quot;}, '*');"><code>AlterPublicationTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationSchemas.html&quot;}, '*');"><code>AlterPublicationSchemas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationOwner_internal.html&quot;}, '*');"><code>AlterPublicationOwner_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationOwner_oid.html&quot;}, '*');"><code>AlterPublicationOwner_oid</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__parse_publication_options.html&quot;}, '*');"><code>parse_publication_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__contain_invalid_rfcolumn_walker.html&quot;}, '*');"><code>contain_invalid_rfcolumn_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__pub_rf_contains_invalid_column.html&quot;}, '*');"><code>pub_rf_contains_invalid_column</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__pub_contains_invalid_column.html&quot;}, '*');"><code>pub_contains_invalid_column</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__contain_mutable_or_user_functions_checker.html&quot;}, '*');"><code>contain_mutable_or_user_functions_checker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__check_simple_rowfilter_expr_walker.html&quot;}, '*');"><code>check_simple_rowfilter_expr_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L695" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__check_simple_rowfilter_expr.html&quot;}, '*');"><code>check_simple_rowfilter_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__CheckAlterPublication.html&quot;}, '*');"><code>CheckAlterPublication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationAllFlags.html&quot;}, '*');"><code>AlterPublicationAllFlags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublication.html&quot;}, '*');"><code>AlterPublication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__RemovePublicationRelById.html&quot;}, '*');"><code>RemovePublicationRelById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__RemovePublicationById.html&quot;}, '*');"><code>RemovePublicationById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__RemovePublicationSchemaById.html&quot;}, '*');"><code>RemovePublicationSchemaById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__OpenTableList.html&quot;}, '*');"><code>OpenTableList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L1989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__CloseTableList.html&quot;}, '*');"><code>CloseTableList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__LockSchemaList.html&quot;}, '*');"><code>LockSchemaList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2037" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__PublicationAddTables.html&quot;}, '*');"><code>PublicationAddTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__PublicationDropTables.html&quot;}, '*');"><code>PublicationDropTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__PublicationAddSchemas.html&quot;}, '*');"><code>PublicationAddSchemas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__PublicationDropSchemas.html&quot;}, '*');"><code>PublicationDropSchemas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__AlterPublicationOwner.html&quot;}, '*');"><code>AlterPublicationOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/publicationcmds.c.html#L2290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__publicationcmds_c__defGetGeneratedColsOption.html&quot;}, '*');"><code>defGetGeneratedColsOption</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/objectaddress.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_publication.h</code></li>
+<li><code>catalog/pg_publication_namespace.h</code></li>
+<li><code>catalog/pg_publication_rel.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/publicationcmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 33</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__rf_context.html" target="wiki-view"><code>rf_context</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__ObjectsInPublicationToOids.html" target="wiki-view"><code>ObjectsInPublicationToOids</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__InvalidatePubRelSyncCache.html" target="wiki-view"><code>InvalidatePubRelSyncCache</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__TransformPubWhereClauses.html" target="wiki-view"><code>TransformPubWhereClauses</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__CheckPubRelationColumnList.html" target="wiki-view"><code>CheckPubRelationColumnList</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__CreatePublication.html" target="wiki-view"><code>CreatePublication</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__AlterPublicationOptions.html" target="wiki-view"><code>AlterPublicationOptions</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__InvalidatePublicationRels.html" target="wiki-view"><code>InvalidatePublicationRels</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__AlterPublicationTables.html" target="wiki-view"><code>AlterPublicationTables</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__AlterPublicationSchemas.html" target="wiki-view"><code>AlterPublicationSchemas</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__AlterPublicationOwner_internal.html" target="wiki-view"><code>AlterPublicationOwner_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__publicationcmds_c__AlterPublicationOwner_oid.html" target="wiki-view"><code>AlterPublicationOwner_oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

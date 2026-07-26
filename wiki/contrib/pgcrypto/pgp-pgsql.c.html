@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgcrypto/pgp-pgsql.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-pgsql.c.html&quot;}, '*');">contrib/pgcrypto/pgp-pgsql.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgcrypto</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1003</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__convert_charset.html&quot;}, '*');"><code>convert_charset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__convert_from_utf8.html&quot;}, '*');"><code>convert_from_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__convert_to_utf8.html&quot;}, '*');"><code>convert_to_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__clear_and_pfree.html&quot;}, '*');"><code>clear_and_pfree</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__debug_expect.html&quot;}, '*');"><code>debug_expect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__fill_expect.html&quot;}, '*');"><code>fill_expect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__check_expect.html&quot;}, '*');"><code>check_expect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__show_debug.html&quot;}, '*');"><code>show_debug</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__set_arg.html&quot;}, '*');"><code>set_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__downcase_convert.html&quot;}, '*');"><code>downcase_convert</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__parse_args.html&quot;}, '*');"><code>parse_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers_state.html&quot;}, '*');"><code>pgp_armor_headers_state</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-pgsql.c.html&quot;}, '*');"><code>EX_MSG</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-pgsql.c.html&quot;}, '*');"><code>EX_CHECK</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__getword.html&quot;}, '*');"><code>getword</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__create_mbuf_from_vardata.html&quot;}, '*');"><code>create_mbuf_from_vardata</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__init_work.html&quot;}, '*');"><code>init_work</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__encrypt_internal.html&quot;}, '*');"><code>encrypt_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__decrypt_internal.html&quot;}, '*');"><code>decrypt_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_sym_encrypt_bytea.html&quot;}, '*');"><code>pgp_sym_encrypt_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_sym_encrypt_text.html&quot;}, '*');"><code>pgp_sym_encrypt_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_sym_decrypt_bytea.html&quot;}, '*');"><code>pgp_sym_decrypt_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_sym_decrypt_text.html&quot;}, '*');"><code>pgp_sym_decrypt_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_pub_encrypt_bytea.html&quot;}, '*');"><code>pgp_pub_encrypt_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_pub_encrypt_text.html&quot;}, '*');"><code>pgp_pub_encrypt_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_pub_decrypt_bytea.html&quot;}, '*');"><code>pgp_pub_decrypt_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_pub_decrypt_text.html&quot;}, '*');"><code>pgp_pub_decrypt_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__parse_key_value_arrays.html&quot;}, '*');"><code>parse_key_value_arrays</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pg_armor.html&quot;}, '*');"><code>pg_armor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pg_dearmor.html&quot;}, '*');"><code>pg_dearmor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L913" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers.html&quot;}, '*');"><code>pgp_armor_headers</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-pgsql.c.html#L983" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_key_id_w.html&quot;}, '*');"><code>pgp_key_id_w</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.h.html&quot;}, '*');"><code>mbuf.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp.h.html&quot;}, '*');"><code>pgp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px.h</code></a></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__convert_charset.html" target="wiki-view"><code>convert_charset</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__convert_from_utf8.html" target="wiki-view"><code>convert_from_utf8</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__convert_to_utf8.html" target="wiki-view"><code>convert_to_utf8</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__clear_and_pfree.html" target="wiki-view"><code>clear_and_pfree</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__debug_expect.html" target="wiki-view"><code>debug_expect</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__fill_expect.html" target="wiki-view"><code>fill_expect</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__check_expect.html" target="wiki-view"><code>check_expect</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__show_debug.html" target="wiki-view"><code>show_debug</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__set_arg.html" target="wiki-view"><code>set_arg</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__downcase_convert.html" target="wiki-view"><code>downcase_convert</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__parse_args.html" target="wiki-view"><code>parse_args</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers_state.html" target="wiki-view"><code>pgp_armor_headers_state</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

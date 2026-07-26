@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gin/ginfast.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/ginfast.c.html&quot;}, '*');">src/backend/access/gin/ginfast.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1091</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__KeyArray.html&quot;}, '*');"><code>KeyArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__writeListPage.html&quot;}, '*');"><code>writeListPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__makeSublist.html&quot;}, '*');"><code>makeSublist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__ginHeapTupleFastInsert.html&quot;}, '*');"><code>ginHeapTupleFastInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__ginHeapTupleFastCollect.html&quot;}, '*');"><code>ginHeapTupleFastCollect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__shiftList.html&quot;}, '*');"><code>shiftList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__initKeyArray.html&quot;}, '*');"><code>initKeyArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L684" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__addDatum.html&quot;}, '*');"><code>addDatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__processPendingPage.html&quot;}, '*');"><code>processPendingPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L779" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__ginInsertCleanup.html&quot;}, '*');"><code>ginInsertCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L1030" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginfast_c__gin_clean_pending_list.html&quot;}, '*');"><code>gin_clean_pending_list</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/ginfast.c.html&quot;}, '*');"><code>gin_pending_list_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginfast.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/ginfast.c.html&quot;}, '*');"><code>GIN_PAGE_FREESIZE</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin_private.h</code></li>
+<li><code>access/ginxlog.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>storage/indexfsm.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__KeyArray.html" target="wiki-view"><code>KeyArray</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__writeListPage.html" target="wiki-view"><code>writeListPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__makeSublist.html" target="wiki-view"><code>makeSublist</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__ginHeapTupleFastInsert.html" target="wiki-view"><code>ginHeapTupleFastInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__ginHeapTupleFastCollect.html" target="wiki-view"><code>ginHeapTupleFastCollect</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__shiftList.html" target="wiki-view"><code>shiftList</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__initKeyArray.html" target="wiki-view"><code>initKeyArray</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__addDatum.html" target="wiki-view"><code>addDatum</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__processPendingPage.html" target="wiki-view"><code>processPendingPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__ginInsertCleanup.html" target="wiki-view"><code>ginInsertCleanup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginfast_c__gin_clean_pending_list.html" target="wiki-view"><code>gin_clean_pending_list</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

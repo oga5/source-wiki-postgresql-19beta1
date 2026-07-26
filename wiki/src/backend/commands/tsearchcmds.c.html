@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/tsearchcmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tsearchcmds.c.html&quot;}, '*');">src/backend/commands/tsearchcmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1870</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__TSTokenTypeItem.html&quot;}, '*');"><code>TSTokenTypeItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__DefineTSParser.html&quot;}, '*');"><code>DefineTSParser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__DefineTSDictionary.html&quot;}, '*');"><code>DefineTSDictionary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__AlterTSDictionary.html&quot;}, '*');"><code>AlterTSDictionary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__DefineTSTemplate.html&quot;}, '*');"><code>DefineTSTemplate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__GetTSConfigTuple.html&quot;}, '*');"><code>GetTSConfigTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__DefineTSConfiguration.html&quot;}, '*');"><code>DefineTSConfiguration</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__RemoveTSConfigurationById.html&quot;}, '*');"><code>RemoveTSConfigurationById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__AlterTSConfiguration.html&quot;}, '*');"><code>AlterTSConfiguration</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__getTokenTypes.html&quot;}, '*');"><code>getTokenTypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__MakeConfigurationMapping.html&quot;}, '*');"><code>MakeConfigurationMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__ds_state.html&quot;}, '*');"><code>ds_state</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__get_ts_parser_func.html&quot;}, '*');"><code>get_ts_parser_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__makeParserDependencies.html&quot;}, '*');"><code>makeParserDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__makeDictionaryDependencies.html&quot;}, '*');"><code>makeDictionaryDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__verify_dictoptions.html&quot;}, '*');"><code>verify_dictoptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__get_ts_template_func.html&quot;}, '*');"><code>get_ts_template_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L651" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__makeTSTemplateDependencies.html&quot;}, '*');"><code>makeTSTemplateDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L811" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__makeConfigurationDependencies.html&quot;}, '*');"><code>makeConfigurationDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__tstoken_list_member.html&quot;}, '*');"><code>tstoken_list_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__DropConfigurationMapping.html&quot;}, '*');"><code>DropConfigurationMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__serialize_deflist.html&quot;}, '*');"><code>serialize_deflist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__deserialize_deflist.html&quot;}, '*');"><code>deserialize_deflist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tsearchcmds.c.html#L1833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tsearchcmds_c__buildDefItem.html&quot;}, '*');"><code>buildDefItem</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_config_map.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_ts_parser.h</code></li>
+<li><code>catalog/pg_ts_template.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>tsearch/ts_public.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 32</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__TSTokenTypeItem.html" target="wiki-view"><code>TSTokenTypeItem</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__DefineTSParser.html" target="wiki-view"><code>DefineTSParser</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__DefineTSDictionary.html" target="wiki-view"><code>DefineTSDictionary</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__AlterTSDictionary.html" target="wiki-view"><code>AlterTSDictionary</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__DefineTSTemplate.html" target="wiki-view"><code>DefineTSTemplate</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__GetTSConfigTuple.html" target="wiki-view"><code>GetTSConfigTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__DefineTSConfiguration.html" target="wiki-view"><code>DefineTSConfiguration</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__RemoveTSConfigurationById.html" target="wiki-view"><code>RemoveTSConfigurationById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__AlterTSConfiguration.html" target="wiki-view"><code>AlterTSConfiguration</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__getTokenTypes.html" target="wiki-view"><code>getTokenTypes</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__MakeConfigurationMapping.html" target="wiki-view"><code>MakeConfigurationMapping</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__tsearchcmds_c__ds_state.html" target="wiki-view"><code>ds_state</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

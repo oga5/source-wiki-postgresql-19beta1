@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__utils__adt__numeric_c__NumericSortSupport.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericSortSupport.html&quot;}, '*');">NumericSortSupport</a></h1>
+<h2>現在のソース事実</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/numeric.c:341</code></li>
+<li>シグネチャ: <code>typedef struct</code></li>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+<li>関連型: <a class="wiki-source-link" href="../../source/src/include/lib/hyperloglog.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__hyperloglog_h__hyperLogLogState.html&quot;}, '*');"><code>hyperLogLogState</code></a>, <code>int64</code></li>
+</ul>
+<h3>ソース抜粋</h3>
+<p>~~~c typedef struct { void	   *buf;			/* buffer for short varlenas */ int64		input_count;	/* number of non-null values seen */ bool		estimating;		/* <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');">true</a> if estimating cardinality */</p>
+<p><a class="wiki-source-link" href="../../source/src/include/lib/hyperloglog.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__hyperloglog_h__hyperLogLogState.html&quot;}, '*');">hyperLogLogState</a> abbr_card; /* cardinality estimator */ } <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericSortSupport.html&quot;}, '*');">NumericSortSupport</a>; ~~~</p>
+<h2>目的</h2>
+<p>数値型のソートサポート処理（ソートサポートコンテキスト）において、省略値（abbreviated key）の生成やカーディナリティの推定を行うための内部構造体である。</p>
+<h2>フィールドと表現</h2>
+<ul>
+<li><code>buf</code>: 可変長値（short <a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');">varlena</a>）を保持するためのバッファ領域へのポインタ。</li>
+<li><code>input_count</code>: これまでに処理した非NULL値の総数（<code>int64</code>型）。</li>
+<li><code>estimating</code>: カーディナリティの推定を行っている最中であるかを示す真偽値（<code>bool</code>型）。</li>
+<li><code>abbr_card</code>: カーディナリティを見積もるための <a class="wiki-source-link" href="../../source/src/include/lib/hyperloglog.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__hyperloglog_h__hyperLogLogState.html&quot;}, '*');"><code>hyperLogLogState</code></a> 型の構造体。</li>
+</ul>
+<h2>ライフサイクルと所有権</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>src/backend/utils/adt/numeric.c</code></a> 内において、<code>palloc_object(NumericSortSupport)</code> を用いてメモリ割り当てが行われる。</li>
+<li>ソートサポートの拡張データ領域（<code>ssup-&gt;ssup_extra</code>）として保持され、ソート処理のライフサイクルに付随して管理される。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

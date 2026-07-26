@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/sync/sync.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');">src/backend/storage/sync/sync.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/sync</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 620</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__CycleCtr.html&quot;}, '*');"><code>CycleCtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__PendingFsyncEntry.html&quot;}, '*');"><code>PendingFsyncEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__PendingUnlinkEntry.html&quot;}, '*');"><code>PendingUnlinkEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__SyncOps.html&quot;}, '*');"><code>SyncOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__InitSync.html&quot;}, '*');"><code>InitSync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__SyncPreCheckpoint.html&quot;}, '*');"><code>SyncPreCheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__SyncPostCheckpoint.html&quot;}, '*');"><code>SyncPostCheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__ProcessSyncRequests.html&quot;}, '*');"><code>ProcessSyncRequests</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__RememberSyncRequest.html&quot;}, '*');"><code>RememberSyncRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__RegisterSyncRequest.html&quot;}, '*');"><code>RegisterSyncRequest</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>pendingOps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>pendingUnlinks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>pendingOpsCxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>sync_cycle_ctr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>checkpoint_cycle_ctr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>FSYNCS_PER_ABSORB</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>UNLINKS_PER_ABSORB</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/sync/sync.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>syncsw</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/file.h</code></li>
+<li><code>access/clog.h</code></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/md.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__CycleCtr.html" target="wiki-view"><code>CycleCtr</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__PendingFsyncEntry.html" target="wiki-view"><code>PendingFsyncEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__PendingUnlinkEntry.html" target="wiki-view"><code>PendingUnlinkEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__SyncOps.html" target="wiki-view"><code>SyncOps</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__InitSync.html" target="wiki-view"><code>InitSync</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__SyncPreCheckpoint.html" target="wiki-view"><code>SyncPreCheckpoint</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__SyncPostCheckpoint.html" target="wiki-view"><code>SyncPostCheckpoint</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__ProcessSyncRequests.html" target="wiki-view"><code>ProcessSyncRequests</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__RememberSyncRequest.html" target="wiki-view"><code>RememberSyncRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__sync__sync_c__RegisterSyncRequest.html" target="wiki-view"><code>RegisterSyncRequest</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

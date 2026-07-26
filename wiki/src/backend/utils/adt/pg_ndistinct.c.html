@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pg_ndistinct.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_ndistinct.c.html&quot;}, '*');">src/backend/utils/adt/pg_ndistinct.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 851</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__NDistinctSemanticState.html&quot;}, '*');"><code>NDistinctSemanticState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__NDistinctParseState.html&quot;}, '*');"><code>NDistinctParseState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_start.html&quot;}, '*');"><code>ndistinct_object_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_end.html&quot;}, '*');"><code>ndistinct_object_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_start.html&quot;}, '*');"><code>ndistinct_array_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_end.html&quot;}, '*');"><code>ndistinct_array_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_field_start.html&quot;}, '*');"><code>ndistinct_object_field_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_element_start.html&quot;}, '*');"><code>ndistinct_array_element_start</code></a></li>
+<li><code>valid_subsequent_attnum</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_scalar.html&quot;}, '*');"><code>ndistinct_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__item_attributes_eq.html&quot;}, '*');"><code>item_attributes_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__item_has_attnum.html&quot;}, '*');"><code>item_has_attnum</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__item_is_attnum_subset.html&quot;}, '*');"><code>item_is_attnum_subset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__item_attnum_list.html&quot;}, '*');"><code>item_attnum_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__build_mvndistinct.html&quot;}, '*');"><code>build_mvndistinct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__pg_ndistinct_in.html&quot;}, '*');"><code>pg_ndistinct_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__pg_ndistinct_out.html&quot;}, '*');"><code>pg_ndistinct_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__pg_ndistinct_recv.html&quot;}, '*');"><code>pg_ndistinct_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_ndistinct.c.html#L847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_ndistinct_c__pg_ndistinct_send.html&quot;}, '*');"><code>pg_ndistinct_send</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/int.h</code></li>
+<li><code>common/jsonapi.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>nodes/miscnodes.h</code></li>
+<li><code>statistics/extended_stats_internal.h</code></li>
+<li><code>statistics/statistics_format.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__NDistinctSemanticState.html" target="wiki-view"><code>NDistinctSemanticState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__NDistinctParseState.html" target="wiki-view"><code>NDistinctParseState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_start.html" target="wiki-view"><code>ndistinct_object_start</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_end.html" target="wiki-view"><code>ndistinct_object_end</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_start.html" target="wiki-view"><code>ndistinct_array_start</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_end.html" target="wiki-view"><code>ndistinct_array_end</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_object_field_start.html" target="wiki-view"><code>ndistinct_object_field_start</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_array_element_start.html" target="wiki-view"><code>ndistinct_array_element_start</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__valid_subsequent_attnum.html" target="wiki-view"><code>valid_subsequent_attnum</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__ndistinct_scalar.html" target="wiki-view"><code>ndistinct_scalar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__item_attributes_eq.html" target="wiki-view"><code>item_attributes_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_ndistinct_c__item_has_attnum.html" target="wiki-view"><code>item_has_attnum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

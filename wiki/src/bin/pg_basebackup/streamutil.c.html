@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_basebackup/streamutil.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');">src/bin/pg_basebackup/streamutil.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_basebackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 875</li>
+<li><code>GetConnection</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__RetrieveWalSegSize.html&quot;}, '*');"><code>RetrieveWalSegSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__RetrieveDataDirCreatePerm.html&quot;}, '*');"><code>RetrieveDataDirCreatePerm</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__RunIdentifySystem.html&quot;}, '*');"><code>RunIdentifySystem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L489" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__GetSlotInformation.html&quot;}, '*');"><code>GetSlotInformation</code></a></li>
+<li><code>CreateReplicationSlot</code></li>
+<li><code>DropReplicationSlot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__AppendPlainCommandOption.html&quot;}, '*');"><code>AppendPlainCommandOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__AppendStringCommandOption.html&quot;}, '*');"><code>AppendStringCommandOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__AppendIntegerCommandOption.html&quot;}, '*');"><code>AppendIntegerCommandOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__fe_sendint64.html&quot;}, '*');"><code>fe_sendint64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__fe_recvint64.html&quot;}, '*');"><code>fe_recvint64</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>ERRCODE_DUPLICATE_OBJECT</code></a></li>
+<li><code>WalSegSz</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_SHOW_CMD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_GROUP_ACCESS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>connection_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>dbhost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>dbuser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>dbport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>dbname</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>dbgetpassword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>password</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');"><code>conn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__feGetCurrentTimestamp.html&quot;}, '*');"><code>feGetCurrentTimestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L821" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__feTimestampDifference.html&quot;}, '*');"><code>feTimestampDifference</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.c.html#L843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__streamutil_c__feTimestampDifferenceExceeds.html&quot;}, '*');"><code>feTimestampDifferenceExceeds</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>sys/time.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>common/connect.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>datatype/timestamp.h</code></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.h.html&quot;}, '*');"><code>streamutil.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__GetConnection.html" target="wiki-view"><code>GetConnection</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__RetrieveWalSegSize.html" target="wiki-view"><code>RetrieveWalSegSize</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__RetrieveDataDirCreatePerm.html" target="wiki-view"><code>RetrieveDataDirCreatePerm</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__RunIdentifySystem.html" target="wiki-view"><code>RunIdentifySystem</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__GetSlotInformation.html" target="wiki-view"><code>GetSlotInformation</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__CreateReplicationSlot.html" target="wiki-view"><code>CreateReplicationSlot</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__DropReplicationSlot.html" target="wiki-view"><code>DropReplicationSlot</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__AppendPlainCommandOption.html" target="wiki-view"><code>AppendPlainCommandOption</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__AppendStringCommandOption.html" target="wiki-view"><code>AppendStringCommandOption</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__AppendIntegerCommandOption.html" target="wiki-view"><code>AppendIntegerCommandOption</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__fe_sendint64.html" target="wiki-view"><code>fe_sendint64</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__streamutil_c__fe_recvint64.html" target="wiki-view"><code>fe_recvint64</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

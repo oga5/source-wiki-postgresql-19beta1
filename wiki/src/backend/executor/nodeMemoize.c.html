@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeMemoize.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');">src/backend/executor/nodeMemoize.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1263</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeTuple.html&quot;}, '*');"><code>MemoizeTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeKey.html&quot;}, '*');"><code>MemoizeKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeEntry.html&quot;}, '*');"><code>MemoizeEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeHash_hash.html&quot;}, '*');"><code>MemoizeHash_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeHash_equal.html&quot;}, '*');"><code>MemoizeHash_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecMemoize.html&quot;}, '*');"><code>ExecMemoize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecInitMemoize.html&quot;}, '*');"><code>ExecInitMemoize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecEndMemoize.html&quot;}, '*');"><code>ExecEndMemoize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecReScanMemoize.html&quot;}, '*');"><code>ExecReScanMemoize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecEstimateCacheEntryOverheadBytes.html&quot;}, '*');"><code>ExecEstimateCacheEntryOverheadBytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeInitializeDSM.html&quot;}, '*');"><code>ExecMemoizeInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeInitializeWorker.html&quot;}, '*');"><code>ExecMemoizeInitializeWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>MEMO_CACHE_LOOKUP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>MEMO_CACHE_FETCH_NEXT_TUPLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>MEMO_FILLING_CACHE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>MEMO_CACHE_BYPASS_MODE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>MEMO_END_OF_SCAN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>EMPTY_ENTRY_MEMORY_BYTES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMemoize.c.html&quot;}, '*');"><code>CACHE_TUPLE_BYTES</code></a></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_STORE_HASH</code></li>
+<li><code>SH_GET_HASH</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><code>build_hash_table</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__prepare_probe_slot.html&quot;}, '*');"><code>prepare_probe_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__entry_purge_tuples.html&quot;}, '*');"><code>entry_purge_tuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__remove_cache_entry.html&quot;}, '*');"><code>remove_cache_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__cache_purge_all.html&quot;}, '*');"><code>cache_purge_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L440" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__cache_reduce_memory.html&quot;}, '*');"><code>cache_reduce_memory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__cache_lookup.html&quot;}, '*');"><code>cache_lookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__cache_store_tuple.html&quot;}, '*');"><code>cache_store_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeEstimate.html&quot;}, '*');"><code>ExecMemoizeEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMemoize.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeRetrieveInstrumentation.html&quot;}, '*');"><code>ExecMemoizeRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeMemoize.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__MemoizeTuple.html" target="wiki-view"><code>MemoizeTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__MemoizeKey.html" target="wiki-view"><code>MemoizeKey</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__MemoizeEntry.html" target="wiki-view"><code>MemoizeEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__MemoizeHash_hash.html" target="wiki-view"><code>MemoizeHash_hash</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__MemoizeHash_equal.html" target="wiki-view"><code>MemoizeHash_equal</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecMemoize.html" target="wiki-view"><code>ExecMemoize</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecInitMemoize.html" target="wiki-view"><code>ExecInitMemoize</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecEndMemoize.html" target="wiki-view"><code>ExecEndMemoize</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecReScanMemoize.html" target="wiki-view"><code>ExecReScanMemoize</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecEstimateCacheEntryOverheadBytes.html" target="wiki-view"><code>ExecEstimateCacheEntryOverheadBytes</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeInitializeDSM.html" target="wiki-view"><code>ExecMemoizeInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMemoize_c__ExecMemoizeInitializeWorker.html" target="wiki-view"><code>ExecMemoizeInitializeWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gist/gistutil.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gist/gistutil.c.html&quot;}, '*');">src/backend/access/gist/gistutil.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1061</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistfillbuffer.html&quot;}, '*');"><code>gistfillbuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistnospace.html&quot;}, '*');"><code>gistnospace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistfitpage.html&quot;}, '*');"><code>gistfitpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistextractpage.html&quot;}, '*');"><code>gistextractpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistjoinvector.html&quot;}, '*');"><code>gistjoinvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistfillitupvec.html&quot;}, '*');"><code>gistfillitupvec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistMakeUnionItVec.html&quot;}, '*');"><code>gistMakeUnionItVec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistunion.html&quot;}, '*');"><code>gistunion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistMakeUnionKey.html&quot;}, '*');"><code>gistMakeUnionKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistKeyIsEQ.html&quot;}, '*');"><code>gistKeyIsEQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L772" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__GISTInitBuffer.html&quot;}, '*');"><code>GISTInitBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gist_translate_cmptype_common.html&quot;}, '*');"><code>gist_translate_cmptype_common</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistDeCompressAtt.html&quot;}, '*');"><code>gistDeCompressAtt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistgetadjusted.html&quot;}, '*');"><code>gistgetadjusted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistchoose.html&quot;}, '*');"><code>gistchoose</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistdentryinit.html&quot;}, '*');"><code>gistdentryinit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistFormTuple.html&quot;}, '*');"><code>gistFormTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistCompressValues.html&quot;}, '*');"><code>gistCompressValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistFetchAtt.html&quot;}, '*');"><code>gistFetchAtt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistFetchTuple.html&quot;}, '*');"><code>gistFetchTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistpenalty.html&quot;}, '*');"><code>gistpenalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistinitpage.html&quot;}, '*');"><code>gistinitpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistcheckpage.html&quot;}, '*');"><code>gistcheckpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L823" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistNewBuffer.html&quot;}, '*');"><code>gistNewBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistPageRecyclable.html&quot;}, '*');"><code>gistPageRecyclable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistoptions.html&quot;}, '*');"><code>gistoptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gistproperty.html&quot;}, '*');"><code>gistproperty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gist/gistutil.c.html#L1047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gist__gistutil_c__gisttranslatecmptype.html&quot;}, '*');"><code>gisttranslatecmptype</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/gist_private.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>storage/indexfsm.h</code></li>
+<li><code>utils/float.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistfillbuffer.html" target="wiki-view"><code>gistfillbuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistnospace.html" target="wiki-view"><code>gistnospace</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistfitpage.html" target="wiki-view"><code>gistfitpage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistextractpage.html" target="wiki-view"><code>gistextractpage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistjoinvector.html" target="wiki-view"><code>gistjoinvector</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistfillitupvec.html" target="wiki-view"><code>gistfillitupvec</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistMakeUnionItVec.html" target="wiki-view"><code>gistMakeUnionItVec</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistunion.html" target="wiki-view"><code>gistunion</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistMakeUnionKey.html" target="wiki-view"><code>gistMakeUnionKey</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gistKeyIsEQ.html" target="wiki-view"><code>gistKeyIsEQ</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__GISTInitBuffer.html" target="wiki-view"><code>GISTInitBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gist__gistutil_c__gist_translate_cmptype_common.html" target="wiki-view"><code>gist_translate_cmptype_common</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

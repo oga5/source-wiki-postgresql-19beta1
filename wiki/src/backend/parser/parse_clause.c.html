@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_clause.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_clause.c.html&quot;}, '*');">src/backend/parser/parse_clause.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4039</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;}, '*');"><code>setTargetTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__extractRemainingColumns.html&quot;}, '*');"><code>extractRemainingColumns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformJoinUsingClause.html&quot;}, '*');"><code>transformJoinUsingClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformJoinOnClause.html&quot;}, '*');"><code>transformJoinOnClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformTableEntry.html&quot;}, '*');"><code>transformTableEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformRangeSubselect.html&quot;}, '*');"><code>transformRangeSubselect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformRangeFunction.html&quot;}, '*');"><code>transformRangeFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__getNSItemForSpecialRelationTypes.html&quot;}, '*');"><code>getNSItemForSpecialRelationTypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__checkExprIsVarFree.html&quot;}, '*');"><code>checkExprIsVarFree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__flatten_grouping_sets.html&quot;}, '*');"><code>flatten_grouping_sets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__get_matching_location.html&quot;}, '*');"><code>get_matching_location</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__resolve_unique_index_expr.html&quot;}, '*');"><code>resolve_unique_index_expr</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformFromClause.html&quot;}, '*');"><code>transformFromClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformRangeTableFunc.html&quot;}, '*');"><code>transformRangeTableFunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__parserOpenPropGraph.html&quot;}, '*');"><code>parserOpenPropGraph</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformRangeGraphTable.html&quot;}, '*');"><code>transformRangeGraphTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformRangeTableSample.html&quot;}, '*');"><code>transformRangeTableSample</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformFromClauseItem.html&quot;}, '*');"><code>transformFromClauseItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__buildVarFromNSColumn.html&quot;}, '*');"><code>buildVarFromNSColumn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__buildMergedJoinVar.html&quot;}, '*');"><code>buildMergedJoinVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__markRelsAsNulledBy.html&quot;}, '*');"><code>markRelsAsNulledBy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1958" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setNamespaceColumnVisibility.html&quot;}, '*');"><code>setNamespaceColumnVisibility</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setNamespaceLateralState.html&quot;}, '*');"><code>setNamespaceLateralState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L1997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformWhereClause.html&quot;}, '*');"><code>transformWhereClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2024" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformLimitClause.html&quot;}, '*');"><code>transformLimitClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__checkTargetlistEntrySQL92.html&quot;}, '*');"><code>checkTargetlistEntrySQL92</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__findTargetlistEntrySQL92.html&quot;}, '*');"><code>findTargetlistEntrySQL92</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__findTargetlistEntrySQL99.html&quot;}, '*');"><code>findTargetlistEntrySQL99</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformGroupClauseExpr.html&quot;}, '*');"><code>transformGroupClauseExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformGroupClauseList.html&quot;}, '*');"><code>transformGroupClauseList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformGroupingSet.html&quot;}, '*');"><code>transformGroupingSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2779" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformGroupClause.html&quot;}, '*');"><code>transformGroupClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformSortClause.html&quot;}, '*');"><code>transformSortClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L2970" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformWindowDefinitions.html&quot;}, '*');"><code>transformWindowDefinitions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformDistinctClause.html&quot;}, '*');"><code>transformDistinctClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformDistinctOnClause.html&quot;}, '*');"><code>transformDistinctOnClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformOnConflictArbiter.html&quot;}, '*');"><code>transformOnConflictArbiter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__addTargetToSortList.html&quot;}, '*');"><code>addTargetToSortList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3750" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__addTargetToGroupList.html&quot;}, '*');"><code>addTargetToGroupList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__assignSortGroupRef.html&quot;}, '*');"><code>assignSortGroupRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__targetIsInSortList.html&quot;}, '*');"><code>targetIsInSortList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__findWindowClause.html&quot;}, '*');"><code>findWindowClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_clause.c.html#L3902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__transformFrameOffset.html&quot;}, '*');"><code>transformFrameOffset</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tsmapi.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_amproc.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_graphtable.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_target.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>parser/parser.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/catcache.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 34</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__setTargetTable.html" target="wiki-view"><code>setTargetTable</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__extractRemainingColumns.html" target="wiki-view"><code>extractRemainingColumns</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__transformJoinUsingClause.html" target="wiki-view"><code>transformJoinUsingClause</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__transformJoinOnClause.html" target="wiki-view"><code>transformJoinOnClause</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__transformTableEntry.html" target="wiki-view"><code>transformTableEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__transformRangeSubselect.html" target="wiki-view"><code>transformRangeSubselect</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__transformRangeFunction.html" target="wiki-view"><code>transformRangeFunction</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__getNSItemForSpecialRelationTypes.html" target="wiki-view"><code>getNSItemForSpecialRelationTypes</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__checkExprIsVarFree.html" target="wiki-view"><code>checkExprIsVarFree</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__flatten_grouping_sets.html" target="wiki-view"><code>flatten_grouping_sets</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__get_matching_location.html" target="wiki-view"><code>get_matching_location</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_clause_c__resolve_unique_index_expr.html" target="wiki-view"><code>resolve_unique_index_expr</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/nodes/readfuncs.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');">src/backend/nodes/readfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 703</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c__nullable_string.html&quot;}, '*');"><code>nullable_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c__readBitmapset.html&quot;}, '*');"><code>readBitmapset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c__parseNodeString.html&quot;}, '*');"><code>parseNodeString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c__readDatum.html&quot;}, '*');"><code>readDatum</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_LOCALS_NO_FIELDS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_TEMP_LOCALS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_LOCALS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_INT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_UINT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_INT64_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_UINT64_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_LONG_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_OID_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_CHAR_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_ENUM_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_FLOAT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_BOOL_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_STRING_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_LOCATION_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_NODE_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_BITMAPSET_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_ATTRNUMBER_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_OID_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_INT_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_BOOL_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_DONE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>atoui</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>strtobool</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readBitmapset.html&quot;}, '*');"><code>_readBitmapset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readConst.html&quot;}, '*');"><code>_readConst</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readBoolExpr.html&quot;}, '*');"><code>_readBoolExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readA_Const.html&quot;}, '*');"><code>_readA_Const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readRangeTblEntry.html&quot;}, '*');"><code>_readRangeTblEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readA_Expr.html&quot;}, '*');"><code>_readA_Expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__readfuncs_c___readExtensibleNode.html&quot;}, '*');"><code>_readExtensibleNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L589" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>MATCH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/readfuncs.c.html#L667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/readfuncs.c.html&quot;}, '*');"><code>READ_SCALAR_ARRAY</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>nodes/readfuncs.h</code></li>
+<li><code>readfuncs.funcs.c</code></li>
+<li><code>readfuncs.switch.c</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__nodes__readfuncs_c__nullable_string.html" target="wiki-view"><code>nullable_string</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__readfuncs_c__readBitmapset.html" target="wiki-view"><code>readBitmapset</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__readfuncs_c__parseNodeString.html" target="wiki-view"><code>parseNodeString</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__readfuncs_c__readDatum.html" target="wiki-view"><code>readDatum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

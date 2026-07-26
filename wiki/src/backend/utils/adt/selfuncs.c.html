@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/selfuncs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');">src/backend/utils/adt/selfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 9240</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__MCVHashEntry.html&quot;}, '*');"><code>MCVHashEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__MCVHashContext.html&quot;}, '*');"><code>MCVHashContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__MCVHashTable_hash.html&quot;}, '*');"><code>MCVHashTable_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqsel_internal.html&quot;}, '*');"><code>eqsel_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__var_eq_const.html&quot;}, '*');"><code>var_eq_const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__var_eq_non_const.html&quot;}, '*');"><code>var_eq_non_const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__mcv_selectivity.html&quot;}, '*');"><code>mcv_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__histogram_selectivity.html&quot;}, '*');"><code>histogram_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__generic_restriction_selectivity.html&quot;}, '*');"><code>generic_restriction_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__GroupVarInfo.html&quot;}, '*');"><code>GroupVarInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__ReleaseDummy.html&quot;}, '*');"><code>ReleaseDummy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__GinQualCounts.html&quot;}, '*');"><code>GinQualCounts</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>DEFAULT_PAGE_CPU_MULTIPLIER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>EQJOINSEL_MCV_HASH_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>get_relation_stats_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>get_index_stats_hook</code></a></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_STORE_HASH</code></li>
+<li><code>SH_GET_HASH</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqsel.html&quot;}, '*');"><code>eqsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__neqsel.html&quot;}, '*');"><code>neqsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarineqsel.html&quot;}, '*');"><code>scalarineqsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__ineq_histogram_selectivity.html&quot;}, '*');"><code>ineq_histogram_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarineqsel_wrapper.html&quot;}, '*');"><code>scalarineqsel_wrapper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarltsel.html&quot;}, '*');"><code>scalarltsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarlesel.html&quot;}, '*');"><code>scalarlesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalargtsel.html&quot;}, '*');"><code>scalargtsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalargesel.html&quot;}, '*');"><code>scalargesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__boolvarsel.html&quot;}, '*');"><code>boolvarsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__booltestsel.html&quot;}, '*');"><code>booltestsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__nulltestsel.html&quot;}, '*');"><code>nulltestsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__strip_array_coercion.html&quot;}, '*');"><code>strip_array_coercion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L1899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalararraysel.html&quot;}, '*');"><code>scalararraysel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_array_length.html&quot;}, '*');"><code>estimate_array_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__rowcomparesel.html&quot;}, '*');"><code>rowcomparesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqjoinsel.html&quot;}, '*');"><code>eqjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqjoinsel_inner.html&quot;}, '*');"><code>eqjoinsel_inner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqjoinsel_semi.html&quot;}, '*');"><code>eqjoinsel_semi</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L2937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__eqjoinsel_find_matches.html&quot;}, '*');"><code>eqjoinsel_find_matches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__hash_mcv.html&quot;}, '*');"><code>hash_mcv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__mcvs_equal.html&quot;}, '*');"><code>mcvs_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__neqjoinsel.html&quot;}, '*');"><code>neqjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarltjoinsel.html&quot;}, '*');"><code>scalarltjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalarlejoinsel.html&quot;}, '*');"><code>scalarlejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalargtjoinsel.html&quot;}, '*');"><code>scalargtjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__scalargejoinsel.html&quot;}, '*');"><code>scalargejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__mergejoinscansel.html&quot;}, '*');"><code>mergejoinscansel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__matchingsel.html&quot;}, '*');"><code>matchingsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__matchingjoinsel.html&quot;}, '*');"><code>matchingjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__add_unique_group_var.html&quot;}, '*');"><code>add_unique_group_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L3799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_num_groups.html&quot;}, '*');"><code>estimate_num_groups</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L4151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_multivariate_bucketsize.html&quot;}, '*');"><code>estimate_multivariate_bucketsize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L4419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_hash_bucket_stats.html&quot;}, '*');"><code>estimate_hash_bucket_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L4525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_hashagg_tablesize.html&quot;}, '*');"><code>estimate_hashagg_tablesize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L4566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__estimate_multivariate_ndistinct.html&quot;}, '*');"><code>estimate_multivariate_ndistinct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L4924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_to_scalar.html&quot;}, '*');"><code>convert_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_numeric_to_scalar.html&quot;}, '*');"><code>convert_numeric_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_string_to_scalar.html&quot;}, '*');"><code>convert_string_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_one_string_to_scalar.html&quot;}, '*');"><code>convert_one_string_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_string_datum.html&quot;}, '*');"><code>convert_string_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_bytea_to_scalar.html&quot;}, '*');"><code>convert_bytea_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_one_bytea_to_scalar.html&quot;}, '*');"><code>convert_one_bytea_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__convert_timevalue_to_scalar.html&quot;}, '*');"><code>convert_timevalue_to_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_restriction_variable.html&quot;}, '*');"><code>get_restriction_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_join_variables.html&quot;}, '*');"><code>get_join_variables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__examine_variable.html&quot;}, '*');"><code>examine_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__strip_all_phvs_deep.html&quot;}, '*');"><code>strip_all_phvs_deep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L5996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__contain_placeholder_walker.html&quot;}, '*');"><code>contain_placeholder_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__strip_all_phvs_mutator.html&quot;}, '*');"><code>strip_all_phvs_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__examine_simple_variable.html&quot;}, '*');"><code>examine_simple_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__all_rows_selectable.html&quot;}, '*');"><code>all_rows_selectable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__examine_indexcol_variable.html&quot;}, '*');"><code>examine_indexcol_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__statistic_proc_security_check.html&quot;}, '*');"><code>statistic_proc_security_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_variable_numdistinct.html&quot;}, '*');"><code>get_variable_numdistinct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6743" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_variable_range.html&quot;}, '*');"><code>get_variable_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_stats_slot_range.html&quot;}, '*');"><code>get_stats_slot_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L6933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_actual_variable_range.html&quot;}, '*');"><code>get_actual_variable_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_actual_variable_endpoint.html&quot;}, '*');"><code>get_actual_variable_endpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>VISITED_PAGES_LIMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__find_join_input_rel.html&quot;}, '*');"><code>find_join_input_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__get_quals_from_indexclauses.html&quot;}, '*');"><code>get_quals_from_indexclauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__index_other_operands_eval_cost.html&quot;}, '*');"><code>index_other_operands_eval_cost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__genericcostestimate.html&quot;}, '*');"><code>genericcostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__add_predicate_to_index_quals.html&quot;}, '*');"><code>add_predicate_to_index_quals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__btcost_correlation.html&quot;}, '*');"><code>btcost_correlation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L7702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__btcostestimate.html&quot;}, '*');"><code>btcostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__hashcostestimate.html&quot;}, '*');"><code>hashcostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gistcostestimate.html&quot;}, '*');"><code>gistcostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__spgcostestimate.html&quot;}, '*');"><code>spgcostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gincost_pattern.html&quot;}, '*');"><code>gincost_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gincost_opexpr.html&quot;}, '*');"><code>gincost_opexpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gincost_scalararrayopexpr.html&quot;}, '*');"><code>gincost_scalararrayopexpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L8634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gincostestimate.html&quot;}, '*');"><code>gincostestimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/selfuncs.c.html#L9024" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__brincostestimate.html&quot;}, '*');"><code>brincostestimate</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>math.h</code></li>
+<li><code>access/brin.h</code></li>
+<li><code>access/brin_page.h</code></li>
+<li><code>access/gin.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_statistic.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>executor/nodeAgg.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/plancat.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/index_selfuncs.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/selfuncs.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/spccache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/typcache.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 47</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__MCVHashEntry.html" target="wiki-view"><code>MCVHashEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__MCVHashContext.html" target="wiki-view"><code>MCVHashContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__MCVHashTable_hash.html" target="wiki-view"><code>MCVHashTable_hash</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__eqsel_internal.html" target="wiki-view"><code>eqsel_internal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__var_eq_const.html" target="wiki-view"><code>var_eq_const</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__var_eq_non_const.html" target="wiki-view"><code>var_eq_non_const</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__mcv_selectivity.html" target="wiki-view"><code>mcv_selectivity</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__histogram_selectivity.html" target="wiki-view"><code>histogram_selectivity</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__generic_restriction_selectivity.html" target="wiki-view"><code>generic_restriction_selectivity</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__GroupVarInfo.html" target="wiki-view"><code>GroupVarInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__ReleaseDummy.html" target="wiki-view"><code>ReleaseDummy</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__selfuncs_c__GinQualCounts.html" target="wiki-view"><code>GinQualCounts</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__utils__adt__numeric_c__NumericVar.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericVar.html&quot;}, '*');">NumericVar</a></h1>
+<h2>現在のソース事実</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/numeric.c:314</code></li>
+<li>シグネチャ: <code>typedef struct NumericVar</code></li>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+<li>関連型: <code>NumericDigit</code></li>
+</ul>
+<h3>ソース抜粋</h3>
+<p>~~~c typedef struct <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericVar.html&quot;}, '*');">NumericVar</a> { int			ndigits;		/* # of digits in digits[] - can be 0! */ int			weight;			/* weight of first digit */ int			sign;			/* NUMERIC_POS, _NEG, _NAN, _PINF, or _NINF */ int			dscale;			/* display <a class="wiki-source-link" href="../../source/src/bin/pgbench/pgbench.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pgbench/pgbench.c.html&quot;}, '*');">scale</a> */ NumericDigit *buf;			/* start of palloc&#x27;d space for digits[] */ NumericDigit *digits;		/* base-<a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/numeric.c.html&quot;}, '*');">NBASE</a> digits */ } <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericVar.html&quot;}, '*');">NumericVar</a>; ~~~</p>
+<h2>目的</h2>
+<p>メモリ上での数値演算（算術演算など）を行うための可変長数値表現（ワーキングフォーマット）を提供する。</p>
+<h2>フィールドと表現</h2>
+<ul>
+<li><code>ndigits</code>: <code>digits[]</code> 配列内に含まれる桁数（0の場合もある）。</li>
+<li><code>weight</code>: 先頭桁のウェイト（重み）。</li>
+<li><code>sign</code>: 値の符号、または特殊値のフラグ（<code>NUMERIC_POS</code>, <code>_NEG</code>, <code>_NAN</code>, <code>_PINF</code>, <code>_NINF</code> のいずれか）。</li>
+<li><code>dscale</code>: 表示用のスケール（小数点以下の桁数）。</li>
+<li><code>buf</code>: <code>digits[]</code> のために <code>palloc</code> されたメモリ領域の先頭ポインタ。</li>
+<li><code>digits</code>: 基数 <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>NBASE</code></a> で表現された実際の数値桁データの配列を指すポインタ（通常は <code>buf</code> 内の領域を指すが、オフセットを持つ場合がある）。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

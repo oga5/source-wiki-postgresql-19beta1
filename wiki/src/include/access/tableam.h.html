@@ -1,0 +1,139 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/include/access/tableam.h.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');">src/include/access/tableam.h</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/include/access</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2143</li>
+<li><code>BulkInsertStateData</code></li>
+<li><code>IndexInfo</code></li>
+<li><code>SampleScanState</code></li>
+<li><code>ScanKeyData</code></li>
+<li><code>ValidateIndexState</code></li>
+<li><code>VacuumParams</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__ScanOptions.html&quot;}, '*');"><code>ScanOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__TM_FailureData.html&quot;}, '*');"><code>TM_FailureData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__TM_IndexDelete.html&quot;}, '*');"><code>TM_IndexDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__TM_IndexStatus.html&quot;}, '*');"><code>TM_IndexStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__TM_IndexDeleteOp.html&quot;}, '*');"><code>TM_IndexDeleteOp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__TableAmRoutine.html&quot;}, '*');"><code>TableAmRoutine</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLEAM_H</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>DEFAULT_TABLE_ACCESS_METHOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>SO_INTERNAL_FLAGS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TM_Result</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TU_UpdateIndexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_INSERT_SKIP_FSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_INSERT_FROZEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_INSERT_NO_LOGICAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_DELETE_CHANGING_PARTITION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_DELETE_NO_LOGICAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TABLE_UPDATE_NO_LOGICAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TUPLE_LOCK_FLAG_LOCK_UPDATE_IN_PROGRESS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tableam.h.html&quot;}, '*');"><code>TUPLE_LOCK_FLAG_FIND_LAST_VERSION</code></a></li>
+<li><code>Datum</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_common.html&quot;}, '*');"><code>table_beginscan_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L942" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan.html&quot;}, '*');"><code>table_beginscan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_strat.html&quot;}, '*');"><code>table_beginscan_strat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L991" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_bm.html&quot;}, '*');"><code>table_beginscan_bm</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_sampling.html&quot;}, '*');"><code>table_beginscan_sampling</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1034" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_tid.html&quot;}, '*');"><code>table_beginscan_tid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_analyze.html&quot;}, '*');"><code>table_beginscan_analyze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_endscan.html&quot;}, '*');"><code>table_endscan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_rescan.html&quot;}, '*');"><code>table_rescan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_rescan_set_params.html&quot;}, '*');"><code>table_rescan_set_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1095" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_getnextslot.html&quot;}, '*');"><code>table_scan_getnextslot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_beginscan_tidrange.html&quot;}, '*');"><code>table_beginscan_tidrange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_rescan_tidrange.html&quot;}, '*');"><code>table_rescan_tidrange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_getnextslot_tidrange.html&quot;}, '*');"><code>table_scan_getnextslot_tidrange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_parallelscan_reinitialize.html&quot;}, '*');"><code>table_parallelscan_reinitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_fetch_begin.html&quot;}, '*');"><code>table_index_fetch_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_fetch_reset.html&quot;}, '*');"><code>table_index_fetch_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_fetch_end.html&quot;}, '*');"><code>table_index_fetch_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_fetch_tuple.html&quot;}, '*');"><code>table_index_fetch_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_fetch_row_version.html&quot;}, '*');"><code>table_tuple_fetch_row_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_tid_valid.html&quot;}, '*');"><code>table_tuple_tid_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_satisfies_snapshot.html&quot;}, '*');"><code>table_tuple_satisfies_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_delete_tuples.html&quot;}, '*');"><code>table_index_delete_tuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_insert.html&quot;}, '*');"><code>table_tuple_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_insert_speculative.html&quot;}, '*');"><code>table_tuple_insert_speculative</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_complete_speculative.html&quot;}, '*');"><code>table_tuple_complete_speculative</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_multi_insert.html&quot;}, '*');"><code>table_multi_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_delete.html&quot;}, '*');"><code>table_tuple_delete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_update.html&quot;}, '*');"><code>table_tuple_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_tuple_lock.html&quot;}, '*');"><code>table_tuple_lock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_finish_bulk_insert.html&quot;}, '*');"><code>table_finish_bulk_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_set_new_filelocator.html&quot;}, '*');"><code>table_relation_set_new_filelocator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_nontransactional_truncate.html&quot;}, '*');"><code>table_relation_nontransactional_truncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_copy_data.html&quot;}, '*');"><code>table_relation_copy_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_copy_for_cluster.html&quot;}, '*');"><code>table_relation_copy_for_cluster</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1776" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_vacuum.html&quot;}, '*');"><code>table_relation_vacuum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_analyze_next_block.html&quot;}, '*');"><code>table_scan_analyze_next_block</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_analyze_next_tuple.html&quot;}, '*');"><code>table_scan_analyze_next_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1844" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_build_scan.html&quot;}, '*');"><code>table_index_build_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_build_range_scan.html&quot;}, '*');"><code>table_index_build_range_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_index_validate_scan.html&quot;}, '*');"><code>table_index_validate_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_size.html&quot;}, '*');"><code>table_relation_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_needs_toast_table.html&quot;}, '*');"><code>table_relation_needs_toast_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1956" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_toast_am.html&quot;}, '*');"><code>table_relation_toast_am</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L1985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_fetch_toast_slice.html&quot;}, '*');"><code>table_relation_fetch_toast_slice</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L2006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_relation_estimate_size.html&quot;}, '*');"><code>table_relation_estimate_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L2034" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_bitmap_next_tuple.html&quot;}, '*');"><code>table_scan_bitmap_next_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L2057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_sample_next_block.html&quot;}, '*');"><code>table_scan_sample_next_block</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html#L2072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tableam_h__table_scan_sample_next_tuple.html&quot;}, '*');"><code>table_scan_sample_next_tuple</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/relscan.h</code></li>
+<li><code>access/sdir.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>executor/tuptable.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapshot.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__tableam_h__BulkInsertStateData.html" target="wiki-view"><code>BulkInsertStateData</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__IndexInfo.html" target="wiki-view"><code>IndexInfo</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__SampleScanState.html" target="wiki-view"><code>SampleScanState</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__ScanKeyData.html" target="wiki-view"><code>ScanKeyData</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__ValidateIndexState.html" target="wiki-view"><code>ValidateIndexState</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__VacuumParams.html" target="wiki-view"><code>VacuumParams</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__ScanOptions.html" target="wiki-view"><code>ScanOptions</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__TM_FailureData.html" target="wiki-view"><code>TM_FailureData</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__TM_IndexDelete.html" target="wiki-view"><code>TM_IndexDelete</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__TM_IndexStatus.html" target="wiki-view"><code>TM_IndexStatus</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__TM_IndexDeleteOp.html" target="wiki-view"><code>TM_IndexDeleteOp</code></a></li>
+<li><a href="../../../symbols/src__include__access__tableam_h__TableAmRoutine.html" target="wiki-view"><code>TableAmRoutine</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

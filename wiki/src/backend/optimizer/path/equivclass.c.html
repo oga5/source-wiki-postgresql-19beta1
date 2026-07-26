@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/path/equivclass.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/equivclass.c.html&quot;}, '*');">src/backend/optimizer/path/equivclass.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/path</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3943</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ECDerivesKey.html&quot;}, '*');"><code>ECDerivesKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ECDerivesEntry.html&quot;}, '*');"><code>ECDerivesEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__process_equivalence.html&quot;}, '*');"><code>process_equivalence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__canonicalize_ec_expression.html&quot;}, '*');"><code>canonicalize_ec_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__make_eq_member.html&quot;}, '*');"><code>make_eq_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__add_eq_member.html&quot;}, '*');"><code>add_eq_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__add_child_eq_member.html&quot;}, '*');"><code>add_child_eq_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__get_eclass_for_sort_expr.html&quot;}, '*');"><code>get_eclass_for_sort_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__find_ec_member_matching_expr.html&quot;}, '*');"><code>find_ec_member_matching_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L990" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__find_computable_ec_member.html&quot;}, '*');"><code>find_computable_ec_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1075" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__relation_can_be_sorted_early.html&quot;}, '*');"><code>relation_can_be_sorted_early</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_base_implied_equalities.html&quot;}, '*');"><code>generate_base_implied_equalities</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/equivclass.c.html&quot;}, '*');"><code>EC_DERIVES_HASH_THRESHOLD</code></a></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_base_implied_equalities_const.html&quot;}, '*');"><code>generate_base_implied_equalities_const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_base_implied_equalities_no_const.html&quot;}, '*');"><code>generate_base_implied_equalities_no_const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_base_implied_equalities_broken.html&quot;}, '*');"><code>generate_base_implied_equalities_broken</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_join_implied_equalities.html&quot;}, '*');"><code>generate_join_implied_equalities</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_join_implied_equalities_for_ecs.html&quot;}, '*');"><code>generate_join_implied_equalities_for_ecs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_join_implied_equalities_normal.html&quot;}, '*');"><code>generate_join_implied_equalities_normal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_join_implied_equalities_broken.html&quot;}, '*');"><code>generate_join_implied_equalities_broken</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__select_equality_operator.html&quot;}, '*');"><code>select_equality_operator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L1981" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__create_join_clause.html&quot;}, '*');"><code>create_join_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__reconsider_outer_join_clauses.html&quot;}, '*');"><code>reconsider_outer_join_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__reconsider_outer_join_clause.html&quot;}, '*');"><code>reconsider_outer_join_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__reconsider_full_join_clause.html&quot;}, '*');"><code>reconsider_full_join_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__rebuild_eclass_attr_needed.html&quot;}, '*');"><code>rebuild_eclass_attr_needed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__find_join_domain.html&quot;}, '*');"><code>find_join_domain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__exprs_known_equal.html&quot;}, '*');"><code>exprs_known_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__match_eclasses_to_foreign_key_col.html&quot;}, '*');"><code>match_eclasses_to_foreign_key_col</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__find_derived_clause_for_ec_member.html&quot;}, '*');"><code>find_derived_clause_for_ec_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__add_child_rel_equivalences.html&quot;}, '*');"><code>add_child_rel_equivalences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__add_child_join_rel_equivalences.html&quot;}, '*');"><code>add_child_join_rel_equivalences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__add_setop_child_rel_equivalences.html&quot;}, '*');"><code>add_setop_child_rel_equivalences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__setup_eclass_member_iterator.html&quot;}, '*');"><code>setup_eclass_member_iterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__eclass_member_iterator_next.html&quot;}, '*');"><code>eclass_member_iterator_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__generate_implied_equalities_for_column.html&quot;}, '*');"><code>generate_implied_equalities_for_column</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__have_relevant_eclass_joinclause.html&quot;}, '*');"><code>have_relevant_eclass_joinclause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__has_relevant_eclass_joinclause.html&quot;}, '*');"><code>has_relevant_eclass_joinclause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__eclass_useful_for_merging.html&quot;}, '*');"><code>eclass_useful_for_merging</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__is_redundant_derived_clause.html&quot;}, '*');"><code>is_redundant_derived_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__is_redundant_with_indexclauses.html&quot;}, '*');"><code>is_redundant_with_indexclauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__get_eclass_indexes_for_relids.html&quot;}, '*');"><code>get_eclass_indexes_for_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__get_common_eclass_indexes.html&quot;}, '*');"><code>get_common_eclass_indexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_build_derives_hash.html&quot;}, '*');"><code>ec_build_derives_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_add_derived_clause.html&quot;}, '*');"><code>ec_add_derived_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_add_derived_clauses.html&quot;}, '*');"><code>ec_add_derived_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__fill_ec_derives_key.html&quot;}, '*');"><code>fill_ec_derives_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_add_clause_to_derives_hash.html&quot;}, '*');"><code>ec_add_clause_to_derives_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_clear_derived_clauses.html&quot;}, '*');"><code>ec_clear_derived_clauses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_search_clause_for_ems.html&quot;}, '*');"><code>ec_search_clause_for_ems</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__ec_search_derived_clause_for_ems.html&quot;}, '*');"><code>ec_search_derived_clause_for_ems</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/appendinfo.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__ECDerivesKey.html" target="wiki-view"><code>ECDerivesKey</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__ECDerivesEntry.html" target="wiki-view"><code>ECDerivesEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__process_equivalence.html" target="wiki-view"><code>process_equivalence</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__canonicalize_ec_expression.html" target="wiki-view"><code>canonicalize_ec_expression</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__make_eq_member.html" target="wiki-view"><code>make_eq_member</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__add_eq_member.html" target="wiki-view"><code>add_eq_member</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__add_child_eq_member.html" target="wiki-view"><code>add_child_eq_member</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__get_eclass_for_sort_expr.html" target="wiki-view"><code>get_eclass_for_sort_expr</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__find_ec_member_matching_expr.html" target="wiki-view"><code>find_ec_member_matching_expr</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__find_computable_ec_member.html" target="wiki-view"><code>find_computable_ec_member</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__relation_can_be_sorted_early.html" target="wiki-view"><code>relation_can_be_sorted_early</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__equivclass_c__generate_base_implied_equalities.html" target="wiki-view"><code>generate_base_implied_equalities</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

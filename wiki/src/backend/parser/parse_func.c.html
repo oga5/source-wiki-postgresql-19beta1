@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_func.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_func.c.html&quot;}, '*');">src/backend/parser/parse_func.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2816</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__FuncLookupError.html&quot;}, '*');"><code>FuncLookupError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__ParseFuncOrColumn.html&quot;}, '*');"><code>ParseFuncOrColumn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__func_lookup_failure_details.html&quot;}, '*');"><code>func_lookup_failure_details</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L1036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__func_match_argtypes.html&quot;}, '*');"><code>func_match_argtypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L1122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__func_select_candidate.html&quot;}, '*');"><code>func_select_candidate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__func_get_detail.html&quot;}, '*');"><code>func_get_detail</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L1866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__unify_hypothetical_args.html&quot;}, '*');"><code>unify_hypothetical_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__FuncNameAsType.html&quot;}, '*');"><code>FuncNameAsType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2037" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__ParseComplexProjection.html&quot;}, '*');"><code>ParseComplexProjection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__LookupFuncNameInternal.html&quot;}, '*');"><code>LookupFuncNameInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__LookupFuncName.html&quot;}, '*');"><code>LookupFuncName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__LookupFuncWithArgs.html&quot;}, '*');"><code>LookupFuncWithArgs</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L1950" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__make_fn_arguments.html&quot;}, '*');"><code>make_fn_arguments</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__funcname_signature_string.html&quot;}, '*');"><code>funcname_signature_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__func_signature_string.html&quot;}, '*');"><code>func_signature_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_func.c.html#L2638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_func_c__check_srf_call_placement.html&quot;}, '*');"><code>check_srf_call_placement</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_target.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 20</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__FuncLookupError.html" target="wiki-view"><code>FuncLookupError</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__ParseFuncOrColumn.html" target="wiki-view"><code>ParseFuncOrColumn</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__func_lookup_failure_details.html" target="wiki-view"><code>func_lookup_failure_details</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__func_match_argtypes.html" target="wiki-view"><code>func_match_argtypes</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__func_select_candidate.html" target="wiki-view"><code>func_select_candidate</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__func_get_detail.html" target="wiki-view"><code>func_get_detail</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__unify_hypothetical_args.html" target="wiki-view"><code>unify_hypothetical_args</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__FuncNameAsType.html" target="wiki-view"><code>FuncNameAsType</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__ParseComplexProjection.html" target="wiki-view"><code>ParseComplexProjection</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__LookupFuncNameInternal.html" target="wiki-view"><code>LookupFuncNameInternal</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__LookupFuncName.html" target="wiki-view"><code>LookupFuncName</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_func_c__LookupFuncWithArgs.html" target="wiki-view"><code>LookupFuncWithArgs</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

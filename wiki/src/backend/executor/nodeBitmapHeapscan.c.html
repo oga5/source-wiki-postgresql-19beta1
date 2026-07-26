@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeBitmapHeapscan.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeBitmapHeapscan.c.html&quot;}, '*');">src/backend/executor/nodeBitmapHeapscan.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 674</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__SharedBitmapState.html&quot;}, '*');"><code>SharedBitmapState</code></a></li>
+<li><code>ParallelBitmapHeapState</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapTableScanSetup.html&quot;}, '*');"><code>BitmapTableScanSetup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapHeapNext.html&quot;}, '*');"><code>BitmapHeapNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapDoneInitializingSharedState.html&quot;}, '*');"><code>BitmapDoneInitializingSharedState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecInitBitmapHeapScan.html&quot;}, '*');"><code>ExecInitBitmapHeapScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapShouldInitializeSharedState.html&quot;}, '*');"><code>BitmapShouldInitializeSharedState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInitializeDSM.html&quot;}, '*');"><code>ExecBitmapHeapInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapReInitializeDSM.html&quot;}, '*');"><code>ExecBitmapHeapReInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInitializeWorker.html&quot;}, '*');"><code>ExecBitmapHeapInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInstrumentInitDSM.html&quot;}, '*');"><code>ExecBitmapHeapInstrumentInitDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInstrumentInitWorker.html&quot;}, '*');"><code>ExecBitmapHeapInstrumentInitWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapHeapRecheck.html&quot;}, '*');"><code>BitmapHeapRecheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapScan.html&quot;}, '*');"><code>ExecBitmapHeapScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecReScanBitmapHeapScan.html&quot;}, '*');"><code>ExecReScanBitmapHeapScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecEndBitmapHeapScan.html&quot;}, '*');"><code>ExecEndBitmapHeapScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapEstimate.html&quot;}, '*');"><code>ExecBitmapHeapEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInstrumentEstimate.html&quot;}, '*');"><code>ExecBitmapHeapInstrumentEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeBitmapHeapscan.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapRetrieveInstrumentation.html&quot;}, '*');"><code>ExecBitmapHeapRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/relscan.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeBitmapHeapscan.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>utils/dsa.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/spccache.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__SharedBitmapState.html" target="wiki-view"><code>SharedBitmapState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ParallelBitmapHeapState.html" target="wiki-view"><code>ParallelBitmapHeapState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapTableScanSetup.html" target="wiki-view"><code>BitmapTableScanSetup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapHeapNext.html" target="wiki-view"><code>BitmapHeapNext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapDoneInitializingSharedState.html" target="wiki-view"><code>BitmapDoneInitializingSharedState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecInitBitmapHeapScan.html" target="wiki-view"><code>ExecInitBitmapHeapScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__BitmapShouldInitializeSharedState.html" target="wiki-view"><code>BitmapShouldInitializeSharedState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInitializeDSM.html" target="wiki-view"><code>ExecBitmapHeapInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapReInitializeDSM.html" target="wiki-view"><code>ExecBitmapHeapReInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInitializeWorker.html" target="wiki-view"><code>ExecBitmapHeapInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInstrumentInitDSM.html" target="wiki-view"><code>ExecBitmapHeapInstrumentInitDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeBitmapHeapscan_c__ExecBitmapHeapInstrumentInitWorker.html" target="wiki-view"><code>ExecBitmapHeapInstrumentInitWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

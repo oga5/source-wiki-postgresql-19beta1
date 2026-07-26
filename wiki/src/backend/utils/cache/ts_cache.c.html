@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/cache/ts_cache.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');">src/backend/utils/cache/ts_cache.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/cache</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 677</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__InvalidateTSCacheCallBack.html&quot;}, '*');"><code>InvalidateTSCacheCallBack</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_parser_cache.html&quot;}, '*');"><code>lookup_ts_parser_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_dictionary_cache.html&quot;}, '*');"><code>lookup_ts_dictionary_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__init_ts_config_cache.html&quot;}, '*');"><code>init_ts_config_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_config_cache.html&quot;}, '*');"><code>lookup_ts_config_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__getTSCurrentConfig.html&quot;}, '*');"><code>getTSCurrentConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__check_default_text_search_config.html&quot;}, '*');"><code>check_default_text_search_config</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__ts_cache_c__assign_default_text_search_config.html&quot;}, '*');"><code>assign_default_text_search_config</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>MAXTOKENTYPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>MAXDICTSPERTT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>TSParserCacheHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>lastUsedParser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>TSDictionaryCacheHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>lastUsedDictionary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>TSConfigCacheHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>lastUsedConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>TSCurrentConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/ts_cache.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/ts_cache.c.html&quot;}, '*');"><code>TSCurrentConfigCache</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_config_map.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_ts_parser.h</code></li>
+<li><code>catalog/pg_ts_template.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/miscnodes.h</code></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/catcache.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 25</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__InvalidateTSCacheCallBack.html" target="wiki-view"><code>InvalidateTSCacheCallBack</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_parser_cache.html" target="wiki-view"><code>lookup_ts_parser_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_dictionary_cache.html" target="wiki-view"><code>lookup_ts_dictionary_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__init_ts_config_cache.html" target="wiki-view"><code>init_ts_config_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__lookup_ts_config_cache.html" target="wiki-view"><code>lookup_ts_config_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__getTSCurrentConfig.html" target="wiki-view"><code>getTSCurrentConfig</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__check_default_text_search_config.html" target="wiki-view"><code>check_default_text_search_config</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__ts_cache_c__assign_default_text_search_config.html" target="wiki-view"><code>assign_default_text_search_config</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

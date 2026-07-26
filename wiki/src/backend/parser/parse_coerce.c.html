@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_coerce.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_coerce.c.html&quot;}, '*');">src/backend/parser/parse_coerce.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3407</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;}, '*');"><code>coerce_to_target_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_type.html&quot;}, '*');"><code>coerce_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__can_coerce_type.html&quot;}, '*');"><code>can_coerce_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L675" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_domain.html&quot;}, '*');"><code>coerce_to_domain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_type_typmod.html&quot;}, '*');"><code>coerce_type_typmod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__hide_coercion_node.html&quot;}, '*');"><code>hide_coercion_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__build_coercion_expression.html&quot;}, '*');"><code>build_coercion_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_record_to_complex.html&quot;}, '*');"><code>coerce_record_to_complex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L2977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__TypeCategory.html&quot;}, '*');"><code>TypeCategory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L2997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__IsPreferredType.html&quot;}, '*');"><code>IsPreferredType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__IsBinaryCoercible.html&quot;}, '*');"><code>IsBinaryCoercible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3049" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__IsBinaryCoercibleWithCast.html&quot;}, '*');"><code>IsBinaryCoercibleWithCast</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_boolean.html&quot;}, '*');"><code>coerce_to_boolean</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_specific_type_typmod.html&quot;}, '*');"><code>coerce_to_specific_type_typmod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_specific_type.html&quot;}, '*');"><code>coerce_to_specific_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_null_to_domain.html&quot;}, '*');"><code>coerce_null_to_domain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__parser_coercion_errposition.html&quot;}, '*');"><code>parser_coercion_errposition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__select_common_type.html&quot;}, '*');"><code>select_common_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__select_common_type_from_oids.html&quot;}, '*');"><code>select_common_type_from_oids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_common_type.html&quot;}, '*');"><code>coerce_to_common_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__verify_common_type.html&quot;}, '*');"><code>verify_common_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1626" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__verify_common_type_from_oids.html&quot;}, '*');"><code>verify_common_type_from_oids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__select_common_typmod.html&quot;}, '*');"><code>select_common_typmod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L1737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__check_generic_type_consistency.html&quot;}, '*');"><code>check_generic_type_consistency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L2131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__enforce_generic_type_consistency.html&quot;}, '*');"><code>enforce_generic_type_consistency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L2875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__check_valid_polymorphic_signature.html&quot;}, '*');"><code>check_valid_polymorphic_signature</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L2952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__check_valid_internal_signature.html&quot;}, '*');"><code>check_valid_internal_signature</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__find_coercion_pathway.html&quot;}, '*');"><code>find_coercion_pathway</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__find_typmod_coercion_function.html&quot;}, '*');"><code>find_typmod_coercion_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__is_complex_array.html&quot;}, '*');"><code>is_complex_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__typeIsOfTypedTable.html&quot;}, '*');"><code>typeIsOfTypedTable</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_cast.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html" target="wiki-view"><code>coerce_to_target_type</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__coerce_type.html" target="wiki-view"><code>coerce_type</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__can_coerce_type.html" target="wiki-view"><code>can_coerce_type</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__coerce_to_domain.html" target="wiki-view"><code>coerce_to_domain</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__coerce_type_typmod.html" target="wiki-view"><code>coerce_type_typmod</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__hide_coercion_node.html" target="wiki-view"><code>hide_coercion_node</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__build_coercion_expression.html" target="wiki-view"><code>build_coercion_expression</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__coerce_record_to_complex.html" target="wiki-view"><code>coerce_record_to_complex</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__TypeCategory.html" target="wiki-view"><code>TypeCategory</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__IsPreferredType.html" target="wiki-view"><code>IsPreferredType</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__IsBinaryCoercible.html" target="wiki-view"><code>IsBinaryCoercible</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_coerce_c__IsBinaryCoercibleWithCast.html" target="wiki-view"><code>IsBinaryCoercibleWithCast</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

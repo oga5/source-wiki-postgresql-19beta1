@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/portalmem.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');">src/backend/utils/mmgr/portalmem.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1295</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalHashEnt.html&quot;}, '*');"><code>PortalHashEnt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__EnablePortalManager.html&quot;}, '*');"><code>EnablePortalManager</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__CreatePortal.html&quot;}, '*');"><code>CreatePortal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__CreateNewPortal.html&quot;}, '*');"><code>CreateNewPortal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalCreateHoldStore.html&quot;}, '*');"><code>PortalCreateHoldStore</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalHashTableDeleteAll.html&quot;}, '*');"><code>PortalHashTableDeleteAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PreCommit_Portals.html&quot;}, '*');"><code>PreCommit_Portals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__AtAbort_Portals.html&quot;}, '*');"><code>AtAbort_Portals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__AtCleanup_Portals.html&quot;}, '*');"><code>AtCleanup_Portals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L944" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__AtSubCommit_Portals.html&quot;}, '*');"><code>AtSubCommit_Portals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__AtSubAbort_Portals.html&quot;}, '*');"><code>AtSubAbort_Portals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L1093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__AtSubCleanup_Portals.html&quot;}, '*');"><code>AtSubCleanup_Portals</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>PORTALS_PER_USER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>MAX_PORTALNAME_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>PortalHashTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>PortalHashTableLookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>PortalHashTableInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>PortalHashTableDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/portalmem.c.html&quot;}, '*');"><code>TopPortalContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__GetPortalByName.html&quot;}, '*');"><code>GetPortalByName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalGetPrimaryStmt.html&quot;}, '*');"><code>PortalGetPrimaryStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalDefineQuery.html&quot;}, '*');"><code>PortalDefineQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalReleaseCachedPlan.html&quot;}, '*');"><code>PortalReleaseCachedPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PinPortal.html&quot;}, '*');"><code>PinPortal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__UnpinPortal.html&quot;}, '*');"><code>UnpinPortal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__MarkPortalActive.html&quot;}, '*');"><code>MarkPortalActive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L414" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__MarkPortalDone.html&quot;}, '*');"><code>MarkPortalDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__MarkPortalFailed.html&quot;}, '*');"><code>MarkPortalFailed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalDrop.html&quot;}, '*');"><code>PortalDrop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__HoldPortal.html&quot;}, '*');"><code>HoldPortal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__PortalErrorCleanup.html&quot;}, '*');"><code>PortalErrorCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L1132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__pg_cursor.html&quot;}, '*');"><code>pg_cursor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L1172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__ThereAreNoReadyPortals.html&quot;}, '*');"><code>ThereAreNoReadyPortals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L1208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__HoldPinnedPortals.html&quot;}, '*');"><code>HoldPinnedPortals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/portalmem.c.html#L1257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__portalmem_c__ForgetPortalSnapshots.html&quot;}, '*');"><code>ForgetPortalSnapshots</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/xact.h</code></li>
+<li><code>commands/portalcmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__PortalHashEnt.html" target="wiki-view"><code>PortalHashEnt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__EnablePortalManager.html" target="wiki-view"><code>EnablePortalManager</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__CreatePortal.html" target="wiki-view"><code>CreatePortal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__CreateNewPortal.html" target="wiki-view"><code>CreateNewPortal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__PortalCreateHoldStore.html" target="wiki-view"><code>PortalCreateHoldStore</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__PortalHashTableDeleteAll.html" target="wiki-view"><code>PortalHashTableDeleteAll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__PreCommit_Portals.html" target="wiki-view"><code>PreCommit_Portals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__AtAbort_Portals.html" target="wiki-view"><code>AtAbort_Portals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__AtCleanup_Portals.html" target="wiki-view"><code>AtCleanup_Portals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__AtSubCommit_Portals.html" target="wiki-view"><code>AtSubCommit_Portals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__AtSubAbort_Portals.html" target="wiki-view"><code>AtSubAbort_Portals</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__portalmem_c__AtSubCleanup_Portals.html" target="wiki-view"><code>AtSubCleanup_Portals</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

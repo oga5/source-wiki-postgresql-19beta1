@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gin/ginutil.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/ginutil.c.html&quot;}, '*');">src/backend/access/gin/ginutil.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 681</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginhandler.html&quot;}, '*');"><code>ginhandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__initGinState.html&quot;}, '*');"><code>initGinState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__gintuple_get_attrnum.html&quot;}, '*');"><code>gintuple_get_attrnum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__gintuple_get_key.html&quot;}, '*');"><code>gintuple_get_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__GinNewBuffer.html&quot;}, '*');"><code>GinNewBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__GinInitPage.html&quot;}, '*');"><code>GinInitPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__GinInitBuffer.html&quot;}, '*');"><code>GinInitBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__GinInitMetabuffer.html&quot;}, '*');"><code>GinInitMetabuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__cmpEntriesArg.html&quot;}, '*');"><code>cmpEntriesArg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__cmpEntries.html&quot;}, '*');"><code>cmpEntries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginExtractEntries.html&quot;}, '*');"><code>ginExtractEntries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginoptions.html&quot;}, '*');"><code>ginoptions</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>ST_SORT</code></li>
+<li><code>ST_ELEMENT_TYPE</code></li>
+<li><code>ST_COMPARE_ARG_TYPE</code></li>
+<li><code>ST_COMPARE</code></li>
+<li><code>ST_SCOPE</code></li>
+<li><code>ST_DEFINE</code></li>
+<li><code>ST_DECLARE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginGetStats.html&quot;}, '*');"><code>ginGetStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginUpdateStats.html&quot;}, '*');"><code>ginUpdateStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/ginutil.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginutil_c__ginbuildphasename.html&quot;}, '*');"><code>ginbuildphasename</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin_private.h</code></li>
+<li><code>access/ginxlog.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/indexfsm.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/index_selfuncs.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/typcache.h</code></li>
+<li><code>lib/qunique.h</code></li>
+<li><code>lib/sort_template.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__ginhandler.html" target="wiki-view"><code>ginhandler</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__initGinState.html" target="wiki-view"><code>initGinState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__gintuple_get_attrnum.html" target="wiki-view"><code>gintuple_get_attrnum</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__gintuple_get_key.html" target="wiki-view"><code>gintuple_get_key</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__GinNewBuffer.html" target="wiki-view"><code>GinNewBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__GinInitPage.html" target="wiki-view"><code>GinInitPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__GinInitBuffer.html" target="wiki-view"><code>GinInitBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__GinInitMetabuffer.html" target="wiki-view"><code>GinInitMetabuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__cmpEntriesArg.html" target="wiki-view"><code>cmpEntriesArg</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__cmpEntries.html" target="wiki-view"><code>cmpEntries</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__ginExtractEntries.html" target="wiki-view"><code>ginExtractEntries</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__ginutil_c__ginoptions.html" target="wiki-view"><code>ginoptions</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

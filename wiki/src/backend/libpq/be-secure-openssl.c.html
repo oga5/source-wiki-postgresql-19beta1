@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/libpq/be-secure-openssl.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');">src/backend/libpq/be-secure-openssl.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2502</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__HostCacheEntry.html&quot;}, '*');"><code>HostCacheEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__hosts.html&quot;}, '*');"><code>hosts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__CallbackErr.html&quot;}, '*');"><code>CallbackErr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_init.html&quot;}, '*');"><code>be_tls_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__host_context_cleanup_cb.html&quot;}, '*');"><code>host_context_cleanup_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__init_host_context.html&quot;}, '*');"><code>init_host_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_destroy.html&quot;}, '*');"><code>be_tls_destroy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_open_server.html&quot;}, '*');"><code>be_tls_open_server</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_close.html&quot;}, '*');"><code>be_tls_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__SSLerrmessageExt.html&quot;}, '*');"><code>SSLerrmessageExt</code></a></li>
+<li><code>SSLerrmessage</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__X509_NAME_to_cstring.html&quot;}, '*');"><code>X509_NAME_to_cstring</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>openssl_tls_init_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>SSL_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>SSL_hosts_memcxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>dummy_ssl_passwd_cb_called</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>ssl_is_server_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_read.html&quot;}, '*');"><code>be_tls_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_write.html&quot;}, '*');"><code>be_tls_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>port_bio_method_ptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__port_bio_read.html&quot;}, '*');"><code>port_bio_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__port_bio_write.html&quot;}, '*');"><code>port_bio_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__port_bio_ctrl.html&quot;}, '*');"><code>port_bio_ctrl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__port_bio_method.html&quot;}, '*');"><code>port_bio_method</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__ssl_set_port_bio.html&quot;}, '*');"><code>ssl_set_port_bio</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__load_dh_file.html&quot;}, '*');"><code>load_dh_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__load_dh_buffer.html&quot;}, '*');"><code>load_dh_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__ssl_external_passwd_cb.html&quot;}, '*');"><code>ssl_external_passwd_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__dummy_ssl_passwd_cb.html&quot;}, '*');"><code>dummy_ssl_passwd_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__prepare_cert_name.html&quot;}, '*');"><code>prepare_cert_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/be-secure-openssl.c.html&quot;}, '*');"><code>MAXLEN</code></a></li>
+<li><code>verify_cb</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1724" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__info_cb.html&quot;}, '*');"><code>info_cb</code></a></li>
+<li><code>alpn_protos</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__alpn_cb.html&quot;}, '*');"><code>alpn_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__ssl_update_ssl.html&quot;}, '*');"><code>ssl_update_ssl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L1916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__sni_clienthello_cb.html&quot;}, '*');"><code>sni_clienthello_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2075" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__initialize_dh.html&quot;}, '*');"><code>initialize_dh</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__initialize_ecdh.html&quot;}, '*');"><code>initialize_ecdh</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_cipher_bits.html&quot;}, '*');"><code>be_tls_get_cipher_bits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_version.html&quot;}, '*');"><code>be_tls_get_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_cipher.html&quot;}, '*');"><code>be_tls_get_cipher</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_peer_subject_name.html&quot;}, '*');"><code>be_tls_get_peer_subject_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_peer_issuer_name.html&quot;}, '*');"><code>be_tls_get_peer_issuer_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_peer_serial.html&quot;}, '*');"><code>be_tls_get_peer_serial</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__be_tls_get_certificate_hash.html&quot;}, '*');"><code>be_tls_get_certificate_hash</code></a></li>
+<li><code>ssl_protocol_version_to_openssl</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__ssl_protocol_version_to_string.html&quot;}, '*');"><code>ssl_protocol_version_to_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__host_cache_pointer.html&quot;}, '*');"><code>host_cache_pointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/be-secure-openssl.c.html#L2474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure-openssl_c__default_openssl_tls_init.html&quot;}, '*');"><code>default_openssl_tls_init</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>signal.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><code>ctype.h</code></li>
+<li><code>sys/socket.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/netdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/netdb.h.html&quot;}, '*');"><code>netdb.h</code></a></li>
+<li><code>netinet/in.h</code></li>
+<li><code>netinet/tcp.h</code></li>
+<li><code>arpa/inet.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+<li><code>common/openssl.h</code></li>
+<li><code>openssl/bn.h</code></li>
+<li><code>openssl/conf.h</code></li>
+<li><code>openssl/dh.h</code></li>
+<li><code>openssl/ec.h</code></li>
+<li><code>openssl/x509v3.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 28</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__HostCacheEntry.html" target="wiki-view"><code>HostCacheEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__hosts.html" target="wiki-view"><code>hosts</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__CallbackErr.html" target="wiki-view"><code>CallbackErr</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__be_tls_init.html" target="wiki-view"><code>be_tls_init</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__host_context_cleanup_cb.html" target="wiki-view"><code>host_context_cleanup_cb</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__init_host_context.html" target="wiki-view"><code>init_host_context</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__be_tls_destroy.html" target="wiki-view"><code>be_tls_destroy</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__be_tls_open_server.html" target="wiki-view"><code>be_tls_open_server</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__be_tls_close.html" target="wiki-view"><code>be_tls_close</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__SSLerrmessageExt.html" target="wiki-view"><code>SSLerrmessageExt</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__SSLerrmessage.html" target="wiki-view"><code>SSLerrmessage</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__be-secure-openssl_c__X509_NAME_to_cstring.html" target="wiki-view"><code>X509_NAME_to_cstring</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

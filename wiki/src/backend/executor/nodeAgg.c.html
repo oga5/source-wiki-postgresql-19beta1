@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeAgg.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');">src/backend/executor/nodeAgg.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4853</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__HashAggSpill.html&quot;}, '*');"><code>HashAggSpill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__HashAggBatch.html&quot;}, '*');"><code>HashAggBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__FindColsContext.html&quot;}, '*');"><code>FindColsContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_create_memory.html&quot;}, '*');"><code>hash_create_memory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecAgg.html&quot;}, '*');"><code>ExecAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecInitAgg.html&quot;}, '*');"><code>ExecInitAgg</code></a></li>
+<li><code>GetAggInitVal</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecEndAgg.html&quot;}, '*');"><code>ExecEndAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecReScanAgg.html&quot;}, '*');"><code>ExecReScanAgg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__AggCheckCallContext.html&quot;}, '*');"><code>AggCheckCallContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecAggInitializeDSM.html&quot;}, '*');"><code>ExecAggInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4826" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecAggInitializeWorker.html&quot;}, '*');"><code>ExecAggInitializeWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_PARTITION_FACTOR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_MIN_PARTITIONS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_MAX_PARTITIONS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_READ_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_WRITE_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>HASHAGG_HLL_BIT_WIDTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>CHUNKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__select_current_set.html&quot;}, '*');"><code>select_current_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_phase.html&quot;}, '*');"><code>initialize_phase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__fetch_input_tuple.html&quot;}, '*');"><code>fetch_input_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_aggregate.html&quot;}, '*');"><code>initialize_aggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_aggregates.html&quot;}, '*');"><code>initialize_aggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__advance_transition_function.html&quot;}, '*');"><code>advance_transition_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__advance_aggregates.html&quot;}, '*');"><code>advance_aggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__process_ordered_aggregate_single.html&quot;}, '*');"><code>process_ordered_aggregate_single</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__process_ordered_aggregate_multi.html&quot;}, '*');"><code>process_ordered_aggregate_multi</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__finalize_aggregate.html&quot;}, '*');"><code>finalize_aggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__finalize_partialaggregate.html&quot;}, '*');"><code>finalize_partialaggregate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__prepare_hash_slot.html&quot;}, '*');"><code>prepare_hash_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__prepare_projection_slot.html&quot;}, '*');"><code>prepare_projection_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__finalize_aggregates.html&quot;}, '*');"><code>finalize_aggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__project_aggregates.html&quot;}, '*');"><code>project_aggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__find_cols.html&quot;}, '*');"><code>find_cols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__find_cols_walker.html&quot;}, '*');"><code>find_cols_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__build_hash_tables.html&quot;}, '*');"><code>build_hash_tables</code></a></li>
+<li><code>build_hash_table</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__find_hash_columns.html&quot;}, '*');"><code>find_hash_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_entry_size.html&quot;}, '*');"><code>hash_agg_entry_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1750" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_recompile_expressions.html&quot;}, '*');"><code>hashagg_recompile_expressions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_set_limits.html&quot;}, '*');"><code>hash_agg_set_limits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_check_limits.html&quot;}, '*');"><code>hash_agg_check_limits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1909" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_enter_spill_mode.html&quot;}, '*');"><code>hash_agg_enter_spill_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L1945" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_update_metrics.html&quot;}, '*');"><code>hash_agg_update_metrics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_choose_num_buckets.html&quot;}, '*');"><code>hash_choose_num_buckets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html&quot;}, '*');"><code>hash_choose_num_partitions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_hash_entry.html&quot;}, '*');"><code>initialize_hash_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__lookup_hash_entries.html&quot;}, '*');"><code>lookup_hash_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__agg_retrieve_direct.html&quot;}, '*');"><code>agg_retrieve_direct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__agg_fill_hash_table.html&quot;}, '*');"><code>agg_fill_hash_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__agg_refill_hash_table.html&quot;}, '*');"><code>agg_refill_hash_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__agg_retrieve_hash_table.html&quot;}, '*');"><code>agg_retrieve_hash_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__agg_retrieve_hash_table_in_memory.html&quot;}, '*');"><code>agg_retrieve_hash_table_in_memory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L2985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_spill_init.html&quot;}, '*');"><code>hashagg_spill_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3028" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_spill_tuple.html&quot;}, '*');"><code>hashagg_spill_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_batch_new.html&quot;}, '*');"><code>hashagg_batch_new</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_batch_read.html&quot;}, '*');"><code>hashagg_batch_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_finish_initial_spills.html&quot;}, '*');"><code>hashagg_finish_initial_spills</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_spill_finish.html&quot;}, '*');"><code>hashagg_spill_finish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_reset_spill_state.html&quot;}, '*');"><code>hashagg_reset_spill_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__build_pertrans_for_aggref.html&quot;}, '*');"><code>build_pertrans_for_aggref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__AggGetAggref.html&quot;}, '*');"><code>AggGetAggref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__AggGetTempMemoryContext.html&quot;}, '*');"><code>AggGetTempMemoryContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__AggStateIsShared.html&quot;}, '*');"><code>AggStateIsShared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__AggRegisterCallback.html&quot;}, '*');"><code>AggRegisterCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecAggEstimate.html&quot;}, '*');"><code>ExecAggEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L4839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecAggRetrieveInstrumentation.html&quot;}, '*');"><code>ExecAggRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>executor/execExpr.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeAgg.h</code></li>
+<li><code>lib/hyperloglog.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/expandeddatum.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/logtape.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 30</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__HashAggSpill.html" target="wiki-view"><code>HashAggSpill</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__HashAggBatch.html" target="wiki-view"><code>HashAggBatch</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__FindColsContext.html" target="wiki-view"><code>FindColsContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__hash_create_memory.html" target="wiki-view"><code>hash_create_memory</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecAgg.html" target="wiki-view"><code>ExecAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecInitAgg.html" target="wiki-view"><code>ExecInitAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__GetAggInitVal.html" target="wiki-view"><code>GetAggInitVal</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecEndAgg.html" target="wiki-view"><code>ExecEndAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecReScanAgg.html" target="wiki-view"><code>ExecReScanAgg</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__AggCheckCallContext.html" target="wiki-view"><code>AggCheckCallContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecAggInitializeDSM.html" target="wiki-view"><code>ExecAggInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeAgg_c__ExecAggInitializeWorker.html" target="wiki-view"><code>ExecAggInitializeWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

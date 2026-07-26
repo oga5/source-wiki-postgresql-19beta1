@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/amcheck/verify_heapam.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_heapam.c.html&quot;}, '*');">contrib/amcheck/verify_heapam.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/amcheck</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2180</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__XidBoundsViolation.html&quot;}, '*');"><code>XidBoundsViolation</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__XidCommitStatus.html&quot;}, '*');"><code>XidCommitStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__SkipPages.html&quot;}, '*');"><code>SkipPages</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__ToastedAttribute.html&quot;}, '*');"><code>ToastedAttribute</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__HeapCheckContext.html&quot;}, '*');"><code>HeapCheckContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__HeapCheckReadStreamData.html&quot;}, '*');"><code>HeapCheckReadStreamData</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__verify_heapam.html&quot;}, '*');"><code>verify_heapam</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__heapcheck_read_stream_next_unskippable.html&quot;}, '*');"><code>heapcheck_read_stream_next_unskippable</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__report_corruption_internal.html&quot;}, '*');"><code>report_corruption_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__report_corruption.html&quot;}, '*');"><code>report_corruption</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L968" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__report_toast_corruption.html&quot;}, '*');"><code>report_toast_corruption</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__FullTransactionIdFromXidAndCtx.html&quot;}, '*');"><code>FullTransactionIdFromXidAndCtx</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_heapam.c.html&quot;}, '*');"><code>HEAPCHECK_RELATION_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_heapam.c.html&quot;}, '*');"><code>VARLENA_SIZE_LIMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_tuple_header.html&quot;}, '*');"><code>check_tuple_header</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_tuple_visibility.html&quot;}, '*');"><code>check_tuple_visibility</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_toast_tuple.html&quot;}, '*');"><code>check_toast_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_tuple_attribute.html&quot;}, '*');"><code>check_tuple_attribute</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_toasted_attribute.html&quot;}, '*');"><code>check_toasted_attribute</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L1919" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_tuple.html&quot;}, '*');"><code>check_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__update_cached_xid_range.html&quot;}, '*');"><code>update_cached_xid_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2037" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__update_cached_mxid_range.html&quot;}, '*');"><code>update_cached_mxid_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__fxid_in_cached_range.html&quot;}, '*');"><code>fxid_in_cached_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_mxid_in_range.html&quot;}, '*');"><code>check_mxid_in_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__check_mxid_valid_in_rel.html&quot;}, '*');"><code>check_mxid_valid_in_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_heapam.c.html#L2112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__get_xid_status.html&quot;}, '*');"><code>get_xid_status</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/toast_internals.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 22</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__XidBoundsViolation.html" target="wiki-view"><code>XidBoundsViolation</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__XidCommitStatus.html" target="wiki-view"><code>XidCommitStatus</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__SkipPages.html" target="wiki-view"><code>SkipPages</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__ToastedAttribute.html" target="wiki-view"><code>ToastedAttribute</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__HeapCheckContext.html" target="wiki-view"><code>HeapCheckContext</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__HeapCheckReadStreamData.html" target="wiki-view"><code>HeapCheckReadStreamData</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__verify_heapam.html" target="wiki-view"><code>verify_heapam</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__heapcheck_read_stream_next_unskippable.html" target="wiki-view"><code>heapcheck_read_stream_next_unskippable</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__report_corruption_internal.html" target="wiki-view"><code>report_corruption_internal</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__report_corruption.html" target="wiki-view"><code>report_corruption</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__report_toast_corruption.html" target="wiki-view"><code>report_toast_corruption</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_heapam_c__FullTransactionIdFromXidAndCtx.html" target="wiki-view"><code>FullTransactionIdFromXidAndCtx</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

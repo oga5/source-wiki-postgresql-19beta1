@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_amcheck/pg_amcheck.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');">src/bin/pg_amcheck/pg_amcheck.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_amcheck</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2240</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__PatternInfo.html&quot;}, '*');"><code>PatternInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__PatternInfoArray.html&quot;}, '*');"><code>PatternInfoArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__AmcheckOptions.html&quot;}, '*');"><code>AmcheckOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__DatabaseInfo.html&quot;}, '*');"><code>DatabaseInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__RelationInfo.html&quot;}, '*');"><code>RelationInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__prepare_heap_command.html&quot;}, '*');"><code>prepare_heap_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__prepare_btree_command.html&quot;}, '*');"><code>prepare_btree_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__run_command.html&quot;}, '*');"><code>run_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__should_processing_continue.html&quot;}, '*');"><code>should_processing_continue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__indent_lines.html&quot;}, '*');"><code>indent_lines</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__verify_heap_slot_handler.html&quot;}, '*');"><code>verify_heap_slot_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__verify_btree_slot_handler.html&quot;}, '*');"><code>verify_btree_slot_handler</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>opts</code></a></li>
+<li><code>progname</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>all_checks_pass</code></a></li>
+<li><code>last_progress_report</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>progress_since_last_stderr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>amcheck_sql</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>log_no_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>FREE_AND_SET_NULL</code></a></li>
+<li><code>main</code></li>
+<li><code>help</code></li>
+<li><code>progress_report</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_amcheck/pg_amcheck.c.html&quot;}, '*');"><code>VERBOSE_DATNAME_LENGTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__extend_pattern_info_array.html&quot;}, '*');"><code>extend_pattern_info_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_database_pattern.html&quot;}, '*');"><code>append_database_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_schema_pattern.html&quot;}, '*');"><code>append_schema_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_relation_pattern_helper.html&quot;}, '*');"><code>append_relation_pattern_helper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_relation_pattern.html&quot;}, '*');"><code>append_relation_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_heap_pattern.html&quot;}, '*');"><code>append_heap_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_btree_pattern.html&quot;}, '*');"><code>append_btree_pattern</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_db_pattern_cte.html&quot;}, '*');"><code>append_db_pattern_cte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__compile_database_list.html&quot;}, '*');"><code>compile_database_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1776" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_rel_pattern_raw_cte.html&quot;}, '*');"><code>append_rel_pattern_raw_cte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__append_rel_pattern_filtered_cte.html&quot;}, '*');"><code>append_rel_pattern_filtered_cte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_amcheck/pg_amcheck.c.html#L1884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_amcheck__pg_amcheck_c__compile_relation_list_one_db.html&quot;}, '*');"><code>compile_relation_list_one_db</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>catalog/pg_am_d.h</code></li>
+<li><code>catalog/pg_class_d.h</code></li>
+<li><code>catalog/pg_namespace_d.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/username.h</code></li>
+<li><code>fe_utils/cancel.h</code></li>
+<li><code>fe_utils/option_utils.h</code></li>
+<li><code>fe_utils/parallel_slot.h</code></li>
+<li><code>fe_utils/query_utils.h</code></li>
+<li><code>fe_utils/simple_list.h</code></li>
+<li><code>fe_utils/string_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgtime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtime.h.html&quot;}, '*');"><code>pgtime.h</code></a></li>
+<li><code>storage/block.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__PatternInfo.html" target="wiki-view"><code>PatternInfo</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__PatternInfoArray.html" target="wiki-view"><code>PatternInfoArray</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__AmcheckOptions.html" target="wiki-view"><code>AmcheckOptions</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__DatabaseInfo.html" target="wiki-view"><code>DatabaseInfo</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__RelationInfo.html" target="wiki-view"><code>RelationInfo</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__prepare_heap_command.html" target="wiki-view"><code>prepare_heap_command</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__prepare_btree_command.html" target="wiki-view"><code>prepare_btree_command</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__run_command.html" target="wiki-view"><code>run_command</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__should_processing_continue.html" target="wiki-view"><code>should_processing_continue</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__indent_lines.html" target="wiki-view"><code>indent_lines</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__verify_heap_slot_handler.html" target="wiki-view"><code>verify_heap_slot_handler</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_amcheck__pg_amcheck_c__verify_btree_slot_handler.html" target="wiki-view"><code>verify_btree_slot_handler</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

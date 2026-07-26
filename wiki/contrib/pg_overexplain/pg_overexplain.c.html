@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_overexplain/pg_overexplain.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_overexplain/pg_overexplain.c.html&quot;}, '*');">contrib/pg_overexplain/pg_overexplain.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_overexplain</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 945</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_options.html&quot;}, '*');"><code>overexplain_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_ensure_options.html&quot;}, '*');"><code>overexplain_ensure_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_debug_handler.html&quot;}, '*');"><code>overexplain_debug_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_range_table_handler.html&quot;}, '*');"><code>overexplain_range_table_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_per_node_hook.html&quot;}, '*');"><code>overexplain_per_node_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_per_plan_hook.html&quot;}, '*');"><code>overexplain_per_plan_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_debug.html&quot;}, '*');"><code>overexplain_debug</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_range_table.html&quot;}, '*');"><code>overexplain_range_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_alias.html&quot;}, '*');"><code>overexplain_alias</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_bitmapset.html&quot;}, '*');"><code>overexplain_bitmapset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_bitmapset_list.html&quot;}, '*');"><code>overexplain_bitmapset_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_intlist.html&quot;}, '*');"><code>overexplain_intlist</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>es_extension_id</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_overexplain/pg_overexplain.c.html&quot;}, '*');"><code>prev_explain_per_node_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_overexplain/pg_overexplain.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_overexplain/pg_overexplain.c.html&quot;}, '*');"><code>prev_explain_per_plan_hook</code></a></li>
+<li><code>_PG_init</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/explain.h</code></li>
+<li><code>commands/explain_format.h</code></li>
+<li><code>commands/explain_state.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>storage/lock.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_options.html" target="wiki-view"><code>overexplain_options</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_ensure_options.html" target="wiki-view"><code>overexplain_ensure_options</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_debug_handler.html" target="wiki-view"><code>overexplain_debug_handler</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_range_table_handler.html" target="wiki-view"><code>overexplain_range_table_handler</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_per_node_hook.html" target="wiki-view"><code>overexplain_per_node_hook</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_per_plan_hook.html" target="wiki-view"><code>overexplain_per_plan_hook</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_debug.html" target="wiki-view"><code>overexplain_debug</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_range_table.html" target="wiki-view"><code>overexplain_range_table</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_alias.html" target="wiki-view"><code>overexplain_alias</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_bitmapset.html" target="wiki-view"><code>overexplain_bitmapset</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_bitmapset_list.html" target="wiki-view"><code>overexplain_bitmapset_list</code></a></li>
+<li><a href="../../symbols/contrib__pg_overexplain__pg_overexplain_c__overexplain_intlist.html" target="wiki-view"><code>overexplain_intlist</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

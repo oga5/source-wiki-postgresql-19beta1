@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/hash/hash_xlog.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/hash/hash_xlog.c.html&quot;}, '*');">src/backend/access/hash/hash_xlog.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/hash</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1154</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_init_meta_page.html&quot;}, '*');"><code>hash_xlog_init_meta_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_init_bitmap_page.html&quot;}, '*');"><code>hash_xlog_init_bitmap_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_insert.html&quot;}, '*');"><code>hash_xlog_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_add_ovfl_page.html&quot;}, '*');"><code>hash_xlog_add_ovfl_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_allocate_page.html&quot;}, '*');"><code>hash_xlog_split_allocate_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_page.html&quot;}, '*');"><code>hash_xlog_split_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_complete.html&quot;}, '*');"><code>hash_xlog_split_complete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_move_page_contents.html&quot;}, '*');"><code>hash_xlog_move_page_contents</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_squeeze_page.html&quot;}, '*');"><code>hash_xlog_squeeze_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_delete.html&quot;}, '*');"><code>hash_xlog_delete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_cleanup.html&quot;}, '*');"><code>hash_xlog_split_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L959" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_update_meta_page.html&quot;}, '*');"><code>hash_xlog_update_meta_page</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_vacuum_one_page.html&quot;}, '*');"><code>hash_xlog_vacuum_one_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_redo.html&quot;}, '*');"><code>hash_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hash_xlog.c.html#L1116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_xlog_c__hash_mask.html&quot;}, '*');"><code>hash_mask</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/bufmask.h</code></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/hash_xlog.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>storage/standby.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_init_meta_page.html" target="wiki-view"><code>hash_xlog_init_meta_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_init_bitmap_page.html" target="wiki-view"><code>hash_xlog_init_bitmap_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_insert.html" target="wiki-view"><code>hash_xlog_insert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_add_ovfl_page.html" target="wiki-view"><code>hash_xlog_add_ovfl_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_allocate_page.html" target="wiki-view"><code>hash_xlog_split_allocate_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_page.html" target="wiki-view"><code>hash_xlog_split_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_complete.html" target="wiki-view"><code>hash_xlog_split_complete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_move_page_contents.html" target="wiki-view"><code>hash_xlog_move_page_contents</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_squeeze_page.html" target="wiki-view"><code>hash_xlog_squeeze_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_delete.html" target="wiki-view"><code>hash_xlog_delete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_split_cleanup.html" target="wiki-view"><code>hash_xlog_split_cleanup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__hash__hash_xlog_c__hash_xlog_update_meta_page.html" target="wiki-view"><code>hash_xlog_update_meta_page</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

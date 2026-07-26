@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pg_lsn.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_lsn.c.html&quot;}, '*');">src/backend/utils/adt/pg_lsn.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 307</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_in_safe.html&quot;}, '*');"><code>pg_lsn_in_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_in.html&quot;}, '*');"><code>pg_lsn_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_out.html&quot;}, '*');"><code>pg_lsn_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_recv.html&quot;}, '*');"><code>pg_lsn_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_send.html&quot;}, '*');"><code>pg_lsn_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_eq.html&quot;}, '*');"><code>pg_lsn_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_ne.html&quot;}, '*');"><code>pg_lsn_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_lt.html&quot;}, '*');"><code>pg_lsn_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_gt.html&quot;}, '*');"><code>pg_lsn_gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_le.html&quot;}, '*');"><code>pg_lsn_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_ge.html&quot;}, '*');"><code>pg_lsn_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_larger.html&quot;}, '*');"><code>pg_lsn_larger</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_lsn.c.html&quot;}, '*');"><code>MAXPG_LSNLEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_lsn.c.html&quot;}, '*');"><code>MAXPG_LSNCOMPONENT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_smaller.html&quot;}, '*');"><code>pg_lsn_smaller</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_cmp.html&quot;}, '*');"><code>pg_lsn_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_hash.html&quot;}, '*');"><code>pg_lsn_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_hash_extended.html&quot;}, '*');"><code>pg_lsn_hash_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_mi.html&quot;}, '*');"><code>pg_lsn_mi</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_pli.html&quot;}, '*');"><code>pg_lsn_pli</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_lsn.c.html#L279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_mii.html&quot;}, '*');"><code>pg_lsn_mii</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/numeric.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_in_safe.html" target="wiki-view"><code>pg_lsn_in_safe</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_in.html" target="wiki-view"><code>pg_lsn_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_out.html" target="wiki-view"><code>pg_lsn_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_recv.html" target="wiki-view"><code>pg_lsn_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_send.html" target="wiki-view"><code>pg_lsn_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_eq.html" target="wiki-view"><code>pg_lsn_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_ne.html" target="wiki-view"><code>pg_lsn_ne</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_lt.html" target="wiki-view"><code>pg_lsn_lt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_gt.html" target="wiki-view"><code>pg_lsn_gt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_le.html" target="wiki-view"><code>pg_lsn_le</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_ge.html" target="wiki-view"><code>pg_lsn_ge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_lsn_c__pg_lsn_larger.html" target="wiki-view"><code>pg_lsn_larger</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

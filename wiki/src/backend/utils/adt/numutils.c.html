@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/numutils.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/numutils.c.html&quot;}, '*');">src/backend/utils/adt/numutils.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1311</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint16.html&quot;}, '*');"><code>pg_strtoint16</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint16_safe.html&quot;}, '*');"><code>pg_strtoint16_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint32.html&quot;}, '*');"><code>pg_strtoint32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint32_safe.html&quot;}, '*');"><code>pg_strtoint32_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint64.html&quot;}, '*');"><code>pg_strtoint64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint64_safe.html&quot;}, '*');"><code>pg_strtoint64_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__uint32in_subr.html&quot;}, '*');"><code>uint32in_subr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L983" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__uint64in_subr.html&quot;}, '*');"><code>uint64in_subr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_itoa.html&quot;}, '*');"><code>pg_itoa</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1053" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_ultoa_n.html&quot;}, '*');"><code>pg_ultoa_n</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_ltoa.html&quot;}, '*');"><code>pg_ltoa</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_ulltoa_n.html&quot;}, '*');"><code>pg_ulltoa_n</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/numutils.c.html&quot;}, '*');"><code>DIGIT_TABLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__decimalLength32.html&quot;}, '*');"><code>decimalLength32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__decimalLength64.html&quot;}, '*');"><code>decimalLength64</code></a></li>
+<li><code>hexlookup</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_lltoa.html&quot;}, '*');"><code>pg_lltoa</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_ultostr_zeropad.html&quot;}, '*');"><code>pg_ultostr_zeropad</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/numutils.c.html#L1305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_ultostr.html&quot;}, '*');"><code>pg_ultostr</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>ctype.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/builtins.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint16.html" target="wiki-view"><code>pg_strtoint16</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint16_safe.html" target="wiki-view"><code>pg_strtoint16_safe</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint32.html" target="wiki-view"><code>pg_strtoint32</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint32_safe.html" target="wiki-view"><code>pg_strtoint32_safe</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint64.html" target="wiki-view"><code>pg_strtoint64</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_strtoint64_safe.html" target="wiki-view"><code>pg_strtoint64_safe</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__uint32in_subr.html" target="wiki-view"><code>uint32in_subr</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__uint64in_subr.html" target="wiki-view"><code>uint64in_subr</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_itoa.html" target="wiki-view"><code>pg_itoa</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_ultoa_n.html" target="wiki-view"><code>pg_ultoa_n</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_ltoa.html" target="wiki-view"><code>pg_ltoa</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__numutils_c__pg_ulltoa_n.html" target="wiki-view"><code>pg_ulltoa_n</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

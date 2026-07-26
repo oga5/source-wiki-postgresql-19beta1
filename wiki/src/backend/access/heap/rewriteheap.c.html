@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/heap/rewriteheap.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/rewriteheap.c.html&quot;}, '*');">src/backend/access/heap/rewriteheap.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/heap</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1256</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__RewriteStateData.html&quot;}, '*');"><code>RewriteStateData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__TidHashKey.html&quot;}, '*');"><code>TidHashKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__UnresolvedTupData.html&quot;}, '*');"><code>UnresolvedTupData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__UnresolvedTup.html&quot;}, '*');"><code>UnresolvedTup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__OldToNewMappingData.html&quot;}, '*');"><code>OldToNewMappingData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__OldToNewMapping.html&quot;}, '*');"><code>OldToNewMapping</code></a></li>
+<li><code>RewriteMappingFile</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__RewriteMappingDataEntry.html&quot;}, '*');"><code>RewriteMappingDataEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__begin_heap_rewrite.html&quot;}, '*');"><code>begin_heap_rewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__end_heap_rewrite.html&quot;}, '*');"><code>end_heap_rewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__rewrite_heap_tuple.html&quot;}, '*');"><code>rewrite_heap_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L1157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__CheckPointLogicalRewriteHeap.html&quot;}, '*');"><code>CheckPointLogicalRewriteHeap</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__rewrite_heap_dead_tuple.html&quot;}, '*');"><code>rewrite_heap_dead_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__raw_heap_insert.html&quot;}, '*');"><code>raw_heap_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L761" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__logical_begin_heap_rewrite.html&quot;}, '*');"><code>logical_begin_heap_rewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__logical_heap_rewrite_flush_mappings.html&quot;}, '*');"><code>logical_heap_rewrite_flush_mappings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__logical_end_heap_rewrite.html&quot;}, '*');"><code>logical_end_heap_rewrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__logical_rewrite_log_mapping.html&quot;}, '*');"><code>logical_rewrite_log_mapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__logical_rewrite_heap_tuple.html&quot;}, '*');"><code>logical_rewrite_heap_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/rewriteheap.c.html#L1075" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__rewriteheap_c__heap_xlog_logical_rewrite.html&quot;}, '*');"><code>heap_xlog_logical_rewrite</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/heapam_xlog.h</code></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/rewriteheap.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/slot.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/bulk_write.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 21</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__RewriteStateData.html" target="wiki-view"><code>RewriteStateData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__TidHashKey.html" target="wiki-view"><code>TidHashKey</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__UnresolvedTupData.html" target="wiki-view"><code>UnresolvedTupData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__UnresolvedTup.html" target="wiki-view"><code>UnresolvedTup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__OldToNewMappingData.html" target="wiki-view"><code>OldToNewMappingData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__OldToNewMapping.html" target="wiki-view"><code>OldToNewMapping</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__RewriteMappingFile.html" target="wiki-view"><code>RewriteMappingFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__RewriteMappingDataEntry.html" target="wiki-view"><code>RewriteMappingDataEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__begin_heap_rewrite.html" target="wiki-view"><code>begin_heap_rewrite</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__end_heap_rewrite.html" target="wiki-view"><code>end_heap_rewrite</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__rewrite_heap_tuple.html" target="wiki-view"><code>rewrite_heap_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__rewriteheap_c__CheckPointLogicalRewriteHeap.html" target="wiki-view"><code>CheckPointLogicalRewriteHeap</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

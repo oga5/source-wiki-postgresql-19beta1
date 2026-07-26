@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/slotsync.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');">src/backend/replication/logical/slotsync.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2099</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SlotSyncCtxStruct.html&quot;}, '*');"><code>SlotSyncCtxStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__RemoteSlot.html&quot;}, '*');"><code>RemoteSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ValidateSlotSyncParams.html&quot;}, '*');"><code>ValidateSlotSyncParams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__HandleSlotSyncMessageInterrupt.html&quot;}, '*');"><code>HandleSlotSyncMessageInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ProcessSlotSyncMessage.html&quot;}, '*');"><code>ProcessSlotSyncMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ReplSlotSyncWorkerMain.html&quot;}, '*');"><code>ReplSlotSyncWorkerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html&quot;}, '*');"><code>ShutDownSlotSync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1890" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SlotSyncWorkerCanRestart.html&quot;}, '*');"><code>SlotSyncWorkerCanRestart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__IsSyncingReplicationSlots.html&quot;}, '*');"><code>IsSyncingReplicationSlots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SlotSyncShmemRequest.html&quot;}, '*');"><code>SlotSyncShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SlotSyncShmemInit.html&quot;}, '*');"><code>SlotSyncShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L2009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SyncReplicationSlots.html&quot;}, '*');"><code>SyncReplicationSlots</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SlotSyncCtx</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SlotSyncShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>sync_replication_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>MIN_SLOTSYNC_WORKER_NAPTIME_MS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>MAX_SLOTSYNC_WORKER_NAPTIME_MS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>sleep_ms</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SLOTSYNC_RESTART_INTERVAL_SEC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>syncing_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SlotSyncShutdownPending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__update_slotsync_skip_stats.html&quot;}, '*');"><code>update_slotsync_skip_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__update_local_synced_slot.html&quot;}, '*');"><code>update_local_synced_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__get_local_synced_slots.html&quot;}, '*');"><code>get_local_synced_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__local_sync_slot_required.html&quot;}, '*');"><code>local_sync_slot_required</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__drop_local_obsolete_slots.html&quot;}, '*');"><code>drop_local_obsolete_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__reserve_wal_for_local_slot.html&quot;}, '*');"><code>reserve_wal_for_local_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__update_and_persist_local_synced_slot.html&quot;}, '*');"><code>update_and_persist_local_synced_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__synchronize_one_slot.html&quot;}, '*');"><code>synchronize_one_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__fetch_remote_slots.html&quot;}, '*');"><code>fetch_remote_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SLOTSYNC_COLUMN_COUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__synchronize_slots.html&quot;}, '*');"><code>synchronize_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__validate_remote_info.html&quot;}, '*');"><code>validate_remote_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>PRIMARY_INFO_OUTPUT_COL_COUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__CheckAndGetDbnameFromConninfo.html&quot;}, '*');"><code>CheckAndGetDbnameFromConninfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__slotsync_reread_config.html&quot;}, '*');"><code>slotsync_reread_config</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__slotsync_worker_disconnect.html&quot;}, '*');"><code>slotsync_worker_disconnect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__slotsync_worker_onexit.html&quot;}, '*');"><code>slotsync_worker_onexit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__wait_for_slot_activity.html&quot;}, '*');"><code>wait_for_slot_activity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__check_and_set_sync_info.html&quot;}, '*');"><code>check_and_set_sync_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__reset_syncing_flag.html&quot;}, '*');"><code>reset_syncing_flag</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__update_synced_slots_inactive_since.html&quot;}, '*');"><code>update_synced_slots_inactive_since</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1947" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__slotsync_failure_callback.html&quot;}, '*');"><code>slotsync_failure_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/slotsync.c.html#L1983" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__extract_slot_names.html&quot;}, '*');"><code>extract_slot_names</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/snapbuild.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/timeout.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__SlotSyncCtxStruct.html" target="wiki-view"><code>SlotSyncCtxStruct</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__RemoteSlot.html" target="wiki-view"><code>RemoteSlot</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__ValidateSlotSyncParams.html" target="wiki-view"><code>ValidateSlotSyncParams</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__HandleSlotSyncMessageInterrupt.html" target="wiki-view"><code>HandleSlotSyncMessageInterrupt</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__ProcessSlotSyncMessage.html" target="wiki-view"><code>ProcessSlotSyncMessage</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__ReplSlotSyncWorkerMain.html" target="wiki-view"><code>ReplSlotSyncWorkerMain</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html" target="wiki-view"><code>ShutDownSlotSync</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__SlotSyncWorkerCanRestart.html" target="wiki-view"><code>SlotSyncWorkerCanRestart</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__IsSyncingReplicationSlots.html" target="wiki-view"><code>IsSyncingReplicationSlots</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__SlotSyncShmemRequest.html" target="wiki-view"><code>SlotSyncShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__SlotSyncShmemInit.html" target="wiki-view"><code>SlotSyncShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__slotsync_c__SyncReplicationSlots.html" target="wiki-view"><code>SyncReplicationSlots</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

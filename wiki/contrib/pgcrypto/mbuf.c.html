@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgcrypto/mbuf.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.c.html&quot;}, '*');">contrib/pgcrypto/mbuf.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgcrypto</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 547</li>
+<li><code>MBuf</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_avail.html&quot;}, '*');"><code>mbuf_avail</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_size.html&quot;}, '*');"><code>mbuf_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_free.html&quot;}, '*');"><code>mbuf_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__prepare_room.html&quot;}, '*');"><code>prepare_room</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_append.html&quot;}, '*');"><code>mbuf_append</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_create.html&quot;}, '*');"><code>mbuf_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_create_from_data.html&quot;}, '*');"><code>mbuf_create_from_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_grab.html&quot;}, '*');"><code>mbuf_grab</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__mbuf_steal_data.html&quot;}, '*');"><code>mbuf_steal_data</code></a></li>
+<li><code>PullFilter</code></li>
+<li><code>PushFilter</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.c.html&quot;}, '*');"><code>STEP</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_create.html&quot;}, '*');"><code>pullf_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_free.html&quot;}, '*');"><code>pullf_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_read.html&quot;}, '*');"><code>pullf_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_read_max.html&quot;}, '*');"><code>pullf_read_max</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_read_fixed.html&quot;}, '*');"><code>pullf_read_fixed</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pull_from_mbuf.html&quot;}, '*');"><code>pull_from_mbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.c.html&quot;}, '*');"><code>mbuf_reader</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pullf_create_mbuf_reader.html&quot;}, '*');"><code>pullf_create_mbuf_reader</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_create.html&quot;}, '*');"><code>pushf_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_free.html&quot;}, '*');"><code>pushf_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_free_all.html&quot;}, '*');"><code>pushf_free_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__wrap_process.html&quot;}, '*');"><code>wrap_process</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_write.html&quot;}, '*');"><code>pushf_write</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_flush.html&quot;}, '*');"><code>pushf_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__push_into_mbuf.html&quot;}, '*');"><code>push_into_mbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.c.html&quot;}, '*');"><code>mbuf_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.c.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__mbuf_c__pushf_create_mbuf_writer.html&quot;}, '*');"><code>pushf_create_mbuf_writer</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.h.html&quot;}, '*');"><code>mbuf.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 3</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__MBuf.html" target="wiki-view"><code>MBuf</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_avail.html" target="wiki-view"><code>mbuf_avail</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_size.html" target="wiki-view"><code>mbuf_size</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_free.html" target="wiki-view"><code>mbuf_free</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__prepare_room.html" target="wiki-view"><code>prepare_room</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_append.html" target="wiki-view"><code>mbuf_append</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_create.html" target="wiki-view"><code>mbuf_create</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_create_from_data.html" target="wiki-view"><code>mbuf_create_from_data</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_grab.html" target="wiki-view"><code>mbuf_grab</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__mbuf_steal_data.html" target="wiki-view"><code>mbuf_steal_data</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__PullFilter.html" target="wiki-view"><code>PullFilter</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__mbuf_c__PushFilter.html" target="wiki-view"><code>PushFilter</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

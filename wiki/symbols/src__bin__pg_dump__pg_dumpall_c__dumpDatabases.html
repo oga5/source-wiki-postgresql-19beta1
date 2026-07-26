@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__bin__pg_dump__pg_dumpall_c__dumpDatabases.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L1988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__dumpDatabases.html&quot;}, '*');">dumpDatabases</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_dumpall.c:1988</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void dumpDatabases(PGconn *conn)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PGconn *conn</code></li>
+<li>戻り値: <code>static void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 27)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L1818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__dropDBs.html&quot;}, '*');"><code>dropDBs</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L1818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__dropDBs.html&quot;}, '*');"><code>dropDBs</code></a>, <code>executeQuery</code>, <code>pg_fatal</code>, <code>PQclear</code>, <code>PQgetvalue</code>, <code>PQntuples</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L2146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__runPgDump.html&quot;}, '*');"><code>runPgDump</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/dumputils.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__dumputils_c__sanitize_line.html&quot;}, '*');"><code>sanitize_line</code></a>, <a class="wiki-source-link" href="../../source/src/fe_utils/simple_list.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_string_list_member.html&quot;}, '*');"><code>simple_string_list_member</code></a></li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>PGconn</code>, <code>PGresult</code></p>
+<h2>ソース抜粋</h2>
+<p>~~~c static void <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L1988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__dumpDatabases.html&quot;}, '*');">dumpDatabases</a>(PGconn *<a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/streamutil.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');">conn</a>) { PGresult   *res; int			i; char		db_subdir[<a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">MAXPGPATH</a>]; char		dbfilepath[<a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">MAXPGPATH</a>]; FILE	   *map_file = NULL;</p>
+<p>/*</p>
+<ul>
+<li>Skip databases marked not datallowconn, since we&#x27;d be unable to <a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');">connect</a></li>
+<li>to them anyway.  This must agree with <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L1818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dumpall_c__dropDBs.html&quot;}, '*');">dropDBs</a>().</li>
+<p>*</p>
+<li>We arrange for template1 to be processed first, then we process other</li>
+<li>DBs in alphabetical order.  If we just did them all alphabetically, we</li>
+<li>might <a class="wiki-source-link" href="../../source/src/backend/regex/regexec.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regexec_c__find.html&quot;}, '*');">find</a> ourselves trying to drop the &quot;postgres&quot; database while still</li>
+<li>connected to it.  This makes trying to run the <a class="wiki-source-link" href="../../source/contrib/seg/seg.c.html#L923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__seg__seg_c__restore.html&quot;}, '*');">restore</a> script while</li>
+<li>connected to &quot;template1&quot; a bad idea, but there&#x27;s no fixed order that</li>
+<li>doesn&#x27;t have some failure <a class="wiki-source-link" href="../../source/src/bin/pg_checksums/pg_checksums.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_checksums/pg_checksums.c.html&quot;}, '*');">mode</a> with --clean.</li>
+<p>*/ res = executeQuery(<a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/streamutil.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');">conn</a>, &quot;SELECT datname, oid &quot; &quot;FROM pg_database d &quot; &quot;WHERE datallowconn AND datconnlimit != -2 &quot; &quot;ORDER BY (datname &lt;&gt; &#x27;template1&#x27;), datname&quot;);</p>
+</ul>
+<p>if (PQntuples(res) &gt; 0 &amp;&amp; <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_dumpall.c.html&quot;}, '*');">archDumpFormat</a> == archNull) fprintf(OPF, &quot;--\n-- Databases\n--\n\n&quot;);</p>
+<p>/*</p>
+<ul>
+<li>If directory/tar/custom <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');">format</a> <a class="wiki-source-link" href="../../source/src/interfaces/libpq-oauth/test-oauth-curl.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq-oauth/test-oauth-curl.c.html&quot;}, '*');">is</a> specified, create a subdirectory</li>
+<li>under the main directory and each database <a class="wiki-source-link" href="../../source/src/backend/regex/regcomp.c.html#L2494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regcomp_c__dump.html&quot;}, '*');">dump</a> file or subdirectory</li>
+<li>will be created in that subdirectory by pg_dump.</li>
+<p>*/ if (<a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dumpall.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_dumpall.c.html&quot;}, '*');">archDumpFormat</a> != archNull) { char		map_file_path[<a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">MAXPGPATH</a>];</p>
+</ul>
+<p>snprintf(db_subdir, <a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">MAXPGPATH</a>, &quot;%s/databases&quot;, filename);</p>
+<p>/* Create a subdirectory with &#x27;databases&#x27; name under main directory. */ if (<a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');">mkdir</a>(db_subdir, <a class="wiki-source-link" href="../../source/src/common/file_perm.c.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/file_perm.c.html&quot;}, '*');">pg_dir_create_mode</a>) != 0) pg_fatal(&quot;could not create directory \&quot;%s\&quot;: %m&quot;, db_subdir);</p>
+<p>snprintf(map_file_path, <a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">MAXPGPATH</a>, &quot;%s/map.dat&quot;, filename);</p>
+<p>/* Create a map file (to store dboid and <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/streamutil.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');">dbname</a>) */ map_file = <a class="wiki-source-link" href="../../source/src/include/port.h.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port.h.html&quot;}, '*');">fopen</a>(map_file_path, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">PG_BINARY_W</a>); if (!map_file) pg_fatal(&quot;could not <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port.h.html&quot;}, '*');">open</a> file \&quot;%s\&quot;: %m&quot;, map_file_path);</p>
+<p>fprintf(map_file, &quot;#################################################################\n&quot; &quot;# map.dat\n&quot; &quot;#\n&quot; &quot;# This file maps oids to database names\n&quot; &quot;#\n&quot; &quot;# pg_restore will <a class="wiki-source-link" href="../../source/contrib/seg/seg.c.html#L923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__seg__seg_c__restore.html&quot;}, '*');">restore</a> all the databases listed here, unless\n&quot; &quot;# otherwise excluded. You can also inhibit restoration of a\n&quot; &quot;# database by removing the line or commenting out the line with\n&quot; ~~~</p>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

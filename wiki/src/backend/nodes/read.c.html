@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/nodes/read.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');">src/backend/nodes/read.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 511</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__stringToNodeInternal.html&quot;}, '*');"><code>stringToNodeInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__stringToNode.html&quot;}, '*');"><code>stringToNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__stringToNodeWithLocations.html&quot;}, '*');"><code>stringToNodeWithLocations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__pg_strtok.html&quot;}, '*');"><code>pg_strtok</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__debackslash.html&quot;}, '*');"><code>debackslash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__nodeTokenType.html&quot;}, '*');"><code>nodeTokenType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__read_c__nodeRead.html&quot;}, '*');"><code>nodeRead</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');"><code>pg_strtok_ptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');"><code>RIGHT_PAREN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');"><code>LEFT_PAREN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');"><code>LEFT_BRACE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/read.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/read.c.html&quot;}, '*');"><code>OTHER_TOKEN</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>nodes/readfuncs.h</code></li>
+<li><code>nodes/value.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__nodes__read_c__stringToNodeInternal.html" target="wiki-view"><code>stringToNodeInternal</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__stringToNode.html" target="wiki-view"><code>stringToNode</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__stringToNodeWithLocations.html" target="wiki-view"><code>stringToNodeWithLocations</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__pg_strtok.html" target="wiki-view"><code>pg_strtok</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__debackslash.html" target="wiki-view"><code>debackslash</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__nodeTokenType.html" target="wiki-view"><code>nodeTokenType</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__read_c__nodeRead.html" target="wiki-view"><code>nodeRead</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

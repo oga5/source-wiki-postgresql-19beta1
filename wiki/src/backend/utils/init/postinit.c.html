@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/init/postinit.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/postinit.c.html&quot;}, '*');">src/backend/utils/init/postinit.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/init</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1553</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__GetDatabaseTuple.html&quot;}, '*');"><code>GetDatabaseTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__GetDatabaseTupleByOid.html&quot;}, '*');"><code>GetDatabaseTupleByOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__PerformAuthentication.html&quot;}, '*');"><code>PerformAuthentication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__CheckMyDatabase.html&quot;}, '*');"><code>CheckMyDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__InitializeMaxBackends.html&quot;}, '*');"><code>InitializeMaxBackends</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__InitializeFastPathLocks.html&quot;}, '*');"><code>InitializeFastPathLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__BaseInit.html&quot;}, '*');"><code>BaseInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__InitPostgres.html&quot;}, '*');"><code>InitPostgres</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__ShutdownPostgres.html&quot;}, '*');"><code>ShutdownPostgres</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__StatementTimeoutHandler.html&quot;}, '*');"><code>StatementTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__LockTimeoutHandler.html&quot;}, '*');"><code>LockTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__IdleStatsUpdateTimeoutHandler.html&quot;}, '*');"><code>IdleStatsUpdateTimeoutHandler</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/postinit.c.html&quot;}, '*');"><code>ConnectionWarningsEmitted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__pg_split_opts.html&quot;}, '*');"><code>pg_split_opts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__process_startup_options.html&quot;}, '*');"><code>process_startup_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__process_settings.html&quot;}, '*');"><code>process_settings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__TransactionTimeoutHandler.html&quot;}, '*');"><code>TransactionTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__IdleInTransactionSessionTimeoutHandler.html&quot;}, '*');"><code>IdleInTransactionSessionTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__IdleSessionTimeoutHandler.html&quot;}, '*');"><code>IdleSessionTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__ClientCheckTimeoutHandler.html&quot;}, '*');"><code>ClientCheckTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__ThereIsAtLeastOneRole.html&quot;}, '*');"><code>ThereIsAtLeastOneRole</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__StoreConnectionWarning.html&quot;}, '*');"><code>StoreConnectionWarning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/postinit.c.html#L1532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__EmitConnectionWarnings.html&quot;}, '*');"><code>EmitConnectionWarnings</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/session.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_db_role_setting.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>libpq/auth.h</code></li>
+<li><code>libpq/libpq-be.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/sinvaladt.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>storage/sync.h</code></li>
+<li><code>tcop/backend_startup.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/portal.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/timeout.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 55</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__GetDatabaseTuple.html" target="wiki-view"><code>GetDatabaseTuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__GetDatabaseTupleByOid.html" target="wiki-view"><code>GetDatabaseTupleByOid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__PerformAuthentication.html" target="wiki-view"><code>PerformAuthentication</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__CheckMyDatabase.html" target="wiki-view"><code>CheckMyDatabase</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__InitializeMaxBackends.html" target="wiki-view"><code>InitializeMaxBackends</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__InitializeFastPathLocks.html" target="wiki-view"><code>InitializeFastPathLocks</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__BaseInit.html" target="wiki-view"><code>BaseInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__InitPostgres.html" target="wiki-view"><code>InitPostgres</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__ShutdownPostgres.html" target="wiki-view"><code>ShutdownPostgres</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__StatementTimeoutHandler.html" target="wiki-view"><code>StatementTimeoutHandler</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__LockTimeoutHandler.html" target="wiki-view"><code>LockTimeoutHandler</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__postinit_c__IdleStatsUpdateTimeoutHandler.html" target="wiki-view"><code>IdleStatsUpdateTimeoutHandler</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

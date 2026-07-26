@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeMergejoin.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');">src/backend/executor/nodeMergejoin.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1675</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MergeJoinClauseData.html&quot;}, '*');"><code>MergeJoinClauseData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJEvalResult.html&quot;}, '*');"><code>MJEvalResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJExamineQuals.html&quot;}, '*');"><code>MJExamineQuals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJEvalOuterValues.html&quot;}, '*');"><code>MJEvalOuterValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJEvalInnerValues.html&quot;}, '*');"><code>MJEvalInnerValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJCompare.html&quot;}, '*');"><code>MJCompare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L448" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJFillOuter.html&quot;}, '*');"><code>MJFillOuter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__MJFillInner.html&quot;}, '*');"><code>MJFillInner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpOuter.html&quot;}, '*');"><code>ExecMergeTupleDumpOuter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpInner.html&quot;}, '*');"><code>ExecMergeTupleDumpInner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpMarked.html&quot;}, '*');"><code>ExecMergeTupleDumpMarked</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L1440" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecInitMergeJoin.html&quot;}, '*');"><code>ExecInitMergeJoin</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_INITIALIZE_OUTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_INITIALIZE_INNER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_JOINTUPLES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_NEXTOUTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_TESTOUTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_NEXTINNER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_SKIP_TEST</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_SKIPOUTER_ADVANCE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_SKIPINNER_ADVANCE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_ENDOUTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>EXEC_MJ_ENDINNER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeMergejoin.c.html&quot;}, '*');"><code>MarkInnerTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__check_constant_qual.html&quot;}, '*');"><code>check_constant_qual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDump.html&quot;}, '*');"><code>ExecMergeTupleDump</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecMergeJoin.html&quot;}, '*');"><code>ExecMergeJoin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L1637" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecEndMergeJoin.html&quot;}, '*');"><code>ExecEndMergeJoin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeMergejoin.c.html#L1653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMergejoin_c__ExecReScanMergeJoin.html&quot;}, '*');"><code>ExecReScanMergeJoin</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>executor/execdebug.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeMergejoin.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MergeJoinClauseData.html" target="wiki-view"><code>MergeJoinClauseData</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJEvalResult.html" target="wiki-view"><code>MJEvalResult</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJExamineQuals.html" target="wiki-view"><code>MJExamineQuals</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJEvalOuterValues.html" target="wiki-view"><code>MJEvalOuterValues</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJEvalInnerValues.html" target="wiki-view"><code>MJEvalInnerValues</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJCompare.html" target="wiki-view"><code>MJCompare</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJFillOuter.html" target="wiki-view"><code>MJFillOuter</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__MJFillInner.html" target="wiki-view"><code>MJFillInner</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpOuter.html" target="wiki-view"><code>ExecMergeTupleDumpOuter</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpInner.html" target="wiki-view"><code>ExecMergeTupleDumpInner</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__ExecMergeTupleDumpMarked.html" target="wiki-view"><code>ExecMergeTupleDumpMarked</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeMergejoin_c__ExecInitMergeJoin.html" target="wiki-view"><code>ExecInitMergeJoin</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

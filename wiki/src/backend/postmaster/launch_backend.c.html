@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/postmaster/launch_backend.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/launch_backend.c.html&quot;}, '*');">src/backend/postmaster/launch_backend.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/postmaster</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1045</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__InheritableSocket.html&quot;}, '*');"><code>InheritableSocket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__BackendParameters.html&quot;}, '*');"><code>BackendParameters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__child_process_kind.html&quot;}, '*');"><code>child_process_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__PostmasterChildName.html&quot;}, '*');"><code>PostmasterChildName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__postmaster_child_launch.html&quot;}, '*');"><code>postmaster_child_launch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__internal_forkexec.html&quot;}, '*');"><code>internal_forkexec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__SubPostmasterMain.html&quot;}, '*');"><code>SubPostmasterMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__write_inheritable_socket.html&quot;}, '*');"><code>write_inheritable_socket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L838" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__read_inheritable_socket.html&quot;}, '*');"><code>read_inheritable_socket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L706" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__save_backend_variables.html&quot;}, '*');"><code>save_backend_variables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__write_duplicated_handle.html&quot;}, '*');"><code>write_duplicated_handle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__read_backend_variables.html&quot;}, '*');"><code>read_backend_variables</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/launch_backend.c.html&quot;}, '*');"><code>SizeOfBackendParameters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/postmaster/launch_backend.c.html&quot;}, '*');"><code>child_process_kinds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/launch_backend.c.html#L969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__launch_backend_c__restore_backend_variables.html&quot;}, '*');"><code>restore_backend_variables</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>libpq/libpq-be.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>postmaster/bgworker_internals.h</code></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>postmaster/fork_process.h</code></li>
+<li><code>postmaster/pgarch.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>postmaster/startup.h</code></li>
+<li><code>postmaster/syslogger.h</code></li>
+<li><code>postmaster/walsummarizer.h</code></li>
+<li><code>postmaster/walwriter.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/io_worker.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/shmem_internal.h</code></li>
+<li><code>tcop/backend_startup.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>nodes/queryjumble.h</code></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>postmaster/proctypelist.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 36</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__InheritableSocket.html" target="wiki-view"><code>InheritableSocket</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__BackendParameters.html" target="wiki-view"><code>BackendParameters</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__child_process_kind.html" target="wiki-view"><code>child_process_kind</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__PostmasterChildName.html" target="wiki-view"><code>PostmasterChildName</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__postmaster_child_launch.html" target="wiki-view"><code>postmaster_child_launch</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__internal_forkexec.html" target="wiki-view"><code>internal_forkexec</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__SubPostmasterMain.html" target="wiki-view"><code>SubPostmasterMain</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__write_inheritable_socket.html" target="wiki-view"><code>write_inheritable_socket</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__read_inheritable_socket.html" target="wiki-view"><code>read_inheritable_socket</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__save_backend_variables.html" target="wiki-view"><code>save_backend_variables</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__write_duplicated_handle.html" target="wiki-view"><code>write_duplicated_handle</code></a></li>
+<li><a href="../../../symbols/src__backend__postmaster__launch_backend_c__read_backend_variables.html" target="wiki-view"><code>read_backend_variables</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

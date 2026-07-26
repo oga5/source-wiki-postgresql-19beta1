@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/btree_gist/btree_time.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_time.c.html&quot;}, '*');">contrib/btree_gist/btree_time.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/btree_gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 347</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__timeKEY.html&quot;}, '*');"><code>timeKEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timegt.html&quot;}, '*');"><code>gbt_timegt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timege.html&quot;}, '*');"><code>gbt_timege</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timeeq.html&quot;}, '*');"><code>gbt_timeeq</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timele.html&quot;}, '*');"><code>gbt_timele</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timelt.html&quot;}, '*');"><code>gbt_timelt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timekey_cmp.html&quot;}, '*');"><code>gbt_timekey_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_dist.html&quot;}, '*');"><code>gbt_time_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__time_dist.html&quot;}, '*');"><code>time_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_compress.html&quot;}, '*');"><code>gbt_time_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timetz_compress.html&quot;}, '*');"><code>gbt_timetz_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_fetch.html&quot;}, '*');"><code>gbt_time_fetch</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>tinfo</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_consistent.html&quot;}, '*');"><code>gbt_time_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_distance.html&quot;}, '*');"><code>gbt_time_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timetz_consistent.html&quot;}, '*');"><code>gbt_timetz_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_union.html&quot;}, '*');"><code>gbt_time_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_penalty.html&quot;}, '*');"><code>gbt_time_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_picksplit.html&quot;}, '*');"><code>gbt_time_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_same.html&quot;}, '*');"><code>gbt_time_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_timekey_ssup_cmp.html&quot;}, '*');"><code>gbt_timekey_ssup_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_time.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_time_c__gbt_time_sortsupport.html&quot;}, '*');"><code>gbt_time_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_gist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_gist.h.html&quot;}, '*');"><code>btree_gist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_num.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_num.h.html&quot;}, '*');"><code>btree_utils_num.h</code></a></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__timeKEY.html" target="wiki-view"><code>timeKEY</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timegt.html" target="wiki-view"><code>gbt_timegt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timege.html" target="wiki-view"><code>gbt_timege</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timeeq.html" target="wiki-view"><code>gbt_timeeq</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timele.html" target="wiki-view"><code>gbt_timele</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timelt.html" target="wiki-view"><code>gbt_timelt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timekey_cmp.html" target="wiki-view"><code>gbt_timekey_cmp</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_time_dist.html" target="wiki-view"><code>gbt_time_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__time_dist.html" target="wiki-view"><code>time_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_time_compress.html" target="wiki-view"><code>gbt_time_compress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_timetz_compress.html" target="wiki-view"><code>gbt_timetz_compress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_time_c__gbt_time_fetch.html" target="wiki-view"><code>gbt_time_fetch</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

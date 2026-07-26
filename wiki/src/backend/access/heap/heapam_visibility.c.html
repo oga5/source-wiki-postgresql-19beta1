@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/heap/heapam_visibility.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/heapam_visibility.c.html&quot;}, '*');">src/backend/access/heap/heapam_visibility.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/heap</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1753</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__SetHintBitsState.html&quot;}, '*');"><code>SetHintBitsState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__SetHintBitsExt.html&quot;}, '*');"><code>SetHintBitsExt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__SetHintBits.html&quot;}, '*');"><code>SetHintBits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSetHintBits.html&quot;}, '*');"><code>HeapTupleSetHintBits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleCleanMoved.html&quot;}, '*');"><code>HeapTupleCleanMoved</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesSelf.html&quot;}, '*');"><code>HeapTupleSatisfiesSelf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesAny.html&quot;}, '*');"><code>HeapTupleSatisfiesAny</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesToast.html&quot;}, '*');"><code>HeapTupleSatisfiesToast</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesUpdate.html&quot;}, '*');"><code>HeapTupleSatisfiesUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesDirty.html&quot;}, '*');"><code>HeapTupleSatisfiesDirty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesMVCC.html&quot;}, '*');"><code>HeapTupleSatisfiesMVCC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesVacuum.html&quot;}, '*');"><code>HeapTupleSatisfiesVacuum</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesVacuumHorizon.html&quot;}, '*');"><code>HeapTupleSatisfiesVacuumHorizon</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesNonVacuumable.html&quot;}, '*');"><code>HeapTupleSatisfiesNonVacuumable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleIsSurelyDead.html&quot;}, '*');"><code>HeapTupleIsSurelyDead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleHeaderIsOnlyLocked.html&quot;}, '*');"><code>HeapTupleHeaderIsOnlyLocked</code></a></li>
+<li><code>TransactionIdInArray</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesHistoricMVCC.html&quot;}, '*');"><code>HeapTupleSatisfiesHistoricMVCC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesMVCCBatch.html&quot;}, '*');"><code>HeapTupleSatisfiesMVCCBatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_visibility.c.html#L1731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesVisibility.html&quot;}, '*');"><code>HeapTupleSatisfiesVisibility</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__SetHintBitsState.html" target="wiki-view"><code>SetHintBitsState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__SetHintBitsExt.html" target="wiki-view"><code>SetHintBitsExt</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__SetHintBits.html" target="wiki-view"><code>SetHintBits</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSetHintBits.html" target="wiki-view"><code>HeapTupleSetHintBits</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleCleanMoved.html" target="wiki-view"><code>HeapTupleCleanMoved</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesSelf.html" target="wiki-view"><code>HeapTupleSatisfiesSelf</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesAny.html" target="wiki-view"><code>HeapTupleSatisfiesAny</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesToast.html" target="wiki-view"><code>HeapTupleSatisfiesToast</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesUpdate.html" target="wiki-view"><code>HeapTupleSatisfiesUpdate</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesDirty.html" target="wiki-view"><code>HeapTupleSatisfiesDirty</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesMVCC.html" target="wiki-view"><code>HeapTupleSatisfiesMVCC</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesVacuum.html" target="wiki-view"><code>HeapTupleSatisfiesVacuum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/propgraphcmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/propgraphcmds.c.html&quot;}, '*');">src/backend/commands/propgraphcmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1882</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__element_info.html&quot;}, '*');"><code>element_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__CreatePropGraph.html&quot;}, '*');"><code>CreatePropGraph</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__propgraph_element_get_key.html&quot;}, '*');"><code>propgraph_element_get_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__propgraph_edge_get_ref_keys.html&quot;}, '*');"><code>propgraph_edge_get_ref_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__array_from_column_list.html&quot;}, '*');"><code>array_from_column_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__array_from_attnums.html&quot;}, '*');"><code>array_from_attnums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__array_of_attnums_to_objectaddrs.html&quot;}, '*');"><code>array_of_attnums_to_objectaddrs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__array_of_opers_to_objectaddrs.html&quot;}, '*');"><code>array_of_opers_to_objectaddrs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__insert_element_record.html&quot;}, '*');"><code>insert_element_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__insert_label_record.html&quot;}, '*');"><code>insert_label_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__insert_property_records.html&quot;}, '*');"><code>insert_property_records</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__AlterPropGraph.html&quot;}, '*');"><code>AlterPropGraph</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__insert_property_record.html&quot;}, '*');"><code>insert_property_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1050" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__check_element_properties.html&quot;}, '*');"><code>check_element_properties</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__check_element_label_properties.html&quot;}, '*');"><code>check_element_label_properties</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__check_all_labels_properties.html&quot;}, '*');"><code>check_all_labels_properties</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_vertex_oid.html&quot;}, '*');"><code>get_vertex_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_edge_oid.html&quot;}, '*');"><code>get_edge_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_element_relid.html&quot;}, '*');"><code>get_element_relid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_graph_label_ids.html&quot;}, '*');"><code>get_graph_label_ids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_label_element_label_ids.html&quot;}, '*');"><code>get_label_element_label_ids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_element_label_property_names.html&quot;}, '*');"><code>get_element_label_property_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/propgraphcmds.c.html#L1859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__propgraphcmds_c__get_graph_property_ids.html&quot;}, '*');"><code>get_graph_property_ids</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_collation_d.h</code></li>
+<li><code>catalog/pg_operator_d.h</code></li>
+<li><code>catalog/pg_propgraph_element.h</code></li>
+<li><code>catalog/pg_propgraph_element_label.h</code></li>
+<li><code>catalog/pg_propgraph_label.h</code></li>
+<li><code>catalog/pg_propgraph_label_property.h</code></li>
+<li><code>catalog/pg_propgraph_property.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/propgraphcmds.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_target.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/ruleutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 34</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__element_info.html" target="wiki-view"><code>element_info</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__CreatePropGraph.html" target="wiki-view"><code>CreatePropGraph</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__propgraph_element_get_key.html" target="wiki-view"><code>propgraph_element_get_key</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__propgraph_edge_get_ref_keys.html" target="wiki-view"><code>propgraph_edge_get_ref_keys</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__array_from_column_list.html" target="wiki-view"><code>array_from_column_list</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__array_from_attnums.html" target="wiki-view"><code>array_from_attnums</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__array_of_attnums_to_objectaddrs.html" target="wiki-view"><code>array_of_attnums_to_objectaddrs</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__array_of_opers_to_objectaddrs.html" target="wiki-view"><code>array_of_opers_to_objectaddrs</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__insert_element_record.html" target="wiki-view"><code>insert_element_record</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__insert_label_record.html" target="wiki-view"><code>insert_label_record</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__insert_property_records.html" target="wiki-view"><code>insert_property_records</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__propgraphcmds_c__AlterPropGraph.html" target="wiki-view"><code>AlterPropGraph</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/libpq/pqcomm.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');">src/backend/libpq/pqcomm.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2088</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_init.html&quot;}, '*');"><code>pq_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_comm_reset.html&quot;}, '*');"><code>socket_comm_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_close.html&quot;}, '*');"><code>socket_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__ListenServerPort.html&quot;}, '*');"><code>ListenServerPort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__Lock_AF_UNIX.html&quot;}, '*');"><code>Lock_AF_UNIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__Setup_AF_UNIX.html&quot;}, '*');"><code>Setup_AF_UNIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__AcceptConnection.html&quot;}, '*');"><code>AcceptConnection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__TouchSocketFiles.html&quot;}, '*');"><code>TouchSocketFiles</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__RemoveSocketFiles.html&quot;}, '*');"><code>RemoveSocketFiles</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_set_nonblocking.html&quot;}, '*');"><code>socket_set_nonblocking</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_recvbuf.html&quot;}, '*');"><code>pq_recvbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L2056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_check_connection.html&quot;}, '*');"><code>pq_check_connection</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>PG_TCP_KEEPALIVE_IDLE</code></li>
+<li><code>PG_TCP_KEEPALIVE_IDLE_STR</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>Unix_socket_permissions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>sock_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PQ_SEND_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PQ_RECV_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqSendBufferSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqSendPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqSendStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqRecvPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqRecvLength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqCommBusy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqCommReadingMsg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqCommSocketMethods</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>PqCommMethods</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbyte.html&quot;}, '*');"><code>pq_getbyte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_peekbyte.html&quot;}, '*');"><code>pq_peekbyte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1003" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbyte_if_available.html&quot;}, '*');"><code>pq_getbyte_if_available</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbytes.html&quot;}, '*');"><code>pq_getbytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_discardbytes.html&quot;}, '*');"><code>pq_discardbytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_buffer_remaining_data.html&quot;}, '*');"><code>pq_buffer_remaining_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_startmsgread.html&quot;}, '*');"><code>pq_startmsgread</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_endmsgread.html&quot;}, '*');"><code>pq_endmsgread</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_is_reading_msg.html&quot;}, '*');"><code>pq_is_reading_msg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getmessage.html&quot;}, '*');"><code>pq_getmessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__internal_putbytes.html&quot;}, '*');"><code>internal_putbytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_flush.html&quot;}, '*');"><code>socket_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__internal_flush.html&quot;}, '*');"><code>internal_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__internal_flush_buffer.html&quot;}, '*');"><code>internal_flush_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_flush_if_writable.html&quot;}, '*');"><code>socket_flush_if_writable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_is_send_pending.html&quot;}, '*');"><code>socket_is_send_pending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_putmessage.html&quot;}, '*');"><code>socket_putmessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__socket_putmessage_noblock.html&quot;}, '*');"><code>socket_putmessage_noblock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_putmessage_v2.html&quot;}, '*');"><code>pq_putmessage_v2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_setkeepaliveswin32.html&quot;}, '*');"><code>pq_setkeepaliveswin32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1632" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getkeepalivesidle.html&quot;}, '*');"><code>pq_getkeepalivesidle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_setkeepalivesidle.html&quot;}, '*');"><code>pq_setkeepalivesidle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getkeepalivesinterval.html&quot;}, '*');"><code>pq_getkeepalivesinterval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_setkeepalivesinterval.html&quot;}, '*');"><code>pq_setkeepalivesinterval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getkeepalivescount.html&quot;}, '*');"><code>pq_getkeepalivescount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_setkeepalivescount.html&quot;}, '*');"><code>pq_setkeepalivescount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_gettcpusertimeout.html&quot;}, '*');"><code>pq_gettcpusertimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_settcpusertimeout.html&quot;}, '*');"><code>pq_settcpusertimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1954" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__assign_tcp_keepalives_idle.html&quot;}, '*');"><code>assign_tcp_keepalives_idle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__show_tcp_keepalives_idle.html&quot;}, '*');"><code>show_tcp_keepalives_idle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__assign_tcp_keepalives_interval.html&quot;}, '*');"><code>assign_tcp_keepalives_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L1997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__show_tcp_keepalives_interval.html&quot;}, '*');"><code>show_tcp_keepalives_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L2010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__assign_tcp_keepalives_count.html&quot;}, '*');"><code>assign_tcp_keepalives_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L2020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__show_tcp_keepalives_count.html&quot;}, '*');"><code>show_tcp_keepalives_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L2033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__assign_tcp_user_timeout.html&quot;}, '*');"><code>assign_tcp_user_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html#L2043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__show_tcp_user_timeout.html&quot;}, '*');"><code>show_tcp_user_timeout</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>poll.h</code></li>
+<li><code>signal.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/grp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/grp.h.html&quot;}, '*');"><code>grp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/file.h</code></li>
+<li><code>sys/socket.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/netdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/netdb.h.html&quot;}, '*');"><code>netdb.h</code></a></li>
+<li><code>netinet/in.h</code></li>
+<li><code>netinet/tcp.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/utime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/utime.h.html&quot;}, '*');"><code>utime.h</code></a></li>
+<li><code>mstcpip.h</code></li>
+<li><code>common/ip.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__pq_init.html" target="wiki-view"><code>pq_init</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__socket_comm_reset.html" target="wiki-view"><code>socket_comm_reset</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__socket_close.html" target="wiki-view"><code>socket_close</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__ListenServerPort.html" target="wiki-view"><code>ListenServerPort</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__Lock_AF_UNIX.html" target="wiki-view"><code>Lock_AF_UNIX</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__Setup_AF_UNIX.html" target="wiki-view"><code>Setup_AF_UNIX</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__AcceptConnection.html" target="wiki-view"><code>AcceptConnection</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__TouchSocketFiles.html" target="wiki-view"><code>TouchSocketFiles</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__RemoveSocketFiles.html" target="wiki-view"><code>RemoveSocketFiles</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__socket_set_nonblocking.html" target="wiki-view"><code>socket_set_nonblocking</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__pq_recvbuf.html" target="wiki-view"><code>pq_recvbuf</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__pqcomm_c__pq_check_connection.html" target="wiki-view"><code>pq_check_connection</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

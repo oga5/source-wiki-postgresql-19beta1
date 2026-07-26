@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/path/joinpath.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');">src/backend/optimizer/path/joinpath.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/path</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2526</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__add_paths_to_joinrel.html&quot;}, '*');"><code>add_paths_to_joinrel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__allow_star_schema_join.html&quot;}, '*');"><code>allow_star_schema_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__have_unsafe_outer_join_ref.html&quot;}, '*');"><code>have_unsafe_outer_join_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__paraminfo_get_equal_hashops.html&quot;}, '*');"><code>paraminfo_get_equal_hashops</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__extract_lateral_vars_from_PHVs.html&quot;}, '*');"><code>extract_lateral_vars_from_PHVs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__get_memoize_path.html&quot;}, '*');"><code>get_memoize_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_nestloop_path.html&quot;}, '*');"><code>try_nestloop_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_partial_nestloop_path.html&quot;}, '*');"><code>try_partial_nestloop_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_mergejoin_path.html&quot;}, '*');"><code>try_mergejoin_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_partial_mergejoin_path.html&quot;}, '*');"><code>try_partial_mergejoin_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_hashjoin_path.html&quot;}, '*');"><code>try_hashjoin_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__try_partial_hashjoin_path.html&quot;}, '*');"><code>try_partial_hashjoin_path</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');"><code>set_join_pathlist_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');"><code>join_path_setup_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');"><code>PATH_PARAM_BY_PARENT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');"><code>PATH_PARAM_BY_REL_SELF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/joinpath.c.html&quot;}, '*');"><code>PATH_PARAM_BY_REL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__sort_inner_and_outer.html&quot;}, '*');"><code>sort_inner_and_outer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__generate_mergejoin_paths.html&quot;}, '*');"><code>generate_mergejoin_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L1833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__match_unsorted_outer.html&quot;}, '*');"><code>match_unsorted_outer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L2055" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__consider_parallel_mergejoin.html&quot;}, '*');"><code>consider_parallel_mergejoin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L2095" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__consider_parallel_nestloop.html&quot;}, '*');"><code>consider_parallel_nestloop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L2184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__hash_inner_and_outer.html&quot;}, '*');"><code>hash_inner_and_outer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/joinpath.c.html#L2411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinpath_c__select_mergejoin_clauses.html&quot;}, '*');"><code>select_mergejoin_clauses</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>executor/executor.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/placeholder.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__add_paths_to_joinrel.html" target="wiki-view"><code>add_paths_to_joinrel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__allow_star_schema_join.html" target="wiki-view"><code>allow_star_schema_join</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__have_unsafe_outer_join_ref.html" target="wiki-view"><code>have_unsafe_outer_join_ref</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__paraminfo_get_equal_hashops.html" target="wiki-view"><code>paraminfo_get_equal_hashops</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__extract_lateral_vars_from_PHVs.html" target="wiki-view"><code>extract_lateral_vars_from_PHVs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__get_memoize_path.html" target="wiki-view"><code>get_memoize_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_nestloop_path.html" target="wiki-view"><code>try_nestloop_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_partial_nestloop_path.html" target="wiki-view"><code>try_partial_nestloop_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_mergejoin_path.html" target="wiki-view"><code>try_mergejoin_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_partial_mergejoin_path.html" target="wiki-view"><code>try_partial_mergejoin_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_hashjoin_path.html" target="wiki-view"><code>try_hashjoin_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__joinpath_c__try_partial_hashjoin_path.html" target="wiki-view"><code>try_partial_hashjoin_path</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/oid.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/oid.c.html&quot;}, '*');">src/backend/utils/adt/oid.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 418</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidin.html&quot;}, '*');"><code>oidin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidout.html&quot;}, '*');"><code>oidout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidrecv.html&quot;}, '*');"><code>oidrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidsend.html&quot;}, '*');"><code>oidsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__buildoidvector.html&quot;}, '*');"><code>buildoidvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__check_valid_oidvector.html&quot;}, '*');"><code>check_valid_oidvector</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorin.html&quot;}, '*');"><code>oidvectorin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorout.html&quot;}, '*');"><code>oidvectorout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorrecv.html&quot;}, '*');"><code>oidvectorrecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorsend.html&quot;}, '*');"><code>oidvectorsend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidparse.html&quot;}, '*');"><code>oidparse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oid_cmp.html&quot;}, '*');"><code>oid_cmp</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/oid.c.html&quot;}, '*');"><code>OidVectorSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oideq.html&quot;}, '*');"><code>oideq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidne.html&quot;}, '*');"><code>oidne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidlt.html&quot;}, '*');"><code>oidlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidle.html&quot;}, '*');"><code>oidle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidge.html&quot;}, '*');"><code>oidge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidgt.html&quot;}, '*');"><code>oidgt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidlarger.html&quot;}, '*');"><code>oidlarger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidsmaller.html&quot;}, '*');"><code>oidsmaller</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectoreq.html&quot;}, '*');"><code>oidvectoreq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorne.html&quot;}, '*');"><code>oidvectorne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorlt.html&quot;}, '*');"><code>oidvectorlt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorle.html&quot;}, '*');"><code>oidvectorle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorge.html&quot;}, '*');"><code>oidvectorge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/oid.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidvectorgt.html&quot;}, '*');"><code>oidvectorgt</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>nodes/miscnodes.h</code></li>
+<li><code>nodes/value.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidin.html" target="wiki-view"><code>oidin</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidout.html" target="wiki-view"><code>oidout</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidrecv.html" target="wiki-view"><code>oidrecv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidsend.html" target="wiki-view"><code>oidsend</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__buildoidvector.html" target="wiki-view"><code>buildoidvector</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__check_valid_oidvector.html" target="wiki-view"><code>check_valid_oidvector</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidvectorin.html" target="wiki-view"><code>oidvectorin</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidvectorout.html" target="wiki-view"><code>oidvectorout</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidvectorrecv.html" target="wiki-view"><code>oidvectorrecv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidvectorsend.html" target="wiki-view"><code>oidvectorsend</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oidparse.html" target="wiki-view"><code>oidparse</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__oid_c__oid_cmp.html" target="wiki-view"><code>oid_cmp</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

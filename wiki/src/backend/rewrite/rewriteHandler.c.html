@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/rewrite/rewriteHandler.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/rewrite/rewriteHandler.c.html&quot;}, '*');">src/backend/rewrite/rewriteHandler.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/rewrite</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4870</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewrite_event.html&quot;}, '*');"><code>rewrite_event</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__acquireLocksOnSubLinks_context.html&quot;}, '*');"><code>acquireLocksOnSubLinks_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__fireRIRonSubLink_context.html&quot;}, '*');"><code>fireRIRonSubLink_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__AcquireRewriteLocks.html&quot;}, '*');"><code>AcquireRewriteLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__process_matched_tle.html&quot;}, '*');"><code>process_matched_tle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__get_assignment_input.html&quot;}, '*');"><code>get_assignment_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__build_column_default.html&quot;}, '*');"><code>build_column_default</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1761" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__ApplyRetrieveRule.html&quot;}, '*');"><code>ApplyRetrieveRule</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__CopyAndAddInvertedQual.html&quot;}, '*');"><code>CopyAndAddInvertedQual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__get_view_query.html&quot;}, '*');"><code>get_view_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__RewriteQuery.html&quot;}, '*');"><code>RewriteQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__QueryRewrite.html&quot;}, '*');"><code>QueryRewrite</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__acquireLocksOnSubLinks.html&quot;}, '*');"><code>acquireLocksOnSubLinks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewriteRuleAction.html&quot;}, '*');"><code>rewriteRuleAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__adjustJoinTreeList.html&quot;}, '*');"><code>adjustJoinTreeList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewriteTargetListIU.html&quot;}, '*');"><code>rewriteTargetListIU</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__searchForDefault.html&quot;}, '*');"><code>searchForDefault</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__findDefaultOnlyColumns.html&quot;}, '*');"><code>findDefaultOnlyColumns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewriteValuesRTE.html&quot;}, '*');"><code>rewriteValuesRTE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewriteValuesRTEToNulls.html&quot;}, '*');"><code>rewriteValuesRTEToNulls</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__matchLocks.html&quot;}, '*');"><code>matchLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L1941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__markQueryForLocking.html&quot;}, '*');"><code>markQueryForLocking</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2005" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__fireRIRonSubLink.html&quot;}, '*');"><code>fireRIRonSubLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2041" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__fireRIRrules.html&quot;}, '*');"><code>fireRIRrules</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__fireRules.html&quot;}, '*');"><code>fireRules</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__view_has_instead_trigger.html&quot;}, '*');"><code>view_has_instead_trigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__view_col_is_auto_updatable.html&quot;}, '*');"><code>view_col_is_auto_updatable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2725" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__view_query_is_auto_updatable.html&quot;}, '*');"><code>view_query_is_auto_updatable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2873" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__view_cols_are_auto_updatable.html&quot;}, '*');"><code>view_cols_are_auto_updatable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2956" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__relation_is_updatable.html&quot;}, '*');"><code>relation_is_updatable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L2966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/rewrite/rewriteHandler.c.html&quot;}, '*');"><code>ALL_EVENTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L3137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__adjust_view_column_set.html&quot;}, '*');"><code>adjust_view_column_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L3211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__error_view_not_updatable.html&quot;}, '*');"><code>error_view_not_updatable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L3306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__rewriteTargetView.html&quot;}, '*');"><code>rewriteTargetView</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__get_generated_columns.html&quot;}, '*');"><code>get_generated_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__expand_generated_columns_in_expr.html&quot;}, '*');"><code>expand_generated_columns_in_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__build_generation_expression.html&quot;}, '*');"><code>build_generation_expression</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteDefine.h</code></li>
+<li><code>rewrite/rewriteGraphTable.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>rewrite/rewriteSearchCycle.h</code></li>
+<li><code>rewrite/rowsecurity.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 26</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__rewrite_event.html" target="wiki-view"><code>rewrite_event</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__acquireLocksOnSubLinks_context.html" target="wiki-view"><code>acquireLocksOnSubLinks_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__fireRIRonSubLink_context.html" target="wiki-view"><code>fireRIRonSubLink_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__AcquireRewriteLocks.html" target="wiki-view"><code>AcquireRewriteLocks</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__process_matched_tle.html" target="wiki-view"><code>process_matched_tle</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__get_assignment_input.html" target="wiki-view"><code>get_assignment_input</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__build_column_default.html" target="wiki-view"><code>build_column_default</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__ApplyRetrieveRule.html" target="wiki-view"><code>ApplyRetrieveRule</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__CopyAndAddInvertedQual.html" target="wiki-view"><code>CopyAndAddInvertedQual</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__get_view_query.html" target="wiki-view"><code>get_view_query</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__RewriteQuery.html" target="wiki-view"><code>RewriteQuery</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteHandler_c__QueryRewrite.html" target="wiki-view"><code>QueryRewrite</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

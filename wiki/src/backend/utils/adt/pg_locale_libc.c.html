@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pg_locale_libc.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_libc.c.html&quot;}, '*');">src/backend/utils/adt/pg_locale_libc.c</a></h1>
+<h2>概要</h2>
+<p>/*-----------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1327</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isdigit_libc_sb.html&quot;}, '*');"><code>wc_isdigit_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalpha_libc_sb.html&quot;}, '*');"><code>wc_isalpha_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalnum_libc_sb.html&quot;}, '*');"><code>wc_isalnum_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isupper_libc_sb.html&quot;}, '*');"><code>wc_isupper_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_islower_libc_sb.html&quot;}, '*');"><code>wc_islower_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isgraph_libc_sb.html&quot;}, '*');"><code>wc_isgraph_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isprint_libc_sb.html&quot;}, '*');"><code>wc_isprint_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_ispunct_libc_sb.html&quot;}, '*');"><code>wc_ispunct_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isspace_libc_sb.html&quot;}, '*');"><code>wc_isspace_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isxdigit_libc_sb.html&quot;}, '*');"><code>wc_isxdigit_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_iscased_libc_sb.html&quot;}, '*');"><code>wc_iscased_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isdigit_libc_mb.html&quot;}, '*');"><code>wc_isdigit_libc_mb</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>TEXTBUFLEN</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalpha_libc_mb.html&quot;}, '*');"><code>wc_isalpha_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalnum_libc_mb.html&quot;}, '*');"><code>wc_isalnum_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isupper_libc_mb.html&quot;}, '*');"><code>wc_isupper_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_islower_libc_mb.html&quot;}, '*');"><code>wc_islower_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isgraph_libc_mb.html&quot;}, '*');"><code>wc_isgraph_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isprint_libc_mb.html&quot;}, '*');"><code>wc_isprint_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_ispunct_libc_mb.html&quot;}, '*');"><code>wc_ispunct_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isspace_libc_mb.html&quot;}, '*');"><code>wc_isspace_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isxdigit_libc_mb.html&quot;}, '*');"><code>wc_isxdigit_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wc_iscased_libc_mb.html&quot;}, '*');"><code>wc_iscased_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__toupper_libc_sb.html&quot;}, '*');"><code>toupper_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__toupper_libc_mb.html&quot;}, '*');"><code>toupper_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__tolower_libc_sb.html&quot;}, '*');"><code>tolower_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__tolower_libc_mb.html&quot;}, '*');"><code>tolower_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__downcase_ident_libc_sb.html&quot;}, '*');"><code>downcase_ident_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_libc.c.html&quot;}, '*');"><code>ctype_methods_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_libc.c.html&quot;}, '*');"><code>ctype_methods_libc_other_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_libc.c.html&quot;}, '*');"><code>ctype_methods_libc_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pg_locale_libc.c.html&quot;}, '*');"><code>collate_methods_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strlower_libc_sb.html&quot;}, '*');"><code>strlower_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strlower_libc_mb.html&quot;}, '*');"><code>strlower_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strtitle_libc_sb.html&quot;}, '*');"><code>strtitle_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strtitle_libc_mb.html&quot;}, '*');"><code>strtitle_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strupper_libc_sb.html&quot;}, '*');"><code>strupper_libc_sb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strupper_libc_mb.html&quot;}, '*');"><code>strupper_libc_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__create_pg_locale_libc.html&quot;}, '*');"><code>create_pg_locale_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__make_libc_collator.html&quot;}, '*');"><code>make_libc_collator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L886" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strncoll_libc.html&quot;}, '*');"><code>strncoll_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strcoll_libc.html&quot;}, '*');"><code>strcoll_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strnxfrm_libc.html&quot;}, '*');"><code>strnxfrm_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strxfrm_libc.html&quot;}, '*');"><code>strxfrm_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__get_collation_actual_version_libc.html&quot;}, '*');"><code>get_collation_actual_version_libc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strncoll_libc_win32_utf8.html&quot;}, '*');"><code>strncoll_libc_win32_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strcoll_libc_win32_utf8.html&quot;}, '*');"><code>strcoll_libc_win32_utf8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__report_newlocale_failure.html&quot;}, '*');"><code>report_newlocale_failure</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__mbstowcs_l.html&quot;}, '*');"><code>mbstowcs_l</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wcstombs_l.html&quot;}, '*');"><code>wcstombs_l</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__wchar2char.html&quot;}, '*');"><code>wchar2char</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.html&quot;}, '*');"><code>char2wchar</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>wctype.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/formatting.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>gnu/libc-version.h</code></li>
+<li><code>shlwapi.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isdigit_libc_sb.html" target="wiki-view"><code>wc_isdigit_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalpha_libc_sb.html" target="wiki-view"><code>wc_isalpha_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isalnum_libc_sb.html" target="wiki-view"><code>wc_isalnum_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isupper_libc_sb.html" target="wiki-view"><code>wc_isupper_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_islower_libc_sb.html" target="wiki-view"><code>wc_islower_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isgraph_libc_sb.html" target="wiki-view"><code>wc_isgraph_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isprint_libc_sb.html" target="wiki-view"><code>wc_isprint_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_ispunct_libc_sb.html" target="wiki-view"><code>wc_ispunct_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isspace_libc_sb.html" target="wiki-view"><code>wc_isspace_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isxdigit_libc_sb.html" target="wiki-view"><code>wc_isxdigit_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_iscased_libc_sb.html" target="wiki-view"><code>wc_iscased_libc_sb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pg_locale_libc_c__wc_isdigit_libc_mb.html" target="wiki-view"><code>wc_isdigit_libc_mb</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

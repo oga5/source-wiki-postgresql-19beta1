@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/gin/gindatapage.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/gindatapage.c.html&quot;}, '*');">src/backend/access/gin/gindatapage.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/gin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1947</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__disassembledLeaf.html&quot;}, '*');"><code>disassembledLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__leafSegmentInfo.html&quot;}, '*');"><code>leafSegmentInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__GinDataLeafPageGetItems.html&quot;}, '*');"><code>GinDataLeafPageGetItems</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__GinDataLeafPageGetItemsToTbm.html&quot;}, '*');"><code>GinDataLeafPageGetItemsToTbm</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataLeafPageGetUncompressed.html&quot;}, '*');"><code>dataLeafPageGetUncompressed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataIsMoveRight.html&quot;}, '*');"><code>dataIsMoveRight</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataLocateItem.html&quot;}, '*');"><code>dataLocateItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataFindChildPtr.html&quot;}, '*');"><code>dataFindChildPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataGetLeftMostPage.html&quot;}, '*');"><code>dataGetLeftMostPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__GinDataPageAddPostingItem.html&quot;}, '*');"><code>GinDataPageAddPostingItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__GinPageDeletePostingItem.html&quot;}, '*');"><code>GinPageDeletePostingItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1774" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__createPostingTree.html&quot;}, '*');"><code>createPostingTree</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/gindatapage.c.html&quot;}, '*');"><code>GinPostingListSegmentMaxSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/gindatapage.c.html&quot;}, '*');"><code>GinPostingListSegmentTargetSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/gindatapage.c.html&quot;}, '*');"><code>GinPostingListSegmentMinSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/gin/gindatapage.c.html&quot;}, '*');"><code>MinTuplesPerSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataBeginPlaceToPageLeaf.html&quot;}, '*');"><code>dataBeginPlaceToPageLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataExecPlaceToPageLeaf.html&quot;}, '*');"><code>dataExecPlaceToPageLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__ginVacuumPostingTreeLeaf.html&quot;}, '*');"><code>ginVacuumPostingTreeLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__computeLeafRecompressWALData.html&quot;}, '*');"><code>computeLeafRecompressWALData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataPlaceToPageLeafRecompress.html&quot;}, '*');"><code>dataPlaceToPageLeafRecompress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataPlaceToPageLeafSplit.html&quot;}, '*');"><code>dataPlaceToPageLeafSplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataBeginPlaceToPageInternal.html&quot;}, '*');"><code>dataBeginPlaceToPageInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataExecPlaceToPageInternal.html&quot;}, '*');"><code>dataExecPlaceToPageInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataBeginPlaceToPage.html&quot;}, '*');"><code>dataBeginPlaceToPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataExecPlaceToPage.html&quot;}, '*');"><code>dataExecPlaceToPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataSplitPageInternal.html&quot;}, '*');"><code>dataSplitPageInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__dataPrepareDownlink.html&quot;}, '*');"><code>dataPrepareDownlink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__ginDataFillRoot.html&quot;}, '*');"><code>ginDataFillRoot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__disassembleLeaf.html&quot;}, '*');"><code>disassembleLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__addItemsToLeaf.html&quot;}, '*');"><code>addItemsToLeaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__leafRepackItems.html&quot;}, '*');"><code>leafRepackItems</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1881" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__ginPrepareDataScan.html&quot;}, '*');"><code>ginPrepareDataScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__ginInsertItemPointers.html&quot;}, '*');"><code>ginInsertItemPointers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/gin/gindatapage.c.html#L1935" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__gindatapage_c__ginScanBeginPostingTree.html&quot;}, '*');"><code>ginScanBeginPostingTree</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gin_private.h</code></li>
+<li><code>access/ginxlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__disassembledLeaf.html" target="wiki-view"><code>disassembledLeaf</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__leafSegmentInfo.html" target="wiki-view"><code>leafSegmentInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__GinDataLeafPageGetItems.html" target="wiki-view"><code>GinDataLeafPageGetItems</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__GinDataLeafPageGetItemsToTbm.html" target="wiki-view"><code>GinDataLeafPageGetItemsToTbm</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__dataLeafPageGetUncompressed.html" target="wiki-view"><code>dataLeafPageGetUncompressed</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__dataIsMoveRight.html" target="wiki-view"><code>dataIsMoveRight</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__dataLocateItem.html" target="wiki-view"><code>dataLocateItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__dataFindChildPtr.html" target="wiki-view"><code>dataFindChildPtr</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__dataGetLeftMostPage.html" target="wiki-view"><code>dataGetLeftMostPage</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__GinDataPageAddPostingItem.html" target="wiki-view"><code>GinDataPageAddPostingItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__GinPageDeletePostingItem.html" target="wiki-view"><code>GinPageDeletePostingItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__gin__gindatapage_c__createPostingTree.html" target="wiki-view"><code>createPostingTree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

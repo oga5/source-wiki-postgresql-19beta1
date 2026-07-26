@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/nodes/outfuncs.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');">src/backend/nodes/outfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 836</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outToken.html&quot;}, '*');"><code>outToken</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outChar.html&quot;}, '*');"><code>outChar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outDouble.html&quot;}, '*');"><code>outDouble</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outBitmapset.html&quot;}, '*');"><code>outBitmapset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outDatum.html&quot;}, '*');"><code>outDatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__outNode.html&quot;}, '*');"><code>outNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__nodeToStringInternal.html&quot;}, '*');"><code>nodeToStringInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__nodeToString.html&quot;}, '*');"><code>nodeToString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__nodeToStringWithLocations.html&quot;}, '*');"><code>nodeToStringWithLocations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c__bmsToString.html&quot;}, '*');"><code>bmsToString</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>write_location_fields</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_NODE_TYPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_INT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_UINT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_INT64_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_UINT64_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_OID_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_LONG_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_CHAR_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_ENUM_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_FLOAT_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_BOOL_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_STRING_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_LOCATION_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_NODE_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_BITMAPSET_FIELD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_NODE_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_ATTRNUMBER_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_OID_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_INDEX_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_INT_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_BOOL_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>booltostr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/outfuncs.c.html&quot;}, '*');"><code>WRITE_SCALAR_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outConst.html&quot;}, '*');"><code>_outConst</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outBoolExpr.html&quot;}, '*');"><code>_outBoolExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outForeignKeyOptInfo.html&quot;}, '*');"><code>_outForeignKeyOptInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outEquivalenceClass.html&quot;}, '*');"><code>_outEquivalenceClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outExtensibleNode.html&quot;}, '*');"><code>_outExtensibleNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outRangeTblEntry.html&quot;}, '*');"><code>_outRangeTblEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outA_Expr.html&quot;}, '*');"><code>_outA_Expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outInteger.html&quot;}, '*');"><code>_outInteger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outFloat.html&quot;}, '*');"><code>_outFloat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outBoolean.html&quot;}, '*');"><code>_outBoolean</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outString.html&quot;}, '*');"><code>_outString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outBitString.html&quot;}, '*');"><code>_outBitString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/outfuncs.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__outfuncs_c___outA_Const.html&quot;}, '*');"><code>_outA_Const</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/attnum.h</code></li>
+<li><code>common/shortest_dec.h</code></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>nodes/nodes.h</code></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>outfuncs.funcs.c</code></li>
+<li><code>outfuncs.switch.c</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outToken.html" target="wiki-view"><code>outToken</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outChar.html" target="wiki-view"><code>outChar</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outDouble.html" target="wiki-view"><code>outDouble</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outBitmapset.html" target="wiki-view"><code>outBitmapset</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outDatum.html" target="wiki-view"><code>outDatum</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__outNode.html" target="wiki-view"><code>outNode</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__nodeToStringInternal.html" target="wiki-view"><code>nodeToStringInternal</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__nodeToString.html" target="wiki-view"><code>nodeToString</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__nodeToStringWithLocations.html" target="wiki-view"><code>nodeToStringWithLocations</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__outfuncs_c__bmsToString.html" target="wiki-view"><code>bmsToString</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

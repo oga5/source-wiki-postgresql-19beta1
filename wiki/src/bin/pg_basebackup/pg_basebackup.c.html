@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_basebackup/pg_basebackup.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');">src/bin/pg_basebackup/pg_basebackup.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_basebackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2868</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__TablespaceListCell.html&quot;}, '*');"><code>TablespaceListCell</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__TablespaceList.html&quot;}, '*');"><code>TablespaceList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ArchiveStreamState.html&quot;}, '*');"><code>ArchiveStreamState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteTarState.html&quot;}, '*');"><code>WriteTarState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteManifestState.html&quot;}, '*');"><code>WriteManifestState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteDataCallback.html&quot;}, '*');"><code>WriteDataCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__IncludeWal.html&quot;}, '*');"><code>IncludeWal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__CompressionLocation.html&quot;}, '*');"><code>CompressionLocation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__logstreamer_param.html&quot;}, '*');"><code>logstreamer_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__LogStreamerMain.html&quot;}, '*');"><code>LogStreamerMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__StartLogStreamer.html&quot;}, '*');"><code>StartLogStreamer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__CreateBackupStreamer.html&quot;}, '*');"><code>CreateBackupStreamer</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>ERRCODE_DATA_CORRUPTED</code></a></li>
+<li><code>MINIMUM_VERSION_FOR_PG_WAL</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_TEMP_SLOTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_MANIFESTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_TERMINATED_TARFILE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>MINIMUM_VERSION_FOR_WAL_SUMMARIES</code></a></li>
+<li><code>basedir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>tablespace_dirs</code></a></li>
+<li><code>xlog_dir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>format</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>label</code></a></li>
+<li><code>noclean</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>checksum_failure</code></a></li>
+<li><code>showprogress</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>estimatesize</code></a></li>
+<li><code>verbose</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>includewal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>fastcheckpoint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>writerecoveryconf</code></a></li>
+<li><code>do_sync</code></li>
+<li><code>standby_message_timeout</code></li>
+<li><code>last_progress_report</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>maxrate</code></a></li>
+<li><code>replication_slot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>temp_replication_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>backup_target</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>create_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>no_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>verify_checksums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>manifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>manifest_force_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>manifest_checksums</code></a></li>
+<li><code>sync_method</code></li>
+<li><code>success</code></li>
+<li><code>made_new_pgdata</code></li>
+<li><code>found_existing_pgdata</code></li>
+<li><code>made_new_xlogdir</code></li>
+<li><code>found_existing_xlogdir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>made_tablespace_dirs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>found_tablespace_dirs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>totalsize_kb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>totaldone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>tablespacecount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>progress_filename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>bgchild</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>in_log_streamer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>bgchild_exited</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>xlogendptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>recoveryconfcontents</code></a></li>
+<li><code>cleanup_directories_atexit</code></li>
+<li><code>disconnect_atexit</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__sigchld_handler.html&quot;}, '*');"><code>sigchld_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__kill_bgchild_atexit.html&quot;}, '*');"><code>kill_bgchild_atexit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__tablespace_list_append.html&quot;}, '*');"><code>tablespace_list_append</code></a></li>
+<li><code>usage</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__reached_end_position.html&quot;}, '*');"><code>reached_end_position</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__verify_dir_is_empty_or_create.html&quot;}, '*');"><code>verify_dir_is_empty_or_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__progress_update_filename.html&quot;}, '*');"><code>progress_update_filename</code></a></li>
+<li><code>progress_report</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L850" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_basebackup.c.html&quot;}, '*');"><code>VERBOSE_FILENAME_LENGTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__parse_max_rate.html&quot;}, '*');"><code>parse_max_rate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__backup_parse_compress_options.html&quot;}, '*');"><code>backup_parse_compress_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveCopyData.html&quot;}, '*');"><code>ReceiveCopyData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveArchiveStream.html&quot;}, '*');"><code>ReceiveArchiveStream</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveArchiveStreamChunk.html&quot;}, '*');"><code>ReceiveArchiveStreamChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__GetCopyDataByte.html&quot;}, '*');"><code>GetCopyDataByte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__GetCopyDataString.html&quot;}, '*');"><code>GetCopyDataString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__GetCopyDataUInt64.html&quot;}, '*');"><code>GetCopyDataUInt64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__GetCopyDataEnd.html&quot;}, '*');"><code>GetCopyDataEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReportCopyDataParseError.html&quot;}, '*');"><code>ReportCopyDataParseError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveTarFile.html&quot;}, '*');"><code>ReceiveTarFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveTarCopyChunk.html&quot;}, '*');"><code>ReceiveTarCopyChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__get_tablespace_mapping.html&quot;}, '*');"><code>get_tablespace_mapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveBackupManifest.html&quot;}, '*');"><code>ReceiveBackupManifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveBackupManifestChunk.html&quot;}, '*');"><code>ReceiveBackupManifestChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1722" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveBackupManifestInMemory.html&quot;}, '*');"><code>ReceiveBackupManifestInMemory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__ReceiveBackupManifestInMemoryChunk.html&quot;}, '*');"><code>ReceiveBackupManifestInMemoryChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L1740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__BaseBackup.html&quot;}, '*');"><code>BaseBackup</code></a></li>
+<li><code>main</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>sys/select.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/wait.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>zlib.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/astreamer_inject.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/astreamer_inject.h.html&quot;}, '*');"><code>astreamer_inject.h</code></a></li>
+<li><code>backup/basebackup.h</code></li>
+<li><code>common/compression.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>fe_utils/option_utils.h</code></li>
+<li><code>fe_utils/recovery_gen.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><code>libpq/protocol.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/receivelog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/receivelog.h.html&quot;}, '*');"><code>receivelog.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_basebackup/streamutil.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.h.html&quot;}, '*');"><code>streamutil.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__TablespaceListCell.html" target="wiki-view"><code>TablespaceListCell</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__TablespaceList.html" target="wiki-view"><code>TablespaceList</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__ArchiveStreamState.html" target="wiki-view"><code>ArchiveStreamState</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteTarState.html" target="wiki-view"><code>WriteTarState</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteManifestState.html" target="wiki-view"><code>WriteManifestState</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__WriteDataCallback.html" target="wiki-view"><code>WriteDataCallback</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__IncludeWal.html" target="wiki-view"><code>IncludeWal</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__CompressionLocation.html" target="wiki-view"><code>CompressionLocation</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__logstreamer_param.html" target="wiki-view"><code>logstreamer_param</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__LogStreamerMain.html" target="wiki-view"><code>LogStreamerMain</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__StartLogStreamer.html" target="wiki-view"><code>StartLogStreamer</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_basebackup__pg_basebackup_c__CreateBackupStreamer.html" target="wiki-view"><code>CreateBackupStreamer</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

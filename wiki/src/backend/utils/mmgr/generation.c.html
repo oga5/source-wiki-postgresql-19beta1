@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/generation.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');">src/backend/utils/mmgr/generation.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1244</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlock.html&quot;}, '*');"><code>GenerationBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationPointer.html&quot;}, '*');"><code>GenerationPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationContext.html&quot;}, '*');"><code>GenerationContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationContextCreate.html&quot;}, '*');"><code>GenerationContextCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationReset.html&quot;}, '*');"><code>GenerationReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationDelete.html&quot;}, '*');"><code>GenerationDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocLarge.html&quot;}, '*');"><code>GenerationAllocLarge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAlloc.html&quot;}, '*');"><code>GenerationAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockInit.html&quot;}, '*');"><code>GenerationBlockInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFreeBytes.html&quot;}, '*');"><code>GenerationBlockFreeBytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFree.html&quot;}, '*');"><code>GenerationBlockFree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationFree.html&quot;}, '*');"><code>GenerationFree</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>Generation_BLOCKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>Generation_CHUNKHDRSZ</code></a></li>
+<li><code>FIRST_BLOCKHDRSZ</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>Generation_CHUNK_FRACTION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>GenerationIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>GenerationBlockIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>GenerationBlockIsEmpty</code></a></li>
+<li><code>ExternalChunkGetBlock</code></li>
+<li><code>KeeperBlock</code></li>
+<li><code>IsKeeperBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocChunkFromBlock.html&quot;}, '*');"><code>GenerationAllocChunkFromBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocFromNewBlock.html&quot;}, '*');"><code>GenerationAllocFromNewBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockMarkEmpty.html&quot;}, '*');"><code>GenerationBlockMarkEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationRealloc.html&quot;}, '*');"><code>GenerationRealloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationGetChunkContext.html&quot;}, '*');"><code>GenerationGetChunkContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationGetChunkSpace.html&quot;}, '*');"><code>GenerationGetChunkSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationIsEmpty.html&quot;}, '*');"><code>GenerationIsEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L1071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationStats.html&quot;}, '*');"><code>GenerationStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L1131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationCheck.html&quot;}, '*');"><code>GenerationCheck</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlock.html" target="wiki-view"><code>GenerationBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationPointer.html" target="wiki-view"><code>GenerationPointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationContext.html" target="wiki-view"><code>GenerationContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationContextCreate.html" target="wiki-view"><code>GenerationContextCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationReset.html" target="wiki-view"><code>GenerationReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationDelete.html" target="wiki-view"><code>GenerationDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationAllocLarge.html" target="wiki-view"><code>GenerationAllocLarge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationAlloc.html" target="wiki-view"><code>GenerationAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockInit.html" target="wiki-view"><code>GenerationBlockInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFreeBytes.html" target="wiki-view"><code>GenerationBlockFreeBytes</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFree.html" target="wiki-view"><code>GenerationBlockFree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationFree.html" target="wiki-view"><code>GenerationFree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

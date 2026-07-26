@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/like_support.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');">src/backend/utils/adt/like_support.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1837</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__Pattern_Type.html&quot;}, '*');"><code>Pattern_Type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__Pattern_Prefix_Status.html&quot;}, '*');"><code>Pattern_Prefix_Status</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__textlike_support.html&quot;}, '*');"><code>textlike_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__texticlike_support.html&quot;}, '*');"><code>texticlike_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__textregexeq_support.html&quot;}, '*');"><code>textregexeq_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__texticregexeq_support.html&quot;}, '*');"><code>texticregexeq_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__text_starts_with_support.html&quot;}, '*');"><code>text_starts_with_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__like_regex_support.html&quot;}, '*');"><code>like_regex_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__match_pattern_prefix.html&quot;}, '*');"><code>match_pattern_prefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__patternsel_common.html&quot;}, '*');"><code>patternsel_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__like_fixed_prefix.html&quot;}, '*');"><code>like_fixed_prefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__like_fixed_prefix_ci.html&quot;}, '*');"><code>like_fixed_prefix_ci</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__patternsel.html&quot;}, '*');"><code>patternsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regexeqsel.html&quot;}, '*');"><code>regexeqsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icregexeqsel.html&quot;}, '*');"><code>icregexeqsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L805" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__likesel.html&quot;}, '*');"><code>likesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__prefixsel.html&quot;}, '*');"><code>prefixsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__iclikesel.html&quot;}, '*');"><code>iclikesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regexnesel.html&quot;}, '*');"><code>regexnesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icregexnesel.html&quot;}, '*');"><code>icregexnesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__nlikesel.html&quot;}, '*');"><code>nlikesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icnlikesel.html&quot;}, '*');"><code>icnlikesel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__patternjoinsel.html&quot;}, '*');"><code>patternjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regexeqjoinsel.html&quot;}, '*');"><code>regexeqjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icregexeqjoinsel.html&quot;}, '*');"><code>icregexeqjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__likejoinsel.html&quot;}, '*');"><code>likejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__prefixjoinsel.html&quot;}, '*');"><code>prefixjoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__iclikejoinsel.html&quot;}, '*');"><code>iclikejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regexnejoinsel.html&quot;}, '*');"><code>regexnejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icregexnejoinsel.html&quot;}, '*');"><code>icregexnejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L942" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__nlikejoinsel.html&quot;}, '*');"><code>nlikejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__icnlikejoinsel.html&quot;}, '*');"><code>icnlikejoinsel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regex_fixed_prefix.html&quot;}, '*');"><code>regex_fixed_prefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__pattern_fixed_prefix.html&quot;}, '*');"><code>pattern_fixed_prefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__prefix_selectivity.html&quot;}, '*');"><code>prefix_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');"><code>FIXED_CHAR_SEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');"><code>CHAR_RANGE_SEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');"><code>ANY_CHAR_SEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');"><code>FULL_WILDCARD_SEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_support.c.html&quot;}, '*');"><code>PARTIAL_WILDCARD_SEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__like_selectivity.html&quot;}, '*');"><code>like_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1424" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regex_selectivity_sub.html&quot;}, '*');"><code>regex_selectivity_sub</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__regex_selectivity.html&quot;}, '*');"><code>regex_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__byte_increment.html&quot;}, '*');"><code>byte_increment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__make_greater_string.html&quot;}, '*');"><code>make_greater_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__string_to_datum.html&quot;}, '*');"><code>string_to_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__string_to_const.html&quot;}, '*');"><code>string_to_const</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_support.c.html#L1826" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_support_c__string_to_bytea_const.html&quot;}, '*');"><code>string_to_bytea_const</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_statistic.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/supportnodes.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/selfuncs.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__Pattern_Type.html" target="wiki-view"><code>Pattern_Type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__Pattern_Prefix_Status.html" target="wiki-view"><code>Pattern_Prefix_Status</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__textlike_support.html" target="wiki-view"><code>textlike_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__texticlike_support.html" target="wiki-view"><code>texticlike_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__textregexeq_support.html" target="wiki-view"><code>textregexeq_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__texticregexeq_support.html" target="wiki-view"><code>texticregexeq_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__text_starts_with_support.html" target="wiki-view"><code>text_starts_with_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__like_regex_support.html" target="wiki-view"><code>like_regex_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__match_pattern_prefix.html" target="wiki-view"><code>match_pattern_prefix</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__patternsel_common.html" target="wiki-view"><code>patternsel_common</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__like_fixed_prefix.html" target="wiki-view"><code>like_fixed_prefix</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_support_c__like_fixed_prefix_ci.html" target="wiki-view"><code>like_fixed_prefix_ci</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

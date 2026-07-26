@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/collationcmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/collationcmds.c.html&quot;}, '*');">src/backend/commands/collationcmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1059</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__CollAliasData.html&quot;}, '*');"><code>CollAliasData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__DefineCollation.html&quot;}, '*');"><code>DefineCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__IsThereCollationInNamespace.html&quot;}, '*');"><code>IsThereCollationInNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__AlterCollation.html&quot;}, '*');"><code>AlterCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__pg_collation_actual_version.html&quot;}, '*');"><code>pg_collation_actual_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__normalize_libc_locale_name.html&quot;}, '*');"><code>normalize_libc_locale_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__cmpaliases.html&quot;}, '*');"><code>cmpaliases</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__get_icu_locale_comment.html&quot;}, '*');"><code>get_icu_locale_comment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__create_collation_from_locale.html&quot;}, '*');"><code>create_collation_from_locale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__CollParam.html&quot;}, '*');"><code>CollParam</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L778" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__win32_read_locale.html&quot;}, '*');"><code>win32_read_locale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__collationcmds_c__pg_import_system_collations.html&quot;}, '*');"><code>pg_import_system_collations</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/collationcmds.c.html&quot;}, '*');"><code>READ_LOCALE_A_OUTPUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/collationcmds.c.html#L589" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/collationcmds.c.html&quot;}, '*');"><code>ENUM_SYSTEM_LOCALE</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>unicode/uloc.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>commands/collationcmds.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/dbcommands.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 25</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__CollAliasData.html" target="wiki-view"><code>CollAliasData</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__DefineCollation.html" target="wiki-view"><code>DefineCollation</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__IsThereCollationInNamespace.html" target="wiki-view"><code>IsThereCollationInNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__AlterCollation.html" target="wiki-view"><code>AlterCollation</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__pg_collation_actual_version.html" target="wiki-view"><code>pg_collation_actual_version</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__normalize_libc_locale_name.html" target="wiki-view"><code>normalize_libc_locale_name</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__cmpaliases.html" target="wiki-view"><code>cmpaliases</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__get_icu_locale_comment.html" target="wiki-view"><code>get_icu_locale_comment</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__create_collation_from_locale.html" target="wiki-view"><code>create_collation_from_locale</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__CollParam.html" target="wiki-view"><code>CollParam</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__win32_read_locale.html" target="wiki-view"><code>win32_read_locale</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__collationcmds_c__pg_import_system_collations.html" target="wiki-view"><code>pg_import_system_collations</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/pg_prng.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_prng.c.html&quot;}, '*');">src/common/pg_prng.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 318</li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_seed.html&quot;}, '*');"><code>pg_prng_seed</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_fseed.html&quot;}, '*');"><code>pg_prng_fseed</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_seed_check.html&quot;}, '*');"><code>pg_prng_seed_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_uint64.html&quot;}, '*');"><code>pg_prng_uint64</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_uint64_range.html&quot;}, '*');"><code>pg_prng_uint64_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_int64.html&quot;}, '*');"><code>pg_prng_int64</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_int64p.html&quot;}, '*');"><code>pg_prng_int64p</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_int64_range.html&quot;}, '*');"><code>pg_prng_int64_range</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_uint32.html&quot;}, '*');"><code>pg_prng_uint32</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_int32.html&quot;}, '*');"><code>pg_prng_int32</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_int32p.html&quot;}, '*');"><code>pg_prng_int32p</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_double.html&quot;}, '*');"><code>pg_prng_double</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>M_PI</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/pg_prng.c.html&quot;}, '*');"><code>pg_global_prng_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__rotl.html&quot;}, '*');"><code>rotl</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__xoroshiro128ss.html&quot;}, '*');"><code>xoroshiro128ss</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__splitmix64.html&quot;}, '*');"><code>splitmix64</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_double_normal.html&quot;}, '*');"><code>pg_prng_double_normal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/pg_prng.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_bool.html&quot;}, '*');"><code>pg_prng_bool</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/c.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>c.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_seed.html" target="wiki-view"><code>pg_prng_seed</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_fseed.html" target="wiki-view"><code>pg_prng_fseed</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_seed_check.html" target="wiki-view"><code>pg_prng_seed_check</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_uint64.html" target="wiki-view"><code>pg_prng_uint64</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_uint64_range.html" target="wiki-view"><code>pg_prng_uint64_range</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_int64.html" target="wiki-view"><code>pg_prng_int64</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_int64p.html" target="wiki-view"><code>pg_prng_int64p</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_int64_range.html" target="wiki-view"><code>pg_prng_int64_range</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_uint32.html" target="wiki-view"><code>pg_prng_uint32</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_int32.html" target="wiki-view"><code>pg_prng_int32</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_int32p.html" target="wiki-view"><code>pg_prng_int32p</code></a></li>
+<li><a href="../../symbols/src__common__pg_prng_c__pg_prng_double.html" target="wiki-view"><code>pg_prng_double</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

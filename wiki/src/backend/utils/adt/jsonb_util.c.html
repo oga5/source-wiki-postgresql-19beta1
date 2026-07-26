@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/jsonb_util.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb_util.c.html&quot;}, '*');">src/backend/utils/adt/jsonb_util.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2110</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbToJsonbValue.html&quot;}, '*');"><code>JsonbToJsonbValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbValueToJsonb.html&quot;}, '*');"><code>JsonbValueToJsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getJsonbOffset.html&quot;}, '*');"><code>getJsonbOffset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getJsonbLength.html&quot;}, '*');"><code>getJsonbLength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getKeyJsonValueFromContainer.html&quot;}, '*');"><code>getKeyJsonValueFromContainer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getIthJsonbValueFromContainer.html&quot;}, '*');"><code>getIthJsonbValueFromContainer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html&quot;}, '*');"><code>JsonbIteratorInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__freeAndGetParent.html&quot;}, '*');"><code>freeAndGetParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbDeepContains.html&quot;}, '*');"><code>JsonbDeepContains</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbHashScalarValue.html&quot;}, '*');"><code>JsonbHashScalarValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbHashScalarValueExtended.html&quot;}, '*');"><code>JsonbHashScalarValueExtended</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb_util.c.html&quot;}, '*');"><code>JSONB_MAX_ELEMS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb_util.c.html&quot;}, '*');"><code>JSONB_MAX_PAIRS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__compareJsonbContainers.html&quot;}, '*');"><code>compareJsonbContainers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__findJsonbValueFromContainer.html&quot;}, '*');"><code>findJsonbValueFromContainer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__pushJsonbValue.html&quot;}, '*');"><code>pushJsonbValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__pushJsonbValueScalar.html&quot;}, '*');"><code>pushJsonbValueScalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__pushState.html&quot;}, '*');"><code>pushState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__appendKey.html&quot;}, '*');"><code>appendKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__appendValue.html&quot;}, '*');"><code>appendValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__appendElement.html&quot;}, '*');"><code>appendElement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__copyScalarSubstructure.html&quot;}, '*');"><code>copyScalarSubstructure</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__iteratorFromContainer.html&quot;}, '*');"><code>iteratorFromContainer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__equalsJsonbScalarValue.html&quot;}, '*');"><code>equalsJsonbScalarValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__compareJsonbScalarValue.html&quot;}, '*');"><code>compareJsonbScalarValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__reserveFromBuffer.html&quot;}, '*');"><code>reserveFromBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__copyToBuffer.html&quot;}, '*');"><code>copyToBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__appendToBuffer.html&quot;}, '*');"><code>appendToBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__padBufferToInt.html&quot;}, '*');"><code>padBufferToInt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertToJsonb.html&quot;}, '*');"><code>convertToJsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertJsonbValue.html&quot;}, '*');"><code>convertJsonbValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertJsonbArray.html&quot;}, '*');"><code>convertJsonbArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertJsonbObject.html&quot;}, '*');"><code>convertJsonbObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L1941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertJsonbScalar.html&quot;}, '*');"><code>convertJsonbScalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L2006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__lengthCompareJsonbStringValue.html&quot;}, '*');"><code>lengthCompareJsonbStringValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L2025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__lengthCompareJsonbString.html&quot;}, '*');"><code>lengthCompareJsonbString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L2045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__lengthCompareJsonbPair.html&quot;}, '*');"><code>lengthCompareJsonbPair</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonb_util.c.html#L2069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__uniqueifyJsonbObject.html&quot;}, '*');"><code>uniqueifyJsonbObject</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/datetime.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/json.h</code></li>
+<li><code>utils/jsonb.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbToJsonbValue.html" target="wiki-view"><code>JsonbToJsonbValue</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbValueToJsonb.html" target="wiki-view"><code>JsonbValueToJsonb</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__getJsonbOffset.html" target="wiki-view"><code>getJsonbOffset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__getJsonbLength.html" target="wiki-view"><code>getJsonbLength</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__getKeyJsonValueFromContainer.html" target="wiki-view"><code>getKeyJsonValueFromContainer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__getIthJsonbValueFromContainer.html" target="wiki-view"><code>getIthJsonbValueFromContainer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html" target="wiki-view"><code>JsonbIteratorInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html" target="wiki-view"><code>JsonbIteratorNext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__freeAndGetParent.html" target="wiki-view"><code>freeAndGetParent</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbDeepContains.html" target="wiki-view"><code>JsonbDeepContains</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbHashScalarValue.html" target="wiki-view"><code>JsonbHashScalarValue</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__jsonb_util_c__JsonbHashScalarValueExtended.html" target="wiki-view"><code>JsonbHashScalarValueExtended</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

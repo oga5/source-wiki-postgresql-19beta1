@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/storage.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/storage.c.html&quot;}, '*');">src/backend/catalog/storage.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1095</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__PendingRelDelete.html&quot;}, '*');"><code>PendingRelDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__PendingRelSync.html&quot;}, '*');"><code>PendingRelSync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__AddPendingSync.html&quot;}, '*');"><code>AddPendingSync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationCreateStorage.html&quot;}, '*');"><code>RelationCreateStorage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationDropStorage.html&quot;}, '*');"><code>RelationDropStorage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationPreserveStorage.html&quot;}, '*');"><code>RelationPreserveStorage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationTruncate.html&quot;}, '*');"><code>RelationTruncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationPreTruncate.html&quot;}, '*');"><code>RelationPreTruncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelationCopyStorage.html&quot;}, '*');"><code>RelationCopyStorage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__PostPrepare_smgr.html&quot;}, '*');"><code>PostPrepare_smgr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L954" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__AtSubCommit_smgr.html&quot;}, '*');"><code>AtSubCommit_smgr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__AtSubAbort_smgr.html&quot;}, '*');"><code>AtSubAbort_smgr</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/storage.c.html&quot;}, '*');"><code>wal_skip_threshold</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/storage.c.html&quot;}, '*');"><code>pendingDeletes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/storage.c.html&quot;}, '*');"><code>pendingSyncHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__log_smgrcreate.html&quot;}, '*');"><code>log_smgrcreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RelFileLocatorSkippingWAL.html&quot;}, '*');"><code>RelFileLocatorSkippingWAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__EstimatePendingSyncsSpace.html&quot;}, '*');"><code>EstimatePendingSyncsSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__SerializePendingSyncs.html&quot;}, '*');"><code>SerializePendingSyncs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__RestorePendingSyncs.html&quot;}, '*');"><code>RestorePendingSyncs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__smgrDoPendingDeletes.html&quot;}, '*');"><code>smgrDoPendingDeletes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__smgrDoPendingSyncs.html&quot;}, '*');"><code>smgrDoPendingSyncs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__smgrGetPendingDeletes.html&quot;}, '*');"><code>smgrGetPendingDeletes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/storage.c.html#L980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__storage_c__smgr_redo.html&quot;}, '*');"><code>smgr_redo</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><code>catalog/storage_xlog.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/bulk_write.h</code></li>
+<li><code>storage/freespace.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__PendingRelDelete.html" target="wiki-view"><code>PendingRelDelete</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__PendingRelSync.html" target="wiki-view"><code>PendingRelSync</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__AddPendingSync.html" target="wiki-view"><code>AddPendingSync</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationCreateStorage.html" target="wiki-view"><code>RelationCreateStorage</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationDropStorage.html" target="wiki-view"><code>RelationDropStorage</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationPreserveStorage.html" target="wiki-view"><code>RelationPreserveStorage</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationTruncate.html" target="wiki-view"><code>RelationTruncate</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationPreTruncate.html" target="wiki-view"><code>RelationPreTruncate</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__RelationCopyStorage.html" target="wiki-view"><code>RelationCopyStorage</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__PostPrepare_smgr.html" target="wiki-view"><code>PostPrepare_smgr</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__AtSubCommit_smgr.html" target="wiki-view"><code>AtSubCommit_smgr</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__storage_c__AtSubAbort_smgr.html" target="wiki-view"><code>AtSubAbort_smgr</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

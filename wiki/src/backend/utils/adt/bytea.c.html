@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/bytea.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/bytea.c.html&quot;}, '*');">src/backend/utils/adt/bytea.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1367</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__ByteaSortSupport.html&quot;}, '*');"><code>ByteaSortSupport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_catenate.html&quot;}, '*');"><code>bytea_catenate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_substring.html&quot;}, '*');"><code>bytea_substring</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_overlay.html&quot;}, '*');"><code>bytea_overlay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_string_agg_transfn.html&quot;}, '*');"><code>bytea_string_agg_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_string_agg_finalfn.html&quot;}, '*');"><code>bytea_string_agg_finalfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaoverlay_no_len.html&quot;}, '*');"><code>byteaoverlay_no_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_substr.html&quot;}, '*');"><code>bytea_substr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_substr_no_len.html&quot;}, '*');"><code>bytea_substr_no_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_bit_count.html&quot;}, '*');"><code>bytea_bit_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_reverse.html&quot;}, '*');"><code>bytea_reverse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_larger.html&quot;}, '*');"><code>bytea_larger</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/bytea.c.html&quot;}, '*');"><code>bytea_output</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/bytea.c.html&quot;}, '*');"><code>PG_STR_GET_BYTEA</code></a></li>
+<li><code>VAL</code></li>
+<li><code>DIG</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteain.html&quot;}, '*');"><code>byteain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaout.html&quot;}, '*');"><code>byteaout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytearecv.html&quot;}, '*');"><code>bytearecv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteasend.html&quot;}, '*');"><code>byteasend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaoctetlen.html&quot;}, '*');"><code>byteaoctetlen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteacat.html&quot;}, '*');"><code>byteacat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaoverlay.html&quot;}, '*');"><code>byteaoverlay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteapos.html&quot;}, '*');"><code>byteapos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaGetByte.html&quot;}, '*');"><code>byteaGetByte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaGetBit.html&quot;}, '*');"><code>byteaGetBit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L705" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaSetByte.html&quot;}, '*');"><code>byteaSetByte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaSetBit.html&quot;}, '*');"><code>byteaSetBit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteaeq.html&quot;}, '*');"><code>byteaeq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteane.html&quot;}, '*');"><code>byteane</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytealt.html&quot;}, '*');"><code>bytealt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteale.html&quot;}, '*');"><code>byteale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteagt.html&quot;}, '*');"><code>byteagt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteage.html&quot;}, '*');"><code>byteage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L958" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteacmp.html&quot;}, '*');"><code>byteacmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L999" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_smaller.html&quot;}, '*');"><code>bytea_smaller</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__byteafastcmp.html&quot;}, '*');"><code>byteafastcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_abbrev_convert.html&quot;}, '*');"><code>bytea_abbrev_convert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_abbrev_abort.html&quot;}, '*');"><code>bytea_abbrev_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_sortsupport.html&quot;}, '*');"><code>bytea_sortsupport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_int2.html&quot;}, '*');"><code>bytea_int2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_int4.html&quot;}, '*');"><code>bytea_int4</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_int8.html&quot;}, '*');"><code>bytea_int8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__int2_bytea.html&quot;}, '*');"><code>int2_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__int4_bytea.html&quot;}, '*');"><code>int4_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__int8_bytea.html&quot;}, '*');"><code>int8_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__bytea_uuid.html&quot;}, '*');"><code>bytea_uuid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/bytea.c.html#L1363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__bytea_c__uuid_bytea.html&quot;}, '*');"><code>uuid_bytea</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/detoast.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>common/int.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>lib/hyperloglog.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/bytea.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+<li><code>utils/uuid.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__ByteaSortSupport.html" target="wiki-view"><code>ByteaSortSupport</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_catenate.html" target="wiki-view"><code>bytea_catenate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_substring.html" target="wiki-view"><code>bytea_substring</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_overlay.html" target="wiki-view"><code>bytea_overlay</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_string_agg_transfn.html" target="wiki-view"><code>bytea_string_agg_transfn</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_string_agg_finalfn.html" target="wiki-view"><code>bytea_string_agg_finalfn</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__byteaoverlay_no_len.html" target="wiki-view"><code>byteaoverlay_no_len</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_substr.html" target="wiki-view"><code>bytea_substr</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_substr_no_len.html" target="wiki-view"><code>bytea_substr_no_len</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_bit_count.html" target="wiki-view"><code>bytea_bit_count</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_reverse.html" target="wiki-view"><code>bytea_reverse</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__bytea_c__bytea_larger.html" target="wiki-view"><code>bytea_larger</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/policy.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/policy.c.html&quot;}, '*');">src/backend/commands/policy.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1279</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__RangeVarCallbackForPolicy.html&quot;}, '*');"><code>RangeVarCallbackForPolicy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__parse_policy_command.html&quot;}, '*');"><code>parse_policy_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__policy_role_list_to_array.html&quot;}, '*');"><code>policy_role_list_to_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__RelationBuildRowSecurity.html&quot;}, '*');"><code>RelationBuildRowSecurity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__RemovePolicyById.html&quot;}, '*');"><code>RemovePolicyById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__RemoveRoleFromObjectPolicy.html&quot;}, '*');"><code>RemoveRoleFromObjectPolicy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__CreatePolicy.html&quot;}, '*');"><code>CreatePolicy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__AlterPolicy.html&quot;}, '*');"><code>AlterPolicy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L1095" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__rename_policy.html&quot;}, '*');"><code>rename_policy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__get_relation_policy_oid.html&quot;}, '*');"><code>get_relation_policy_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/policy.c.html#L1255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__policy_c__relation_has_policies.html&quot;}, '*');"><code>relation_has_policies</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_policy.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/policy.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_node.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>rewrite/rowsecurity.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 33</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__policy_c__RangeVarCallbackForPolicy.html" target="wiki-view"><code>RangeVarCallbackForPolicy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__parse_policy_command.html" target="wiki-view"><code>parse_policy_command</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__policy_role_list_to_array.html" target="wiki-view"><code>policy_role_list_to_array</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__RelationBuildRowSecurity.html" target="wiki-view"><code>RelationBuildRowSecurity</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__RemovePolicyById.html" target="wiki-view"><code>RemovePolicyById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__RemoveRoleFromObjectPolicy.html" target="wiki-view"><code>RemoveRoleFromObjectPolicy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__CreatePolicy.html" target="wiki-view"><code>CreatePolicy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__AlterPolicy.html" target="wiki-view"><code>AlterPolicy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__rename_policy.html" target="wiki-view"><code>rename_policy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__get_relation_policy_oid.html" target="wiki-view"><code>get_relation_policy_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__policy_c__relation_has_policies.html" target="wiki-view"><code>relation_has_policies</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

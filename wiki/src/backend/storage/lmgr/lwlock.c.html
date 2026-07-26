@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/lmgr/lwlock.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');">src/backend/storage/lmgr/lwlock.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/lmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1939</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockHandle.html&quot;}, '*');"><code>LWLockHandle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockTrancheShmemData.html&quot;}, '*');"><code>LWLockTrancheShmemData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__NamedLWLockTrancheRequest.html&quot;}, '*');"><code>NamedLWLockTrancheRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__lwlock_stats_key.html&quot;}, '*');"><code>lwlock_stats_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__lwlock_stats.html&quot;}, '*');"><code>lwlock_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__PRINT_LWDEBUG.html&quot;}, '*');"><code>PRINT_LWDEBUG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LOG_LWDEBUG.html&quot;}, '*');"><code>LOG_LWDEBUG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L399" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__NumLWLocksForNamedTranches.html&quot;}, '*');"><code>NumLWLocksForNamedTranches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockShmemInit.html&quot;}, '*');"><code>LWLockShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L505" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__InitLWLockAccess.html&quot;}, '*');"><code>InitLWLockAccess</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockInitialize.html&quot;}, '*');"><code>LWLockInitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockUpdateVar.html&quot;}, '*');"><code>LWLockUpdateVar</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_FLAG_HAS_WAITERS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_FLAG_WAKE_IN_PROGRESS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_FLAG_LOCKED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_FLAG_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_FLAG_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_VAL_EXCLUSIVE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_VAL_SHARED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_SHARED_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LW_LOCK_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>BuiltinTrancheNames</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>MainLWLockArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>MAX_SIMUL_LWLOCKS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>num_held_lwlocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>MAX_USER_DEFINED_TRANCHES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LocalNumUserDefinedTranches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>NamedLWLockTrancheRequests</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>num_main_array_locks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>LWLockCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>T_NAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__init_lwlock_stats.html&quot;}, '*');"><code>init_lwlock_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__print_lwlock_stats.html&quot;}, '*');"><code>print_lwlock_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__get_lwlock_stats_entry.html&quot;}, '*');"><code>get_lwlock_stats_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockShmemRequest.html&quot;}, '*');"><code>LWLockShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__GetNamedLWLockTranche.html&quot;}, '*');"><code>GetNamedLWLockTranche</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockNewTrancheId.html&quot;}, '*');"><code>LWLockNewTrancheId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__RequestNamedLWLockTranche.html&quot;}, '*');"><code>RequestNamedLWLockTranche</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockReportWaitStart.html&quot;}, '*');"><code>LWLockReportWaitStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockReportWaitEnd.html&quot;}, '*');"><code>LWLockReportWaitEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__GetLWTrancheName.html&quot;}, '*');"><code>GetLWTrancheName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__GetLWLockIdentifier.html&quot;}, '*');"><code>GetLWLockIdentifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAttemptLock.html&quot;}, '*');"><code>LWLockAttemptLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockWaitListLock.html&quot;}, '*');"><code>LWLockWaitListLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L890" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockWaitListUnlock.html&quot;}, '*');"><code>LWLockWaitListUnlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockWakeup.html&quot;}, '*');"><code>LWLockWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1017" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockQueueSelf.html&quot;}, '*');"><code>LWLockQueueSelf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockDequeueSelf.html&quot;}, '*');"><code>LWLockDequeueSelf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockConditionalAcquire.html&quot;}, '*');"><code>LWLockConditionalAcquire</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquireOrWait.html&quot;}, '*');"><code>LWLockAcquireOrWait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockConflictsWithVar.html&quot;}, '*');"><code>LWLockConflictsWithVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockWaitForVar.html&quot;}, '*');"><code>LWLockWaitForVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockReleaseClearVar.html&quot;}, '*');"><code>LWLockReleaseClearVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockReleaseAll.html&quot;}, '*');"><code>LWLockReleaseAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockHeldByMe.html&quot;}, '*');"><code>LWLockHeldByMe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAnyHeldByMe.html&quot;}, '*');"><code>LWLockAnyHeldByMe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1928" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockHeldByMeInMode.html&quot;}, '*');"><code>LWLockHeldByMeInMode</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/proclist.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>storage/lwlocklist.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LWLockHandle.html" target="wiki-view"><code>LWLockHandle</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LWLockTrancheShmemData.html" target="wiki-view"><code>LWLockTrancheShmemData</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__NamedLWLockTrancheRequest.html" target="wiki-view"><code>NamedLWLockTrancheRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__lwlock_stats_key.html" target="wiki-view"><code>lwlock_stats_key</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__lwlock_stats.html" target="wiki-view"><code>lwlock_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__PRINT_LWDEBUG.html" target="wiki-view"><code>PRINT_LWDEBUG</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LOG_LWDEBUG.html" target="wiki-view"><code>LOG_LWDEBUG</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__NumLWLocksForNamedTranches.html" target="wiki-view"><code>NumLWLocksForNamedTranches</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LWLockShmemInit.html" target="wiki-view"><code>LWLockShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__InitLWLockAccess.html" target="wiki-view"><code>InitLWLockAccess</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LWLockInitialize.html" target="wiki-view"><code>LWLockInitialize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__lmgr__lwlock_c__LWLockUpdateVar.html" target="wiki-view"><code>LWLockUpdateVar</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

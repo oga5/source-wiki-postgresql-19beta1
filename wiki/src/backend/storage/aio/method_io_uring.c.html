@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/aio/method_io_uring.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_io_uring.c.html&quot;}, '*');">src/backend/storage/aio/method_io_uring.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/aio</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 812</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__PgAioUringContext.html&quot;}, '*');"><code>PgAioUringContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__PgAioUringCaps.html&quot;}, '*');"><code>PgAioUringCaps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_procs.html&quot;}, '*');"><code>pgaio_uring_procs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_check_capabilities.html&quot;}, '*');"><code>pgaio_uring_check_capabilities</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_context_shmem_size.html&quot;}, '*');"><code>pgaio_uring_context_shmem_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_ring_shmem_size.html&quot;}, '*');"><code>pgaio_uring_ring_shmem_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_size.html&quot;}, '*');"><code>pgaio_uring_shmem_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_request.html&quot;}, '*');"><code>pgaio_uring_shmem_request</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_init.html&quot;}, '*');"><code>pgaio_uring_shmem_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_init_backend.html&quot;}, '*');"><code>pgaio_uring_init_backend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L414" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_submit.html&quot;}, '*');"><code>pgaio_uring_submit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_completion_error_callback.html&quot;}, '*');"><code>pgaio_uring_completion_error_callback</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_io_uring.c.html&quot;}, '*');"><code>PGAIO_MAX_LOCAL_COMPLETED_IO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_drain_locked.html&quot;}, '*');"><code>pgaio_uring_drain_locked</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_wait_one.html&quot;}, '*');"><code>pgaio_uring_wait_one</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_check_one.html&quot;}, '*');"><code>pgaio_uring_check_one</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_should_use_async.html&quot;}, '*');"><code>pgaio_uring_should_use_async</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_io_uring.c.html#L742" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_sq_from_io.html&quot;}, '*');"><code>pgaio_uring_sq_from_io</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>storage/aio.h</code></li>
+<li><code>sys/mman.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>liburing.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/aio_internal.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__PgAioUringContext.html" target="wiki-view"><code>PgAioUringContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__PgAioUringCaps.html" target="wiki-view"><code>PgAioUringCaps</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_procs.html" target="wiki-view"><code>pgaio_uring_procs</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_check_capabilities.html" target="wiki-view"><code>pgaio_uring_check_capabilities</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_context_shmem_size.html" target="wiki-view"><code>pgaio_uring_context_shmem_size</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_ring_shmem_size.html" target="wiki-view"><code>pgaio_uring_ring_shmem_size</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_size.html" target="wiki-view"><code>pgaio_uring_shmem_size</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_request.html" target="wiki-view"><code>pgaio_uring_shmem_request</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_shmem_init.html" target="wiki-view"><code>pgaio_uring_shmem_init</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_init_backend.html" target="wiki-view"><code>pgaio_uring_init_backend</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_submit.html" target="wiki-view"><code>pgaio_uring_submit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_io_uring_c__pgaio_uring_completion_error_callback.html" target="wiki-view"><code>pgaio_uring_completion_error_callback</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/json.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/json.c.html&quot;}, '*');">src/backend/utils/adt/json.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1883</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueCheckState.html&quot;}, '*');"><code>JsonUniqueCheckState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueHashEntry.html&quot;}, '*');"><code>JsonUniqueHashEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueStackEntry.html&quot;}, '*');"><code>JsonUniqueStackEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueParsingState.html&quot;}, '*');"><code>JsonUniqueParsingState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueBuilderState.html&quot;}, '*');"><code>JsonUniqueBuilderState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonAggState.html&quot;}, '*');"><code>JsonAggState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_in.html&quot;}, '*');"><code>json_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_out.html&quot;}, '*');"><code>json_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_send.html&quot;}, '*');"><code>json_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_recv.html&quot;}, '*');"><code>json_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__datum_to_json_internal.html&quot;}, '*');"><code>datum_to_json_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonEncodeDateTime.html&quot;}, '*');"><code>JsonEncodeDateTime</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__array_dim_to_json.html&quot;}, '*');"><code>array_dim_to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__array_to_json_internal.html&quot;}, '*');"><code>array_to_json_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__composite_to_json.html&quot;}, '*');"><code>composite_to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__add_json.html&quot;}, '*');"><code>add_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__array_to_json.html&quot;}, '*');"><code>array_to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__array_to_json_pretty.html&quot;}, '*');"><code>array_to_json_pretty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__row_to_json.html&quot;}, '*');"><code>row_to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L678" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__row_to_json_pretty.html&quot;}, '*');"><code>row_to_json_pretty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L695" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__to_json_is_immutable.html&quot;}, '*');"><code>to_json_is_immutable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__to_json.html&quot;}, '*');"><code>to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__datum_to_json.html&quot;}, '*');"><code>datum_to_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_agg_transfn_worker.html&quot;}, '*');"><code>json_agg_transfn_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_agg_transfn.html&quot;}, '*');"><code>json_agg_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_agg_strict_transfn.html&quot;}, '*');"><code>json_agg_strict_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_agg_finalfn.html&quot;}, '*');"><code>json_agg_finalfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_hash.html&quot;}, '*');"><code>json_unique_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_hash_match.html&quot;}, '*');"><code>json_unique_hash_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_check_init.html&quot;}, '*');"><code>json_unique_check_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L919" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_builder_init.html&quot;}, '*');"><code>json_unique_builder_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L927" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_check_key.html&quot;}, '*');"><code>json_unique_check_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L947" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_builder_get_throwawaybuf.html&quot;}, '*');"><code>json_unique_builder_get_throwawaybuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L971" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_transfn_worker.html&quot;}, '*');"><code>json_object_agg_transfn_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_transfn.html&quot;}, '*');"><code>json_object_agg_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_strict_transfn.html&quot;}, '*');"><code>json_object_agg_strict_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_unique_transfn.html&quot;}, '*');"><code>json_object_agg_unique_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_unique_strict_transfn.html&quot;}, '*');"><code>json_object_agg_unique_strict_transfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_agg_finalfn.html&quot;}, '*');"><code>json_object_agg_finalfn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__catenate_stringinfo_string.html&quot;}, '*');"><code>catenate_stringinfo_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_object_worker.html&quot;}, '*');"><code>json_build_object_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_object.html&quot;}, '*');"><code>json_build_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_object_noargs.html&quot;}, '*');"><code>json_build_object_noargs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_array_worker.html&quot;}, '*');"><code>json_build_array_worker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_array.html&quot;}, '*');"><code>json_build_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_build_array_noargs.html&quot;}, '*');"><code>json_build_array_noargs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object.html&quot;}, '*');"><code>json_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_object_two_arg.html&quot;}, '*');"><code>json_object_two_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1531" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__escape_json_char.html&quot;}, '*');"><code>escape_json_char</code></a></li>
+<li><code>escape_json</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/json.c.html&quot;}, '*');"><code>ESCAPE_JSON_FLUSH_AFTER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__escape_json_with_len.html&quot;}, '*');"><code>escape_json_with_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1705" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__escape_json_text.html&quot;}, '*');"><code>escape_json_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_object_start.html&quot;}, '*');"><code>json_unique_object_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_object_end.html&quot;}, '*');"><code>json_unique_object_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_object_field_start.html&quot;}, '*');"><code>json_unique_object_field_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_validate.html&quot;}, '*');"><code>json_validate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/json.c.html#L1843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_typeof.html&quot;}, '*');"><code>json_typeof</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/simd.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/datetime.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/json.h</code></li>
+<li><code>utils/jsonfuncs.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonUniqueCheckState.html" target="wiki-view"><code>JsonUniqueCheckState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonUniqueHashEntry.html" target="wiki-view"><code>JsonUniqueHashEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonUniqueStackEntry.html" target="wiki-view"><code>JsonUniqueStackEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonUniqueParsingState.html" target="wiki-view"><code>JsonUniqueParsingState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonUniqueBuilderState.html" target="wiki-view"><code>JsonUniqueBuilderState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonAggState.html" target="wiki-view"><code>JsonAggState</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__json_in.html" target="wiki-view"><code>json_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__json_out.html" target="wiki-view"><code>json_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__json_send.html" target="wiki-view"><code>json_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__json_recv.html" target="wiki-view"><code>json_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__datum_to_json_internal.html" target="wiki-view"><code>datum_to_json_internal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__json_c__JsonEncodeDateTime.html" target="wiki-view"><code>JsonEncodeDateTime</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

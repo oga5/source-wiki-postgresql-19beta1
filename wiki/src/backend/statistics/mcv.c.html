@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/statistics/mcv.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');">src/backend/statistics/mcv.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/statistics</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2334</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__get_mincount_for_mcv_list.html&quot;}, '*');"><code>get_mincount_for_mcv_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_build.html&quot;}, '*');"><code>statext_mcv_build</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__build_mss.html&quot;}, '*');"><code>build_mss</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__count_distinct_groups.html&quot;}, '*');"><code>count_distinct_groups</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__compare_sort_item_count.html&quot;}, '*');"><code>compare_sort_item_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__build_distinct_groups.html&quot;}, '*');"><code>build_distinct_groups</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__sort_item_compare.html&quot;}, '*');"><code>sort_item_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__build_column_frequencies.html&quot;}, '*');"><code>build_column_frequencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_load.html&quot;}, '*');"><code>statext_mcv_load</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_serialize.html&quot;}, '*');"><code>statext_mcv_serialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L993" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_deserialize.html&quot;}, '*');"><code>statext_mcv_deserialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__pg_stats_ext_mcvlist_items.html&quot;}, '*');"><code>pg_stats_ext_mcvlist_items</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');"><code>ITEM_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');"><code>MinSizeOfMCVList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');"><code>SizeOfMCVList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');"><code>RESULT_MERGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/mcv.c.html&quot;}, '*');"><code>RESULT_IS_FINAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__pg_mcv_list_in.html&quot;}, '*');"><code>pg_mcv_list_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__pg_mcv_list_out.html&quot;}, '*');"><code>pg_mcv_list_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__pg_mcv_list_recv.html&quot;}, '*');"><code>pg_mcv_list_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__pg_mcv_list_send.html&quot;}, '*');"><code>pg_mcv_list_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__mcv_match_expression.html&quot;}, '*');"><code>mcv_match_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L1596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__mcv_get_match_bitmap.html&quot;}, '*');"><code>mcv_get_match_bitmap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L2003" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__mcv_combine_selectivities.html&quot;}, '*');"><code>mcv_combine_selectivities</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L2045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__mcv_clauselist_selectivity.html&quot;}, '*');"><code>mcv_clauselist_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L2123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__mcv_clause_selectivity_or.html&quot;}, '*');"><code>mcv_clause_selectivity_or</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L2178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_free.html&quot;}, '*');"><code>statext_mcv_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/mcv.c.html#L2203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__mcv_c__statext_mcv_import.html&quot;}, '*');"><code>statext_mcv_import</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_statistic_ext_data.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>statistics/extended_stats_internal.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/selfuncs.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__get_mincount_for_mcv_list.html" target="wiki-view"><code>get_mincount_for_mcv_list</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__statext_mcv_build.html" target="wiki-view"><code>statext_mcv_build</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__build_mss.html" target="wiki-view"><code>build_mss</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__count_distinct_groups.html" target="wiki-view"><code>count_distinct_groups</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__compare_sort_item_count.html" target="wiki-view"><code>compare_sort_item_count</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__build_distinct_groups.html" target="wiki-view"><code>build_distinct_groups</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__sort_item_compare.html" target="wiki-view"><code>sort_item_compare</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__build_column_frequencies.html" target="wiki-view"><code>build_column_frequencies</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__statext_mcv_load.html" target="wiki-view"><code>statext_mcv_load</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__statext_mcv_serialize.html" target="wiki-view"><code>statext_mcv_serialize</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__statext_mcv_deserialize.html" target="wiki-view"><code>statext_mcv_deserialize</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__mcv_c__pg_stats_ext_mcvlist_items.html" target="wiki-view"><code>pg_stats_ext_mcvlist_items</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

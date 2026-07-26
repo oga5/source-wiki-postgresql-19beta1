@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/postgres_fdw/deparse.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/deparse.c.html&quot;}, '*');">contrib/postgres_fdw/deparse.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/postgres_fdw</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4260</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__foreign_glob_cxt.html&quot;}, '*');"><code>foreign_glob_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__FDWCollateState.html&quot;}, '*');"><code>FDWCollateState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__foreign_loc_cxt.html&quot;}, '*');"><code>foreign_loc_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparse_expr_cxt.html&quot;}, '*');"><code>deparse_expr_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__is_foreign_expr.html&quot;}, '*');"><code>is_foreign_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__foreign_expr_walker.html&quot;}, '*');"><code>foreign_expr_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__is_foreign_param.html&quot;}, '*');"><code>is_foreign_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__is_foreign_pathkey.html&quot;}, '*');"><code>is_foreign_pathkey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparse_type_name.html&quot;}, '*');"><code>deparse_type_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__build_tlist_to_deparse.html&quot;}, '*');"><code>build_tlist_to_deparse</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseDeleteSql.html&quot;}, '*');"><code>deparseDeleteSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseDirectDeleteSql.html&quot;}, '*');"><code>deparseDirectDeleteSql</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/deparse.c.html&quot;}, '*');"><code>REL_ALIAS_PREFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/deparse.c.html&quot;}, '*');"><code>ADD_REL_QUALIFIER</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/deparse.c.html&quot;}, '*');"><code>SUBQUERY_REL_ALIAS_PREFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/deparse.c.html&quot;}, '*');"><code>SUBQUERY_COL_ALIAS_PREFIX</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__classifyConditions.html&quot;}, '*');"><code>classifyConditions</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseSelectStmtForRel.html&quot;}, '*');"><code>deparseSelectStmtForRel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseSelectSql.html&quot;}, '*');"><code>deparseSelectSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseFromExpr.html&quot;}, '*');"><code>deparseFromExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseTargetList.html&quot;}, '*');"><code>deparseTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseLockingClause.html&quot;}, '*');"><code>deparseLockingClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendConditions.html&quot;}, '*');"><code>appendConditions</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendWhereClause.html&quot;}, '*');"><code>appendWhereClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__get_jointype_name.html&quot;}, '*');"><code>get_jointype_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseExplicitTargetList.html&quot;}, '*');"><code>deparseExplicitTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseSubqueryTargetList.html&quot;}, '*');"><code>deparseSubqueryTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L1791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseFromExprForRel.html&quot;}, '*');"><code>deparseFromExprForRel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseRangeTblRef.html&quot;}, '*');"><code>deparseRangeTblRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseInsertSql.html&quot;}, '*');"><code>deparseInsertSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__rebuildInsertSql.html&quot;}, '*');"><code>rebuildInsertSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseUpdateSql.html&quot;}, '*');"><code>deparseUpdateSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseDirectUpdateSql.html&quot;}, '*');"><code>deparseDirectUpdateSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseReturningList.html&quot;}, '*');"><code>deparseReturningList</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseAnalyzeSizeSql.html&quot;}, '*');"><code>deparseAnalyzeSizeSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseAnalyzeInfoSql.html&quot;}, '*');"><code>deparseAnalyzeInfoSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseAnalyzeSql.html&quot;}, '*');"><code>deparseAnalyzeSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseTruncateSql.html&quot;}, '*');"><code>deparseTruncateSql</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseColumnRef.html&quot;}, '*');"><code>deparseColumnRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseRelation.html&quot;}, '*');"><code>deparseRelation</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseStringLiteral.html&quot;}, '*');"><code>deparseStringLiteral</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseExpr.html&quot;}, '*');"><code>deparseExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L2982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseVar.html&quot;}, '*');"><code>deparseVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3053" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseConst.html&quot;}, '*');"><code>deparseConst</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseParam.html&quot;}, '*');"><code>deparseParam</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseSubscriptingRef.html&quot;}, '*');"><code>deparseSubscriptingRef</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseFuncExpr.html&quot;}, '*');"><code>deparseFuncExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseOpExpr.html&quot;}, '*');"><code>deparseOpExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__isPlainForeignVar.html&quot;}, '*');"><code>isPlainForeignVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseOperatorName.html&quot;}, '*');"><code>deparseOperatorName</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseDistinctExpr.html&quot;}, '*');"><code>deparseDistinctExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseScalarArrayOpExpr.html&quot;}, '*');"><code>deparseScalarArrayOpExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3530" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseRelabelType.html&quot;}, '*');"><code>deparseRelabelType</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseArrayCoerceExpr.html&quot;}, '*');"><code>deparseArrayCoerceExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseBoolExpr.html&quot;}, '*');"><code>deparseBoolExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseNullTest.html&quot;}, '*');"><code>deparseNullTest</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3632" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseCaseExpr.html&quot;}, '*');"><code>deparseCaseExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseArrayExpr.html&quot;}, '*');"><code>deparseArrayExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseAggref.html&quot;}, '*');"><code>deparseAggref</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendAggOrderBy.html&quot;}, '*');"><code>appendAggOrderBy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendOrderBySuffix.html&quot;}, '*');"><code>appendOrderBySuffix</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__printRemoteParam.html&quot;}, '*');"><code>printRemoteParam</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__printRemotePlaceholder.html&quot;}, '*');"><code>printRemotePlaceholder</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3913" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendGroupByClause.html&quot;}, '*');"><code>appendGroupByClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L3961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendOrderByClause.html&quot;}, '*');"><code>appendOrderByClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L4055" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendLimitClause.html&quot;}, '*');"><code>appendLimitClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L4083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__appendFunctionName.html&quot;}, '*');"><code>appendFunctionName</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L4118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__deparseSortGroupClause.html&quot;}, '*');"><code>deparseSortGroupClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L4163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__is_subquery_var.html&quot;}, '*');"><code>is_subquery_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/deparse.c.html#L4225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__deparse_c__get_relation_column_alias_ids.html&quot;}, '*');"><code>get_relation_column_alias_ids</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>optimizer/tlist.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/postgres_fdw/postgres_fdw.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/postgres_fdw.h.html&quot;}, '*');"><code>postgres_fdw.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 28</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__foreign_glob_cxt.html" target="wiki-view"><code>foreign_glob_cxt</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__FDWCollateState.html" target="wiki-view"><code>FDWCollateState</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__foreign_loc_cxt.html" target="wiki-view"><code>foreign_loc_cxt</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__deparse_expr_cxt.html" target="wiki-view"><code>deparse_expr_cxt</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__is_foreign_expr.html" target="wiki-view"><code>is_foreign_expr</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__foreign_expr_walker.html" target="wiki-view"><code>foreign_expr_walker</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__is_foreign_param.html" target="wiki-view"><code>is_foreign_param</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__is_foreign_pathkey.html" target="wiki-view"><code>is_foreign_pathkey</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__deparse_type_name.html" target="wiki-view"><code>deparse_type_name</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__build_tlist_to_deparse.html" target="wiki-view"><code>build_tlist_to_deparse</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__deparseDeleteSql.html" target="wiki-view"><code>deparseDeleteSql</code></a></li>
+<li><a href="../../symbols/contrib__postgres_fdw__deparse_c__deparseDirectDeleteSql.html" target="wiki-view"><code>deparseDirectDeleteSql</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

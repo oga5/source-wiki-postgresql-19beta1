@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/btree_gist/btree_bool.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_bool.c.html&quot;}, '*');">contrib/btree_gist/btree_bool.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/btree_gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 188</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L11" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__boolKEY.html&quot;}, '*');"><code>boolKEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_boolgt.html&quot;}, '*');"><code>gbt_boolgt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_boolge.html&quot;}, '*');"><code>gbt_boolge</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_booleq.html&quot;}, '*');"><code>gbt_booleq</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_boolle.html&quot;}, '*');"><code>gbt_boolle</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_boollt.html&quot;}, '*');"><code>gbt_boollt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_boolkey_cmp.html&quot;}, '*');"><code>gbt_boolkey_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_compress.html&quot;}, '*');"><code>gbt_bool_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_fetch.html&quot;}, '*');"><code>gbt_bool_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_consistent.html&quot;}, '*');"><code>gbt_bool_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_union.html&quot;}, '*');"><code>gbt_bool_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_penalty.html&quot;}, '*');"><code>gbt_bool_penalty</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>tinfo</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_picksplit.html&quot;}, '*');"><code>gbt_bool_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_same.html&quot;}, '*');"><code>gbt_bool_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_ssup_cmp.html&quot;}, '*');"><code>gbt_bool_ssup_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_bool.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_bool_c__gbt_bool_sortsupport.html&quot;}, '*');"><code>gbt_bool_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_gist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_gist.h.html&quot;}, '*');"><code>btree_gist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_num.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_num.h.html&quot;}, '*');"><code>btree_utils_num.h</code></a></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__boolKEY.html" target="wiki-view"><code>boolKEY</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_boolgt.html" target="wiki-view"><code>gbt_boolgt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_boolge.html" target="wiki-view"><code>gbt_boolge</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_booleq.html" target="wiki-view"><code>gbt_booleq</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_boolle.html" target="wiki-view"><code>gbt_boolle</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_boollt.html" target="wiki-view"><code>gbt_boollt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_boolkey_cmp.html" target="wiki-view"><code>gbt_boolkey_cmp</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_bool_compress.html" target="wiki-view"><code>gbt_bool_compress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_bool_fetch.html" target="wiki-view"><code>gbt_bool_fetch</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_bool_consistent.html" target="wiki-view"><code>gbt_bool_consistent</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_bool_union.html" target="wiki-view"><code>gbt_bool_union</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_bool_c__gbt_bool_penalty.html" target="wiki-view"><code>gbt_bool_penalty</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

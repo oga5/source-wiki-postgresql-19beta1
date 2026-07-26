@@ -1,0 +1,152 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/datetime.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');">src/backend/utils/adt/datetime.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 5425</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__TzAbbrevCache.html&quot;}, '*');"><code>TzAbbrevCache</code></a></li>
+<li><code>GetCurrentDateTime</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__GetCurrentTimeUsec.html&quot;}, '*');"><code>GetCurrentTimeUsec</code></a></li>
+<li><code>AppendSeconds</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AppendTimestampSeconds.html&quot;}, '*');"><code>AppendTimestampSeconds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustFractMicroseconds.html&quot;}, '*');"><code>AdjustFractMicroseconds</code></a></li>
+<li><code>AdjustFractDays</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustFractYears.html&quot;}, '*');"><code>AdjustFractYears</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustMicroseconds.html&quot;}, '*');"><code>AdjustMicroseconds</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L643" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustDays.html&quot;}, '*');"><code>AdjustDays</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustMonths.html&quot;}, '*');"><code>AdjustMonths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__AdjustYears.html&quot;}, '*');"><code>AdjustYears</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>day_tab</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>months</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>days</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>datetktbl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>szdatetktbl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>deltatktbl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>szdeltatktbl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>zoneabbrevtbl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>datecache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>deltacache</code></a></li>
+<li><code>date2j</code></li>
+<li><code>j2date</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__j2day.html&quot;}, '*');"><code>j2day</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__int64_multiply_add.html&quot;}, '*');"><code>int64_multiply_add</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ParseFraction.html&quot;}, '*');"><code>ParseFraction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ParseFractionalSecond.html&quot;}, '*');"><code>ParseFractionalSecond</code></a></li>
+<li><code>ParseDateTime</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datetime.c.html&quot;}, '*');"><code>APPEND_CHAR</code></a></li>
+<li><code>DecodeDateTime</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneOffset.html&quot;}, '*');"><code>DetermineTimeZoneOffset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneOffsetInternal.html&quot;}, '*');"><code>DetermineTimeZoneOffsetInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffset.html&quot;}, '*');"><code>DetermineTimeZoneAbbrevOffset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetTS.html&quot;}, '*');"><code>DetermineTimeZoneAbbrevOffsetTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetInternal.html&quot;}, '*');"><code>DetermineTimeZoneAbbrevOffsetInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__TimeZoneAbbrevIsKnown.html&quot;}, '*');"><code>TimeZoneAbbrevIsKnown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L1926" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimeOnly.html&quot;}, '*');"><code>DecodeTimeOnly</code></a></li>
+<li><code>DecodeDate</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L2572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ValidateDate.html&quot;}, '*');"><code>ValidateDate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L2655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimeCommon.html&quot;}, '*');"><code>DecodeTimeCommon</code></a></li>
+<li><code>DecodeTime</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L2768" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimeForInterval.html&quot;}, '*');"><code>DecodeTimeForInterval</code></a></li>
+<li><code>DecodeNumber</code></li>
+<li><code>DecodeNumberField</code></li>
+<li><code>DecodeTimezone</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneAbbrev.html&quot;}, '*');"><code>DecodeTimezoneAbbrev</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ClearTimeZoneAbbrevCache.html&quot;}, '*');"><code>ClearTimeZoneAbbrevCache</code></a></li>
+<li><code>DecodeSpecial</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneName.html&quot;}, '*');"><code>DecodeTimezoneName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneNameToTz.html&quot;}, '*');"><code>DecodeTimezoneNameToTz</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneAbbrevPrefix.html&quot;}, '*');"><code>DecodeTimezoneAbbrevPrefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L3485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ClearPgItmIn.html&quot;}, '*');"><code>ClearPgItmIn</code></a></li>
+<li><code>DecodeInterval</code></li>
+<li><code>ParseISO8601Number</code></li>
+<li><code>ISO8601IntegerWidth</code></li>
+<li><code>DecodeISO8601Interval</code></li>
+<li><code>DecodeUnits</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DateTimeParseError.html&quot;}, '*');"><code>DateTimeParseError</code></a></li>
+<li><code>datebsearch</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__EncodeTimezone.html&quot;}, '*');"><code>EncodeTimezone</code></a></li>
+<li><code>EncodeDateOnly</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__EncodeTimeOnly.html&quot;}, '*');"><code>EncodeTimeOnly</code></a></li>
+<li><code>EncodeDateTime</code></li>
+<li><code>AddISO8601IntPart</code></li>
+<li><code>AddPostgresIntPart</code></li>
+<li><code>AddVerboseIntPart</code></li>
+<li><code>EncodeInterval</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__CheckDateTokenTable.html&quot;}, '*');"><code>CheckDateTokenTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4965" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__CheckDateTokenTables.html&quot;}, '*');"><code>CheckDateTokenTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L4994" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__TemporalSimplify.html&quot;}, '*');"><code>TemporalSimplify</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__ConvertTimeZoneAbbrevs.html&quot;}, '*');"><code>ConvertTimeZoneAbbrevs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__InstallTimeZoneAbbrevs.html&quot;}, '*');"><code>InstallTimeZoneAbbrevs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__FetchDynamicTimeZone.html&quot;}, '*');"><code>FetchDynamicTimeZone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__pg_timezone_abbrevs_zone.html&quot;}, '*');"><code>pg_timezone_abbrevs_zone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__pg_timezone_abbrevs_abbrevs.html&quot;}, '*');"><code>pg_timezone_abbrevs_abbrevs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/datetime.c.html#L5364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__pg_timezone_names.html&quot;}, '*');"><code>pg_timezone_names</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>math.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>common/string.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/scansup.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/datetime.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/tzparser.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__TzAbbrevCache.html" target="wiki-view"><code>TzAbbrevCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__GetCurrentDateTime.html" target="wiki-view"><code>GetCurrentDateTime</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__GetCurrentTimeUsec.html" target="wiki-view"><code>GetCurrentTimeUsec</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AppendSeconds.html" target="wiki-view"><code>AppendSeconds</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AppendTimestampSeconds.html" target="wiki-view"><code>AppendTimestampSeconds</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustFractMicroseconds.html" target="wiki-view"><code>AdjustFractMicroseconds</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustFractDays.html" target="wiki-view"><code>AdjustFractDays</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustFractYears.html" target="wiki-view"><code>AdjustFractYears</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustMicroseconds.html" target="wiki-view"><code>AdjustMicroseconds</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustDays.html" target="wiki-view"><code>AdjustDays</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustMonths.html" target="wiki-view"><code>AdjustMonths</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__datetime_c__AdjustYears.html" target="wiki-view"><code>AdjustYears</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

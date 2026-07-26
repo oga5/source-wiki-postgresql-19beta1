@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_jsontable.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_jsontable.c.html&quot;}, '*');">src/backend/parser/parse_jsontable.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 541</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__JsonTableParseContext.html&quot;}, '*');"><code>JsonTableParseContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__transformJsonTable.html&quot;}, '*');"><code>transformJsonTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__CheckDuplicateColumnOrPathNames.html&quot;}, '*');"><code>CheckDuplicateColumnOrPathNames</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__LookupPathOrColumnName.html&quot;}, '*');"><code>LookupPathOrColumnName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__generateJsonTablePathName.html&quot;}, '*');"><code>generateJsonTablePathName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__transformJsonTableColumns.html&quot;}, '*');"><code>transformJsonTableColumns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__isCompositeType.html&quot;}, '*');"><code>isCompositeType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__transformJsonTableColumn.html&quot;}, '*');"><code>transformJsonTableColumn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__transformJsonTableNestedColumns.html&quot;}, '*');"><code>transformJsonTableNestedColumns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__makeJsonTablePathScan.html&quot;}, '*');"><code>makeJsonTablePathScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_jsontable.c.html#L531" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_jsontable_c__makeJsonTableSiblingJoin.html&quot;}, '*');"><code>makeJsonTableSiblingJoin</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/json.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__JsonTableParseContext.html" target="wiki-view"><code>JsonTableParseContext</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__transformJsonTable.html" target="wiki-view"><code>transformJsonTable</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__CheckDuplicateColumnOrPathNames.html" target="wiki-view"><code>CheckDuplicateColumnOrPathNames</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__LookupPathOrColumnName.html" target="wiki-view"><code>LookupPathOrColumnName</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__generateJsonTablePathName.html" target="wiki-view"><code>generateJsonTablePathName</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__transformJsonTableColumns.html" target="wiki-view"><code>transformJsonTableColumns</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__isCompositeType.html" target="wiki-view"><code>isCompositeType</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__transformJsonTableColumn.html" target="wiki-view"><code>transformJsonTableColumn</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__transformJsonTableNestedColumns.html" target="wiki-view"><code>transformJsonTableNestedColumns</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__makeJsonTablePathScan.html" target="wiki-view"><code>makeJsonTablePathScan</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_jsontable_c__makeJsonTableSiblingJoin.html" target="wiki-view"><code>makeJsonTableSiblingJoin</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

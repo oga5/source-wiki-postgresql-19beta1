@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/rmgrdesc/xactdesc.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/rmgrdesc/xactdesc.c.html&quot;}, '*');">src/backend/access/rmgrdesc/xactdesc.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/rmgrdesc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 517</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__ParseCommitRecord.html&quot;}, '*');"><code>ParseCommitRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__ParseAbortRecord.html&quot;}, '*');"><code>ParseAbortRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__ParsePrepareRecord.html&quot;}, '*');"><code>ParsePrepareRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_relations.html&quot;}, '*');"><code>xact_desc_relations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_subxacts.html&quot;}, '*');"><code>xact_desc_subxacts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_stats.html&quot;}, '*');"><code>xact_desc_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_commit.html&quot;}, '*');"><code>xact_desc_commit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_abort.html&quot;}, '*');"><code>xact_desc_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_prepare.html&quot;}, '*');"><code>xact_desc_prepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_assignment.html&quot;}, '*');"><code>xact_desc_assignment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc.html&quot;}, '*');"><code>xact_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/rmgrdesc/xactdesc.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_identify.html&quot;}, '*');"><code>xact_identify</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>replication/origin.h</code></li>
+<li><code>storage/sinval.h</code></li>
+<li><code>storage/standbydefs.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__ParseCommitRecord.html" target="wiki-view"><code>ParseCommitRecord</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__ParseAbortRecord.html" target="wiki-view"><code>ParseAbortRecord</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__ParsePrepareRecord.html" target="wiki-view"><code>ParsePrepareRecord</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_relations.html" target="wiki-view"><code>xact_desc_relations</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_subxacts.html" target="wiki-view"><code>xact_desc_subxacts</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_stats.html" target="wiki-view"><code>xact_desc_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_commit.html" target="wiki-view"><code>xact_desc_commit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_abort.html" target="wiki-view"><code>xact_desc_abort</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_prepare.html" target="wiki-view"><code>xact_desc_prepare</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc_assignment.html" target="wiki-view"><code>xact_desc_assignment</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_desc.html" target="wiki-view"><code>xact_desc</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__rmgrdesc__xactdesc_c__xact_identify.html" target="wiki-view"><code>xact_identify</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

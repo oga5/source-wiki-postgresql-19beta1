@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/matview.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/matview.c.html&quot;}, '*');">src/backend/commands/matview.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 969</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__DR_transientrel.html&quot;}, '*');"><code>DR_transientrel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__SetMatViewPopulatedState.html&quot;}, '*');"><code>SetMatViewPopulatedState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__ExecRefreshMatView.html&quot;}, '*');"><code>ExecRefreshMatView</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__RefreshMatViewByOid.html&quot;}, '*');"><code>RefreshMatViewByOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__refresh_matview_datafill.html&quot;}, '*');"><code>refresh_matview_datafill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__CreateTransientRelDestReceiver.html&quot;}, '*');"><code>CreateTransientRelDestReceiver</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__transientrel_startup.html&quot;}, '*');"><code>transientrel_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__transientrel_receive.html&quot;}, '*');"><code>transientrel_receive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__transientrel_shutdown.html&quot;}, '*');"><code>transientrel_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__MatViewIncrementalMaintenanceIsEnabled.html&quot;}, '*');"><code>MatViewIncrementalMaintenanceIsEnabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L958" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__OpenMatViewIncrementalMaintenance.html&quot;}, '*');"><code>OpenMatViewIncrementalMaintenance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__CloseMatViewIncrementalMaintenance.html&quot;}, '*');"><code>CloseMatViewIncrementalMaintenance</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/matview.c.html&quot;}, '*');"><code>matview_maintenance_depth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__transientrel_destroy.html&quot;}, '*');"><code>transientrel_destroy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__refresh_by_match_merge.html&quot;}, '*');"><code>refresh_by_match_merge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__refresh_by_heap_swap.html&quot;}, '*');"><code>refresh_by_heap_swap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/matview.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__matview_c__is_usable_unique_index.html&quot;}, '*');"><code>is_usable_unique_index</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>commands/matview.h</code></li>
+<li><code>commands/repack.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/spi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 27</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__matview_c__DR_transientrel.html" target="wiki-view"><code>DR_transientrel</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__SetMatViewPopulatedState.html" target="wiki-view"><code>SetMatViewPopulatedState</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__ExecRefreshMatView.html" target="wiki-view"><code>ExecRefreshMatView</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__RefreshMatViewByOid.html" target="wiki-view"><code>RefreshMatViewByOid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__refresh_matview_datafill.html" target="wiki-view"><code>refresh_matview_datafill</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__CreateTransientRelDestReceiver.html" target="wiki-view"><code>CreateTransientRelDestReceiver</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__transientrel_startup.html" target="wiki-view"><code>transientrel_startup</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__transientrel_receive.html" target="wiki-view"><code>transientrel_receive</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__transientrel_shutdown.html" target="wiki-view"><code>transientrel_shutdown</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__MatViewIncrementalMaintenanceIsEnabled.html" target="wiki-view"><code>MatViewIncrementalMaintenanceIsEnabled</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__OpenMatViewIncrementalMaintenance.html" target="wiki-view"><code>OpenMatViewIncrementalMaintenance</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__matview_c__CloseMatViewIncrementalMaintenance.html" target="wiki-view"><code>CloseMatViewIncrementalMaintenance</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

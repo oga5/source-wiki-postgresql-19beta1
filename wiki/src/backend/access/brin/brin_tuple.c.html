@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/brin/brin_tuple.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/brin/brin_tuple.c.html&quot;}, '*');">src/backend/access/brin/brin_tuple.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/brin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 722</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brtuple_disk_tupdesc.html&quot;}, '*');"><code>brtuple_disk_tupdesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_form_tuple.html&quot;}, '*');"><code>brin_form_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_form_placeholder_tuple.html&quot;}, '*');"><code>brin_form_placeholder_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_free_tuple.html&quot;}, '*');"><code>brin_free_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_copy_tuple.html&quot;}, '*');"><code>brin_copy_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_tuples_equal.html&quot;}, '*');"><code>brin_tuples_equal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_new_memtuple.html&quot;}, '*');"><code>brin_new_memtuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_memtuple_initialize.html&quot;}, '*');"><code>brin_memtuple_initialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_deform_tuple.html&quot;}, '*');"><code>brin_deform_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_tuple.c.html#L644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_tuple_c__brin_deconstruct_tuple.html&quot;}, '*');"><code>brin_deconstruct_tuple</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>TOAST_INDEX_HACK</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/brin_tuple.h</code></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/toast_internals.h</code></li>
+<li><code>access/tupdesc.h</code></li>
+<li><code>access/tupmacs.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brtuple_disk_tupdesc.html" target="wiki-view"><code>brtuple_disk_tupdesc</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_form_tuple.html" target="wiki-view"><code>brin_form_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_form_placeholder_tuple.html" target="wiki-view"><code>brin_form_placeholder_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_free_tuple.html" target="wiki-view"><code>brin_free_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_copy_tuple.html" target="wiki-view"><code>brin_copy_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_tuples_equal.html" target="wiki-view"><code>brin_tuples_equal</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_new_memtuple.html" target="wiki-view"><code>brin_new_memtuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_memtuple_initialize.html" target="wiki-view"><code>brin_memtuple_initialize</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_deform_tuple.html" target="wiki-view"><code>brin_deform_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_tuple_c__brin_deconstruct_tuple.html" target="wiki-view"><code>brin_deconstruct_tuple</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

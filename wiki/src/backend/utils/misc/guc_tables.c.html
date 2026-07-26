@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/misc/guc_tables.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');">src/backend/utils/misc/guc_tables.c</a></h1>
+<h2>概要</h2>
+<p>/*--------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/misc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 810</li>
+<li>明確なシンボルは検出されませんでした。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>PG_KRB_SRVTAB</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>bytea_output_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>client_message_level_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>server_message_level_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>intervalstyle_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>icu_validation_level_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_error_verbosity_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_statement_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>isolation_level_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>session_replication_role_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>syslog_facility_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>track_function_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>stats_fetch_consistency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>xmlbinary_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>xmloption_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>backslash_quote_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>compute_query_id_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>constraint_exclusion_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>synchronous_commit_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>huge_pages_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>timing_clock_source_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>huge_pages_status_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>recovery_prefetch_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>debug_parallel_query_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>plan_cache_mode_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>password_encryption_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>ssl_protocol_versions_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>debug_logical_replication_streaming_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>recovery_init_sync_method_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>shared_memory_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>default_toast_compression_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>wal_compression_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>file_copy_method_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>file_extend_method_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>data_checksums_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>AllowAlterSystem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_duration</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>Debug_print_plan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>Debug_print_parse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>Debug_print_raw_parse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>Debug_print_rewritten</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>Debug_pretty_print</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_parser_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_planner_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_executor_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_statement_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_btree_build_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>row_security</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>check_function_bodies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>default_with_oids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>standard_conforming_strings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>current_role_is_superuser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_min_error_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>client_min_messages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_min_duration_sample</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_min_duration_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_parameter_max_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_parameter_max_length_on_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_temp_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_statement_sample_rate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_xact_sample_rate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>temp_file_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>num_temp_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>cluster_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>tcp_keepalives_idle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>tcp_keepalives_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>tcp_keepalives_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>tcp_user_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L602" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>ssl_renegotiation_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>huge_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>huge_page_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>huge_pages_status</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>phony_random_seed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>server_version_num</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>DEFAULT_SYSLOG_FACILITY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>syslog_facility</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>max_function_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>max_index_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>max_identifier_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L643" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>block_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>segment_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>shared_memory_size_mb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>shared_memory_size_in_huge_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>wal_block_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>num_os_semaphores</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>effective_wal_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>integer_datetimes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>DEFAULT_ASSERT_ENABLED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L657" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>assert_enabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>EXEC_BACKEND_ENABLED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>exec_backend_enabled</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>in_hot_standby_guc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L681" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>log_min_messages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L693" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>GucContext_Names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>GucSource_Names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L736" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>config_group_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc_tables.c.html#L797" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');"><code>config_type_names</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>copyfile.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/utils/float.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/float.h.html&quot;}, '*');"><code>float.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>syslog.h</code></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/gin.h</code></li>
+<li><code>access/slru.h</code></li>
+<li><code>access/toast_compression.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogprefetcher.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>archive/archive_module.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><code>commands/async.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>commands/user.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/scram-common.h</code></li>
+<li><code>jit/jit.h</code></li>
+<li><code>libpq/auth.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/oauth.h</code></li>
+<li><code>libpq/scram.h</code></li>
+<li><code>nodes/queryjumble.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/geqo.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parser.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>postmaster/bgworker_internals.h</code></li>
+<li><code>postmaster/bgwriter.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>postmaster/startup.h</code></li>
+<li><code>postmaster/syslogger.h</code></li>
+<li><code>postmaster/walsummarizer.h</code></li>
+<li><code>postmaster/walwriter.h</code></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/bufpage.h</code></li>
+<li><code>storage/copydir.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/io_worker.h</code></li>
+<li><code>storage/large_object.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>storage/standby.h</code></li>
+<li><code>tcop/backend_startup.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/bytea.h</code></li>
+<li><code>utils/float.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/guc_tables.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><code>utils/plancache.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/rls.h</code></li>
+<li><code>utils/xml.h</code></li>
+<li><code>access/syncscan.h</code></li>
+<li><code>postmaster/proctypelist.h</code></li>
+<li><code>utils/guc_tables.inc.c</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 83</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

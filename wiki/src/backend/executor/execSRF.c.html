@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/execSRF.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execSRF.c.html&quot;}, '*');">src/backend/executor/execSRF.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 983</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecInitTableFunctionResult.html&quot;}, '*');"><code>ExecInitTableFunctionResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecMakeTableFunctionResult.html&quot;}, '*');"><code>ExecMakeTableFunctionResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecInitFunctionResultSet.html&quot;}, '*');"><code>ExecInitFunctionResultSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecMakeFunctionResultSet.html&quot;}, '*');"><code>ExecMakeFunctionResultSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__init_sexpr.html&quot;}, '*');"><code>init_sexpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ShutdownSetExpr.html&quot;}, '*');"><code>ShutdownSetExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecEvalFuncArgs.html&quot;}, '*');"><code>ExecEvalFuncArgs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__ExecPrepareTuplestoreResult.html&quot;}, '*');"><code>ExecPrepareTuplestoreResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execSRF.c.html#L945" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execSRF_c__tupledesc_match.html&quot;}, '*');"><code>tupledesc_match</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecInitTableFunctionResult.html" target="wiki-view"><code>ExecInitTableFunctionResult</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecMakeTableFunctionResult.html" target="wiki-view"><code>ExecMakeTableFunctionResult</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecInitFunctionResultSet.html" target="wiki-view"><code>ExecInitFunctionResultSet</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecMakeFunctionResultSet.html" target="wiki-view"><code>ExecMakeFunctionResultSet</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__init_sexpr.html" target="wiki-view"><code>init_sexpr</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ShutdownSetExpr.html" target="wiki-view"><code>ShutdownSetExpr</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecEvalFuncArgs.html" target="wiki-view"><code>ExecEvalFuncArgs</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__ExecPrepareTuplestoreResult.html" target="wiki-view"><code>ExecPrepareTuplestoreResult</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execSRF_c__tupledesc_match.html" target="wiki-view"><code>tupledesc_match</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

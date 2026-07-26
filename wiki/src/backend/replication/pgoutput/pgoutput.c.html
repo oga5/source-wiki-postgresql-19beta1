@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/pgoutput/pgoutput.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/pgoutput/pgoutput.c.html&quot;}, '*');">src/backend/replication/pgoutput/pgoutput.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/pgoutput</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2521</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__RowFilterPubAction.html&quot;}, '*');"><code>RowFilterPubAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__RelationSyncEntry.html&quot;}, '*');"><code>RelationSyncEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__PGOutputTxnData.html&quot;}, '*');"><code>PGOutputTxnData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__parse_output_parameters.html&quot;}, '*');"><code>parse_output_parameters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_memory_context_reset.html&quot;}, '*');"><code>pgoutput_memory_context_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_startup.html&quot;}, '*');"><code>pgoutput_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_begin_txn.html&quot;}, '*');"><code>pgoutput_begin_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_send_begin.html&quot;}, '*');"><code>pgoutput_send_begin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_commit_txn.html&quot;}, '*');"><code>pgoutput_commit_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L663" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_begin_prepare_txn.html&quot;}, '*');"><code>pgoutput_begin_prepare_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_prepare_txn.html&quot;}, '*');"><code>pgoutput_prepare_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__LoadPublications.html&quot;}, '*');"><code>LoadPublications</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/pgoutput/pgoutput.c.html&quot;}, '*');"><code>publications_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/pgoutput/pgoutput.c.html&quot;}, '*');"><code>NUM_ROWFILTER_PUBACTIONS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/pgoutput/pgoutput.c.html&quot;}, '*');"><code>RelationSyncCache</code></a></li>
+<li><code>_PG_output_plugin_init</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_commit_prepared_txn.html&quot;}, '*');"><code>pgoutput_commit_prepared_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_rollback_prepared_txn.html&quot;}, '*');"><code>pgoutput_rollback_prepared_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__maybe_send_schema.html&quot;}, '*');"><code>maybe_send_schema</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L797" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__send_relation_and_attrs.html&quot;}, '*');"><code>send_relation_and_attrs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__create_estate_for_relation.html&quot;}, '*');"><code>create_estate_for_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_row_filter_exec_expr.html&quot;}, '*');"><code>pgoutput_row_filter_exec_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_ensure_entry_cxt.html&quot;}, '*');"><code>pgoutput_ensure_entry_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_row_filter_init.html&quot;}, '*');"><code>pgoutput_row_filter_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__check_and_init_gencol.html&quot;}, '*');"><code>check_and_init_gencol</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_column_list_init.html&quot;}, '*');"><code>pgoutput_column_list_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__init_tuple_slot.html&quot;}, '*');"><code>init_tuple_slot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_row_filter.html&quot;}, '*');"><code>pgoutput_row_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_change.html&quot;}, '*');"><code>pgoutput_change</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_truncate.html&quot;}, '*');"><code>pgoutput_truncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_message.html&quot;}, '*');"><code>pgoutput_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1768" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_origin_filter.html&quot;}, '*');"><code>pgoutput_origin_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_shutdown.html&quot;}, '*');"><code>pgoutput_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__publication_invalidation_cb.html&quot;}, '*');"><code>publication_invalidation_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_stream_start.html&quot;}, '*');"><code>pgoutput_stream_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_stream_stop.html&quot;}, '*');"><code>pgoutput_stream_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1893" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_stream_abort.html&quot;}, '*');"><code>pgoutput_stream_abort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1926" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_stream_commit.html&quot;}, '*');"><code>pgoutput_stream_commit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1954" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_stream_prepare_txn.html&quot;}, '*');"><code>pgoutput_stream_prepare_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__init_rel_sync_cache.html&quot;}, '*');"><code>init_rel_sync_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2023" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__get_schema_sent_in_streamed_txn.html&quot;}, '*');"><code>get_schema_sent_in_streamed_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__set_schema_sent_in_streamed_txn.html&quot;}, '*');"><code>set_schema_sent_in_streamed_txn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__get_rel_sync_entry.html&quot;}, '*');"><code>get_rel_sync_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__cleanup_rel_sync_cache.html&quot;}, '*');"><code>cleanup_rel_sync_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__rel_sync_cache_relation_cb.html&quot;}, '*');"><code>rel_sync_cache_relation_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__rel_sync_cache_publication_cb.html&quot;}, '*');"><code>rel_sync_cache_publication_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/pgoutput/pgoutput.c.html#L2494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__send_repl_origin.html&quot;}, '*');"><code>send_repl_origin</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>catalog/partition.h</code></li>
+<li><code>catalog/pg_publication.h</code></li>
+<li><code>catalog/pg_publication_rel.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/subscriptioncmds.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/logicalproto.h</code></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/pgoutput.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__RowFilterPubAction.html" target="wiki-view"><code>RowFilterPubAction</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__RelationSyncEntry.html" target="wiki-view"><code>RelationSyncEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__PGOutputTxnData.html" target="wiki-view"><code>PGOutputTxnData</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__parse_output_parameters.html" target="wiki-view"><code>parse_output_parameters</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_memory_context_reset.html" target="wiki-view"><code>pgoutput_memory_context_reset</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_startup.html" target="wiki-view"><code>pgoutput_startup</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_begin_txn.html" target="wiki-view"><code>pgoutput_begin_txn</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_send_begin.html" target="wiki-view"><code>pgoutput_send_begin</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_commit_txn.html" target="wiki-view"><code>pgoutput_commit_txn</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_begin_prepare_txn.html" target="wiki-view"><code>pgoutput_begin_prepare_txn</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_prepare_txn.html" target="wiki-view"><code>pgoutput_prepare_txn</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__pgoutput__pgoutput_c__LoadPublications.html" target="wiki-view"><code>LoadPublications</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

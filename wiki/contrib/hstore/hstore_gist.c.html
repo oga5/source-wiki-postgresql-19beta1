@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/hstore/hstore_gist.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/hstore/hstore_gist.c.html&quot;}, '*');">contrib/hstore/hstore_gist.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/hstore</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 626</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__GistHstoreOptions.html&quot;}, '*');"><code>GistHstoreOptions</code></a></li>
+<li><code>BITVECP</code></li>
+<li><code>GISTTYPE</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__crc32_sz.html&quot;}, '*');"><code>crc32_sz</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_in.html&quot;}, '*');"><code>ghstore_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_out.html&quot;}, '*');"><code>ghstore_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_alloc.html&quot;}, '*');"><code>ghstore_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_compress.html&quot;}, '*');"><code>ghstore_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_decompress.html&quot;}, '*');"><code>ghstore_decompress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_same.html&quot;}, '*');"><code>ghstore_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_union.html&quot;}, '*');"><code>ghstore_union</code></a></li>
+<li><code>SPLITCOST</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>BITBYTE</code></li>
+<li><code>SIGLEN_DEFAULT</code></li>
+<li><code>SIGLEN_MAX</code></li>
+<li><code>SIGLENBIT</code></li>
+<li><code>GET_SIGLEN</code></li>
+<li><code>LOOPBYTE</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/hstore/hstore_gist.c.html&quot;}, '*');"><code>LOOPBIT</code></a></li>
+<li><code>GETBYTE</code></li>
+<li><code>GETBITBYTE</code></li>
+<li><code>CLRBIT</code></li>
+<li><code>SETBIT</code></li>
+<li><code>GETBIT</code></li>
+<li><code>HASHVAL</code></li>
+<li><code>HASH</code></li>
+<li><code>ALLISTRUE</code></li>
+<li><code>ISALLTRUE</code></li>
+<li><code>GTHDRSIZE</code></li>
+<li><code>CALCGTSIZE</code></li>
+<li><code>GETSIGN</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/hstore/hstore_gist.c.html&quot;}, '*');"><code>SUMBIT</code></a></li>
+<li><code>GETENTRY</code></li>
+<li><code>WISH_F</code></li>
+<li><code>sizebitvec</code></li>
+<li><code>hemdistsign</code></li>
+<li><code>hemdist</code></li>
+<li><code>unionkey</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_penalty.html&quot;}, '*');"><code>ghstore_penalty</code></a></li>
+<li><code>comparecost</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_picksplit.html&quot;}, '*');"><code>ghstore_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_consistent.html&quot;}, '*');"><code>ghstore_consistent</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore_gist.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_gist_c__ghstore_options.html&quot;}, '*');"><code>ghstore_options</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/gist.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/int.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/hstore/hstore.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/hstore/hstore.h.html&quot;}, '*');"><code>hstore.h</code></a></li>
+<li><code>utils/pg_crc.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__GistHstoreOptions.html" target="wiki-view"><code>GistHstoreOptions</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__BITVECP.html" target="wiki-view"><code>BITVECP</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__GISTTYPE.html" target="wiki-view"><code>GISTTYPE</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__crc32_sz.html" target="wiki-view"><code>crc32_sz</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_in.html" target="wiki-view"><code>ghstore_in</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_out.html" target="wiki-view"><code>ghstore_out</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_alloc.html" target="wiki-view"><code>ghstore_alloc</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_compress.html" target="wiki-view"><code>ghstore_compress</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_decompress.html" target="wiki-view"><code>ghstore_decompress</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_same.html" target="wiki-view"><code>ghstore_same</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__ghstore_union.html" target="wiki-view"><code>ghstore_union</code></a></li>
+<li><a href="../../symbols/contrib__hstore__hstore_gist_c__SPLITCOST.html" target="wiki-view"><code>SPLITCOST</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

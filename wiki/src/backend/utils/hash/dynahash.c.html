@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/hash/dynahash.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');">src/backend/utils/hash/dynahash.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/hash</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1911</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__HASHBUCKET.html&quot;}, '*');"><code>HASHBUCKET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__HASHSEGMENT.html&quot;}, '*');"><code>HASHSEGMENT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__FreeListData.html&quot;}, '*');"><code>FreeListData</code></a></li>
+<li><code>HASHHDR</code></li>
+<li><code>HTAB</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__DynaHashAlloc.html&quot;}, '*');"><code>DynaHashAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_create.html&quot;}, '*');"><code>hash_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_stats.html&quot;}, '*');"><code>hash_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1076" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_update_hash_key.html&quot;}, '*');"><code>hash_update_hash_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_get_num_entries.html&quot;}, '*');"><code>hash_get_num_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__AtEOXact_HashTables.html&quot;}, '*');"><code>AtEOXact_HashTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__AtEOSubXact_HashTables.html&quot;}, '*');"><code>AtEOSubXact_HashTables</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>HASH_SEGSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>HASH_SEGSIZE_SHIFT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>DEF_DIRSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>NUM_FREELISTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>IS_PARTITIONED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>FREELIST_IDX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>ELEMENTKEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>ELEMENT_FROM_KEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>MOD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__string_compare.html&quot;}, '*');"><code>string_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hdefault.html&quot;}, '*');"><code>hdefault</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__choose_nelem_alloc.html&quot;}, '*');"><code>choose_nelem_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__init_htab.html&quot;}, '*');"><code>init_htab</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_estimate_size.html&quot;}, '*');"><code>hash_estimate_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_destroy.html&quot;}, '*');"><code>hash_destroy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L844" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__get_hash_value.html&quot;}, '*');"><code>get_hash_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__calc_bucket.html&quot;}, '*');"><code>calc_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search.html&quot;}, '*');"><code>hash_search</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search_with_hash_value.html&quot;}, '*');"><code>hash_search_with_hash_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__get_hash_entry.html&quot;}, '*');"><code>get_hash_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init_with_hash_value.html&quot;}, '*');"><code>hash_seq_init_with_hash_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_term.html&quot;}, '*');"><code>hash_seq_term</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_freeze.html&quot;}, '*');"><code>hash_freeze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__expand_table.html&quot;}, '*');"><code>expand_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__dir_realloc.html&quot;}, '*');"><code>dir_realloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1616" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__seg_alloc.html&quot;}, '*');"><code>seg_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__element_alloc.html&quot;}, '*');"><code>element_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_initial_lookup.html&quot;}, '*');"><code>hash_initial_lookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_corrupted.html&quot;}, '*');"><code>hash_corrupted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__my_log2.html&quot;}, '*');"><code>my_log2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__next_pow2_int64.html&quot;}, '*');"><code>next_pow2_int64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__next_pow2_int.html&quot;}, '*');"><code>next_pow2_int</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1808" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>MAX_SEQ_SCANS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>num_seq_scans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__register_seq_scan.html&quot;}, '*');"><code>register_seq_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__deregister_seq_scan.html&quot;}, '*');"><code>deregister_seq_scan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/hash/dynahash.c.html#L1849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__has_seq_scans.html&quot;}, '*');"><code>has_seq_scans</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__HASHBUCKET.html" target="wiki-view"><code>HASHBUCKET</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__HASHSEGMENT.html" target="wiki-view"><code>HASHSEGMENT</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__FreeListData.html" target="wiki-view"><code>FreeListData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__HASHHDR.html" target="wiki-view"><code>HASHHDR</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__HTAB.html" target="wiki-view"><code>HTAB</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__DynaHashAlloc.html" target="wiki-view"><code>DynaHashAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__hash_create.html" target="wiki-view"><code>hash_create</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__hash_stats.html" target="wiki-view"><code>hash_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__hash_update_hash_key.html" target="wiki-view"><code>hash_update_hash_key</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__hash_get_num_entries.html" target="wiki-view"><code>hash_get_num_entries</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__AtEOXact_HashTables.html" target="wiki-view"><code>AtEOXact_HashTables</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__hash__dynahash_c__AtEOSubXact_HashTables.html" target="wiki-view"><code>AtEOSubXact_HashTables</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

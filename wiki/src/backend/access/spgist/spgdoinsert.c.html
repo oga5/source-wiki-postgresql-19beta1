@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/spgist/spgdoinsert.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/spgist/spgdoinsert.c.html&quot;}, '*');">src/backend/access/spgist/spgdoinsert.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/spgist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2352</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__SPPageDesc.html&quot;}, '*');"><code>SPPageDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgUpdateNodeLink.html&quot;}, '*');"><code>spgUpdateNodeLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__addNode.html&quot;}, '*');"><code>addNode</code></a></li>
+<li><code>cmpOffsetNumbers</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgPageIndexMultiDelete.html&quot;}, '*');"><code>spgPageIndexMultiDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__saveNodeLink.html&quot;}, '*');"><code>saveNodeLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__addLeafTuple.html&quot;}, '*');"><code>addLeafTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__checkSplitConditions.html&quot;}, '*');"><code>checkSplitConditions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__moveLeafs.html&quot;}, '*');"><code>moveLeafs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__setRedirectionTuple.html&quot;}, '*');"><code>setRedirectionTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__checkAllTheSame.html&quot;}, '*');"><code>checkAllTheSame</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__doPickSplit.html&quot;}, '*');"><code>doPickSplit</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L1454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgMatchNodeAction.html&quot;}, '*');"><code>spgMatchNodeAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgAddNodeAction.html&quot;}, '*');"><code>spgAddNodeAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L1710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgSplitNodeAction.html&quot;}, '*');"><code>spgSplitNodeAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/spgist/spgdoinsert.c.html#L1908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__spgist__spgdoinsert_c__spgdoinsert.html&quot;}, '*');"><code>spgdoinsert</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/spgist_private.h</code></li>
+<li><code>access/spgxlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__SPPageDesc.html" target="wiki-view"><code>SPPageDesc</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__spgUpdateNodeLink.html" target="wiki-view"><code>spgUpdateNodeLink</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__addNode.html" target="wiki-view"><code>addNode</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__cmpOffsetNumbers.html" target="wiki-view"><code>cmpOffsetNumbers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__spgPageIndexMultiDelete.html" target="wiki-view"><code>spgPageIndexMultiDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__saveNodeLink.html" target="wiki-view"><code>saveNodeLink</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__addLeafTuple.html" target="wiki-view"><code>addLeafTuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__checkSplitConditions.html" target="wiki-view"><code>checkSplitConditions</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__moveLeafs.html" target="wiki-view"><code>moveLeafs</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__setRedirectionTuple.html" target="wiki-view"><code>setRedirectionTuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__checkAllTheSame.html" target="wiki-view"><code>checkAllTheSame</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__spgist__spgdoinsert_c__doPickSplit.html" target="wiki-view"><code>doPickSplit</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

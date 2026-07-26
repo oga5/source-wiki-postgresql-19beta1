@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/ipc/dsm_impl.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');">src/backend/storage/ipc/dsm_impl.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/ipc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1054</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_op.html&quot;}, '*');"><code>dsm_impl_op</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_posix.html&quot;}, '*');"><code>dsm_impl_posix</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_posix_resize.html&quot;}, '*');"><code>dsm_impl_posix_resize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L423" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_sysv.html&quot;}, '*');"><code>dsm_impl_sysv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_windows.html&quot;}, '*');"><code>dsm_impl_windows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_mmap.html&quot;}, '*');"><code>dsm_impl_mmap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_pin_segment.html&quot;}, '*');"><code>dsm_impl_pin_segment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_unpin_segment.html&quot;}, '*');"><code>dsm_impl_unpin_segment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L1047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_impl_c__errcode_for_dynamic_shared_memory.html&quot;}, '*');"><code>errcode_for_dynamic_shared_memory</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');"><code>dynamic_shared_memory_options</code></a></li>
+<li><code>dynamic_shared_memory_type</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');"><code>min_dynamic_shared_memory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');"><code>ZBUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/dsm_impl.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');"><code>SEGMENT_NAME_PREFIX</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/mman.h</code></li>
+<li><code>sys/ipc.h</code></li>
+<li><code>sys/shm.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>portability/mem.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>storage/dsm_impl.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_op.html" target="wiki-view"><code>dsm_impl_op</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_posix.html" target="wiki-view"><code>dsm_impl_posix</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_posix_resize.html" target="wiki-view"><code>dsm_impl_posix_resize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_sysv.html" target="wiki-view"><code>dsm_impl_sysv</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_windows.html" target="wiki-view"><code>dsm_impl_windows</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_mmap.html" target="wiki-view"><code>dsm_impl_mmap</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_pin_segment.html" target="wiki-view"><code>dsm_impl_pin_segment</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__dsm_impl_unpin_segment.html" target="wiki-view"><code>dsm_impl_unpin_segment</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__dsm_impl_c__errcode_for_dynamic_shared_memory.html" target="wiki-view"><code>errcode_for_dynamic_shared_memory</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

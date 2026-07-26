@@ -1,0 +1,175 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/init/miscinit.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');">src/backend/utils/init/miscinit.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/init</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1902</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitPostmasterChild.html&quot;}, '*');"><code>InitPostmasterChild</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitStandaloneProcess.html&quot;}, '*');"><code>InitStandaloneProcess</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchToSharedLatch.html&quot;}, '*');"><code>SwitchToSharedLatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitProcessLocalLatch.html&quot;}, '*');"><code>InitProcessLocalLatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchBackToLocalLatch.html&quot;}, '*');"><code>SwitchBackToLocalLatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitializeSessionUserId.html&quot;}, '*');"><code>InitializeSessionUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitializeSessionUserIdStandalone.html&quot;}, '*');"><code>InitializeSessionUserIdStandalone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InitializeSystemUser.html&quot;}, '*');"><code>InitializeSystemUser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SerializedClientConnectionInfo.html&quot;}, '*');"><code>SerializedClientConnectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__CreateLockFile.html&quot;}, '*');"><code>CreateLockFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__CreateDataDirLockFile.html&quot;}, '*');"><code>CreateDataDirLockFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__CreateSocketLockFile.html&quot;}, '*');"><code>CreateSocketLockFile</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>DIRECTORY_LOCK_FILE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>Mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>MyBackendType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>lock_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>LocalLatchData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>IgnoreSystemIndexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetBackendTypeDesc.html&quot;}, '*');"><code>GetBackendTypeDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>PG_PROCTYPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetDatabasePath.html&quot;}, '*');"><code>SetDatabasePath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__checkDataDir.html&quot;}, '*');"><code>checkDataDir</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetDataDir.html&quot;}, '*');"><code>SetDataDir</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__ChangeToDataDir.html&quot;}, '*');"><code>ChangeToDataDir</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>AuthenticatedUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>SessionUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>OuterUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>CurrentUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>SystemUser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>SessionUserIsSuperuser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>SecurityRestrictionContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>SetRoleIsActive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserId.html&quot;}, '*');"><code>GetUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetOuterUserId.html&quot;}, '*');"><code>GetOuterUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetOuterUserId.html&quot;}, '*');"><code>SetOuterUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetSessionUserId.html&quot;}, '*');"><code>GetSessionUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetSessionUserIsSuperuser.html&quot;}, '*');"><code>GetSessionUserIsSuperuser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetSessionUserId.html&quot;}, '*');"><code>SetSessionUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetSystemUser.html&quot;}, '*');"><code>GetSystemUser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetAuthenticatedUserId.html&quot;}, '*');"><code>GetAuthenticatedUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetAuthenticatedUserId.html&quot;}, '*');"><code>SetAuthenticatedUserId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserIdAndSecContext.html&quot;}, '*');"><code>GetUserIdAndSecContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetUserIdAndSecContext.html&quot;}, '*');"><code>SetUserIdAndSecContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InLocalUserIdChange.html&quot;}, '*');"><code>InLocalUserIdChange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InSecurityRestrictedOperation.html&quot;}, '*');"><code>InSecurityRestrictedOperation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__InNoForceRLSOperation.html&quot;}, '*');"><code>InNoForceRLSOperation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserIdAndContext.html&quot;}, '*');"><code>GetUserIdAndContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetUserIdAndContext.html&quot;}, '*');"><code>SetUserIdAndContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__has_rolreplication.html&quot;}, '*');"><code>has_rolreplication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__system_user.html&quot;}, '*');"><code>system_user</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L921" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetSessionAuthorization.html&quot;}, '*');"><code>SetSessionAuthorization</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetCurrentRoleId.html&quot;}, '*');"><code>GetCurrentRoleId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L957" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetCurrentRoleId.html&quot;}, '*');"><code>SetCurrentRoleId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserNameFromId.html&quot;}, '*');"><code>GetUserNameFromId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>MyClientConnectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__EstimateClientConnectionInfoSpace.html&quot;}, '*');"><code>EstimateClientConnectionInfoSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SerializeClientConnectionInfo.html&quot;}, '*');"><code>SerializeClientConnectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__RestoreClientConnectionInfo.html&quot;}, '*');"><code>RestoreClientConnectionInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__UnlinkLockFiles.html&quot;}, '*');"><code>UnlinkLockFiles</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__TouchSocketLockFiles.html&quot;}, '*');"><code>TouchSocketLockFiles</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__AddToDataDirLockFile.html&quot;}, '*');"><code>AddToDataDirLockFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__RecheckDataDirLockFile.html&quot;}, '*');"><code>RecheckDataDirLockFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__ValidatePgVersion.html&quot;}, '*');"><code>ValidatePgVersion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>session_preload_libraries_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>shared_preload_libraries_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1785" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>local_preload_libraries_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>process_shared_preload_libraries_in_progress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>process_shared_preload_libraries_done</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>shmem_request_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/miscinit.c.html&quot;}, '*');"><code>process_shmem_requests_in_progress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__load_libraries.html&quot;}, '*');"><code>load_libraries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__process_shared_preload_libraries.html&quot;}, '*');"><code>process_shared_preload_libraries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__process_session_preload_libraries.html&quot;}, '*');"><code>process_session_preload_libraries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__process_shmem_requests.html&quot;}, '*');"><code>process_shmem_requests</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L1889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__pg_bindtextdomain.html&quot;}, '*');"><code>pg_bindtextdomain</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/param.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>sys/file.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32/grp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/grp.h.html&quot;}, '*');"><code>grp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32/pwd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/pwd.h.html&quot;}, '*');"><code>pwd.h</code></a></li>
+<li><code>netinet/in.h</code></li>
+<li><code>arpa/inet.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/utime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/utime.h.html&quot;}, '*');"><code>utime.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pidfile.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/varlena.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+<li><code>postmaster/proctypelist.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 43</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitPostmasterChild.html" target="wiki-view"><code>InitPostmasterChild</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitStandaloneProcess.html" target="wiki-view"><code>InitStandaloneProcess</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__SwitchToSharedLatch.html" target="wiki-view"><code>SwitchToSharedLatch</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitProcessLocalLatch.html" target="wiki-view"><code>InitProcessLocalLatch</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__SwitchBackToLocalLatch.html" target="wiki-view"><code>SwitchBackToLocalLatch</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitializeSessionUserId.html" target="wiki-view"><code>InitializeSessionUserId</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitializeSessionUserIdStandalone.html" target="wiki-view"><code>InitializeSessionUserIdStandalone</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__InitializeSystemUser.html" target="wiki-view"><code>InitializeSystemUser</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__SerializedClientConnectionInfo.html" target="wiki-view"><code>SerializedClientConnectionInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__CreateLockFile.html" target="wiki-view"><code>CreateLockFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__CreateDataDirLockFile.html" target="wiki-view"><code>CreateDataDirLockFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__init__miscinit_c__CreateSocketLockFile.html" target="wiki-view"><code>CreateSocketLockFile</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

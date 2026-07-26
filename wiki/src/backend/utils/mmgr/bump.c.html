@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/bump.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/bump.c.html&quot;}, '*');">src/backend/utils/mmgr/bump.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 837</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlock.html&quot;}, '*');"><code>BumpBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpContext.html&quot;}, '*');"><code>BumpContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpContextCreate.html&quot;}, '*');"><code>BumpContextCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpReset.html&quot;}, '*');"><code>BumpReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpDelete.html&quot;}, '*');"><code>BumpDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpAllocLarge.html&quot;}, '*');"><code>BumpAllocLarge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpAlloc.html&quot;}, '*');"><code>BumpAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlockInit.html&quot;}, '*');"><code>BumpBlockInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlockIsEmpty.html&quot;}, '*');"><code>BumpBlockIsEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlockFreeBytes.html&quot;}, '*');"><code>BumpBlockFreeBytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlockFree.html&quot;}, '*');"><code>BumpBlockFree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpFree.html&quot;}, '*');"><code>BumpFree</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/bump.c.html&quot;}, '*');"><code>Bump_BLOCKHDRSZ</code></a></li>
+<li><code>FIRST_BLOCKHDRSZ</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/bump.c.html&quot;}, '*');"><code>Bump_CHUNKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/bump.c.html&quot;}, '*');"><code>Bump_CHUNK_FRACTION</code></a></li>
+<li><code>KeeperBlock</code></li>
+<li><code>IsKeeperBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/bump.c.html&quot;}, '*');"><code>BumpIsValid</code></a></li>
+<li><code>ExternalChunkGetBlock</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpAllocChunkFromBlock.html&quot;}, '*');"><code>BumpAllocChunkFromBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpAllocFromNewBlock.html&quot;}, '*');"><code>BumpAllocFromNewBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpBlockMarkEmpty.html&quot;}, '*');"><code>BumpBlockMarkEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpRealloc.html&quot;}, '*');"><code>BumpRealloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpGetChunkContext.html&quot;}, '*');"><code>BumpGetChunkContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpGetChunkSpace.html&quot;}, '*');"><code>BumpGetChunkSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpIsEmpty.html&quot;}, '*');"><code>BumpIsEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpStats.html&quot;}, '*');"><code>BumpStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/bump.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__bump_c__BumpCheck.html&quot;}, '*');"><code>BumpCheck</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpBlock.html" target="wiki-view"><code>BumpBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpContext.html" target="wiki-view"><code>BumpContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpContextCreate.html" target="wiki-view"><code>BumpContextCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpReset.html" target="wiki-view"><code>BumpReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpDelete.html" target="wiki-view"><code>BumpDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpAllocLarge.html" target="wiki-view"><code>BumpAllocLarge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpAlloc.html" target="wiki-view"><code>BumpAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpBlockInit.html" target="wiki-view"><code>BumpBlockInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpBlockIsEmpty.html" target="wiki-view"><code>BumpBlockIsEmpty</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpBlockFreeBytes.html" target="wiki-view"><code>BumpBlockFreeBytes</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpBlockFree.html" target="wiki-view"><code>BumpBlockFree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__bump_c__BumpFree.html" target="wiki-view"><code>BumpFree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

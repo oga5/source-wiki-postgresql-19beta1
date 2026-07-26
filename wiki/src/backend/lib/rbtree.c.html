@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/lib/rbtree.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/rbtree.c.html&quot;}, '*');">src/backend/lib/rbtree.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/lib</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 832</li>
+<li><code>RBTree</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_create.html&quot;}, '*');"><code>rbt_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_copy_data.html&quot;}, '*');"><code>rbt_copy_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_find.html&quot;}, '*');"><code>rbt_find</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_find_great.html&quot;}, '*');"><code>rbt_find_great</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_find_less.html&quot;}, '*');"><code>rbt_find_less</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_leftmost.html&quot;}, '*');"><code>rbt_leftmost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_insert_fixup.html&quot;}, '*');"><code>rbt_insert_fixup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_insert.html&quot;}, '*');"><code>rbt_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_delete_fixup.html&quot;}, '*');"><code>rbt_delete_fixup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_delete_node.html&quot;}, '*');"><code>rbt_delete_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_delete.html&quot;}, '*');"><code>rbt_delete</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/rbtree.c.html&quot;}, '*');"><code>RBTBLACK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/rbtree.c.html&quot;}, '*');"><code>RBTRED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/rbtree.c.html&quot;}, '*');"><code>RBTNIL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/rbtree.c.html&quot;}, '*');"><code>sentinel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_rotate_left.html&quot;}, '*');"><code>rbt_rotate_left</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_rotate_right.html&quot;}, '*');"><code>rbt_rotate_right</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_left_right_iterator.html&quot;}, '*');"><code>rbt_left_right_iterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_right_left_iterator.html&quot;}, '*');"><code>rbt_right_left_iterator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_begin_iterate.html&quot;}, '*');"><code>rbt_begin_iterate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/rbtree.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__rbtree_c__rbt_iterate.html&quot;}, '*');"><code>rbt_iterate</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/rbtree.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 2</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__RBTree.html" target="wiki-view"><code>RBTree</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_create.html" target="wiki-view"><code>rbt_create</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_copy_data.html" target="wiki-view"><code>rbt_copy_data</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_find.html" target="wiki-view"><code>rbt_find</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_find_great.html" target="wiki-view"><code>rbt_find_great</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_find_less.html" target="wiki-view"><code>rbt_find_less</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_leftmost.html" target="wiki-view"><code>rbt_leftmost</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_insert_fixup.html" target="wiki-view"><code>rbt_insert_fixup</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_insert.html" target="wiki-view"><code>rbt_insert</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_delete_fixup.html" target="wiki-view"><code>rbt_delete_fixup</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_delete_node.html" target="wiki-view"><code>rbt_delete_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__rbtree_c__rbt_delete.html" target="wiki-view"><code>rbt_delete</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

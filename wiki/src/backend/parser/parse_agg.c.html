@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/parse_agg.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/parse_agg.c.html&quot;}, '*');">src/backend/parser/parse_agg.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2410</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__check_agg_arguments_context.html&quot;}, '*');"><code>check_agg_arguments_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns_context.html&quot;}, '*');"><code>substitute_grouped_columns_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__check_agglevels_and_constraints.html&quot;}, '*');"><code>check_agglevels_and_constraints</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__check_agg_arguments.html&quot;}, '*');"><code>check_agg_arguments</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__check_agg_arguments_walker.html&quot;}, '*');"><code>check_agg_arguments_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns.html&quot;}, '*');"><code>substitute_grouped_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns_mutator.html&quot;}, '*');"><code>substitute_grouped_columns_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__finalize_grouping_exprs.html&quot;}, '*');"><code>finalize_grouping_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__finalize_grouping_exprs_walker.html&quot;}, '*');"><code>finalize_grouping_exprs_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__expand_groupingset_node.html&quot;}, '*');"><code>expand_groupingset_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__cmp_list_len_asc.html&quot;}, '*');"><code>cmp_list_len_asc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__cmp_list_len_contents_asc.html&quot;}, '*');"><code>cmp_list_len_contents_asc</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformAggregateCall.html&quot;}, '*');"><code>transformAggregateCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformGroupingFunc.html&quot;}, '*');"><code>transformGroupingFunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L893" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformWindowFuncCall.html&quot;}, '*');"><code>transformWindowFuncCall</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__parseCheckAggregates.html&quot;}, '*');"><code>parseCheckAggregates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__buildGroupedVar.html&quot;}, '*');"><code>buildGroupedVar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2018" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__expand_grouping_sets.html&quot;}, '*');"><code>expand_grouping_sets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__get_aggregate_argtypes.html&quot;}, '*');"><code>get_aggregate_argtypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__resolve_aggregate_transtype.html&quot;}, '*');"><code>resolve_aggregate_transtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__agg_args_support_sendreceive.html&quot;}, '*');"><code>agg_args_support_sendreceive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__build_aggregate_transfn_expr.html&quot;}, '*');"><code>build_aggregate_transfn_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__build_aggregate_serialfn_expr.html&quot;}, '*');"><code>build_aggregate_serialfn_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__build_aggregate_deserialfn_expr.html&quot;}, '*');"><code>build_aggregate_deserialfn_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__build_aggregate_finalfn_expr.html&quot;}, '*');"><code>build_aggregate_finalfn_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__make_agg_arg.html&quot;}, '*');"><code>make_agg_arg</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__check_agg_arguments_context.html" target="wiki-view"><code>check_agg_arguments_context</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns_context.html" target="wiki-view"><code>substitute_grouped_columns_context</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__check_agglevels_and_constraints.html" target="wiki-view"><code>check_agglevels_and_constraints</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__check_agg_arguments.html" target="wiki-view"><code>check_agg_arguments</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__check_agg_arguments_walker.html" target="wiki-view"><code>check_agg_arguments_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns.html" target="wiki-view"><code>substitute_grouped_columns</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__substitute_grouped_columns_mutator.html" target="wiki-view"><code>substitute_grouped_columns_mutator</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__finalize_grouping_exprs.html" target="wiki-view"><code>finalize_grouping_exprs</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__finalize_grouping_exprs_walker.html" target="wiki-view"><code>finalize_grouping_exprs_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__expand_groupingset_node.html" target="wiki-view"><code>expand_groupingset_node</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__cmp_list_len_asc.html" target="wiki-view"><code>cmp_list_len_asc</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__parse_agg_c__cmp_list_len_contents_asc.html" target="wiki-view"><code>cmp_list_len_contents_asc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

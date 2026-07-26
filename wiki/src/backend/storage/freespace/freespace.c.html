@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/freespace/freespace.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');">src/backend/storage/freespace/freespace.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/freespace</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 955</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__FSMAddress.html&quot;}, '*');"><code>FSMAddress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__GetPageWithFreeSpace.html&quot;}, '*');"><code>GetPageWithFreeSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__RecordAndGetPageWithFreeSpace.html&quot;}, '*');"><code>RecordAndGetPageWithFreeSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__RecordPageWithFreeSpace.html&quot;}, '*');"><code>RecordPageWithFreeSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__XLogRecordPageWithFreeSpace.html&quot;}, '*');"><code>XLogRecordPageWithFreeSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__GetRecordedFreeSpace.html&quot;}, '*');"><code>GetRecordedFreeSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__FreeSpaceMapPrepareTruncateRel.html&quot;}, '*');"><code>FreeSpaceMapPrepareTruncateRel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__FreeSpaceMapVacuum.html&quot;}, '*');"><code>FreeSpaceMapVacuum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_get_location.html&quot;}, '*');"><code>fsm_get_location</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_get_heap_blk.html&quot;}, '*');"><code>fsm_get_heap_blk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_get_parent.html&quot;}, '*');"><code>fsm_get_parent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_get_child.html&quot;}, '*');"><code>fsm_get_child</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_CATEGORIES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_CAT_STEP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>MaxFSMRequestSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_TREE_DEPTH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_ROOT_LEVEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_BOTTOM_LEVEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/freespace/freespace.c.html&quot;}, '*');"><code>FSM_ROOT_ADDRESS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__FreeSpaceMapVacuumRange.html&quot;}, '*');"><code>FreeSpaceMapVacuumRange</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_space_avail_to_cat.html&quot;}, '*');"><code>fsm_space_avail_to_cat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_space_cat_to_avail.html&quot;}, '*');"><code>fsm_space_cat_to_avail</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_space_needed_to_cat.html&quot;}, '*');"><code>fsm_space_needed_to_cat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_logical_to_physical.html&quot;}, '*');"><code>fsm_logical_to_physical</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_readbuf.html&quot;}, '*');"><code>fsm_readbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_extend.html&quot;}, '*');"><code>fsm_extend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_set_and_search.html&quot;}, '*');"><code>fsm_set_and_search</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_search.html&quot;}, '*');"><code>fsm_search</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L821" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_vacuum_page.html&quot;}, '*');"><code>fsm_vacuum_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/freespace/freespace.c.html#L940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__freespace__freespace_c__fsm_does_block_exist.html&quot;}, '*');"><code>fsm_does_block_exist</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/freespace.h</code></li>
+<li><code>storage/fsm_internals.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__FSMAddress.html" target="wiki-view"><code>FSMAddress</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__GetPageWithFreeSpace.html" target="wiki-view"><code>GetPageWithFreeSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__RecordAndGetPageWithFreeSpace.html" target="wiki-view"><code>RecordAndGetPageWithFreeSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__RecordPageWithFreeSpace.html" target="wiki-view"><code>RecordPageWithFreeSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__XLogRecordPageWithFreeSpace.html" target="wiki-view"><code>XLogRecordPageWithFreeSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__GetRecordedFreeSpace.html" target="wiki-view"><code>GetRecordedFreeSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__FreeSpaceMapPrepareTruncateRel.html" target="wiki-view"><code>FreeSpaceMapPrepareTruncateRel</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__FreeSpaceMapVacuum.html" target="wiki-view"><code>FreeSpaceMapVacuum</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__fsm_get_location.html" target="wiki-view"><code>fsm_get_location</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__fsm_get_heap_blk.html" target="wiki-view"><code>fsm_get_heap_blk</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__fsm_get_parent.html" target="wiki-view"><code>fsm_get_parent</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__freespace__freespace_c__fsm_get_child.html" target="wiki-view"><code>fsm_get_child</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/aio/aio_callback.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio_callback.c.html&quot;}, '*');">src/backend/storage/aio/aio_callback.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/aio</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 333</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__PgAioHandleCallbacksEntry.html&quot;}, '*');"><code>PgAioHandleCallbacksEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_register_callbacks.html&quot;}, '*');"><code>pgaio_io_register_callbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_set_handle_data_64.html&quot;}, '*');"><code>pgaio_io_set_handle_data_64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_set_handle_data_32.html&quot;}, '*');"><code>pgaio_io_set_handle_data_32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_get_handle_data.html&quot;}, '*');"><code>pgaio_io_get_handle_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_result_report.html&quot;}, '*');"><code>pgaio_result_report</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_stage.html&quot;}, '*');"><code>pgaio_io_call_stage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_complete_shared.html&quot;}, '*');"><code>pgaio_io_call_complete_shared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_complete_local.html&quot;}, '*');"><code>pgaio_io_call_complete_local</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio_callback.c.html&quot;}, '*');"><code>aio_invalid_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/aio_callback.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio_callback.c.html&quot;}, '*');"><code>aio_handle_cbs</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/aio_internal.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/md.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__PgAioHandleCallbacksEntry.html" target="wiki-view"><code>PgAioHandleCallbacksEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_register_callbacks.html" target="wiki-view"><code>pgaio_io_register_callbacks</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_set_handle_data_64.html" target="wiki-view"><code>pgaio_io_set_handle_data_64</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_set_handle_data_32.html" target="wiki-view"><code>pgaio_io_set_handle_data_32</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_get_handle_data.html" target="wiki-view"><code>pgaio_io_get_handle_data</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_result_report.html" target="wiki-view"><code>pgaio_result_report</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_stage.html" target="wiki-view"><code>pgaio_io_call_stage</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_complete_shared.html" target="wiki-view"><code>pgaio_io_call_complete_shared</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__aio_callback_c__pgaio_io_call_complete_local.html" target="wiki-view"><code>pgaio_io_call_complete_local</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

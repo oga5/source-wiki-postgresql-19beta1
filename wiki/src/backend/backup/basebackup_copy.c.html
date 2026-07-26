@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/backup/basebackup_copy.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_copy.c.html&quot;}, '*');">src/backend/backup/basebackup_copy.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/backup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 425</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream.html&quot;}, '*');"><code>bbsink_copystream</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_new.html&quot;}, '*');"><code>bbsink_copystream_new</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_backup.html&quot;}, '*');"><code>bbsink_copystream_begin_backup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_archive.html&quot;}, '*');"><code>bbsink_copystream_begin_archive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_archive_contents.html&quot;}, '*');"><code>bbsink_copystream_archive_contents</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_end_archive.html&quot;}, '*');"><code>bbsink_copystream_end_archive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_manifest.html&quot;}, '*');"><code>bbsink_copystream_begin_manifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_manifest_contents.html&quot;}, '*');"><code>bbsink_copystream_manifest_contents</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__SendCopyOutResponse.html&quot;}, '*');"><code>SendCopyOutResponse</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__SendCopyDone.html&quot;}, '*');"><code>SendCopyDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__SendXlogRecPtrResult.html&quot;}, '*');"><code>SendXlogRecPtrResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__SendTablespaceList.html&quot;}, '*');"><code>SendTablespaceList</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_copy.c.html&quot;}, '*');"><code>PROGRESS_REPORT_BYTE_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_copy.c.html&quot;}, '*');"><code>PROGRESS_REPORT_MILLISECOND_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/backup/basebackup_copy.c.html&quot;}, '*');"><code>bbsink_copystream_ops</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_end_manifest.html&quot;}, '*');"><code>bbsink_copystream_end_manifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_end_backup.html&quot;}, '*');"><code>bbsink_copystream_end_backup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/backup/basebackup_copy.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_cleanup.html&quot;}, '*');"><code>bbsink_copystream_cleanup</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/tupdesc.h</code></li>
+<li><code>backup/basebackup.h</code></li>
+<li><code>backup/basebackup_sink.h</code></li>
+<li><code>catalog/pg_type_d.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>tcop/dest.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream.html" target="wiki-view"><code>bbsink_copystream</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_new.html" target="wiki-view"><code>bbsink_copystream_new</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_backup.html" target="wiki-view"><code>bbsink_copystream_begin_backup</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_archive.html" target="wiki-view"><code>bbsink_copystream_begin_archive</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_archive_contents.html" target="wiki-view"><code>bbsink_copystream_archive_contents</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_end_archive.html" target="wiki-view"><code>bbsink_copystream_end_archive</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_begin_manifest.html" target="wiki-view"><code>bbsink_copystream_begin_manifest</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__bbsink_copystream_manifest_contents.html" target="wiki-view"><code>bbsink_copystream_manifest_contents</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__SendCopyOutResponse.html" target="wiki-view"><code>SendCopyOutResponse</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__SendCopyDone.html" target="wiki-view"><code>SendCopyDone</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__SendXlogRecPtrResult.html" target="wiki-view"><code>SendXlogRecPtrResult</code></a></li>
+<li><a href="../../../symbols/src__backend__backup__basebackup_copy_c__SendTablespaceList.html" target="wiki-view"><code>SendTablespaceList</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

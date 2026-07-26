@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/timezone/localtime.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');">src/timezone/localtime.c</a></h1>
+<h2>概要</h2>
+<p>/* Convert <a class="wiki-source-link" href="../../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');">timestamp</a> from <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_time_t.html&quot;}, '*');">pg_time_t</a> to struct pg_tm.  */</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/timezone</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2023</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__r_type.html&quot;}, '*');"><code>r_type</code></a></li>
+<li><code>rule</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__init_ttinfo.html&quot;}, '*');"><code>init_ttinfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__differ_by_repeat.html&quot;}, '*');"><code>differ_by_repeat</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__file_analysis.html&quot;}, '*');"><code>file_analysis</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_localtime.html&quot;}, '*');"><code>pg_localtime</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_gmtime.html&quot;}, '*');"><code>pg_gmtime</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__leaps_thru_end_of_nonneg.html&quot;}, '*');"><code>leaps_thru_end_of_nonneg</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__leaps_thru_end_of.html&quot;}, '*');"><code>leaps_thru_end_of</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_get_next_timezone_abbrev.html&quot;}, '*');"><code>pg_get_next_timezone_abbrev</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_get_timezone_offset.html&quot;}, '*');"><code>pg_get_timezone_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1991" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_get_timezone_name.html&quot;}, '*');"><code>pg_get_timezone_name</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>WILDABBR</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>wildabbr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>gmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>TZDEFRULESTRING</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>tm</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__detzcode.html&quot;}, '*');"><code>detzcode</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__detzcode64.html&quot;}, '*');"><code>detzcode64</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__tzloadbody.html&quot;}, '*');"><code>tzloadbody</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__tzload.html&quot;}, '*');"><code>tzload</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__typesequiv.html&quot;}, '*');"><code>typesequiv</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L629" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>mon_lengths</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/localtime.c.html&quot;}, '*');"><code>year_lengths</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getzname.html&quot;}, '*');"><code>getzname</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getqzname.html&quot;}, '*');"><code>getqzname</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getnum.html&quot;}, '*');"><code>getnum</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getsecs.html&quot;}, '*');"><code>getsecs</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getoffset.html&quot;}, '*');"><code>getoffset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__getrule.html&quot;}, '*');"><code>getrule</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__transtime.html&quot;}, '*');"><code>transtime</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__tzparse.html&quot;}, '*');"><code>tzparse</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__gmtload.html&quot;}, '*');"><code>gmtload</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__localsub.html&quot;}, '*');"><code>localsub</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__gmtsub.html&quot;}, '*');"><code>gmtsub</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__timesub.html&quot;}, '*');"><code>timesub</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__increment_overflow.html&quot;}, '*');"><code>increment_overflow</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__increment_overflow_time.html&quot;}, '*');"><code>increment_overflow_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__leapcorr.html&quot;}, '*');"><code>leapcorr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_next_dst_boundary.html&quot;}, '*');"><code>pg_next_dst_boundary</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_interpret_timezone_abbrev.html&quot;}, '*');"><code>pg_interpret_timezone_abbrev</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_timezone_abbrev_is_known.html&quot;}, '*');"><code>pg_timezone_abbrev_is_known</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L2006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_tz_acceptable.html&quot;}, '*');"><code>pg_tz_acceptable</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/c.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>c.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>datatype/timestamp.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/pgtz.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/pgtz.h.html&quot;}, '*');"><code>pgtz.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/private.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/private.h.html&quot;}, '*');"><code>private.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/tzfile.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/timezone/tzfile.h.html&quot;}, '*');"><code>tzfile.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__timezone__localtime_c__r_type.html" target="wiki-view"><code>r_type</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__rule.html" target="wiki-view"><code>rule</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__init_ttinfo.html" target="wiki-view"><code>init_ttinfo</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__differ_by_repeat.html" target="wiki-view"><code>differ_by_repeat</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__file_analysis.html" target="wiki-view"><code>file_analysis</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__pg_localtime.html" target="wiki-view"><code>pg_localtime</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__pg_gmtime.html" target="wiki-view"><code>pg_gmtime</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__leaps_thru_end_of_nonneg.html" target="wiki-view"><code>leaps_thru_end_of_nonneg</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__leaps_thru_end_of.html" target="wiki-view"><code>leaps_thru_end_of</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__pg_get_next_timezone_abbrev.html" target="wiki-view"><code>pg_get_next_timezone_abbrev</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__pg_get_timezone_offset.html" target="wiki-view"><code>pg_get_timezone_offset</code></a></li>
+<li><a href="../../symbols/src__timezone__localtime_c__pg_get_timezone_name.html" target="wiki-view"><code>pg_get_timezone_name</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

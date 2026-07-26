@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/generic_xlog.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/generic_xlog.c.html&quot;}, '*');">src/backend/access/transam/generic_xlog.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 544</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__GenericXLogPageData.html&quot;}, '*');"><code>GenericXLogPageData</code></a></li>
+<li><code>GenericXLogState</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__writeFragment.html&quot;}, '*');"><code>writeFragment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__computeRegionDelta.html&quot;}, '*');"><code>computeRegionDelta</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__computeDelta.html&quot;}, '*');"><code>computeDelta</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__GenericXLogStart.html&quot;}, '*');"><code>GenericXLogStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__GenericXLogRegisterBuffer.html&quot;}, '*');"><code>GenericXLogRegisterBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__GenericXLogFinish.html&quot;}, '*');"><code>GenericXLogFinish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__GenericXLogAbort.html&quot;}, '*');"><code>GenericXLogAbort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__applyPageRedo.html&quot;}, '*');"><code>applyPageRedo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__generic_redo.html&quot;}, '*');"><code>generic_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__generic_xlog_c__generic_mask.html&quot;}, '*');"><code>generic_mask</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/generic_xlog.c.html&quot;}, '*');"><code>FRAGMENT_HEADER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/generic_xlog.c.html&quot;}, '*');"><code>MATCH_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/generic_xlog.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/generic_xlog.c.html&quot;}, '*');"><code>MAX_DELTA_SIZE</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/bufmask.h</code></li>
+<li><code>access/generic_xlog.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogPageData.html" target="wiki-view"><code>GenericXLogPageData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogState.html" target="wiki-view"><code>GenericXLogState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__writeFragment.html" target="wiki-view"><code>writeFragment</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__computeRegionDelta.html" target="wiki-view"><code>computeRegionDelta</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__computeDelta.html" target="wiki-view"><code>computeDelta</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogStart.html" target="wiki-view"><code>GenericXLogStart</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogRegisterBuffer.html" target="wiki-view"><code>GenericXLogRegisterBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogFinish.html" target="wiki-view"><code>GenericXLogFinish</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__GenericXLogAbort.html" target="wiki-view"><code>GenericXLogAbort</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__applyPageRedo.html" target="wiki-view"><code>applyPageRedo</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__generic_redo.html" target="wiki-view"><code>generic_redo</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__generic_xlog_c__generic_mask.html" target="wiki-view"><code>generic_mask</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/parser/analyze.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/analyze.c.html&quot;}, '*');">src/backend/parser/analyze.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/parser</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4103</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__SelectStmtPassthrough.html&quot;}, '*');"><code>SelectStmtPassthrough</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_fixedparams.html&quot;}, '*');"><code>parse_analyze_fixedparams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_varparams.html&quot;}, '*');"><code>parse_analyze_varparams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_withcb.html&quot;}, '*');"><code>parse_analyze_withcb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_sub_analyze.html&quot;}, '*');"><code>parse_sub_analyze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__stmt_requires_parse_analysis.html&quot;}, '*');"><code>stmt_requires_parse_analysis</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__analyze_requires_snapshot.html&quot;}, '*');"><code>analyze_requires_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformDeleteStmt.html&quot;}, '*');"><code>transformDeleteStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__BuildOnConflictExcludedTargetlist.html&quot;}, '*');"><code>BuildOnConflictExcludedTargetlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformCreateTableAsStmt.html&quot;}, '*');"><code>transformCreateTableAsStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__LCS_asString.html&quot;}, '*');"><code>LCS_asString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__CheckSelectLocking.html&quot;}, '*');"><code>CheckSelectLocking</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/parser/analyze.c.html&quot;}, '*');"><code>post_parse_analyze_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformTopLevelStmt.html&quot;}, '*');"><code>transformTopLevelStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformOptionalSelectInto.html&quot;}, '*');"><code>transformOptionalSelectInto</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformStmt.html&quot;}, '*');"><code>transformStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__query_requires_rewrite_plan.html&quot;}, '*');"><code>query_requires_rewrite_plan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformInsertStmt.html&quot;}, '*');"><code>transformInsertStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformInsertRow.html&quot;}, '*');"><code>transformInsertRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformOnConflictClause.html&quot;}, '*');"><code>transformOnConflictClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformForPortionOfClause.html&quot;}, '*');"><code>transformForPortionOfClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__count_rowexpr_columns.html&quot;}, '*');"><code>count_rowexpr_columns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformSelectStmt.html&quot;}, '*');"><code>transformSelectStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L1900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformValuesClause.html&quot;}, '*');"><code>transformValuesClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformSetOperationStmt.html&quot;}, '*');"><code>transformSetOperationStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__makeSortGroupClauseForSetOp.html&quot;}, '*');"><code>makeSortGroupClauseForSetOp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2424" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformSetOperationTree.html&quot;}, '*');"><code>transformSetOperationTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2608" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__constructSetOpTargetlist.html&quot;}, '*');"><code>constructSetOpTargetlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2772" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__determineRecursiveColTypes.html&quot;}, '*');"><code>determineRecursiveColTypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2826" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformReturnStmt.html&quot;}, '*');"><code>transformReturnStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformUpdateStmt.html&quot;}, '*');"><code>transformUpdateStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L2938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformUpdateTargetList.html&quot;}, '*');"><code>transformUpdateTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__addNSItemForReturning.html&quot;}, '*');"><code>addNSItemForReturning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformReturningClause.html&quot;}, '*');"><code>transformReturningClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformPLAssignStmt.html&quot;}, '*');"><code>transformPLAssignStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformPLAssignStmtTarget.html&quot;}, '*');"><code>transformPLAssignStmtTarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformDeclareCursorStmt.html&quot;}, '*');"><code>transformDeclareCursorStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformExplainStmt.html&quot;}, '*');"><code>transformExplainStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformCallStmt.html&quot;}, '*');"><code>transformCallStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L3808" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformLockingClause.html&quot;}, '*');"><code>transformLockingClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L4035" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__applyLockingClause.html&quot;}, '*');"><code>applyLockingClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L4094" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__test_raw_expression_coverage.html&quot;}, '*');"><code>test_raw_expression_coverage</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/stratnum.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/queryjumble.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_cte.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_merge.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_param.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parse_target.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>utils/backend_status.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rangetypes.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 37</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__SelectStmtPassthrough.html" target="wiki-view"><code>SelectStmtPassthrough</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__parse_analyze_fixedparams.html" target="wiki-view"><code>parse_analyze_fixedparams</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__parse_analyze_varparams.html" target="wiki-view"><code>parse_analyze_varparams</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__parse_analyze_withcb.html" target="wiki-view"><code>parse_analyze_withcb</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__parse_sub_analyze.html" target="wiki-view"><code>parse_sub_analyze</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__stmt_requires_parse_analysis.html" target="wiki-view"><code>stmt_requires_parse_analysis</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__analyze_requires_snapshot.html" target="wiki-view"><code>analyze_requires_snapshot</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__transformDeleteStmt.html" target="wiki-view"><code>transformDeleteStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__BuildOnConflictExcludedTargetlist.html" target="wiki-view"><code>BuildOnConflictExcludedTargetlist</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__transformCreateTableAsStmt.html" target="wiki-view"><code>transformCreateTableAsStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__LCS_asString.html" target="wiki-view"><code>LCS_asString</code></a></li>
+<li><a href="../../../symbols/src__backend__parser__analyze_c__CheckSelectLocking.html" target="wiki-view"><code>CheckSelectLocking</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

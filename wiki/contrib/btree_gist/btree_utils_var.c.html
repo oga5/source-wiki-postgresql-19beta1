@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/btree_gist/btree_utils_var.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_var.c.html&quot;}, '*');">contrib/btree_gist/btree_utils_var.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/btree_gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 622</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__Vsrt.html&quot;}, '*');"><code>Vsrt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_vsrt_arg.html&quot;}, '*');"><code>gbt_vsrt_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_decompress.html&quot;}, '*');"><code>gbt_var_decompress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_readable.html&quot;}, '*');"><code>gbt_var_key_readable</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_from_datum.html&quot;}, '*');"><code>gbt_var_key_from_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_copy.html&quot;}, '*');"><code>gbt_var_key_copy</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_leaf2node.html&quot;}, '*');"><code>gbt_var_leaf2node</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_cp_len.html&quot;}, '*');"><code>gbt_var_node_cp_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_bytea_pf_match.html&quot;}, '*');"><code>gbt_bytea_pf_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_pf_match.html&quot;}, '*');"><code>gbt_var_node_pf_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_truncate.html&quot;}, '*');"><code>gbt_var_node_truncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_bin_union.html&quot;}, '*');"><code>gbt_var_bin_union</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_compress.html&quot;}, '*');"><code>gbt_var_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_fetch.html&quot;}, '*');"><code>gbt_var_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_union.html&quot;}, '*');"><code>gbt_var_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_same.html&quot;}, '*');"><code>gbt_var_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_penalty.html&quot;}, '*');"><code>gbt_var_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_vsrt_cmp.html&quot;}, '*');"><code>gbt_vsrt_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_picksplit.html&quot;}, '*');"><code>gbt_var_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_consistent.html&quot;}, '*');"><code>gbt_var_consistent</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/utils/float.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/float.h.html&quot;}, '*');"><code>float.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_gist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_gist.h.html&quot;}, '*');"><code>btree_gist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_var.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_var.h.html&quot;}, '*');"><code>btree_utils_var.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__Vsrt.html" target="wiki-view"><code>Vsrt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_vsrt_arg.html" target="wiki-view"><code>gbt_vsrt_arg</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_decompress.html" target="wiki-view"><code>gbt_var_decompress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_readable.html" target="wiki-view"><code>gbt_var_key_readable</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_from_datum.html" target="wiki-view"><code>gbt_var_key_from_datum</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_key_copy.html" target="wiki-view"><code>gbt_var_key_copy</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_leaf2node.html" target="wiki-view"><code>gbt_var_leaf2node</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_cp_len.html" target="wiki-view"><code>gbt_var_node_cp_len</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_bytea_pf_match.html" target="wiki-view"><code>gbt_bytea_pf_match</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_pf_match.html" target="wiki-view"><code>gbt_var_node_pf_match</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_node_truncate.html" target="wiki-view"><code>gbt_var_node_truncate</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_utils_var_c__gbt_var_bin_union.html" target="wiki-view"><code>gbt_var_bin_union</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

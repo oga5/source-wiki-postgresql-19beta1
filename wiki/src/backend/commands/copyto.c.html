@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/copyto.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');">src/backend/commands/copyto.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1741</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyDest.html&quot;}, '*');"><code>CopyDest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToStateData.html&quot;}, '*');"><code>CopyToStateData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__DR_copy.html&quot;}, '*');"><code>DR_copy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToGetRoutine.html&quot;}, '*');"><code>CopyToGetRoutine</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToTextLikeStart.html&quot;}, '*');"><code>CopyToTextLikeStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToTextLikeOutFunc.html&quot;}, '*');"><code>CopyToTextLikeOutFunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToTextOneRow.html&quot;}, '*');"><code>CopyToTextOneRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToCSVOneRow.html&quot;}, '*');"><code>CopyToCSVOneRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToTextLikeOneRow.html&quot;}, '*');"><code>CopyToTextLikeOneRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToTextLikeEnd.html&quot;}, '*');"><code>CopyToTextLikeEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToJsonEnd.html&quot;}, '*');"><code>CopyToJsonEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CreateCopyDestReceiver.html&quot;}, '*');"><code>CreateCopyDestReceiver</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>BinarySignature</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');"><code>CopyToRoutineText</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');"><code>CopyToRoutineCSV</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');"><code>CopyToRoutineJson</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');"><code>CopyToRoutineBinary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToJsonOneRow.html&quot;}, '*');"><code>CopyToJsonOneRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToBinaryStart.html&quot;}, '*');"><code>CopyToBinaryStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToBinaryOutFunc.html&quot;}, '*');"><code>CopyToBinaryOutFunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L488" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToBinaryOneRow.html&quot;}, '*');"><code>CopyToBinaryOneRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyToBinaryEnd.html&quot;}, '*');"><code>CopyToBinaryEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__SendCopyBegin.html&quot;}, '*');"><code>SendCopyBegin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__SendCopyEnd.html&quot;}, '*');"><code>SendCopyEnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendData.html&quot;}, '*');"><code>CopySendData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendString.html&quot;}, '*');"><code>CopySendString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendChar.html&quot;}, '*');"><code>CopySendChar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L602" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendEndOfRow.html&quot;}, '*');"><code>CopySendEndOfRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendTextLikeEndOfRow.html&quot;}, '*');"><code>CopySendTextLikeEndOfRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L697" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendInt32.html&quot;}, '*');"><code>CopySendInt32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopySendInt16.html&quot;}, '*');"><code>CopySendInt16</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__ClosePipeToProgram.html&quot;}, '*');"><code>ClosePipeToProgram</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__EndCopy.html&quot;}, '*');"><code>EndCopy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__BeginCopyTo.html&quot;}, '*');"><code>BeginCopyTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__EndCopyTo.html&quot;}, '*');"><code>EndCopyTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__DoCopyTo.html&quot;}, '*');"><code>DoCopyTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyRelationTo.html&quot;}, '*');"><code>CopyRelationTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyOneRowTo.html&quot;}, '*');"><code>CopyOneRowTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/copyto.c.html&quot;}, '*');"><code>DUMPSOFAR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyAttributeOutText.html&quot;}, '*');"><code>CopyAttributeOutText</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__CopyAttributeOutCSV.html&quot;}, '*');"><code>CopyAttributeOutCSV</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__copy_dest_startup.html&quot;}, '*');"><code>copy_dest_startup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__copy_dest_receive.html&quot;}, '*');"><code>copy_dest_receive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__copy_dest_shutdown.html&quot;}, '*');"><code>copy_dest_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/copyto.c.html#L1717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__copyto_c__copy_dest_destroy.html&quot;}, '*');"><code>copy_dest_destroy</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>commands/copyapi.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>executor/execdesc.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/tuptable.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/json.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 27</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyDest.html" target="wiki-view"><code>CopyDest</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToStateData.html" target="wiki-view"><code>CopyToStateData</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__DR_copy.html" target="wiki-view"><code>DR_copy</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToGetRoutine.html" target="wiki-view"><code>CopyToGetRoutine</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToTextLikeStart.html" target="wiki-view"><code>CopyToTextLikeStart</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToTextLikeOutFunc.html" target="wiki-view"><code>CopyToTextLikeOutFunc</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToTextOneRow.html" target="wiki-view"><code>CopyToTextOneRow</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToCSVOneRow.html" target="wiki-view"><code>CopyToCSVOneRow</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToTextLikeOneRow.html" target="wiki-view"><code>CopyToTextLikeOneRow</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToTextLikeEnd.html" target="wiki-view"><code>CopyToTextLikeEnd</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CopyToJsonEnd.html" target="wiki-view"><code>CopyToJsonEnd</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__copyto_c__CreateCopyDestReceiver.html" target="wiki-view"><code>CreateCopyDestReceiver</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

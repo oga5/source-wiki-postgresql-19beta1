@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/hash/hashutil.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/hash/hashutil.c.html&quot;}, '*');">src/backend/access/hash/hashutil.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/hash</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 632</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c__hashoptions.html&quot;}, '*');"><code>hashoptions</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/hash/hashutil.c.html&quot;}, '*');"><code>CALC_NEW_BUCKET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_checkqual.html&quot;}, '*');"><code>_hash_checkqual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_datum2hashkey.html&quot;}, '*');"><code>_hash_datum2hashkey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_datum2hashkey_type.html&quot;}, '*');"><code>_hash_datum2hashkey_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_hashkey2bucket.html&quot;}, '*');"><code>_hash_hashkey2bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_spareindex.html&quot;}, '*');"><code>_hash_spareindex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_get_totalbuckets.html&quot;}, '*');"><code>_hash_get_totalbuckets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_checkpage.html&quot;}, '*');"><code>_hash_checkpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_get_indextuple_hashkey.html&quot;}, '*');"><code>_hash_get_indextuple_hashkey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_convert_tuple.html&quot;}, '*');"><code>_hash_convert_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_binsearch.html&quot;}, '*');"><code>_hash_binsearch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_binsearch_last.html&quot;}, '*');"><code>_hash_binsearch_last</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_get_oldblock_from_newbucket.html&quot;}, '*');"><code>_hash_get_oldblock_from_newbucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_get_newblock_from_oldbucket.html&quot;}, '*');"><code>_hash_get_newblock_from_oldbucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_get_newbucket_from_oldbucket.html&quot;}, '*');"><code>_hash_get_newbucket_from_oldbucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/hash/hashutil.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;}, '*');"><code>_hash_kill_items</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/relscan.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__hash__hashutil_c__hashoptions.html" target="wiki-view"><code>hashoptions</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

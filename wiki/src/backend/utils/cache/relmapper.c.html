@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/cache/relmapper.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');">src/backend/utils/cache/relmapper.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/cache</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1142</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelMapping.html&quot;}, '*');"><code>RelMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelMapFile.html&quot;}, '*');"><code>RelMapFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__SerializedActiveRelMaps.html&quot;}, '*');"><code>SerializedActiveRelMaps</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapOidToFilenumber.html&quot;}, '*');"><code>RelationMapOidToFilenumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapFilenumberToOid.html&quot;}, '*');"><code>RelationMapFilenumberToOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapUpdateMap.html&quot;}, '*');"><code>RelationMapUpdateMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__AtCCI_RelationMap.html&quot;}, '*');"><code>AtCCI_RelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__AtEOXact_RelationMap.html&quot;}, '*');"><code>AtEOXact_RelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__AtPrepare_RelationMap.html&quot;}, '*');"><code>AtPrepare_RelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L651" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapInitialize.html&quot;}, '*');"><code>RelationMapInitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapInitializePhase2.html&quot;}, '*');"><code>RelationMapInitializePhase2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapInitializePhase3.html&quot;}, '*');"><code>RelationMapInitializePhase3</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>RELMAPPER_FILENAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>RELMAPPER_TEMP_FILENAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>RELMAPPER_FILEMAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>MAX_MAPPINGS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>shared_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>local_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>active_shared_updates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>active_local_updates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>pending_shared_updates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/relmapper.c.html&quot;}, '*');"><code>pending_local_updates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapOidToFilenumberForDatabase.html&quot;}, '*');"><code>RelationMapOidToFilenumberForDatabase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L292" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapCopy.html&quot;}, '*');"><code>RelationMapCopy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__apply_map_update.html&quot;}, '*');"><code>apply_map_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__merge_map_updates.html&quot;}, '*');"><code>merge_map_updates</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapRemoveMapping.html&quot;}, '*');"><code>RelationMapRemoveMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapInvalidate.html&quot;}, '*');"><code>RelationMapInvalidate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapInvalidateAll.html&quot;}, '*');"><code>RelationMapInvalidateAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__CheckPointRelationMap.html&quot;}, '*');"><code>CheckPointRelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RelationMapFinishBootstrap.html&quot;}, '*');"><code>RelationMapFinishBootstrap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__EstimateRelationMapSpace.html&quot;}, '*');"><code>EstimateRelationMapSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L724" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__SerializeRelationMap.html&quot;}, '*');"><code>SerializeRelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L741" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__RestoreRelationMap.html&quot;}, '*');"><code>RestoreRelationMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__load_relmap_file.html&quot;}, '*');"><code>load_relmap_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__read_relmap_file.html&quot;}, '*');"><code>read_relmap_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__write_relmap_file.html&quot;}, '*');"><code>write_relmap_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L1039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__perform_relmap_update.html&quot;}, '*');"><code>perform_relmap_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/cache/relmapper.c.html#L1096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relmapper_c__relmap_redo.html&quot;}, '*');"><code>relmap_redo</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/relmapper.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelMapping.html" target="wiki-view"><code>RelMapping</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelMapFile.html" target="wiki-view"><code>RelMapFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__SerializedActiveRelMaps.html" target="wiki-view"><code>SerializedActiveRelMaps</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapOidToFilenumber.html" target="wiki-view"><code>RelationMapOidToFilenumber</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapFilenumberToOid.html" target="wiki-view"><code>RelationMapFilenumberToOid</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapUpdateMap.html" target="wiki-view"><code>RelationMapUpdateMap</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__AtCCI_RelationMap.html" target="wiki-view"><code>AtCCI_RelationMap</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__AtEOXact_RelationMap.html" target="wiki-view"><code>AtEOXact_RelationMap</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__AtPrepare_RelationMap.html" target="wiki-view"><code>AtPrepare_RelationMap</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapInitialize.html" target="wiki-view"><code>RelationMapInitialize</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapInitializePhase2.html" target="wiki-view"><code>RelationMapInitializePhase2</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__cache__relmapper_c__RelationMapInitializePhase3.html" target="wiki-view"><code>RelationMapInitializePhase3</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

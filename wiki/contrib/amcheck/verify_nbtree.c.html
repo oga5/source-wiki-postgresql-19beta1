@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/amcheck/verify_nbtree.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_nbtree.c.html&quot;}, '*');">contrib/amcheck/verify_nbtree.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/amcheck</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3591</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BtreeCheckState.html&quot;}, '*');"><code>BtreeCheckState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BtreeLevel.html&quot;}, '*');"><code>BtreeLevel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BtreeLastVisibleEntry.html&quot;}, '*');"><code>BtreeLastVisibleEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BTCallbackState.html&quot;}, '*');"><code>BTCallbackState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_index_check.html&quot;}, '*');"><code>bt_index_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_index_parent_check.html&quot;}, '*');"><code>bt_index_parent_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_index_check_callback.html&quot;}, '*');"><code>bt_index_check_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_check_every_level.html&quot;}, '*');"><code>bt_check_every_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_check_level_from_leftmost.html&quot;}, '*');"><code>bt_check_level_from_leftmost</code></a></li>
+<li><code>PageGetItemIdCareful</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BTreeTupleGetHeapTIDCareful.html&quot;}, '*');"><code>BTreeTupleGetHeapTIDCareful</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__BTreeTupleGetPointsToTID.html&quot;}, '*');"><code>BTreeTupleGetPointsToTID</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_nbtree.c.html&quot;}, '*');"><code>InvalidBtreeLevel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_nbtree.c.html&quot;}, '*');"><code>BTreeTupleGetNKeyAtts</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__heap_entry_is_visible.html&quot;}, '*');"><code>heap_entry_is_visible</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_report_duplicate.html&quot;}, '*');"><code>bt_report_duplicate</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_entry_unique_check.html&quot;}, '*');"><code>bt_entry_unique_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L1009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_leftmost_ignoring_half_dead.html&quot;}, '*');"><code>bt_leftmost_ignoring_half_dead</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L1098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_recheck_sibling_links.html&quot;}, '*');"><code>bt_recheck_sibling_links</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L1238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_target_page_check.html&quot;}, '*');"><code>bt_target_page_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L1864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_right_page_check_scankey.html&quot;}, '*');"><code>bt_right_page_check_scankey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_pivot_tuple_identical.html&quot;}, '*');"><code>bt_pivot_tuple_identical</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_child_highkey_check.html&quot;}, '*');"><code>bt_child_highkey_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_child_check.html&quot;}, '*');"><code>bt_child_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_downlink_missing_check.html&quot;}, '*');"><code>bt_downlink_missing_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2779" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_tuple_present_callback.html&quot;}, '*');"><code>bt_tuple_present_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_normalize_tuple.html&quot;}, '*');"><code>bt_normalize_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L2975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_posting_plain_tuple.html&quot;}, '*');"><code>bt_posting_plain_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_rootdescend.html&quot;}, '*');"><code>bt_rootdescend</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3070" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__offset_is_negative_infinity.html&quot;}, '*');"><code>offset_is_negative_infinity</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__invariant_l_offset.html&quot;}, '*');"><code>invariant_l_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__invariant_leq_offset.html&quot;}, '*');"><code>invariant_leq_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__invariant_g_offset.html&quot;}, '*');"><code>invariant_g_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__invariant_l_nontarget_offset.html&quot;}, '*');"><code>invariant_l_nontarget_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__palloc_btree_page.html&quot;}, '*');"><code>palloc_btree_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_nbtree.c.html#L3465" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_nbtree_c__bt_mkscankey_pivotsearch.html&quot;}, '*');"><code>bt_mkscankey_pivotsearch</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/amcheck/verify_common.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/amcheck/verify_common.h.html&quot;}, '*');"><code>verify_common.h</code></a></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_opfamily_d.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>lib/bloomfilter.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BtreeCheckState.html" target="wiki-view"><code>BtreeCheckState</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BtreeLevel.html" target="wiki-view"><code>BtreeLevel</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BtreeLastVisibleEntry.html" target="wiki-view"><code>BtreeLastVisibleEntry</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BTCallbackState.html" target="wiki-view"><code>BTCallbackState</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__bt_index_check.html" target="wiki-view"><code>bt_index_check</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__bt_index_parent_check.html" target="wiki-view"><code>bt_index_parent_check</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__bt_index_check_callback.html" target="wiki-view"><code>bt_index_check_callback</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__bt_check_every_level.html" target="wiki-view"><code>bt_check_every_level</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__bt_check_level_from_leftmost.html" target="wiki-view"><code>bt_check_level_from_leftmost</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__PageGetItemIdCareful.html" target="wiki-view"><code>PageGetItemIdCareful</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BTreeTupleGetHeapTIDCareful.html" target="wiki-view"><code>BTreeTupleGetHeapTIDCareful</code></a></li>
+<li><a href="../../symbols/contrib__amcheck__verify_nbtree_c__BTreeTupleGetPointsToTID.html" target="wiki-view"><code>BTreeTupleGetPointsToTID</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

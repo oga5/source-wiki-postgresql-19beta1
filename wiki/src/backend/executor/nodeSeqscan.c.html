@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeSeqscan.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeSeqscan.c.html&quot;}, '*');">src/backend/executor/nodeSeqscan.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 534</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__SeqNext.html&quot;}, '*');"><code>SeqNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__SeqRecheck.html&quot;}, '*');"><code>SeqRecheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScan.html&quot;}, '*');"><code>ExecSeqScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithQual.html&quot;}, '*');"><code>ExecSeqScanWithQual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithProject.html&quot;}, '*');"><code>ExecSeqScanWithProject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithQualProject.html&quot;}, '*');"><code>ExecSeqScanWithQualProject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecInitSeqScan.html&quot;}, '*');"><code>ExecInitSeqScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInitializeDSM.html&quot;}, '*');"><code>ExecSeqScanInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanReInitializeDSM.html&quot;}, '*');"><code>ExecSeqScanReInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInitializeWorker.html&quot;}, '*');"><code>ExecSeqScanInitializeWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInstrumentInitDSM.html&quot;}, '*');"><code>ExecSeqScanInstrumentInitDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInstrumentInitWorker.html&quot;}, '*');"><code>ExecSeqScanInstrumentInitWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanEPQ.html&quot;}, '*');"><code>ExecSeqScanEPQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecEndSeqScan.html&quot;}, '*');"><code>ExecEndSeqScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecReScanSeqScan.html&quot;}, '*');"><code>ExecReScanSeqScan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanEstimate.html&quot;}, '*');"><code>ExecSeqScanEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInstrumentEstimate.html&quot;}, '*');"><code>ExecSeqScanInstrumentEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSeqscan.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanRetrieveInstrumentation.html&quot;}, '*');"><code>ExecSeqScanRetrieveInstrumentation</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/relscan.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>executor/execParallel.h</code></li>
+<li><code>executor/execScan.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeSeqscan.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__SeqNext.html" target="wiki-view"><code>SeqNext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__SeqRecheck.html" target="wiki-view"><code>SeqRecheck</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScan.html" target="wiki-view"><code>ExecSeqScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithQual.html" target="wiki-view"><code>ExecSeqScanWithQual</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithProject.html" target="wiki-view"><code>ExecSeqScanWithProject</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanWithQualProject.html" target="wiki-view"><code>ExecSeqScanWithQualProject</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecInitSeqScan.html" target="wiki-view"><code>ExecInitSeqScan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInitializeDSM.html" target="wiki-view"><code>ExecSeqScanInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanReInitializeDSM.html" target="wiki-view"><code>ExecSeqScanReInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInitializeWorker.html" target="wiki-view"><code>ExecSeqScanInitializeWorker</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInstrumentInitDSM.html" target="wiki-view"><code>ExecSeqScanInstrumentInitDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeSeqscan_c__ExecSeqScanInstrumentInitWorker.html" target="wiki-view"><code>ExecSeqScanInstrumentInitWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

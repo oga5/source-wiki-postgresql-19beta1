@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/foreigncmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/foreigncmds.c.html&quot;}, '*');">src/backend/commands/foreigncmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1724</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__import_error_callback_arg.html&quot;}, '*');"><code>import_error_callback_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner_internal.html&quot;}, '*');"><code>AlterForeignDataWrapperOwner_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner.html&quot;}, '*');"><code>AlterForeignDataWrapperOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner_oid.html&quot;}, '*');"><code>AlterForeignDataWrapperOwner_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner_internal.html&quot;}, '*');"><code>AlterForeignServerOwner_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner.html&quot;}, '*');"><code>AlterForeignServerOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner_oid.html&quot;}, '*');"><code>AlterForeignServerOwner_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__CreateForeignDataWrapper.html&quot;}, '*');"><code>CreateForeignDataWrapper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapper.html&quot;}, '*');"><code>AlterForeignDataWrapper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__CreateForeignServer.html&quot;}, '*');"><code>CreateForeignServer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__CreateUserMapping.html&quot;}, '*');"><code>CreateUserMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__CreateForeignTable.html&quot;}, '*');"><code>CreateForeignTable</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__optionListToArray.html&quot;}, '*');"><code>optionListToArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__transformGenericOptions.html&quot;}, '*');"><code>transformGenericOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__lookup_fdw_handler_func.html&quot;}, '*');"><code>lookup_fdw_handler_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__lookup_fdw_validator_func.html&quot;}, '*');"><code>lookup_fdw_validator_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__lookup_fdw_connection_func.html&quot;}, '*');"><code>lookup_fdw_connection_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__parse_func_options.html&quot;}, '*');"><code>parse_func_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterForeignServer.html&quot;}, '*');"><code>AlterForeignServer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__user_mapping_ddl_aclcheck.html&quot;}, '*');"><code>user_mapping_ddl_aclcheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__AlterUserMapping.html&quot;}, '*');"><code>AlterUserMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__RemoveUserMapping.html&quot;}, '*');"><code>RemoveUserMapping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1589" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__ImportForeignSchema.html&quot;}, '*');"><code>ImportForeignSchema</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/foreigncmds.c.html#L1706" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__foreigncmds_c__import_error_callback.html&quot;}, '*');"><code>import_error_callback</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_foreign_table.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><code>foreign/foreign.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 26</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__import_error_callback_arg.html" target="wiki-view"><code>import_error_callback_arg</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner_internal.html" target="wiki-view"><code>AlterForeignDataWrapperOwner_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner.html" target="wiki-view"><code>AlterForeignDataWrapperOwner</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapperOwner_oid.html" target="wiki-view"><code>AlterForeignDataWrapperOwner_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner_internal.html" target="wiki-view"><code>AlterForeignServerOwner_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner.html" target="wiki-view"><code>AlterForeignServerOwner</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignServerOwner_oid.html" target="wiki-view"><code>AlterForeignServerOwner_oid</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__CreateForeignDataWrapper.html" target="wiki-view"><code>CreateForeignDataWrapper</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__AlterForeignDataWrapper.html" target="wiki-view"><code>AlterForeignDataWrapper</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__CreateForeignServer.html" target="wiki-view"><code>CreateForeignServer</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__CreateUserMapping.html" target="wiki-view"><code>CreateUserMapping</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__foreigncmds_c__CreateForeignTable.html" target="wiki-view"><code>CreateForeignTable</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

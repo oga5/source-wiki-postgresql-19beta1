@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/nodes/nodeFuncs.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');">src/backend/nodes/nodeFuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/nodes</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4989</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L693" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__relabel_to_typmod.html&quot;}, '*');"><code>relabel_to_typmod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__strip_implicit_coercions.html&quot;}, '*');"><code>strip_implicit_coercions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set.html&quot;}, '*');"><code>expression_returns_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set_walker.html&quot;}, '*');"><code>expression_returns_set_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids.html&quot;}, '*');"><code>fix_opfuncids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids_walker.html&quot;}, '*');"><code>fix_opfuncids_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__set_opfuncid.html&quot;}, '*');"><code>set_opfuncid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__set_sa_opfuncid.html&quot;}, '*');"><code>set_sa_opfuncid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1927" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__check_functions_in_node.html&quot;}, '*');"><code>check_functions_in_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_tree_walker_impl.html&quot;}, '*');"><code>expression_tree_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__query_tree_walker_impl.html&quot;}, '*');"><code>query_tree_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__range_table_walker_impl.html&quot;}, '*');"><code>range_table_walker_impl</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;}, '*');"><code>exprTypmod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprIsLengthCoercion.html&quot;}, '*');"><code>exprIsLengthCoercion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__applyRelabelType.html&quot;}, '*');"><code>applyRelabelType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;}, '*');"><code>exprCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprInputCollation.html&quot;}, '*');"><code>exprInputCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprSetCollation.html&quot;}, '*');"><code>exprSetCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprSetInputCollation.html&quot;}, '*');"><code>exprSetInputCollation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprLocation.html&quot;}, '*');"><code>exprLocation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L1837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__leftmostLoc.html&quot;}, '*');"><code>leftmostLoc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>WALK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>LIST_WALK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__range_table_entry_walker_impl.html&quot;}, '*');"><code>range_table_entry_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L3017" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_tree_mutator_impl.html&quot;}, '*');"><code>expression_tree_mutator_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L3027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>FLATCOPY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L3031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L3886" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__query_tree_mutator_impl.html&quot;}, '*');"><code>query_tree_mutator_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L3978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__range_table_mutator_impl.html&quot;}, '*');"><code>range_table_mutator_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__query_or_expression_tree_walker_impl.html&quot;}, '*');"><code>query_or_expression_tree_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__query_or_expression_tree_mutator_impl.html&quot;}, '*');"><code>query_or_expression_tree_mutator_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__raw_expression_tree_walker_impl.html&quot;}, '*');"><code>raw_expression_tree_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__planstate_tree_walker_impl.html&quot;}, '*');"><code>planstate_tree_walker_impl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>PSWALK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__planstate_walk_subplans.html&quot;}, '*');"><code>planstate_walk_subplans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L4977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__planstate_walk_members.html&quot;}, '*');"><code>planstate_walk_members</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/execnodes.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/pathnodes.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__relabel_to_typmod.html" target="wiki-view"><code>relabel_to_typmod</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__strip_implicit_coercions.html" target="wiki-view"><code>strip_implicit_coercions</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set.html" target="wiki-view"><code>expression_returns_set</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set_walker.html" target="wiki-view"><code>expression_returns_set_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids.html" target="wiki-view"><code>fix_opfuncids</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids_walker.html" target="wiki-view"><code>fix_opfuncids_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__set_opfuncid.html" target="wiki-view"><code>set_opfuncid</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__set_sa_opfuncid.html" target="wiki-view"><code>set_sa_opfuncid</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__check_functions_in_node.html" target="wiki-view"><code>check_functions_in_node</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__expression_tree_walker_impl.html" target="wiki-view"><code>expression_tree_walker_impl</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__query_tree_walker_impl.html" target="wiki-view"><code>query_tree_walker_impl</code></a></li>
+<li><a href="../../../symbols/src__backend__nodes__nodeFuncs_c__range_table_walker_impl.html" target="wiki-view"><code>range_table_walker_impl</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

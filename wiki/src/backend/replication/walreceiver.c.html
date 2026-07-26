@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/walreceiver.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');">src/backend/replication/walreceiver.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1573</li>
+<li><code>XLogRecPtr</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvWakeupReason.html&quot;}, '*');"><code>WalRcvWakeupReason</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalReceiverMain.html&quot;}, '*');"><code>WalReceiverMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvWaitForStartPosition.html&quot;}, '*');"><code>WalRcvWaitForStartPosition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvFetchTimeLineHistoryFiles.html&quot;}, '*');"><code>WalRcvFetchTimeLineHistoryFiles</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvDie.html&quot;}, '*');"><code>WalRcvDie</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvProcessMsg.html&quot;}, '*');"><code>XLogWalRcvProcessMsg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L912" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvWrite.html&quot;}, '*');"><code>XLogWalRcvWrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1013" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvFlush.html&quot;}, '*');"><code>XLogWalRcvFlush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1074" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvClose.html&quot;}, '*');"><code>XLogWalRcvClose</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvSendReply.html&quot;}, '*');"><code>XLogWalRcvSendReply</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__XLogWalRcvSendHSFeedback.html&quot;}, '*');"><code>XLogWalRcvSendHSFeedback</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>wal_receiver_status_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>wal_receiver_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>hot_standby_feedback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>wrconn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>WalReceiverFunctions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>recvFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>recvFileTLI</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>recvSegNo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walreceiver.c.html&quot;}, '*');"><code>LogstreamResult</code></a></li>
+<li><code>reply_message</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__ProcessWalSndrMessage.html&quot;}, '*');"><code>ProcessWalSndrMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvComputeNextWakeup.html&quot;}, '*');"><code>WalRcvComputeNextWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvRequestApplyReply.html&quot;}, '*');"><code>WalRcvRequestApplyReply</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__WalRcvGetStateString.html&quot;}, '*');"><code>WalRcvGetStateString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walreceiver.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiver_c__pg_stat_get_wal_receiver.html&quot;}, '*');"><code>pg_stat_get_wal_receiver</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/timeline.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogarchive.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogwait.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/auxprocess.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 31</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogRecPtr.html" target="wiki-view"><code>XLogRecPtr</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__WalRcvWakeupReason.html" target="wiki-view"><code>WalRcvWakeupReason</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__WalReceiverMain.html" target="wiki-view"><code>WalReceiverMain</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__WalRcvWaitForStartPosition.html" target="wiki-view"><code>WalRcvWaitForStartPosition</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__WalRcvFetchTimeLineHistoryFiles.html" target="wiki-view"><code>WalRcvFetchTimeLineHistoryFiles</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__WalRcvDie.html" target="wiki-view"><code>WalRcvDie</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvProcessMsg.html" target="wiki-view"><code>XLogWalRcvProcessMsg</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvWrite.html" target="wiki-view"><code>XLogWalRcvWrite</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvFlush.html" target="wiki-view"><code>XLogWalRcvFlush</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvClose.html" target="wiki-view"><code>XLogWalRcvClose</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvSendReply.html" target="wiki-view"><code>XLogWalRcvSendReply</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walreceiver_c__XLogWalRcvSendHSFeedback.html" target="wiki-view"><code>XLogWalRcvSendHSFeedback</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

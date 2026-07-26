@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/nbtree/nbtreadpage.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/nbtree/nbtreadpage.c.html&quot;}, '*');">src/backend/access/nbtree/nbtreadpage.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/nbtree</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3718</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c__BTReadPageState.html&quot;}, '*');"><code>BTReadPageState</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_readpage.html&quot;}, '*');"><code>_bt_readpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_start_array_keys.html&quot;}, '*');"><code>_bt_start_array_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_set_startikey.html&quot;}, '*');"><code>_bt_set_startikey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_scanbehind_checkkeys.html&quot;}, '*');"><code>_bt_scanbehind_checkkeys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1006" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_oppodir_checkkeys.html&quot;}, '*');"><code>_bt_oppodir_checkkeys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_saveitem.html&quot;}, '*');"><code>_bt_saveitem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1061" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_setuppostingitems.html&quot;}, '*');"><code>_bt_setuppostingitems</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1099" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_savepostingitem.html&quot;}, '*');"><code>_bt_savepostingitem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/nbtree/nbtreadpage.c.html&quot;}, '*');"><code>LOOK_AHEAD_REQUIRED_RECHECKS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/nbtree/nbtreadpage.c.html&quot;}, '*');"><code>LOOK_AHEAD_DEFAULT_DISTANCE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/nbtree/nbtreadpage.c.html&quot;}, '*');"><code>NSKIPADVANCES_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_checkkeys.html&quot;}, '*');"><code>_bt_checkkeys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_check_compare.html&quot;}, '*');"><code>_bt_check_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_check_rowcompare.html&quot;}, '*');"><code>_bt_check_rowcompare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_rowcompare_cmpresult.html&quot;}, '*');"><code>_bt_rowcompare_cmpresult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L1853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_tuple_before_array_skeys.html&quot;}, '*');"><code>_bt_tuple_before_array_skeys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L2051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_checkkeys_look_ahead.html&quot;}, '*');"><code>_bt_checkkeys_look_ahead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L2181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_advance_array_keys.html&quot;}, '*');"><code>_bt_advance_array_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L2867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_advance_array_keys_increment.html&quot;}, '*');"><code>_bt_advance_array_keys_increment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_array_increment.html&quot;}, '*');"><code>_bt_array_increment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_array_decrement.html&quot;}, '*');"><code>_bt_array_decrement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_array_set_low_or_high.html&quot;}, '*');"><code>_bt_array_set_low_or_high</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_skiparray_set_element.html&quot;}, '*');"><code>_bt_skiparray_set_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_skiparray_set_isnull.html&quot;}, '*');"><code>_bt_skiparray_set_isnull</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_compare_array_skey.html&quot;}, '*');"><code>_bt_compare_array_skey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3414" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_binsrch_array_skey.html&quot;}, '*');"><code>_bt_binsrch_array_skey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_binsrch_skiparray_skey.html&quot;}, '*');"><code>_bt_binsrch_skiparray_skey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/nbtree/nbtreadpage.c.html#L3670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtreadpage_c___bt_verify_keys_with_arraykeys.html&quot;}, '*');"><code>_bt_verify_keys_with_arraykeys</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/relscan.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__nbtree__nbtreadpage_c__BTReadPageState.html" target="wiki-view"><code>BTReadPageState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

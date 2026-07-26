@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/tlist.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/tlist.c.html&quot;}, '*');">src/backend/optimizer/util/tlist.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1341</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_item.html&quot;}, '*');"><code>split_pathtarget_item</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_context.html&quot;}, '*');"><code>split_pathtarget_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_member.html&quot;}, '*');"><code>tlist_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_member_match_var.html&quot;}, '*');"><code>tlist_member_match_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_to_flat_tlist.html&quot;}, '*');"><code>add_to_flat_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_tlist_exprs.html&quot;}, '*');"><code>get_tlist_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__count_nonjunk_tlist_entries.html&quot;}, '*');"><code>count_nonjunk_tlist_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_exprs.html&quot;}, '*');"><code>tlist_same_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_datatypes.html&quot;}, '*');"><code>tlist_same_datatypes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_collations.html&quot;}, '*');"><code>tlist_same_collations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__apply_tlist_labeling.html&quot;}, '*');"><code>apply_tlist_labeling</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgroupref_tle.html&quot;}, '*');"><code>get_sortgroupref_tle</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/tlist.c.html&quot;}, '*');"><code>IS_SRF_CALL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgroupclause_tle.html&quot;}, '*');"><code>get_sortgroupclause_tle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgroupclause_expr.html&quot;}, '*');"><code>get_sortgroupclause_expr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgrouplist_exprs.html&quot;}, '*');"><code>get_sortgrouplist_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgroupref_clause.html&quot;}, '*');"><code>get_sortgroupref_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__get_sortgroupref_clause_noerr.html&quot;}, '*');"><code>get_sortgroupref_clause_noerr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__extract_grouping_ops.html&quot;}, '*');"><code>extract_grouping_ops</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__extract_grouping_collations.html&quot;}, '*');"><code>extract_grouping_collations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__extract_grouping_cols.html&quot;}, '*');"><code>extract_grouping_cols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;}, '*');"><code>grouping_is_sortable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_hashable.html&quot;}, '*');"><code>grouping_is_hashable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__make_pathtarget_from_tlist.html&quot;}, '*');"><code>make_pathtarget_from_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L632" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__make_tlist_from_pathtarget.html&quot;}, '*');"><code>make_tlist_from_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__copy_pathtarget.html&quot;}, '*');"><code>copy_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__create_empty_pathtarget.html&quot;}, '*');"><code>create_empty_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_column_to_pathtarget.html&quot;}, '*');"><code>add_column_to_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_new_column_to_pathtarget.html&quot;}, '*');"><code>add_new_column_to_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_new_columns_to_pathtarget.html&quot;}, '*');"><code>add_new_columns_to_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__apply_pathtarget_labeling_to_tlist.html&quot;}, '*');"><code>apply_pathtarget_labeling_to_tlist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L844" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_at_srfs.html&quot;}, '*');"><code>split_pathtarget_at_srfs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_at_srfs_grouping.html&quot;}, '*');"><code>split_pathtarget_at_srfs_grouping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_at_srfs_extended.html&quot;}, '*');"><code>split_pathtarget_at_srfs_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L1143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_walker.html&quot;}, '*');"><code>split_pathtarget_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L1284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_sp_item_to_pathtarget.html&quot;}, '*');"><code>add_sp_item_to_pathtarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/tlist.c.html#L1330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__add_sp_items_to_pathtarget.html&quot;}, '*');"><code>add_sp_items_to_pathtarget</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/tlist.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_item.html" target="wiki-view"><code>split_pathtarget_item</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__split_pathtarget_context.html" target="wiki-view"><code>split_pathtarget_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__tlist_member.html" target="wiki-view"><code>tlist_member</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__tlist_member_match_var.html" target="wiki-view"><code>tlist_member_match_var</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__add_to_flat_tlist.html" target="wiki-view"><code>add_to_flat_tlist</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__get_tlist_exprs.html" target="wiki-view"><code>get_tlist_exprs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__count_nonjunk_tlist_entries.html" target="wiki-view"><code>count_nonjunk_tlist_entries</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__tlist_same_exprs.html" target="wiki-view"><code>tlist_same_exprs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__tlist_same_datatypes.html" target="wiki-view"><code>tlist_same_datatypes</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__tlist_same_collations.html" target="wiki-view"><code>tlist_same_collations</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__apply_tlist_labeling.html" target="wiki-view"><code>apply_tlist_labeling</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__tlist_c__get_sortgroupref_tle.html" target="wiki-view"><code>get_sortgroupref_tle</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

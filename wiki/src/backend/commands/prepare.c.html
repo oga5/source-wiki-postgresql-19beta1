@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/prepare.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/prepare.c.html&quot;}, '*');">src/backend/commands/prepare.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 762</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__PrepareQuery.html&quot;}, '*');"><code>PrepareQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__ExecuteQuery.html&quot;}, '*');"><code>ExecuteQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__EvaluateParams.html&quot;}, '*');"><code>EvaluateParams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__InitQueryHashTable.html&quot;}, '*');"><code>InitQueryHashTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__StorePreparedStatement.html&quot;}, '*');"><code>StorePreparedStatement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__FetchPreparedStatement.html&quot;}, '*');"><code>FetchPreparedStatement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__FetchPreparedStatementResultDesc.html&quot;}, '*');"><code>FetchPreparedStatementResultDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__FetchPreparedStatementTargetList.html&quot;}, '*');"><code>FetchPreparedStatementTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__DeallocateQuery.html&quot;}, '*');"><code>DeallocateQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__DropPreparedStatement.html&quot;}, '*');"><code>DropPreparedStatement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__DropAllPreparedStatements.html&quot;}, '*');"><code>DropAllPreparedStatements</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__ExplainExecuteQuery.html&quot;}, '*');"><code>ExplainExecuteQuery</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/prepare.c.html&quot;}, '*');"><code>prepared_queries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__pg_prepared_statement.html&quot;}, '*');"><code>pg_prepared_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/prepare.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__prepare_c__build_regtype_array.html&quot;}, '*');"><code>build_regtype_array</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/createas.h</code></li>
+<li><code>commands/explain.h</code></li>
+<li><code>commands/explain_format.h</code></li>
+<li><code>commands/explain_state.h</code></li>
+<li><code>commands/prepare.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>tcop/pquery.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 22</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__PrepareQuery.html" target="wiki-view"><code>PrepareQuery</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__ExecuteQuery.html" target="wiki-view"><code>ExecuteQuery</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__EvaluateParams.html" target="wiki-view"><code>EvaluateParams</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__InitQueryHashTable.html" target="wiki-view"><code>InitQueryHashTable</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__StorePreparedStatement.html" target="wiki-view"><code>StorePreparedStatement</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__FetchPreparedStatement.html" target="wiki-view"><code>FetchPreparedStatement</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__FetchPreparedStatementResultDesc.html" target="wiki-view"><code>FetchPreparedStatementResultDesc</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__FetchPreparedStatementTargetList.html" target="wiki-view"><code>FetchPreparedStatementTargetList</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__DeallocateQuery.html" target="wiki-view"><code>DeallocateQuery</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__DropPreparedStatement.html" target="wiki-view"><code>DropPreparedStatement</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__DropAllPreparedStatements.html" target="wiki-view"><code>DropAllPreparedStatements</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__prepare_c__ExplainExecuteQuery.html" target="wiki-view"><code>ExplainExecuteQuery</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/common/reloptions.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');">src/backend/access/common/reloptions.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2282</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__initialize_reloptions.html&quot;}, '*');"><code>initialize_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_reloption_kind.html&quot;}, '*');"><code>add_reloption_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_reloption.html&quot;}, '*');"><code>add_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L791" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_local_reloptions.html&quot;}, '*');"><code>init_local_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__register_reloptions_validator.html&quot;}, '*');"><code>register_reloptions_validator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_reloption.html&quot;}, '*');"><code>add_local_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__allocate_reloption.html&quot;}, '*');"><code>allocate_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_bool_reloption.html&quot;}, '*');"><code>init_bool_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L909" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_bool_reloption.html&quot;}, '*');"><code>add_bool_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_bool_reloption.html&quot;}, '*');"><code>add_local_bool_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__allocateReloptStruct.html&quot;}, '*');"><code>allocateReloptStruct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__AlterTableGetRelOptionsLockLevel.html&quot;}, '*');"><code>AlterTableGetRelOptionsLockLevel</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>boolRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>ternaryRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>intRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>realRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>StdRdOptIndexCleanupValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L534" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>gistBufferingOptValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>viewCheckOptValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>enumRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>stringRelOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>relOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>last_assigned_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>num_custom_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>custom_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>need_initialization</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/reloptions.c.html&quot;}, '*');"><code>GET_STRING_RELOPTION_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_ternary_reloption.html&quot;}, '*');"><code>init_ternary_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L956" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_ternary_reloption.html&quot;}, '*');"><code>add_ternary_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_ternary_reloption.html&quot;}, '*');"><code>add_local_ternary_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L990" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_int_reloption.html&quot;}, '*');"><code>init_int_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_int_reloption.html&quot;}, '*');"><code>add_int_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_int_reloption.html&quot;}, '*');"><code>add_local_int_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_real_reloption.html&quot;}, '*');"><code>init_real_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_real_reloption.html&quot;}, '*');"><code>add_real_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1081" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_real_reloption.html&quot;}, '*');"><code>add_local_real_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_enum_reloption.html&quot;}, '*');"><code>init_enum_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_enum_reloption.html&quot;}, '*');"><code>add_enum_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_enum_reloption.html&quot;}, '*');"><code>add_local_enum_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__init_string_reloption.html&quot;}, '*');"><code>init_string_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_string_reloption.html&quot;}, '*');"><code>add_string_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__add_local_string_reloption.html&quot;}, '*');"><code>add_local_string_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__transformRelOptions.html&quot;}, '*');"><code>transformRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__untransformRelOptions.html&quot;}, '*');"><code>untransformRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__extractRelOptions.html&quot;}, '*');"><code>extractRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parseRelOptionsInternal.html&quot;}, '*');"><code>parseRelOptionsInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1617" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parseRelOptions.html&quot;}, '*');"><code>parseRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parseLocalRelOptions.html&quot;}, '*');"><code>parseLocalRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parse_one_reloption.html&quot;}, '*');"><code>parse_one_reloption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__fillRelOptions.html&quot;}, '*');"><code>fillRelOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__default_reloptions.html&quot;}, '*');"><code>default_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__build_reloptions.html&quot;}, '*');"><code>build_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__build_local_reloptions.html&quot;}, '*');"><code>build_local_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__partitioned_table_reloptions.html&quot;}, '*');"><code>partitioned_table_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__view_reloptions.html&quot;}, '*');"><code>view_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__heap_reloptions.html&quot;}, '*');"><code>heap_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__index_reloptions.html&quot;}, '*');"><code>index_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attribute_reloptions.html&quot;}, '*');"><code>attribute_reloptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/reloptions.c.html#L2230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__tablespace_reloptions.html&quot;}, '*');"><code>tablespace_reloptions</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/utils/float.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/float.h.html&quot;}, '*');"><code>float.h</code></a></li>
+<li><code>access/gist_private.h</code></li>
+<li><code>access/hash.h</code></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/nbtree.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/spgist_private.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>storage/lock.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/attoptcache.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 20</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__initialize_reloptions.html" target="wiki-view"><code>initialize_reloptions</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__add_reloption_kind.html" target="wiki-view"><code>add_reloption_kind</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__add_reloption.html" target="wiki-view"><code>add_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__init_local_reloptions.html" target="wiki-view"><code>init_local_reloptions</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__register_reloptions_validator.html" target="wiki-view"><code>register_reloptions_validator</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__add_local_reloption.html" target="wiki-view"><code>add_local_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__allocate_reloption.html" target="wiki-view"><code>allocate_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__init_bool_reloption.html" target="wiki-view"><code>init_bool_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__add_bool_reloption.html" target="wiki-view"><code>add_bool_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__add_local_bool_reloption.html" target="wiki-view"><code>add_local_bool_reloption</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__allocateReloptStruct.html" target="wiki-view"><code>allocateReloptStruct</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__reloptions_c__AlterTableGetRelOptionsLockLevel.html" target="wiki-view"><code>AlterTableGetRelOptionsLockLevel</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

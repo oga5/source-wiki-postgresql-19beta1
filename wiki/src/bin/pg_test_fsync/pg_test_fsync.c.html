@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_test_fsync/pg_test_fsync.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');">src/bin/pg_test_fsync/pg_test_fsync.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_test_fsync</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 650</li>
+<li><code>handle_args</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__prepare_buf.html&quot;}, '*');"><code>prepare_buf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open.html&quot;}, '*');"><code>test_open</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;}, '*');"><code>open_direct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html&quot;}, '*');"><code>test_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open_syncs.html&quot;}, '*');"><code>test_open_syncs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open_sync.html&quot;}, '*');"><code>test_open_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_file_descriptor_sync.html&quot;}, '*');"><code>test_file_descriptor_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_non_sync.html&quot;}, '*');"><code>test_non_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__signal_cleanup.html&quot;}, '*');"><code>signal_cleanup</code></a></li>
+<li><code>pg_fsync_writethrough</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__print_elapse.html&quot;}, '*');"><code>print_elapse</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>FSYNC_FILENAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>XLOG_BLCKSZ_K</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>LABEL_FORMAT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>NA_FORMAT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>OPS_FORMAT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>USECS_SEC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>START_TIMER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>STOP_TIMER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>secs_per_test</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>needs_unlink</code></a></li>
+<li><code>filename</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>start_t</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>alarm_triggered</code></a></li>
+<li><code>die</code></li>
+<li><code>main</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__process_alarm.html&quot;}, '*');"><code>process_alarm</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>signal.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__handle_args.html" target="wiki-view"><code>handle_args</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__prepare_buf.html" target="wiki-view"><code>prepare_buf</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open.html" target="wiki-view"><code>test_open</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html" target="wiki-view"><code>open_direct</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html" target="wiki-view"><code>test_sync</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open_syncs.html" target="wiki-view"><code>test_open_syncs</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_open_sync.html" target="wiki-view"><code>test_open_sync</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_file_descriptor_sync.html" target="wiki-view"><code>test_file_descriptor_sync</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_non_sync.html" target="wiki-view"><code>test_non_sync</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__signal_cleanup.html" target="wiki-view"><code>signal_cleanup</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__pg_fsync_writethrough.html" target="wiki-view"><code>pg_fsync_writethrough</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_test_fsync__pg_test_fsync_c__print_elapse.html" target="wiki-view"><code>print_elapse</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

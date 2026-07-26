@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/mmgr/slab.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');">src/backend/utils/mmgr/slab.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/mmgr</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1194</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContext.html&quot;}, '*');"><code>SlabContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabBlock.html&quot;}, '*');"><code>SlabBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabBlocklistIndex.html&quot;}, '*');"><code>SlabBlocklistIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabGetNextFreeChunk.html&quot;}, '*');"><code>SlabGetNextFreeChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContextCreate.html&quot;}, '*');"><code>SlabContextCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabReset.html&quot;}, '*');"><code>SlabReset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L505" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabDelete.html&quot;}, '*');"><code>SlabDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAllocSetupNewChunk.html&quot;}, '*');"><code>SlabAllocSetupNewChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAllocInvalidSize.html&quot;}, '*');"><code>SlabAllocInvalidSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html&quot;}, '*');"><code>SlabAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabFree.html&quot;}, '*');"><code>SlabFree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabRealloc.html&quot;}, '*');"><code>SlabRealloc</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>Slab_BLOCKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>Slab_CONTEXT_HDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SLAB_BLOCKLIST_COUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SLAB_MAXIMUM_EMPTY_BLOCKS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>Slab_CHUNKHDRSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabChunkGetPointer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabBlockGetChunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabChunkIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabChunkMod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SlabBlockIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabFindNextBlockListIndex.html&quot;}, '*');"><code>SlabFindNextBlockListIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAllocFromNewBlock.html&quot;}, '*');"><code>SlabAllocFromNewBlock</code></a></li>
+<li><code>pg_noinline</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabGetChunkContext.html&quot;}, '*');"><code>SlabGetChunkContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L926" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabGetChunkSpace.html&quot;}, '*');"><code>SlabGetChunkSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabIsEmpty.html&quot;}, '*');"><code>SlabIsEmpty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L968" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabStats.html&quot;}, '*');"><code>SlabStats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L1036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabCheck.html&quot;}, '*');"><code>SlabCheck</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabContext.html" target="wiki-view"><code>SlabContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabBlock.html" target="wiki-view"><code>SlabBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabBlocklistIndex.html" target="wiki-view"><code>SlabBlocklistIndex</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabGetNextFreeChunk.html" target="wiki-view"><code>SlabGetNextFreeChunk</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabContextCreate.html" target="wiki-view"><code>SlabContextCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabReset.html" target="wiki-view"><code>SlabReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabDelete.html" target="wiki-view"><code>SlabDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAllocSetupNewChunk.html" target="wiki-view"><code>SlabAllocSetupNewChunk</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAllocInvalidSize.html" target="wiki-view"><code>SlabAllocInvalidSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html" target="wiki-view"><code>SlabAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabFree.html" target="wiki-view"><code>SlabFree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabRealloc.html" target="wiki-view"><code>SlabRealloc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

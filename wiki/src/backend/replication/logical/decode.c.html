@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/decode.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/decode.c.html&quot;}, '*');">src/backend/replication/logical/decode.c</a></h1>
+<h2>概要</h2>
+<p>/* -------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1346</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__LogicalDecodingProcessRecord.html&quot;}, '*');"><code>LogicalDecodingProcessRecord</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__FilterPrepare.html&quot;}, '*');"><code>FilterPrepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__FilterByOrigin.html&quot;}, '*');"><code>FilterByOrigin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeCommit.html&quot;}, '*');"><code>DecodeCommit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodePrepare.html&quot;}, '*');"><code>DecodePrepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeAbort.html&quot;}, '*');"><code>DecodeAbort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeInsert.html&quot;}, '*');"><code>DecodeInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeUpdate.html&quot;}, '*');"><code>DecodeUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeDelete.html&quot;}, '*');"><code>DecodeDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeTruncate.html&quot;}, '*');"><code>DecodeTruncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeMultiInsert.html&quot;}, '*');"><code>DecodeMultiInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeSpecConfirm.html&quot;}, '*');"><code>DecodeSpecConfirm</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__xlog_decode.html&quot;}, '*');"><code>xlog_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__xlog2_decode.html&quot;}, '*');"><code>xlog2_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__xact_decode.html&quot;}, '*');"><code>xact_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__standby_decode.html&quot;}, '*');"><code>standby_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L421" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__heap2_decode.html&quot;}, '*');"><code>heap2_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__heap_decode.html&quot;}, '*');"><code>heap_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__logicalmsg_decode.html&quot;}, '*');"><code>logicalmsg_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeXLogTuple.html&quot;}, '*');"><code>DecodeXLogTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/decode.c.html#L1325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__decode_c__DecodeTXNNeedSkip.html&quot;}, '*');"><code>DecodeTXNNeedSkip</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heapam_xlog.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogreader.h</code></li>
+<li><code>access/xlogrecord.h</code></li>
+<li><code>catalog/pg_control.h</code></li>
+<li><code>commands/repack.h</code></li>
+<li><code>replication/decode.h</code></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/message.h</code></li>
+<li><code>replication/reorderbuffer.h</code></li>
+<li><code>replication/snapbuild.h</code></li>
+<li><code>storage/standbydefs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 15</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__LogicalDecodingProcessRecord.html" target="wiki-view"><code>LogicalDecodingProcessRecord</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__FilterPrepare.html" target="wiki-view"><code>FilterPrepare</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__FilterByOrigin.html" target="wiki-view"><code>FilterByOrigin</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeCommit.html" target="wiki-view"><code>DecodeCommit</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodePrepare.html" target="wiki-view"><code>DecodePrepare</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeAbort.html" target="wiki-view"><code>DecodeAbort</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeInsert.html" target="wiki-view"><code>DecodeInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeUpdate.html" target="wiki-view"><code>DecodeUpdate</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeDelete.html" target="wiki-view"><code>DecodeDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeTruncate.html" target="wiki-view"><code>DecodeTruncate</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeMultiInsert.html" target="wiki-view"><code>DecodeMultiInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__decode_c__DecodeSpecConfirm.html" target="wiki-view"><code>DecodeSpecConfirm</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

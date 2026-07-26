@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/var.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/var.c.html&quot;}, '*');">src/backend/optimizer/util/var.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1408</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varnos_context.html&quot;}, '*');"><code>pull_varnos_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos_context.html&quot;}, '*');"><code>pull_varattnos_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_vars_context.html&quot;}, '*');"><code>pull_vars_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__locate_var_of_level_context.html&quot;}, '*');"><code>locate_var_of_level_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_var_clause_context.html&quot;}, '*');"><code>pull_var_clause_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_join_alias_vars_context.html&quot;}, '*');"><code>flatten_join_alias_vars_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varnos.html&quot;}, '*');"><code>pull_varnos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varnos_of_level.html&quot;}, '*');"><code>pull_varnos_of_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varnos_walker.html&quot;}, '*');"><code>pull_varnos_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;}, '*');"><code>pull_varattnos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos_walker.html&quot;}, '*');"><code>pull_varattnos_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_vars_of_level.html&quot;}, '*');"><code>pull_vars_of_level</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_vars_walker.html&quot;}, '*');"><code>pull_vars_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_var_clause.html&quot;}, '*');"><code>contain_var_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_var_clause_walker.html&quot;}, '*');"><code>contain_var_clause_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_vars_of_level.html&quot;}, '*');"><code>contain_vars_of_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_vars_of_level_walker.html&quot;}, '*');"><code>contain_vars_of_level_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_vars_returning_old_or_new.html&quot;}, '*');"><code>contain_vars_returning_old_or_new</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__contain_vars_returning_old_or_new_walker.html&quot;}, '*');"><code>contain_vars_returning_old_or_new_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__locate_var_of_level.html&quot;}, '*');"><code>locate_var_of_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__locate_var_of_level_walker.html&quot;}, '*');"><code>locate_var_of_level_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_var_clause.html&quot;}, '*');"><code>pull_var_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_var_clause_walker.html&quot;}, '*');"><code>pull_var_clause_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_join_alias_vars.html&quot;}, '*');"><code>flatten_join_alias_vars</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_join_alias_for_parser.html&quot;}, '*');"><code>flatten_join_alias_for_parser</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_join_alias_vars_mutator.html&quot;}, '*');"><code>flatten_join_alias_vars_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_group_exprs.html&quot;}, '*');"><code>flatten_group_exprs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__flatten_group_exprs_mutator.html&quot;}, '*');"><code>flatten_group_exprs_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__mark_nullable_by_grouping.html&quot;}, '*');"><code>mark_nullable_by_grouping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__add_nullingrels_if_needed.html&quot;}, '*');"><code>add_nullingrels_if_needed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__is_standard_join_alias_expression.html&quot;}, '*');"><code>is_standard_join_alias_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__adjust_standard_join_alias_expression.html&quot;}, '*');"><code>adjust_standard_join_alias_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/var.c.html#L1391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__alias_relid_set.html&quot;}, '*');"><code>alias_relid_set</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/placeholder.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varnos_context.html" target="wiki-view"><code>pull_varnos_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varattnos_context.html" target="wiki-view"><code>pull_varattnos_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_vars_context.html" target="wiki-view"><code>pull_vars_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__locate_var_of_level_context.html" target="wiki-view"><code>locate_var_of_level_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_var_clause_context.html" target="wiki-view"><code>pull_var_clause_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__flatten_join_alias_vars_context.html" target="wiki-view"><code>flatten_join_alias_vars_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varnos.html" target="wiki-view"><code>pull_varnos</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varnos_of_level.html" target="wiki-view"><code>pull_varnos_of_level</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varnos_walker.html" target="wiki-view"><code>pull_varnos_walker</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varattnos.html" target="wiki-view"><code>pull_varattnos</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_varattnos_walker.html" target="wiki-view"><code>pull_varattnos_walker</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__var_c__pull_vars_of_level.html" target="wiki-view"><code>pull_vars_of_level</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

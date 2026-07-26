@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/contrib__hstore_plpython__hstore_plpython_c__plpython_to_hstore.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/hstore_plpython/hstore_plpython.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore_plpython__hstore_plpython_c__plpython_to_hstore.html&quot;}, '*');">plpython_to_hstore</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/hstore_plpython/hstore_plpython.c:125</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__hstore_plpython.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__hstore_plpython.html&quot;, &quot;source&quot;: &quot;source/contrib/hstore_plpython/hstore_plpython.c.html&quot;}, '*');"><code>module:contrib/hstore_plpython</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum plpython_to_hstore(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 19)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <code>hstoreCheckKeyLen</code>, <code>hstoreCheckValLen</code>, <code>hstorePairs</code>, <code>hstoreUniquePairs</code>, <code>PLyObject_AsString</code></li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/contrib/hstore/hstore.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_h__HStore.html&quot;}, '*');"><code>HStore</code></a>, <code>int32</code>, <a class="wiki-source-link" href="../../source/contrib/hstore/hstore.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_h__Pairs.html&quot;}, '*');"><code>Pairs</code></a>, <code>PG_FUNCTION_ARGS</code>, <code>Py_ssize_t</code>, <code>PyObject</code></p>
+<h2>ソース抜粋</h2>
+<p>~~~c Datum <a class="wiki-source-link" href="../../source/contrib/hstore_plpython/hstore_plpython.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore_plpython__hstore_plpython_c__plpython_to_hstore.html&quot;}, '*');">plpython_to_hstore</a>(PG_FUNCTION_ARGS) { PyObject   *dict; PyObject   *volatile <a class="wiki-source-link" href="../../source/src/test/modules/test_tidstore/test_tidstore.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/modules/test_tidstore/test_tidstore.c.html&quot;}, '*');">items</a>; Py_ssize_t	pcount; <a class="wiki-source-link" href="../../source/contrib/hstore/hstore.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_h__HStore.html&quot;}, '*');">HStore</a>	   *volatile out;</p>
+<p>dict = (PyObject *) <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_GETARG_POINTER</a>(0);</p>
+<p>/*</p>
+<ul>
+<li>As of Python 3, PyMapping_Check() <a class="wiki-source-link" href="../../source/src/interfaces/libpq-oauth/test-oauth-curl.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq-oauth/test-oauth-curl.c.html&quot;}, '*');">is</a> unreliable unless one first checks</li>
+<li>that the object isn&#x27;t a sequence.  (Cleaner solutions exist, but not</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/regex/regc_locale.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_locale_c__before.html&quot;}, '*');">before</a> Python 3.10, which we&#x27;re not prepared to require yet.)</li>
+<p>*/ if (PySequence_Check(dict) || !PyMapping_Check(dict)) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_WRONG_OBJECT_TYPE), errmsg(&quot;not a Python mapping&quot;)));</p>
+</ul>
+<p>pcount = PyMapping_Size(dict); <a class="wiki-source-link" href="../../source/src/test/modules/test_tidstore/test_tidstore.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/modules/test_tidstore/test_tidstore.c.html&quot;}, '*');">items</a> = PyMapping_Items(dict);</p>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">PG_TRY</a>(); { int32		buflen; Py_ssize_t	i; <a class="wiki-source-link" href="../../source/contrib/hstore/hstore.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_h__Pairs.html&quot;}, '*');">Pairs</a>	   *pairs;</p>
+<p>pairs = palloc_array(<a class="wiki-source-link" href="../../source/contrib/hstore/hstore.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_h__Pairs.html&quot;}, '*');">Pairs</a>, pcount);</p>
+<p>for (i = 0; i &lt; pcount; i++) { PyObject   *tuple; PyObject   *key; PyObject   *<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>;</p>
+<p>tuple = PyList_GetItem(<a class="wiki-source-link" href="../../source/src/test/modules/test_tidstore/test_tidstore.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/modules/test_tidstore/test_tidstore.c.html&quot;}, '*');">items</a>, i); key = PyTuple_GetItem(tuple, 0); <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a> = PyTuple_GetItem(tuple, 1);</p>
+<p>pairs[i].key = PLyObject_AsString(key); pairs[i].keylen = hstoreCheckKeyLen(strlen(pairs[i].key)); pairs[i].needfree = <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');">true</a>;</p>
+<p>if (<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a> == Py_None) { pairs[i].val = NULL; pairs[i].vallen = 0; pairs[i].isnull = <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');">true</a>; } else { pairs[i].val = PLyObject_AsString(<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>); pairs[i].vallen = hstoreCheckValLen(strlen(pairs[i].val)); pairs[i].isnull = <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');">false</a>; } }</p>
+<p>pcount = hstoreUniquePairs(pairs, pcount, &amp;buflen); ~~~</p>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

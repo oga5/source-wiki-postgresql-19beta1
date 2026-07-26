@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/ipc/standby.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');">src/backend/storage/ipc/standby.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/ipc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1528</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__RecoveryLockEntry.html&quot;}, '*');"><code>RecoveryLockEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__RecoveryLockXidEntry.html&quot;}, '*');"><code>RecoveryLockXidEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__InitRecoveryTransactionEnvironment.html&quot;}, '*');"><code>InitRecoveryTransactionEnvironment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ShutdownRecoveryTransactionEnvironment.html&quot;}, '*');"><code>ShutdownRecoveryTransactionEnvironment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__GetStandbyLimitTime.html&quot;}, '*');"><code>GetStandbyLimitTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__WaitExceedsMaxStandbyDelay.html&quot;}, '*');"><code>WaitExceedsMaxStandbyDelay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogRecoveryConflict.html&quot;}, '*');"><code>LogRecoveryConflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithVirtualXIDs.html&quot;}, '*');"><code>ResolveRecoveryConflictWithVirtualXIDs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithSnapshot.html&quot;}, '*');"><code>ResolveRecoveryConflictWithSnapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithSnapshotFullXid.html&quot;}, '*');"><code>ResolveRecoveryConflictWithSnapshotFullXid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithTablespace.html&quot;}, '*');"><code>ResolveRecoveryConflictWithTablespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithDatabase.html&quot;}, '*');"><code>ResolveRecoveryConflictWithDatabase</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>max_standby_archive_delay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>max_standby_streaming_delay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>log_recovery_conflict_waits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>RecoveryLockHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>RecoveryLockXidHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>got_standby_deadlock_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>got_standby_delay_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>got_standby_lock_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>STANDBY_INITIAL_WAIT_US</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>standbyWait_us</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithLock.html&quot;}, '*');"><code>ResolveRecoveryConflictWithLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithBufferPin.html&quot;}, '*');"><code>ResolveRecoveryConflictWithBufferPin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__SendRecoveryConflictWithBufferPin.html&quot;}, '*');"><code>SendRecoveryConflictWithBufferPin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__CheckRecoveryConflictDeadlock.html&quot;}, '*');"><code>CheckRecoveryConflictDeadlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyDeadLockHandler.html&quot;}, '*');"><code>StandbyDeadLockHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyTimeoutHandler.html&quot;}, '*');"><code>StandbyTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyLockTimeoutHandler.html&quot;}, '*');"><code>StandbyLockTimeoutHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyAcquireAccessExclusiveLock.html&quot;}, '*');"><code>StandbyAcquireAccessExclusiveLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyReleaseXidEntryLocks.html&quot;}, '*');"><code>StandbyReleaseXidEntryLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyReleaseLocks.html&quot;}, '*');"><code>StandbyReleaseLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyReleaseLockTree.html&quot;}, '*');"><code>StandbyReleaseLockTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyReleaseAllLocks.html&quot;}, '*');"><code>StandbyReleaseAllLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__StandbyReleaseOldLocks.html&quot;}, '*');"><code>StandbyReleaseOldLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__standby_redo.html&quot;}, '*');"><code>standby_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogStandbySnapshot.html&quot;}, '*');"><code>LogStandbySnapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogCurrentRunningXacts.html&quot;}, '*');"><code>LogCurrentRunningXacts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogAccessExclusiveLocks.html&quot;}, '*');"><code>LogAccessExclusiveLocks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogAccessExclusiveLock.html&quot;}, '*');"><code>LogAccessExclusiveLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogAccessExclusiveLockPrepare.html&quot;}, '*');"><code>LogAccessExclusiveLockPrepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogStandbyInvalidations.html&quot;}, '*');"><code>LogStandbyInvalidations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/standby.c.html#L1494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__get_recovery_conflict_desc.html&quot;}, '*');"><code>get_recovery_conflict_desc</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/slot.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/sinvaladt.h</code></li>
+<li><code>storage/standby.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/timeout.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 21</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__RecoveryLockEntry.html" target="wiki-view"><code>RecoveryLockEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__RecoveryLockXidEntry.html" target="wiki-view"><code>RecoveryLockXidEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__InitRecoveryTransactionEnvironment.html" target="wiki-view"><code>InitRecoveryTransactionEnvironment</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ShutdownRecoveryTransactionEnvironment.html" target="wiki-view"><code>ShutdownRecoveryTransactionEnvironment</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__GetStandbyLimitTime.html" target="wiki-view"><code>GetStandbyLimitTime</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__WaitExceedsMaxStandbyDelay.html" target="wiki-view"><code>WaitExceedsMaxStandbyDelay</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__LogRecoveryConflict.html" target="wiki-view"><code>LogRecoveryConflict</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithVirtualXIDs.html" target="wiki-view"><code>ResolveRecoveryConflictWithVirtualXIDs</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithSnapshot.html" target="wiki-view"><code>ResolveRecoveryConflictWithSnapshot</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithSnapshotFullXid.html" target="wiki-view"><code>ResolveRecoveryConflictWithSnapshotFullXid</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithTablespace.html" target="wiki-view"><code>ResolveRecoveryConflictWithTablespace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__standby_c__ResolveRecoveryConflictWithDatabase.html" target="wiki-view"><code>ResolveRecoveryConflictWithDatabase</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

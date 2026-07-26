@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/execParallel.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');">src/backend/executor/execParallel.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1616</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__FixedParallelExecutorState.html&quot;}, '*');"><code>FixedParallelExecutorState</code></a></li>
+<li><code>SharedExecutorInstrumentation</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelEstimateContext.html&quot;}, '*');"><code>ExecParallelEstimateContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelInitializeDSMContext.html&quot;}, '*');"><code>ExecParallelInitializeDSMContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecSerializePlan.html&quot;}, '*');"><code>ExecSerializePlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelEstimate.html&quot;}, '*');"><code>ExecParallelEstimate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__EstimateParamExecSpace.html&quot;}, '*');"><code>EstimateParamExecSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelInitializeDSM.html&quot;}, '*');"><code>ExecParallelInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecInitParallelPlan.html&quot;}, '*');"><code>ExecInitParallelPlan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelCreateReaders.html&quot;}, '*');"><code>ExecParallelCreateReaders</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1018" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelReInitializeDSM.html&quot;}, '*');"><code>ExecParallelReInitializeDSM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelInitializeWorker.html&quot;}, '*');"><code>ExecParallelInitializeWorker</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_EXECUTOR_FIXED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_PLANNEDSTMT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_PARAMLISTINFO</code></a></li>
+<li><code>PARALLEL_KEY_BUFFER_USAGE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_TUPLE_QUEUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_INSTRUMENTATION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_DSA</code></a></li>
+<li><code>PARALLEL_KEY_QUERY_TEXT</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_KEY_JIT_INSTRUMENTATION</code></a></li>
+<li><code>PARALLEL_KEY_WAL_USAGE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>PARALLEL_TUPLE_QUEUE_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execParallel.c.html&quot;}, '*');"><code>GetInstrumentationArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__SerializeParamExecParams.html&quot;}, '*');"><code>SerializeParamExecParams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__RestoreParamExecParams.html&quot;}, '*');"><code>RestoreParamExecParams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelSetupTupleQueues.html&quot;}, '*');"><code>ExecParallelSetupTupleQueues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelReinitialize.html&quot;}, '*');"><code>ExecParallelReinitialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelRetrieveInstrumentation.html&quot;}, '*');"><code>ExecParallelRetrieveInstrumentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelRetrieveJitInstrumentation.html&quot;}, '*');"><code>ExecParallelRetrieveJitInstrumentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelFinish.html&quot;}, '*');"><code>ExecParallelFinish</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelCleanup.html&quot;}, '*');"><code>ExecParallelCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelGetReceiver.html&quot;}, '*');"><code>ExecParallelGetReceiver</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelGetQueryDesc.html&quot;}, '*');"><code>ExecParallelGetQueryDesc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ExecParallelReportInstrumentation.html&quot;}, '*');"><code>ExecParallelReportInstrumentation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execParallel.c.html#L1513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execParallel_c__ParallelQueryMain.html&quot;}, '*');"><code>ParallelQueryMain</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>executor/execParallel.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeAgg.h</code></li>
+<li><code>executor/nodeAppend.h</code></li>
+<li><code>executor/nodeBitmapHeapscan.h</code></li>
+<li><code>executor/nodeBitmapIndexscan.h</code></li>
+<li><code>executor/nodeCustom.h</code></li>
+<li><code>executor/nodeForeignscan.h</code></li>
+<li><code>executor/nodeHash.h</code></li>
+<li><code>executor/nodeHashjoin.h</code></li>
+<li><code>executor/nodeIncrementalSort.h</code></li>
+<li><code>executor/nodeIndexonlyscan.h</code></li>
+<li><code>executor/nodeIndexscan.h</code></li>
+<li><code>executor/nodeMemoize.h</code></li>
+<li><code>executor/nodeSeqscan.h</code></li>
+<li><code>executor/nodeSort.h</code></li>
+<li><code>executor/nodeSubplan.h</code></li>
+<li><code>executor/nodeTidrangescan.h</code></li>
+<li><code>executor/tqueue.h</code></li>
+<li><code>jit/jit.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/proc.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/dsa.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 29</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__FixedParallelExecutorState.html" target="wiki-view"><code>FixedParallelExecutorState</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__SharedExecutorInstrumentation.html" target="wiki-view"><code>SharedExecutorInstrumentation</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelEstimateContext.html" target="wiki-view"><code>ExecParallelEstimateContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelInitializeDSMContext.html" target="wiki-view"><code>ExecParallelInitializeDSMContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecSerializePlan.html" target="wiki-view"><code>ExecSerializePlan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelEstimate.html" target="wiki-view"><code>ExecParallelEstimate</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__EstimateParamExecSpace.html" target="wiki-view"><code>EstimateParamExecSpace</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelInitializeDSM.html" target="wiki-view"><code>ExecParallelInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecInitParallelPlan.html" target="wiki-view"><code>ExecInitParallelPlan</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelCreateReaders.html" target="wiki-view"><code>ExecParallelCreateReaders</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelReInitializeDSM.html" target="wiki-view"><code>ExecParallelReInitializeDSM</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__execParallel_c__ExecParallelInitializeWorker.html" target="wiki-view"><code>ExecParallelInitializeWorker</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

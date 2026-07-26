@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/heap/vacuumlazy.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');">src/backend/access/heap/vacuumlazy.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/heap</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3883</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__VacErrPhase.html&quot;}, '*');"><code>VacErrPhase</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__LVRelState.html&quot;}, '*');"><code>LVRelState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__LVSavedErrInfo.html&quot;}, '*');"><code>LVSavedErrInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_eager_scan_setup.html&quot;}, '*');"><code>heap_vacuum_eager_scan_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_rel.html&quot;}, '*');"><code>heap_vacuum_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L1278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_heap.html&quot;}, '*');"><code>lazy_scan_heap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L1647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vac_scan_next_block.html&quot;}, '*');"><code>heap_vac_scan_next_block</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L1747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__find_next_unskippable_block.html&quot;}, '*');"><code>find_next_unskippable_block</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L1876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_new_or_empty.html&quot;}, '*');"><code>lazy_scan_new_or_empty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_prune.html&quot;}, '*');"><code>lazy_scan_prune</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_noprune.html&quot;}, '*');"><code>lazy_scan_noprune</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;}, '*');"><code>lazy_check_wraparound_failsafe</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>REL_TRUNCATE_MINIMUM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>REL_TRUNCATE_FRACTION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>VACUUM_TRUNCATE_LOCK_CHECK_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>VACUUM_TRUNCATE_LOCK_WAIT_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>VACUUM_TRUNCATE_LOCK_TIMEOUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>BYPASS_THRESHOLD_PAGES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>FAILSAFE_EVERY_PAGES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>VACUUM_FSM_EVERY_PAGES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>SKIP_PAGES_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>PREFETCH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>ParallelVacuumIsActive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>MAX_EAGER_FREEZE_SUCCESS_RATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/vacuumlazy.c.html&quot;}, '*');"><code>EAGER_SCAN_REGION_SIZE</code></a></li>
+<li><code>cmpOffsetNumbers</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum.html&quot;}, '*');"><code>lazy_vacuum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_all_indexes.html&quot;}, '*');"><code>lazy_vacuum_all_indexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__vacuum_reap_lp_read_stream_next.html&quot;}, '*');"><code>vacuum_reap_lp_read_stream_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_heap_rel.html&quot;}, '*');"><code>lazy_vacuum_heap_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_heap_page.html&quot;}, '*');"><code>lazy_vacuum_heap_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L2943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_cleanup_all_indexes.html&quot;}, '*');"><code>lazy_cleanup_all_indexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3012" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_one_index.html&quot;}, '*');"><code>lazy_vacuum_one_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3061" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_cleanup_one_index.html&quot;}, '*');"><code>lazy_cleanup_one_index</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__should_attempt_truncation.html&quot;}, '*');"><code>should_attempt_truncation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_truncate_heap.html&quot;}, '*');"><code>lazy_truncate_heap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__count_nondeletable_pages.html&quot;}, '*');"><code>count_nondeletable_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__dead_items_alloc.html&quot;}, '*');"><code>dead_items_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__dead_items_add.html&quot;}, '*');"><code>dead_items_add</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__dead_items_reset.html&quot;}, '*');"><code>dead_items_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__dead_items_cleanup.html&quot;}, '*');"><code>dead_items_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_page_is_all_visible.html&quot;}, '*');"><code>heap_page_is_all_visible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_page_would_be_all_visible.html&quot;}, '*');"><code>heap_page_would_be_all_visible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__update_relstats_all_indexes.html&quot;}, '*');"><code>update_relstats_all_indexes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__vacuum_error_callback.html&quot;}, '*');"><code>vacuum_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__update_vacuum_error_info.html&quot;}, '*');"><code>update_vacuum_error_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/vacuumlazy.c.html#L3876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__restore_vacuum_error_info.html&quot;}, '*');"><code>restore_vacuum_error_info</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/tidstore.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/storage.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/freespace.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/read_stream.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_rusage.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 29</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__VacErrPhase.html" target="wiki-view"><code>VacErrPhase</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__LVRelState.html" target="wiki-view"><code>LVRelState</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__LVSavedErrInfo.html" target="wiki-view"><code>LVSavedErrInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_eager_scan_setup.html" target="wiki-view"><code>heap_vacuum_eager_scan_setup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_rel.html" target="wiki-view"><code>heap_vacuum_rel</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_heap.html" target="wiki-view"><code>lazy_scan_heap</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__heap_vac_scan_next_block.html" target="wiki-view"><code>heap_vac_scan_next_block</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__find_next_unskippable_block.html" target="wiki-view"><code>find_next_unskippable_block</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_new_or_empty.html" target="wiki-view"><code>lazy_scan_new_or_empty</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_prune.html" target="wiki-view"><code>lazy_scan_prune</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_noprune.html" target="wiki-view"><code>lazy_scan_noprune</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view"><code>lazy_check_wraparound_failsafe</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

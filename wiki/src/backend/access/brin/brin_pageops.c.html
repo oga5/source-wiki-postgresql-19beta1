@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/brin/brin_pageops.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/brin/brin_pageops.c.html&quot;}, '*');">src/backend/access/brin/brin_pageops.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/brin</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 925</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_doupdate.html&quot;}, '*');"><code>brin_doupdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_can_do_samepage_update.html&quot;}, '*');"><code>brin_can_do_samepage_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_doinsert.html&quot;}, '*');"><code>brin_doinsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_page_init.html&quot;}, '*');"><code>brin_page_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_metapage_init.html&quot;}, '*');"><code>brin_metapage_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_start_evacuating_page.html&quot;}, '*');"><code>brin_start_evacuating_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_evacuate_page.html&quot;}, '*');"><code>brin_evacuate_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_page_cleanup.html&quot;}, '*');"><code>brin_page_cleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_getinsertbuffer.html&quot;}, '*');"><code>brin_getinsertbuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L881" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__brin_initialize_empty_new_buffer.html&quot;}, '*');"><code>brin_initialize_empty_new_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_pageops_c__br_page_get_freespace.html&quot;}, '*');"><code>br_page_get_freespace</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/brin/brin_pageops.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/brin/brin_pageops.c.html&quot;}, '*');"><code>BrinMaxItemSize</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/brin_page.h</code></li>
+<li><code>access/brin_pageops.h</code></li>
+<li><code>access/brin_revmap.h</code></li>
+<li><code>access/brin_xlog.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/freespace.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_doupdate.html" target="wiki-view"><code>brin_doupdate</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_can_do_samepage_update.html" target="wiki-view"><code>brin_can_do_samepage_update</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_doinsert.html" target="wiki-view"><code>brin_doinsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_page_init.html" target="wiki-view"><code>brin_page_init</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_metapage_init.html" target="wiki-view"><code>brin_metapage_init</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_start_evacuating_page.html" target="wiki-view"><code>brin_start_evacuating_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_evacuate_page.html" target="wiki-view"><code>brin_evacuate_page</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_page_cleanup.html" target="wiki-view"><code>brin_page_cleanup</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_getinsertbuffer.html" target="wiki-view"><code>brin_getinsertbuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__brin_initialize_empty_new_buffer.html" target="wiki-view"><code>brin_initialize_empty_new_buffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__brin__brin_pageops_c__br_page_get_freespace.html" target="wiki-view"><code>br_page_get_freespace</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

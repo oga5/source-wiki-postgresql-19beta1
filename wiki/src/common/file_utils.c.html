@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/file_utils.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/file_utils.c.html&quot;}, '*');">src/common/file_utils.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 750</li>
+<li><code>do_syncfs</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__sync_pgdata.html&quot;}, '*');"><code>sync_pgdata</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__sync_dir_recurse.html&quot;}, '*');"><code>sync_dir_recurse</code></a></li>
+<li><code>walkdir</code></li>
+<li><code>pre_sync_fname</code></li>
+<li><code>fsync_fname</code></li>
+<li><code>fsync_parent_path</code></li>
+<li><code>durable_rename</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__get_dirent_type.html&quot;}, '*');"><code>get_dirent_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__compute_remaining_iovec.html&quot;}, '*');"><code>compute_remaining_iovec</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__pg_pwritev_with_retry.html&quot;}, '*');"><code>pg_pwritev_with_retry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/file_utils.c.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__file_utils_c__pg_pwrite_zeros.html&quot;}, '*');"><code>pg_pwrite_zeros</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>PG_FLUSH_DATA_WORKS</code></li>
+<li><code>MINIMUM_VERSION_FOR_PG_WAL</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/relpath.h</code></li>
+<li><code>port/pg_iovec.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__file_utils_c__do_syncfs.html" target="wiki-view"><code>do_syncfs</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__sync_pgdata.html" target="wiki-view"><code>sync_pgdata</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__sync_dir_recurse.html" target="wiki-view"><code>sync_dir_recurse</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__walkdir.html" target="wiki-view"><code>walkdir</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__pre_sync_fname.html" target="wiki-view"><code>pre_sync_fname</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__fsync_fname.html" target="wiki-view"><code>fsync_fname</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__fsync_parent_path.html" target="wiki-view"><code>fsync_parent_path</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__durable_rename.html" target="wiki-view"><code>durable_rename</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__get_dirent_type.html" target="wiki-view"><code>get_dirent_type</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__compute_remaining_iovec.html" target="wiki-view"><code>compute_remaining_iovec</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__pg_pwritev_with_retry.html" target="wiki-view"><code>pg_pwritev_with_retry</code></a></li>
+<li><a href="../../symbols/src__common__file_utils_c__pg_pwrite_zeros.html" target="wiki-view"><code>pg_pwrite_zeros</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

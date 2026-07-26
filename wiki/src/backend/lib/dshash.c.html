@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/lib/dshash.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');">src/backend/lib/dshash.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/lib</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1136</li>
+<li><code>dshash_table_item</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_partition.html&quot;}, '*');"><code>dshash_partition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_table_control.html&quot;}, '*');"><code>dshash_table_control</code></a></li>
+<li><code>dshash_table</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_create.html&quot;}, '*');"><code>dshash_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_attach.html&quot;}, '*');"><code>dshash_attach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_detach.html&quot;}, '*');"><code>dshash_detach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_get_hash_table_handle.html&quot;}, '*');"><code>dshash_get_hash_table_handle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_delete_key.html&quot;}, '*');"><code>dshash_delete_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_delete_entry.html&quot;}, '*');"><code>dshash_delete_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_delete_current.html&quot;}, '*');"><code>dshash_delete_current</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_dump.html&quot;}, '*');"><code>dshash_dump</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>DSHASH_NUM_PARTITIONS_LOG2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>DSHASH_NUM_PARTITIONS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>DSHASH_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>ENTRY_FROM_ITEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>ITEM_FROM_ENTRY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>NUM_SPLITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>NUM_BUCKETS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>BUCKETS_PER_PARTITION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>MAX_COUNT_PER_PARTITION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>PARTITION_FOR_HASH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>BUCKET_INDEX_FOR_HASH_AND_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>BUCKET_INDEX_FOR_PARTITION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>PARTITION_FOR_BUCKET_INDEX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>BUCKET_FOR_HASH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>PARTITION_LOCK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/dshash.c.html&quot;}, '*');"><code>ASSERT_NO_PARTITION_LOCKS_HELD_BY_ME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_destroy.html&quot;}, '*');"><code>dshash_destroy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_find.html&quot;}, '*');"><code>dshash_find</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_find_or_insert_extended.html&quot;}, '*');"><code>dshash_find_or_insert_extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_release_lock.html&quot;}, '*');"><code>dshash_release_lock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_memcmp.html&quot;}, '*');"><code>dshash_memcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_memhash.html&quot;}, '*');"><code>dshash_memhash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_memcpy.html&quot;}, '*');"><code>dshash_memcpy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_strcmp.html&quot;}, '*');"><code>dshash_strcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_strhash.html&quot;}, '*');"><code>dshash_strhash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_strcpy.html&quot;}, '*');"><code>dshash_strcpy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_seq_init.html&quot;}, '*');"><code>dshash_seq_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_seq_next.html&quot;}, '*');"><code>dshash_seq_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_seq_term.html&quot;}, '*');"><code>dshash_seq_term</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__delete_item.html&quot;}, '*');"><code>delete_item</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__resize.html&quot;}, '*');"><code>resize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__ensure_valid_bucket_pointers.html&quot;}, '*');"><code>ensure_valid_bucket_pointers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__find_in_bucket.html&quot;}, '*');"><code>find_in_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__insert_item_into_bucket.html&quot;}, '*');"><code>insert_item_into_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__insert_into_bucket.html&quot;}, '*');"><code>insert_into_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__delete_key_from_bucket.html&quot;}, '*');"><code>delete_key_from_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__delete_item_from_bucket.html&quot;}, '*');"><code>delete_item_from_bucket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__hash_key.html&quot;}, '*');"><code>hash_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__equal_keys.html&quot;}, '*');"><code>equal_keys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/dshash.c.html#L1130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__copy_key.html&quot;}, '*');"><code>copy_key</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>lib/dshash.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/dsa.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_table_item.html" target="wiki-view"><code>dshash_table_item</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_partition.html" target="wiki-view"><code>dshash_partition</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_table_control.html" target="wiki-view"><code>dshash_table_control</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_table.html" target="wiki-view"><code>dshash_table</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_create.html" target="wiki-view"><code>dshash_create</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_attach.html" target="wiki-view"><code>dshash_attach</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_detach.html" target="wiki-view"><code>dshash_detach</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_get_hash_table_handle.html" target="wiki-view"><code>dshash_get_hash_table_handle</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_delete_key.html" target="wiki-view"><code>dshash_delete_key</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_delete_entry.html" target="wiki-view"><code>dshash_delete_entry</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_delete_current.html" target="wiki-view"><code>dshash_delete_current</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__dshash_c__dshash_dump.html" target="wiki-view"><code>dshash_dump</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

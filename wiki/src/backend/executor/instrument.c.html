@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/instrument.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/instrument.c.html&quot;}, '*');">src/backend/executor/instrument.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 446</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrAlloc.html&quot;}, '*');"><code>InstrAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrInitOptions.html&quot;}, '*');"><code>InstrInitOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStart.html&quot;}, '*');"><code>InstrStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStopCommon.html&quot;}, '*');"><code>InstrStopCommon</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStop.html&quot;}, '*');"><code>InstrStop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrAllocNode.html&quot;}, '*');"><code>InstrAllocNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrInitNode.html&quot;}, '*');"><code>InstrInitNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStartNode.html&quot;}, '*');"><code>InstrStartNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStopNode.html&quot;}, '*');"><code>InstrStopNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__ExecProcNodeInstr.html&quot;}, '*');"><code>ExecProcNodeInstr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrUpdateTupleCount.html&quot;}, '*');"><code>InstrUpdateTupleCount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrAllocTrigger.html&quot;}, '*');"><code>InstrAllocTrigger</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/instrument.c.html&quot;}, '*');"><code>pgBufferUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/instrument.c.html&quot;}, '*');"><code>save_pgBufferUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/instrument.c.html&quot;}, '*');"><code>pgWalUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/instrument.c.html&quot;}, '*');"><code>save_pgWalUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrEndLoop.html&quot;}, '*');"><code>InstrEndLoop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrAggNode.html&quot;}, '*');"><code>InstrAggNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStartTrigger.html&quot;}, '*');"><code>InstrStartTrigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStopTrigger.html&quot;}, '*');"><code>InstrStopTrigger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrStartParallelQuery.html&quot;}, '*');"><code>InstrStartParallelQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrEndParallelQuery.html&quot;}, '*');"><code>InstrEndParallelQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__InstrAccumParallelQuery.html&quot;}, '*');"><code>InstrAccumParallelQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__BufferUsageAdd.html&quot;}, '*');"><code>BufferUsageAdd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__BufferUsageAccumDiff.html&quot;}, '*');"><code>BufferUsageAccumDiff</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__WalUsageAdd.html&quot;}, '*');"><code>WalUsageAdd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__WalUsageAccumDiff.html&quot;}, '*');"><code>WalUsageAccumDiff</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__check_timing_clock_source.html&quot;}, '*');"><code>check_timing_clock_source</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__assign_timing_clock_source.html&quot;}, '*');"><code>assign_timing_clock_source</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/instrument.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__instrument_c__show_timing_clock_source.html&quot;}, '*');"><code>show_timing_clock_source</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/tuptable.h</code></li>
+<li><code>nodes/execnodes.h</code></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrAlloc.html" target="wiki-view"><code>InstrAlloc</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrInitOptions.html" target="wiki-view"><code>InstrInitOptions</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrStart.html" target="wiki-view"><code>InstrStart</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrStopCommon.html" target="wiki-view"><code>InstrStopCommon</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrStop.html" target="wiki-view"><code>InstrStop</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrAllocNode.html" target="wiki-view"><code>InstrAllocNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrInitNode.html" target="wiki-view"><code>InstrInitNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrStartNode.html" target="wiki-view"><code>InstrStartNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrStopNode.html" target="wiki-view"><code>InstrStopNode</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__ExecProcNodeInstr.html" target="wiki-view"><code>ExecProcNodeInstr</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrUpdateTupleCount.html" target="wiki-view"><code>InstrUpdateTupleCount</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__instrument_c__InstrAllocTrigger.html" target="wiki-view"><code>InstrAllocTrigger</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

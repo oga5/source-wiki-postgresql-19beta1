@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/pg_shdepend.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/pg_shdepend.c.html&quot;}, '*');">src/backend/catalog/pg_shdepend.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1759</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__SharedDependencyObjectType.html&quot;}, '*');"><code>SharedDependencyObjectType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__ShDependObjectInfo.html&quot;}, '*');"><code>ShDependObjectInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__recordSharedDependencyOn.html&quot;}, '*');"><code>recordSharedDependencyOn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__recordDependencyOnOwner.html&quot;}, '*');"><code>recordDependencyOnOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepChangeDep.html&quot;}, '*');"><code>shdepChangeDep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__changeDependencyOnOwner.html&quot;}, '*');"><code>changeDependencyOnOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__getOidListDiff.html&quot;}, '*');"><code>getOidListDiff</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateInitAclDependencies.html&quot;}, '*');"><code>updateInitAclDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__remoteDep.html&quot;}, '*');"><code>remoteDep</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L609" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shared_dependency_comparator.html&quot;}, '*');"><code>shared_dependency_comparator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned_Owner.html&quot;}, '*');"><code>shdepReassignOwned_Owner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned_InitAcl.html&quot;}, '*');"><code>shdepReassignOwned_InitAcl</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L369" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__recordDependencyOnTablespace.html&quot;}, '*');"><code>recordDependencyOnTablespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__changeDependencyOnTablespace.html&quot;}, '*');"><code>changeDependencyOnTablespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateAclDependencies.html&quot;}, '*');"><code>updateAclDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateAclDependenciesWorker.html&quot;}, '*');"><code>updateAclDependenciesWorker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L675" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__checkSharedDependencies.html&quot;}, '*');"><code>checkSharedDependencies</code></a></li>
+<li><code>MAX_REPORTED_DEPS</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__copyTemplateDependencies.html&quot;}, '*');"><code>copyTemplateDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__dropDatabaseDependencies.html&quot;}, '*');"><code>dropDatabaseDependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1046" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__deleteSharedDependencyRecordsFor.html&quot;}, '*');"><code>deleteSharedDependencyRecordsFor</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepAddDependency.html&quot;}, '*');"><code>shdepAddDependency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepDropDependency.html&quot;}, '*');"><code>shdepDropDependency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__classIdGetDbId.html&quot;}, '*');"><code>classIdGetDbId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepLockAndCheckObject.html&quot;}, '*');"><code>shdepLockAndCheckObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__storeObjectDescription.html&quot;}, '*');"><code>storeObjectDescription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepDropOwned.html&quot;}, '*');"><code>shdepDropOwned</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_shdepend.c.html#L1529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned.html&quot;}, '*');"><code>shdepReassignOwned</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_auth_members.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_conversion.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_default_acl.h</code></li>
+<li><code>catalog/pg_event_trigger.h</code></li>
+<li><code>catalog/pg_extension.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_shdepend.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/alter.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/policy.h</code></li>
+<li><code>commands/publicationcmds.h</code></li>
+<li><code>commands/schemacmds.h</code></li>
+<li><code>commands/subscriptioncmds.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>commands/typecmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 50</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__SharedDependencyObjectType.html" target="wiki-view"><code>SharedDependencyObjectType</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__ShDependObjectInfo.html" target="wiki-view"><code>ShDependObjectInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__recordSharedDependencyOn.html" target="wiki-view"><code>recordSharedDependencyOn</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__recordDependencyOnOwner.html" target="wiki-view"><code>recordDependencyOnOwner</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__shdepChangeDep.html" target="wiki-view"><code>shdepChangeDep</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__changeDependencyOnOwner.html" target="wiki-view"><code>changeDependencyOnOwner</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__getOidListDiff.html" target="wiki-view"><code>getOidListDiff</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__updateInitAclDependencies.html" target="wiki-view"><code>updateInitAclDependencies</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__remoteDep.html" target="wiki-view"><code>remoteDep</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__shared_dependency_comparator.html" target="wiki-view"><code>shared_dependency_comparator</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned_Owner.html" target="wiki-view"><code>shdepReassignOwned_Owner</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned_InitAcl.html" target="wiki-view"><code>shdepReassignOwned_InitAcl</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

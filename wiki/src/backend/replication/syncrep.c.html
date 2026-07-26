@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/syncrep.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/syncrep.c.html&quot;}, '*');">src/backend/replication/syncrep.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1150</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepWaitForLSN.html&quot;}, '*');"><code>SyncRepWaitForLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepQueueInsert.html&quot;}, '*');"><code>SyncRepQueueInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepCancelWait.html&quot;}, '*');"><code>SyncRepCancelWait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepCleanupAtProcExit.html&quot;}, '*');"><code>SyncRepCleanupAtProcExit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L454" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepInitConfig.html&quot;}, '*');"><code>SyncRepInitConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepReleaseWaiters.html&quot;}, '*');"><code>SyncRepReleaseWaiters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepGetSyncRecPtr.html&quot;}, '*');"><code>SyncRepGetSyncRecPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepGetOldestSyncRecPtr.html&quot;}, '*');"><code>SyncRepGetOldestSyncRecPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepGetNthLatestSyncRecPtr.html&quot;}, '*');"><code>SyncRepGetNthLatestSyncRecPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepGetCandidateStandbys.html&quot;}, '*');"><code>SyncRepGetCandidateStandbys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepGetStandbyPriority.html&quot;}, '*');"><code>SyncRepGetStandbyPriority</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepUpdateSyncStandbysDefined.html&quot;}, '*');"><code>SyncRepUpdateSyncStandbysDefined</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/syncrep.c.html&quot;}, '*');"><code>SyncStandbysDefined</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/syncrep.c.html&quot;}, '*');"><code>announce_next_takeover</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/syncrep.c.html&quot;}, '*');"><code>SyncRepConfig</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/syncrep.c.html&quot;}, '*');"><code>SyncRepWaitMode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L747" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__cmp_lsn.html&quot;}, '*');"><code>cmp_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__standby_priority_comparator.html&quot;}, '*');"><code>standby_priority_comparator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepWakeQueue.html&quot;}, '*');"><code>SyncRepWakeQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepQueueIsOrderedByLSN.html&quot;}, '*');"><code>SyncRepQueueIsOrderedByLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L1066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__check_synchronous_standby_names.html&quot;}, '*');"><code>check_synchronous_standby_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L1126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__assign_synchronous_standby_names.html&quot;}, '*');"><code>assign_synchronous_standby_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/syncrep.c.html#L1132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__assign_synchronous_commit.html&quot;}, '*');"><code>assign_synchronous_commit</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xact.h</code></li>
+<li><code>common/int.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>replication/walsender_private.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 14</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepWaitForLSN.html" target="wiki-view"><code>SyncRepWaitForLSN</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepQueueInsert.html" target="wiki-view"><code>SyncRepQueueInsert</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepCancelWait.html" target="wiki-view"><code>SyncRepCancelWait</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepCleanupAtProcExit.html" target="wiki-view"><code>SyncRepCleanupAtProcExit</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepInitConfig.html" target="wiki-view"><code>SyncRepInitConfig</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepReleaseWaiters.html" target="wiki-view"><code>SyncRepReleaseWaiters</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepGetSyncRecPtr.html" target="wiki-view"><code>SyncRepGetSyncRecPtr</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepGetOldestSyncRecPtr.html" target="wiki-view"><code>SyncRepGetOldestSyncRecPtr</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepGetNthLatestSyncRecPtr.html" target="wiki-view"><code>SyncRepGetNthLatestSyncRecPtr</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepGetCandidateStandbys.html" target="wiki-view"><code>SyncRepGetCandidateStandbys</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepGetStandbyPriority.html" target="wiki-view"><code>SyncRepGetStandbyPriority</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__syncrep_c__SyncRepUpdateSyncStandbysDefined.html" target="wiki-view"><code>SyncRepUpdateSyncStandbysDefined</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

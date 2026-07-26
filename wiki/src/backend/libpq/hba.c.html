@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/libpq/hba.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');">src/backend/libpq/hba.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2951</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_network_data.html&quot;}, '*');"><code>check_network_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__tokenize_error_callback_arg.html&quot;}, '*');"><code>tokenize_error_callback_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__pg_isblank.html&quot;}, '*');"><code>pg_isblank</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__next_token.html&quot;}, '*');"><code>next_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__make_auth_token.html&quot;}, '*');"><code>make_auth_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__free_auth_token.html&quot;}, '*');"><code>free_auth_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__copy_auth_token.html&quot;}, '*');"><code>copy_auth_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__regcomp_auth_token.html&quot;}, '*');"><code>regcomp_auth_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__regexec_auth_token.html&quot;}, '*');"><code>regexec_auth_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__next_field_expand.html&quot;}, '*');"><code>next_field_expand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__tokenize_include_file.html&quot;}, '*');"><code>tokenize_include_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__tokenize_expand_file.html&quot;}, '*');"><code>tokenize_expand_file</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>token_has_regexp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>token_is_member_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>token_is_keyword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>token_matches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>token_matches_insensitive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>tokenize_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>parsed_hba_lines</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>parsed_hba_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>parsed_ident_lines</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>parsed_ident_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>UserAuthName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__free_auth_file.html&quot;}, '*');"><code>free_auth_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__open_auth_file.html&quot;}, '*');"><code>open_auth_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L657" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__tokenize_error_callback.html&quot;}, '*');"><code>tokenize_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__tokenize_auth_file.html&quot;}, '*');"><code>tokenize_auth_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L920" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__is_member.html&quot;}, '*');"><code>is_member</code></a></li>
+<li><code>check_role</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_db.html&quot;}, '*');"><code>check_db</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__ipv4eq.html&quot;}, '*');"><code>ipv4eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__ipv6eq.html&quot;}, '*');"><code>ipv6eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1053" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__hostname_match.html&quot;}, '*');"><code>hostname_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1073" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_hostname.html&quot;}, '*');"><code>check_hostname</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_ip.html&quot;}, '*');"><code>check_ip</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_network_callback.html&quot;}, '*');"><code>check_network_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_same_host_or_net.html&quot;}, '*');"><code>check_same_host_or_net</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>INVALID_AUTH_OPTION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>REQUIRE_AUTH_OPTION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>MANDATORY_AUTH_ARG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>IDENT_FIELD_ABSENT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/hba.c.html&quot;}, '*');"><code>IDENT_MULTI_VALUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__parse_hba_line.html&quot;}, '*');"><code>parse_hba_line</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L1999" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__parse_hba_auth_opt.html&quot;}, '*');"><code>parse_hba_auth_opt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_hba.html&quot;}, '*');"><code>check_hba</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__load_hba.html&quot;}, '*');"><code>load_hba</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__parse_ident_line.html&quot;}, '*');"><code>parse_ident_line</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_ident_usermap.html&quot;}, '*');"><code>check_ident_usermap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__check_usermap.html&quot;}, '*');"><code>check_usermap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__load_ident.html&quot;}, '*');"><code>load_ident</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__hba_getauthmethod.html&quot;}, '*');"><code>hba_getauthmethod</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/hba.c.html#L2947" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__hba_c__hba_authname.html&quot;}, '*');"><code>hba_authname</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/pwd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/pwd.h.html&quot;}, '*');"><code>pwd.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/param.h</code></li>
+<li><code>sys/socket.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/netdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/netdb.h.html&quot;}, '*');"><code>netdb.h</code></a></li>
+<li><code>netinet/in.h</code></li>
+<li><code>arpa/inet.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>common/ip.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>libpq/hba.h</code></li>
+<li><code>libpq/ifaddr.h</code></li>
+<li><code>libpq/libpq-be.h</code></li>
+<li><code>libpq/oauth.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>regex/regex.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/conffiles.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/varlena.h</code></li>
+<li><code>winldap.h</code></li>
+<li><code>ldap.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 28</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__check_network_data.html" target="wiki-view"><code>check_network_data</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__tokenize_error_callback_arg.html" target="wiki-view"><code>tokenize_error_callback_arg</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__pg_isblank.html" target="wiki-view"><code>pg_isblank</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__next_token.html" target="wiki-view"><code>next_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__make_auth_token.html" target="wiki-view"><code>make_auth_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__free_auth_token.html" target="wiki-view"><code>free_auth_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__copy_auth_token.html" target="wiki-view"><code>copy_auth_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__regcomp_auth_token.html" target="wiki-view"><code>regcomp_auth_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__regexec_auth_token.html" target="wiki-view"><code>regexec_auth_token</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__next_field_expand.html" target="wiki-view"><code>next_field_expand</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__tokenize_include_file.html" target="wiki-view"><code>tokenize_include_file</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__hba_c__tokenize_expand_file.html" target="wiki-view"><code>tokenize_expand_file</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

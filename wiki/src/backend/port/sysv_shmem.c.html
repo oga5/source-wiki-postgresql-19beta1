@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/port/sysv_shmem.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/port/sysv_shmem.c.html&quot;}, '*');">src/backend/port/sysv_shmem.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/port</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 993</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__IpcMemoryKey.html&quot;}, '*');"><code>IpcMemoryKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__IpcMemoryId.html&quot;}, '*');"><code>IpcMemoryId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__IpcMemoryState.html&quot;}, '*');"><code>IpcMemoryState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__InternalIpcMemoryCreate.html&quot;}, '*');"><code>InternalIpcMemoryCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__IpcMemoryDetach.html&quot;}, '*');"><code>IpcMemoryDetach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__IpcMemoryDelete.html&quot;}, '*');"><code>IpcMemoryDelete</code></a></li>
+<li><code>PGSharedMemoryIsInUse</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__PGSharedMemoryAttach.html&quot;}, '*');"><code>PGSharedMemoryAttach</code></a></li>
+<li><code>GetHugePageSize</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__CreateAnonymousSegment.html&quot;}, '*');"><code>CreateAnonymousSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__sysv_shmem_c__AnonymousShmemDetach.html&quot;}, '*');"><code>AnonymousShmemDetach</code></a></li>
+<li><code>PGSharedMemoryCreate</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>UsedShmemSegID</code></li>
+<li><code>UsedShmemSegAddr</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/port/sysv_shmem.c.html&quot;}, '*');"><code>AnonymousShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/port/sysv_shmem.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/port/sysv_shmem.c.html&quot;}, '*');"><code>AnonymousShmem</code></a></li>
+<li><code>check_huge_page_size</code></li>
+<li><code>PGSharedMemoryReAttach</code></li>
+<li><code>PGSharedMemoryNoReAttach</code></li>
+<li><code>PGSharedMemoryDetach</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/file.h</code></li>
+<li><code>sys/ipc.h</code></li>
+<li><code>sys/mman.h</code></li>
+<li><code>sys/shm.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>portability/mem.h</code></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/pidfile.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__IpcMemoryKey.html" target="wiki-view"><code>IpcMemoryKey</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__IpcMemoryId.html" target="wiki-view"><code>IpcMemoryId</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__IpcMemoryState.html" target="wiki-view"><code>IpcMemoryState</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__InternalIpcMemoryCreate.html" target="wiki-view"><code>InternalIpcMemoryCreate</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__IpcMemoryDetach.html" target="wiki-view"><code>IpcMemoryDetach</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__IpcMemoryDelete.html" target="wiki-view"><code>IpcMemoryDelete</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__PGSharedMemoryIsInUse.html" target="wiki-view"><code>PGSharedMemoryIsInUse</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__PGSharedMemoryAttach.html" target="wiki-view"><code>PGSharedMemoryAttach</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__GetHugePageSize.html" target="wiki-view"><code>GetHugePageSize</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__CreateAnonymousSegment.html" target="wiki-view"><code>CreateAnonymousSegment</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__AnonymousShmemDetach.html" target="wiki-view"><code>AnonymousShmemDetach</code></a></li>
+<li><a href="../../../symbols/src__backend__port__sysv_shmem_c__PGSharedMemoryCreate.html" target="wiki-view"><code>PGSharedMemoryCreate</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

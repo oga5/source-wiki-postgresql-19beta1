@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/initdb/initdb.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');">src/bin/initdb/initdb.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/initdb</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3589</li>
+<li><code>_stringlist</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__save_locale_t.html&quot;}, '*');"><code>save_locale_t</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__save_global_locale.html&quot;}, '*');"><code>save_global_locale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__restore_global_locale.html&quot;}, '*');"><code>restore_global_locale</code></a></li>
+<li><code>escape_quotes</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__escape_quotes_bki.html&quot;}, '*');"><code>escape_quotes_bki</code></a></li>
+<li><code>add_stringlist_item</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__replace_token.html&quot;}, '*');"><code>replace_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__replace_guc_value.html&quot;}, '*');"><code>replace_guc_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L657" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__guc_value_requires_quotes.html&quot;}, '*');"><code>guc_value_requires_quotes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__popen_check.html&quot;}, '*');"><code>popen_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__tsearch_config_match.html&quot;}, '*');"><code>tsearch_config_match</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>auth_methods_host</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>auth_methods_local</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>share_path</code></a></li>
+<li><code>pg_data</code></li>
+<li><code>encoding</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>locale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_collate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_ctype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_monetary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_numeric</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_time</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>lc_messages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>locale_provider</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>builtin_locale_specified</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>datlocale</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>icu_locale_specified</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>icu_rules</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>default_text_search_config</code></a></li>
+<li><code>username</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>pwprompt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>pwfilename</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>superuser_password</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>authmethodhost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>authmethodlocal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>extra_guc_names</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>extra_guc_values</code></a></li>
+<li><code>debug</code></li>
+<li><code>noclean</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>noinstructions</code></a></li>
+<li><code>do_sync</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>sync_only</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>show_setting</code></a></li>
+<li><code>data_checksums</code></li>
+<li><code>xlog_dir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>wal_segment_size_mb</code></a></li>
+<li><code>sync_method</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>sync_data_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>encodingid</code></a></li>
+<li><code>success</code></li>
+<li><code>made_new_pgdata</code></li>
+<li><code>found_existing_pgdata</code></li>
+<li><code>made_new_xlogdir</code></li>
+<li><code>found_existing_xlogdir</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>caught_signal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>output_failed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>output_errno</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>n_connections</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>n_av_slots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>n_buffers</code></a></li>
+<li><code>dynamic_shared_memory_type</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>default_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>AUTHTRUST_WARNING</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>authwarning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>boot_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>backend_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>extra_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>subdirs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>PG_CMD_DECL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>PG_CMD_PUTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>PG_CMD_PRINTF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>LETTERS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>DIGITS</code></a></li>
+<li><code>readfile</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L736" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__writefile.html&quot;}, '*');"><code>writefile</code></a></li>
+<li><code>cleanup_directories_atexit</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__get_id.html&quot;}, '*');"><code>get_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__encodingid_to_string.html&quot;}, '*');"><code>encodingid_to_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__get_encoding_id.html&quot;}, '*');"><code>get_encoding_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>tsearch_config_languages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__find_matching_ts_config.html&quot;}, '*');"><code>find_matching_ts_config</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L999" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__set_input.html&quot;}, '*');"><code>set_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_input.html&quot;}, '*');"><code>check_input</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__write_version_file.html&quot;}, '*');"><code>write_version_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__set_null_conf.html&quot;}, '*');"><code>set_null_conf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__choose_dsm_implementation.html&quot;}, '*');"><code>choose_dsm_implementation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__test_config_settings.html&quot;}, '*');"><code>test_config_settings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>MIN_BUFS_FOR_CONNS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/initdb/initdb.c.html&quot;}, '*');"><code>AV_SLOTS_FOR_CONNS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__test_specific_config_settings.html&quot;}, '*');"><code>test_specific_config_settings</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__pretty_wal_size.html&quot;}, '*');"><code>pretty_wal_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_config.html&quot;}, '*');"><code>setup_config</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__bootstrap_template1.html&quot;}, '*');"><code>bootstrap_template1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_auth.html&quot;}, '*');"><code>setup_auth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__get_su_pwd.html&quot;}, '*');"><code>get_su_pwd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_depend.html&quot;}, '*');"><code>setup_depend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_run_file.html&quot;}, '*');"><code>setup_run_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1772" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_description.html&quot;}, '*');"><code>setup_description</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_collation.html&quot;}, '*');"><code>setup_collation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1826" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_privileges.html&quot;}, '*');"><code>setup_privileges</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__set_info_version.html&quot;}, '*');"><code>set_info_version</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L1994" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_schema.html&quot;}, '*');"><code>setup_schema</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__load_plpgsql.html&quot;}, '*');"><code>load_plpgsql</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2023" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__vacuum_db.html&quot;}, '*');"><code>vacuum_db</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__make_template0.html&quot;}, '*');"><code>make_template0</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2087" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__make_postgres.html&quot;}, '*');"><code>make_postgres</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__trapsig.html&quot;}, '*');"><code>trapsig</code></a></li>
+<li><code>check_ok</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__my_strftime.html&quot;}, '*');"><code>my_strftime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__locale_date_order.html&quot;}, '*');"><code>locale_date_order</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_locale_name.html&quot;}, '*');"><code>check_locale_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_locale_encoding.html&quot;}, '*');"><code>check_locale_encoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_icu_locale_encoding.html&quot;}, '*');"><code>check_icu_locale_encoding</code></a></li>
+<li><code>icu_language_tag</code></li>
+<li><code>icu_validate_locale</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setlocales.html&quot;}, '*');"><code>setlocales</code></a></li>
+<li><code>usage</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_authmethod_unspecified.html&quot;}, '*');"><code>check_authmethod_unspecified</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_authmethod_valid.html&quot;}, '*');"><code>check_authmethod_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__check_need_password.html&quot;}, '*');"><code>check_need_password</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_pgdata.html&quot;}, '*');"><code>setup_pgdata</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_bin_paths.html&quot;}, '*');"><code>setup_bin_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_locale_encoding.html&quot;}, '*');"><code>setup_locale_encoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_data_file_paths.html&quot;}, '*');"><code>setup_data_file_paths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_text_search.html&quot;}, '*');"><code>setup_text_search</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__setup_signals.html&quot;}, '*');"><code>setup_signals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2914" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_data_directory.html&quot;}, '*');"><code>create_data_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L2972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_xlog_or_symlink.html&quot;}, '*');"><code>create_xlog_or_symlink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L3055" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__warn_on_mount_point.html&quot;}, '*');"><code>warn_on_mount_point</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/initdb/initdb.c.html#L3068" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__initialize_data_directory.html&quot;}, '*');"><code>initialize_data_directory</code></a></li>
+<li><code>main</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/netdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/netdb.h.html&quot;}, '*');"><code>netdb.h</code></a></li>
+<li><code>sys/socket.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>unicode/ucol.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>sys/mman.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>catalog/pg_authid_d.h</code></li>
+<li><code>catalog/pg_class_d.h</code></li>
+<li><code>catalog/pg_collation_d.h</code></li>
+<li><code>catalog/pg_database_d.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>common/restricted_token.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>common/username.h</code></li>
+<li><code>fe_utils/option_utils.h</code></li>
+<li><code>fe_utils/string_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 28</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c___stringlist.html" target="wiki-view"><code>_stringlist</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__save_locale_t.html" target="wiki-view"><code>save_locale_t</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__save_global_locale.html" target="wiki-view"><code>save_global_locale</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__restore_global_locale.html" target="wiki-view"><code>restore_global_locale</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__escape_quotes.html" target="wiki-view"><code>escape_quotes</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__escape_quotes_bki.html" target="wiki-view"><code>escape_quotes_bki</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__add_stringlist_item.html" target="wiki-view"><code>add_stringlist_item</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__replace_token.html" target="wiki-view"><code>replace_token</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__replace_guc_value.html" target="wiki-view"><code>replace_guc_value</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__guc_value_requires_quotes.html" target="wiki-view"><code>guc_value_requires_quotes</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__popen_check.html" target="wiki-view"><code>popen_check</code></a></li>
+<li><a href="../../../symbols/src__bin__initdb__initdb_c__tsearch_config_match.html" target="wiki-view"><code>tsearch_config_match</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

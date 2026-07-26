@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/activity/wait_event.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');">src/backend/utils/activity/wait_event.c</a></h1>
+<h2>概要</h2>
+<p>/* ----------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/activity</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 492</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomEntryByInfo.html&quot;}, '*');"><code>WaitEventCustomEntryByInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomEntryByName.html&quot;}, '*');"><code>WaitEventCustomEntryByName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomCounterData.html&quot;}, '*');"><code>WaitEventCustomCounterData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomShmemRequest.html&quot;}, '*');"><code>WaitEventCustomShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomShmemInit.html&quot;}, '*');"><code>WaitEventCustomShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventExtensionNew.html&quot;}, '*');"><code>WaitEventExtensionNew</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventInjectionPointNew.html&quot;}, '*');"><code>WaitEventInjectionPointNew</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomNew.html&quot;}, '*');"><code>WaitEventCustomNew</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__GetWaitEventCustomIdentifier.html&quot;}, '*');"><code>GetWaitEventCustomIdentifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_reset_wait_event_storage.html&quot;}, '*');"><code>pgstat_reset_wait_event_storage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event_type.html&quot;}, '*');"><code>pgstat_get_wait_event_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event.html&quot;}, '*');"><code>pgstat_get_wait_event</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>local_my_wait_event_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>my_wait_event_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>WAIT_EVENT_CLASS_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>WAIT_EVENT_ID_MASK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>WAIT_EVENT_CUSTOM_HASH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>WAIT_EVENT_CUSTOM_INITIAL_ID</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>WaitEventCustomShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__GetWaitEventCustomNames.html&quot;}, '*');"><code>GetWaitEventCustomNames</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/wait_event.c.html#L334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_set_wait_event_storage.html&quot;}, '*');"><code>pgstat_set_wait_event_storage</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>storage/spin.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+<li><code>utils/pgstat_wait_event.c</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomEntryByInfo.html" target="wiki-view"><code>WaitEventCustomEntryByInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomEntryByName.html" target="wiki-view"><code>WaitEventCustomEntryByName</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomCounterData.html" target="wiki-view"><code>WaitEventCustomCounterData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomShmemRequest.html" target="wiki-view"><code>WaitEventCustomShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomShmemInit.html" target="wiki-view"><code>WaitEventCustomShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventExtensionNew.html" target="wiki-view"><code>WaitEventExtensionNew</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventInjectionPointNew.html" target="wiki-view"><code>WaitEventInjectionPointNew</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__WaitEventCustomNew.html" target="wiki-view"><code>WaitEventCustomNew</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__GetWaitEventCustomIdentifier.html" target="wiki-view"><code>GetWaitEventCustomIdentifier</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__pgstat_reset_wait_event_storage.html" target="wiki-view"><code>pgstat_reset_wait_event_storage</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event_type.html" target="wiki-view"><code>pgstat_get_wait_event_type</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event.html" target="wiki-view"><code>pgstat_get_wait_event</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

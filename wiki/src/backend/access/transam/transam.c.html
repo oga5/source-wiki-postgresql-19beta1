@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/transam.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/transam.c.html&quot;}, '*');">src/backend/access/transam/transam.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 341</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionLogFetch.html&quot;}, '*');"><code>TransactionLogFetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html&quot;}, '*');"><code>TransactionIdDidCommit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidAbort.html&quot;}, '*');"><code>TransactionIdDidAbort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdCommitTree.html&quot;}, '*');"><code>TransactionIdCommitTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdAsyncCommitTree.html&quot;}, '*');"><code>TransactionIdAsyncCommitTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdAbortTree.html&quot;}, '*');"><code>TransactionIdAbortTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdLatest.html&quot;}, '*');"><code>TransactionIdLatest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdGetCommitLSN.html&quot;}, '*');"><code>TransactionIdGetCommitLSN</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/transam.c.html&quot;}, '*');"><code>cachedFetchXid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/transam.c.html&quot;}, '*');"><code>cachedFetchXidStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/transam.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/transam.c.html&quot;}, '*');"><code>cachedCommitLSN</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/clog.h</code></li>
+<li><code>access/subtrans.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 5</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionLogFetch.html" target="wiki-view"><code>TransactionLogFetch</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html" target="wiki-view"><code>TransactionIdDidCommit</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdDidAbort.html" target="wiki-view"><code>TransactionIdDidAbort</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdCommitTree.html" target="wiki-view"><code>TransactionIdCommitTree</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdAsyncCommitTree.html" target="wiki-view"><code>TransactionIdAsyncCommitTree</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdAbortTree.html" target="wiki-view"><code>TransactionIdAbortTree</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdLatest.html" target="wiki-view"><code>TransactionIdLatest</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__transam_c__TransactionIdGetCommitLSN.html" target="wiki-view"><code>TransactionIdGetCommitLSN</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

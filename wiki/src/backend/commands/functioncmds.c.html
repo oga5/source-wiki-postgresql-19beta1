@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/functioncmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/functioncmds.c.html&quot;}, '*');">src/backend/commands/functioncmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2431</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__compute_return_type.html&quot;}, '*');"><code>compute_return_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__interpret_function_parameter_list.html&quot;}, '*');"><code>interpret_function_parameter_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__compute_common_attribute.html&quot;}, '*');"><code>compute_common_attribute</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1028" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__CreateFunction.html&quot;}, '*');"><code>CreateFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__RemoveFunctionById.html&quot;}, '*');"><code>RemoveFunctionById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__AlterFunction.html&quot;}, '*');"><code>AlterFunction</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__CreateCast.html&quot;}, '*');"><code>CreateCast</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__CreateTransform.html&quot;}, '*');"><code>CreateTransform</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L2063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__IsThereFunctionInNamespace.html&quot;}, '*');"><code>IsThereFunctionInNamespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L2086" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__ExecuteDoStmt.html&quot;}, '*');"><code>ExecuteDoStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L2208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__ExecuteCallStmt.html&quot;}, '*');"><code>ExecuteCallStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L2385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__CallStmtResultDesc.html&quot;}, '*');"><code>CallStmtResultDesc</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__interpret_func_volatility.html&quot;}, '*');"><code>interpret_func_volatility</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L637" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__interpret_func_parallel.html&quot;}, '*');"><code>interpret_func_parallel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__update_proconfig_value.html&quot;}, '*');"><code>update_proconfig_value</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__interpret_func_support.html&quot;}, '*');"><code>interpret_func_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__compute_function_attributes.html&quot;}, '*');"><code>compute_function_attributes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__interpret_AS_clause.html&quot;}, '*');"><code>interpret_AS_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L1804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__check_transform_function.html&quot;}, '*');"><code>check_transform_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/functioncmds.c.html#L2039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__functioncmds_c__get_transform_oid.html&quot;}, '*');"><code>get_transform_oid</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_cast.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_transform.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/proclang.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/functions.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_collate.h</code></li>
+<li><code>parser/parse_expr.h</code></li>
+<li><code>parser/parse_func.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>tcop/pquery.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 41</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__compute_return_type.html" target="wiki-view"><code>compute_return_type</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__interpret_function_parameter_list.html" target="wiki-view"><code>interpret_function_parameter_list</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__compute_common_attribute.html" target="wiki-view"><code>compute_common_attribute</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__CreateFunction.html" target="wiki-view"><code>CreateFunction</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__RemoveFunctionById.html" target="wiki-view"><code>RemoveFunctionById</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__AlterFunction.html" target="wiki-view"><code>AlterFunction</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__CreateCast.html" target="wiki-view"><code>CreateCast</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__CreateTransform.html" target="wiki-view"><code>CreateTransform</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__IsThereFunctionInNamespace.html" target="wiki-view"><code>IsThereFunctionInNamespace</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__ExecuteDoStmt.html" target="wiki-view"><code>ExecuteDoStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__ExecuteCallStmt.html" target="wiki-view"><code>ExecuteCallStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__functioncmds_c__CallStmtResultDesc.html" target="wiki-view"><code>CallStmtResultDesc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

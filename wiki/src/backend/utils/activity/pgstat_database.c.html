@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/activity/pgstat_database.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');">src/backend/utils/activity/pgstat_database.c</a></h1>
+<h2>概要</h2>
+<p>/* -------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/activity</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 506</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_drop_database.html&quot;}, '*');"><code>pgstat_drop_database</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_autovac.html&quot;}, '*');"><code>pgstat_report_autovac</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_recovery_conflict.html&quot;}, '*');"><code>pgstat_report_recovery_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_deadlock.html&quot;}, '*');"><code>pgstat_report_deadlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_prepare_report_checksum_failure.html&quot;}, '*');"><code>pgstat_prepare_report_checksum_failure</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_checksum_failures_in_db.html&quot;}, '*');"><code>pgstat_report_checksum_failures_in_db</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_tempfile.html&quot;}, '*');"><code>pgstat_report_tempfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_connect.html&quot;}, '*');"><code>pgstat_report_connect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__AtEOXact_PgStat_Database.html&quot;}, '*');"><code>AtEOXact_PgStat_Database</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_update_parallel_workers_stats.html&quot;}, '*');"><code>pgstat_update_parallel_workers_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_update_dbstats.html&quot;}, '*');"><code>pgstat_update_dbstats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_reset_database_timestamp.html&quot;}, '*');"><code>pgstat_reset_database_timestamp</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatBlockReadTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatBlockWriteTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatActiveTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatTransactionIdleTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatSessionEndCause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatXactCommit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgStatXactRollback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>pgLastSessionReportTime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_disconnect.html&quot;}, '*');"><code>pgstat_report_disconnect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_fetch_stat_dbentry.html&quot;}, '*');"><code>pgstat_fetch_stat_dbentry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_should_report_connstat.html&quot;}, '*');"><code>pgstat_should_report_connstat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_prep_database_pending.html&quot;}, '*');"><code>pgstat_prep_database_pending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_database_flush_cb.html&quot;}, '*');"><code>pgstat_database_flush_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat_database.c.html&quot;}, '*');"><code>PGSTAT_ACCUM_DBCOUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat_database.c.html#L502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_database_reset_timestamp_cb.html&quot;}, '*');"><code>pgstat_database_reset_timestamp_cb</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>storage/standby.h</code></li>
+<li><code>utils/pgstat_internal.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_drop_database.html" target="wiki-view"><code>pgstat_drop_database</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_autovac.html" target="wiki-view"><code>pgstat_report_autovac</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_recovery_conflict.html" target="wiki-view"><code>pgstat_report_recovery_conflict</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_deadlock.html" target="wiki-view"><code>pgstat_report_deadlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_prepare_report_checksum_failure.html" target="wiki-view"><code>pgstat_prepare_report_checksum_failure</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_checksum_failures_in_db.html" target="wiki-view"><code>pgstat_report_checksum_failures_in_db</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_tempfile.html" target="wiki-view"><code>pgstat_report_tempfile</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_report_connect.html" target="wiki-view"><code>pgstat_report_connect</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__AtEOXact_PgStat_Database.html" target="wiki-view"><code>AtEOXact_PgStat_Database</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_update_parallel_workers_stats.html" target="wiki-view"><code>pgstat_update_parallel_workers_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_update_dbstats.html" target="wiki-view"><code>pgstat_update_dbstats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_database_c__pgstat_reset_database_timestamp.html" target="wiki-view"><code>pgstat_reset_database_timestamp</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

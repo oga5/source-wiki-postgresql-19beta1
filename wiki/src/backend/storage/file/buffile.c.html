@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/file/buffile.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/file/buffile.c.html&quot;}, '*');">src/backend/storage/file/buffile.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/file</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1016</li>
+<li><code>BufFile</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileCreateTemp.html&quot;}, '*');"><code>BufFileCreateTemp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__FileSetSegmentName.html&quot;}, '*');"><code>FileSetSegmentName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__MakeNewFileSetSegment.html&quot;}, '*');"><code>MakeNewFileSetSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileCreateFileSet.html&quot;}, '*');"><code>BufFileCreateFileSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileOpenFileSet.html&quot;}, '*');"><code>BufFileOpenFileSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileDeleteFileSet.html&quot;}, '*');"><code>BufFileDeleteFileSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileExportFileSet.html&quot;}, '*');"><code>BufFileExportFileSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileClose.html&quot;}, '*');"><code>BufFileClose</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileLoadBuffer.html&quot;}, '*');"><code>BufFileLoadBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileDumpBuffer.html&quot;}, '*');"><code>BufFileDumpBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileReadCommon.html&quot;}, '*');"><code>BufFileReadCommon</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/file/buffile.c.html&quot;}, '*');"><code>MAX_PHYSICAL_FILESIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/file/buffile.c.html&quot;}, '*');"><code>BUFFILE_SEG_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__makeBufFileCommon.html&quot;}, '*');"><code>makeBufFileCommon</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__makeBufFile.html&quot;}, '*');"><code>makeBufFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__extendBufFile.html&quot;}, '*');"><code>extendBufFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileRead.html&quot;}, '*');"><code>BufFileRead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileReadExact.html&quot;}, '*');"><code>BufFileReadExact</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileReadMaybeEOF.html&quot;}, '*');"><code>BufFileReadMaybeEOF</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileWrite.html&quot;}, '*');"><code>BufFileWrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileFlush.html&quot;}, '*');"><code>BufFileFlush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileSeek.html&quot;}, '*');"><code>BufFileSeek</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileTell.html&quot;}, '*');"><code>BufFileTell</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L850" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileSeekBlock.html&quot;}, '*');"><code>BufFileSeekBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileSize.html&quot;}, '*');"><code>BufFileSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileAppend.html&quot;}, '*');"><code>BufFileAppend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/file/buffile.c.html#L927" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileTruncateFileSet.html&quot;}, '*');"><code>BufFileTruncateFileSet</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/buffile.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFile.html" target="wiki-view"><code>BufFile</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileCreateTemp.html" target="wiki-view"><code>BufFileCreateTemp</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__FileSetSegmentName.html" target="wiki-view"><code>FileSetSegmentName</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__MakeNewFileSetSegment.html" target="wiki-view"><code>MakeNewFileSetSegment</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileCreateFileSet.html" target="wiki-view"><code>BufFileCreateFileSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileOpenFileSet.html" target="wiki-view"><code>BufFileOpenFileSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileDeleteFileSet.html" target="wiki-view"><code>BufFileDeleteFileSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileExportFileSet.html" target="wiki-view"><code>BufFileExportFileSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileClose.html" target="wiki-view"><code>BufFileClose</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileLoadBuffer.html" target="wiki-view"><code>BufFileLoadBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileDumpBuffer.html" target="wiki-view"><code>BufFileDumpBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__file__buffile_c__BufFileReadCommon.html" target="wiki-view"><code>BufFileReadCommon</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

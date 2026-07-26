@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_buffercache/pg_buffercache_pages.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');">contrib/pg_buffercache/pg_buffercache_pages.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_buffercache</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 873</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__BufferCacheOsPagesRec.html&quot;}, '*');"><code>BufferCacheOsPagesRec</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__BufferCacheOsPagesContext.html&quot;}, '*');"><code>BufferCacheOsPagesContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_pages.html&quot;}, '*');"><code>pg_buffercache_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_os_pages_internal.html&quot;}, '*');"><code>pg_buffercache_os_pages_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_os_pages.html&quot;}, '*');"><code>pg_buffercache_os_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_numa_pages.html&quot;}, '*');"><code>pg_buffercache_numa_pages</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_summary.html&quot;}, '*');"><code>pg_buffercache_summary</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L587" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_usage_counts.html&quot;}, '*');"><code>pg_buffercache_usage_counts</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_superuser_check.html&quot;}, '*');"><code>pg_buffercache_superuser_check</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict.html&quot;}, '*');"><code>pg_buffercache_evict</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L678" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict_relation.html&quot;}, '*');"><code>pg_buffercache_evict_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict_all.html&quot;}, '*');"><code>pg_buffercache_evict_all</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_PAGES_MIN_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_PAGES_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_SUMMARY_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_USAGE_COUNTS_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_EVICT_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_EVICT_RELATION_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_EVICT_ALL_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_MARK_DIRTY_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_MARK_DIRTY_RELATION_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_MARK_DIRTY_ALL_ELEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_buffercache/pg_buffercache_pages.c.html&quot;}, '*');"><code>NUM_BUFFERCACHE_OS_PAGES_ELEM</code></a></li>
+<li><code>firstNumaTouch</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_mark_dirty.html&quot;}, '*');"><code>pg_buffercache_mark_dirty</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_mark_dirty_relation.html&quot;}, '*');"><code>pg_buffercache_mark_dirty_relation</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_buffercache/pg_buffercache_pages.c.html#L844" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_mark_dirty_all.html&quot;}, '*');"><code>pg_buffercache_mark_dirty_all</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>port/pg_numa.h</code></li>
+<li><code>storage/buf_internals.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__BufferCacheOsPagesRec.html" target="wiki-view"><code>BufferCacheOsPagesRec</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__BufferCacheOsPagesContext.html" target="wiki-view"><code>BufferCacheOsPagesContext</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_pages.html" target="wiki-view"><code>pg_buffercache_pages</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_os_pages_internal.html" target="wiki-view"><code>pg_buffercache_os_pages_internal</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_os_pages.html" target="wiki-view"><code>pg_buffercache_os_pages</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_numa_pages.html" target="wiki-view"><code>pg_buffercache_numa_pages</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_summary.html" target="wiki-view"><code>pg_buffercache_summary</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_usage_counts.html" target="wiki-view"><code>pg_buffercache_usage_counts</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_superuser_check.html" target="wiki-view"><code>pg_buffercache_superuser_check</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict.html" target="wiki-view"><code>pg_buffercache_evict</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict_relation.html" target="wiki-view"><code>pg_buffercache_evict_relation</code></a></li>
+<li><a href="../../symbols/contrib__pg_buffercache__pg_buffercache_pages_c__pg_buffercache_evict_all.html" target="wiki-view"><code>pg_buffercache_evict_all</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

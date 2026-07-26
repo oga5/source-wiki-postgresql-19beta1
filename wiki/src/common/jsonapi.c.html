@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/jsonapi.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');">src/common/jsonapi.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2579</li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__JsonParseContext.html&quot;}, '*');"><code>JsonParseContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__JsonNonTerminal.html&quot;}, '*');"><code>JsonNonTerminal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__JsonParserSem.html&quot;}, '*');"><code>JsonParserSem</code></a></li>
+<li><code>JsonParserStack</code></li>
+<li><code>JsonIncrementalState</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__td_entry.html&quot;}, '*');"><code>td_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__lex_peek.html&quot;}, '*');"><code>lex_peek</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__lex_expect.html&quot;}, '*');"><code>lex_expect</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__IsValidJsonNumber.html&quot;}, '*');"><code>IsValidJsonNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__allocate_incremental_state.html&quot;}, '*');"><code>allocate_incremental_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__inc_lex_level.html&quot;}, '*');"><code>inc_lex_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__freeJsonLexContext.html&quot;}, '*');"><code>freeJsonLexContext</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>STRDUP</code></li>
+<li><code>ALLOC</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>ALLOC0</code></a></li>
+<li><code>REALLOC</code></li>
+<li><code>FREE</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_appendStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_appendBinaryStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_appendStringInfoChar</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_appendStringInfoCharMacro</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_makeStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_initStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_resetStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_termStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>jsonapi_destroyStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_NUM_TERMINALS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_NUM_NONTERMINALS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_NT_OFFSET</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>OFS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>IS_SEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>IS_NT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_EPSILON</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_SCALAR_STRING</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_SCALAR_NUMBER</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_SCALAR_TRUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_SCALAR_FALSE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_SCALAR_NULL</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_OBJECT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_ARRAY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_ARRAY_ELEMENTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_MORE_ARRAY_ELEMENTS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_KEY_PAIRS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_MORE_KEY_PAIRS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>TD_ENTRY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>td_parser_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_PROD_GOAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>nullSemAction</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>failed_oom</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>failed_inc_oom</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_ALPHANUMERIC_CHAR</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__makeJsonLexContextCstringLen.html&quot;}, '*');"><code>makeJsonLexContextCstringLen</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JS_STACK_CHUNK_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JS_MAX_PROD_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>JSON_TD_MAX_STACK</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__makeJsonLexContextIncremental.html&quot;}, '*');"><code>makeJsonLexContextIncremental</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__setJsonLexContextOwnsTokens.html&quot;}, '*');"><code>setJsonLexContextOwnsTokens</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__dec_lex_level.html&quot;}, '*');"><code>dec_lex_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__push_prediction.html&quot;}, '*');"><code>push_prediction</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pop_prediction.html&quot;}, '*');"><code>pop_prediction</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__next_prediction.html&quot;}, '*');"><code>next_prediction</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__have_prediction.html&quot;}, '*');"><code>have_prediction</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__set_fname.html&quot;}, '*');"><code>set_fname</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__get_fname.html&quot;}, '*');"><code>get_fname</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__set_fnull.html&quot;}, '*');"><code>set_fnull</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__get_fnull.html&quot;}, '*');"><code>get_fnull</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pg_parse_json.html&quot;}, '*');"><code>pg_parse_json</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L803" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__json_count_array_elements.html&quot;}, '*');"><code>json_count_array_elements</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pg_parse_json_incremental.html&quot;}, '*');"><code>pg_parse_json_incremental</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__parse_scalar.html&quot;}, '*');"><code>parse_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__parse_object_field.html&quot;}, '*');"><code>parse_object_field</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__parse_object.html&quot;}, '*');"><code>parse_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__parse_array_element.html&quot;}, '*');"><code>parse_array_element</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__parse_array.html&quot;}, '*');"><code>parse_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__json_lex.html&quot;}, '*');"><code>json_lex</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2012" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__json_lex_string.html&quot;}, '*');"><code>json_lex_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>FAIL_OR_INCOMPLETE_AT_CHAR_START</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>FAIL_AT_CHAR_END</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__json_lex_number.html&quot;}, '*');"><code>json_lex_number</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__report_parse_error.html&quot;}, '*');"><code>report_parse_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__json_errdetail.html&quot;}, '*');"><code>json_errdetail</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/jsonapi.c.html#L2471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/jsonapi.c.html&quot;}, '*');"><code>json_token_error</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>common/jsonapi.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>port/pg_lfind.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><code>lib/stringinfo.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__jsonapi_c__JsonParseContext.html" target="wiki-view"><code>JsonParseContext</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__JsonNonTerminal.html" target="wiki-view"><code>JsonNonTerminal</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__JsonParserSem.html" target="wiki-view"><code>JsonParserSem</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__JsonParserStack.html" target="wiki-view"><code>JsonParserStack</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__JsonIncrementalState.html" target="wiki-view"><code>JsonIncrementalState</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__td_entry.html" target="wiki-view"><code>td_entry</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__lex_peek.html" target="wiki-view"><code>lex_peek</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__lex_expect.html" target="wiki-view"><code>lex_expect</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__IsValidJsonNumber.html" target="wiki-view"><code>IsValidJsonNumber</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__allocate_incremental_state.html" target="wiki-view"><code>allocate_incremental_state</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__inc_lex_level.html" target="wiki-view"><code>inc_lex_level</code></a></li>
+<li><a href="../../symbols/src__common__jsonapi_c__freeJsonLexContext.html" target="wiki-view"><code>freeJsonLexContext</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

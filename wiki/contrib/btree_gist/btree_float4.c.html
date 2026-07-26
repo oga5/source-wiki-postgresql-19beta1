@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/btree_gist/btree_float4.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_float4.c.html&quot;}, '*');">contrib/btree_gist/btree_float4.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/btree_gist</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 232</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__float4KEY.html&quot;}, '*');"><code>float4KEY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4gt.html&quot;}, '*');"><code>gbt_float4gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4ge.html&quot;}, '*');"><code>gbt_float4ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4eq.html&quot;}, '*');"><code>gbt_float4eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4le.html&quot;}, '*');"><code>gbt_float4le</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4lt.html&quot;}, '*');"><code>gbt_float4lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4key_cmp.html&quot;}, '*');"><code>gbt_float4key_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_dist.html&quot;}, '*');"><code>gbt_float4_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__float4_dist.html&quot;}, '*');"><code>float4_dist</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_compress.html&quot;}, '*');"><code>gbt_float4_compress</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_fetch.html&quot;}, '*');"><code>gbt_float4_fetch</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_consistent.html&quot;}, '*');"><code>gbt_float4_consistent</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>tinfo</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_distance.html&quot;}, '*');"><code>gbt_float4_distance</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_union.html&quot;}, '*');"><code>gbt_float4_union</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_penalty.html&quot;}, '*');"><code>gbt_float4_penalty</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L194" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_picksplit.html&quot;}, '*');"><code>gbt_float4_picksplit</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_same.html&quot;}, '*');"><code>gbt_float4_same</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_ssup_cmp.html&quot;}, '*');"><code>gbt_float4_ssup_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_float4.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__btree_gist__btree_float4_c__gbt_float4_sortsupport.html&quot;}, '*');"><code>gbt_float4_sortsupport</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_gist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_gist.h.html&quot;}, '*');"><code>btree_gist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/btree_gist/btree_utils_num.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/btree_gist/btree_utils_num.h.html&quot;}, '*');"><code>btree_utils_num.h</code></a></li>
+<li><code>utils/float.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__float4KEY.html" target="wiki-view"><code>float4KEY</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4gt.html" target="wiki-view"><code>gbt_float4gt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4ge.html" target="wiki-view"><code>gbt_float4ge</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4eq.html" target="wiki-view"><code>gbt_float4eq</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4le.html" target="wiki-view"><code>gbt_float4le</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4lt.html" target="wiki-view"><code>gbt_float4lt</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4key_cmp.html" target="wiki-view"><code>gbt_float4key_cmp</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4_dist.html" target="wiki-view"><code>gbt_float4_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__float4_dist.html" target="wiki-view"><code>float4_dist</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4_compress.html" target="wiki-view"><code>gbt_float4_compress</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4_fetch.html" target="wiki-view"><code>gbt_float4_fetch</code></a></li>
+<li><a href="../../symbols/contrib__btree_gist__btree_float4_c__gbt_float4_consistent.html" target="wiki-view"><code>gbt_float4_consistent</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

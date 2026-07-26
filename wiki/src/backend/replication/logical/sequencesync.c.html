@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/sequencesync.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/sequencesync.c.html&quot;}, '*');">src/backend/replication/logical/sequencesync.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 776</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__CopySeqResult.html&quot;}, '*');"><code>CopySeqResult</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__ProcessSequencesForSync.html&quot;}, '*');"><code>ProcessSequencesForSync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__get_sequences_string.html&quot;}, '*');"><code>get_sequences_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__report_sequence_errors.html&quot;}, '*');"><code>report_sequence_errors</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__get_and_validate_seq_info.html&quot;}, '*');"><code>get_and_validate_seq_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__copy_sequence.html&quot;}, '*');"><code>copy_sequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__copy_sequences.html&quot;}, '*');"><code>copy_sequences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__LogicalRepSyncSequences.html&quot;}, '*');"><code>LogicalRepSyncSequences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__start_sequence_sync.html&quot;}, '*');"><code>start_sequence_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__sequencesync_c__SequenceSyncWorkerMain.html&quot;}, '*');"><code>SequenceSyncWorkerMain</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/sequencesync.c.html&quot;}, '*');"><code>REMOTE_SEQ_COL_COUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/sequencesync.c.html&quot;}, '*');"><code>seqinfos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/sequencesync.c.html#L398" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/sequencesync.c.html&quot;}, '*');"><code>MAX_SEQUENCES_SYNC_PER_BATCH</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/pg_sequence.h</code></li>
+<li><code>catalog/pg_subscription_rel.h</code></li>
+<li><code>commands/sequence.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/logicalworker.h</code></li>
+<li><code>replication/worker_internal.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/usercontext.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 21</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__CopySeqResult.html" target="wiki-view"><code>CopySeqResult</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__ProcessSequencesForSync.html" target="wiki-view"><code>ProcessSequencesForSync</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__get_sequences_string.html" target="wiki-view"><code>get_sequences_string</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__report_sequence_errors.html" target="wiki-view"><code>report_sequence_errors</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__get_and_validate_seq_info.html" target="wiki-view"><code>get_and_validate_seq_info</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__copy_sequence.html" target="wiki-view"><code>copy_sequence</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__copy_sequences.html" target="wiki-view"><code>copy_sequences</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__LogicalRepSyncSequences.html" target="wiki-view"><code>LogicalRepSyncSequences</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__start_sequence_sync.html" target="wiki-view"><code>start_sequence_sync</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__sequencesync_c__SequenceSyncWorkerMain.html" target="wiki-view"><code>SequenceSyncWorkerMain</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

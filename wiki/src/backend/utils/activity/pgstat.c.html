@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/activity/pgstat.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');">src/backend/utils/activity/pgstat.c</a></h1>
+<h2>概要</h2>
+<p>/* ----------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/activity</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2155</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__PgStat_SnapshotEntry.html&quot;}, '*');"><code>PgStat_SnapshotEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L525" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_restore_stats.html&quot;}, '*');"><code>pgstat_restore_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_discard_stats.html&quot;}, '*');"><code>pgstat_discard_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_counters.html&quot;}, '*');"><code>pgstat_reset_counters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_reset.html&quot;}, '*');"><code>pgstat_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L904" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_of_kind.html&quot;}, '*');"><code>pgstat_reset_of_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_get_stat_snapshot_timestamp.html&quot;}, '*');"><code>pgstat_get_stat_snapshot_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_init_snapshot_fixed.html&quot;}, '*');"><code>pgstat_init_snapshot_fixed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html&quot;}, '*');"><code>pgstat_delete_pending_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_get_kind_from_str.html&quot;}, '*');"><code>pgstat_get_kind_from_str</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_get_kind_info.html&quot;}, '*');"><code>pgstat_get_kind_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L2122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_after_failure.html&quot;}, '*');"><code>pgstat_reset_after_failure</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_MIN_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_MAX_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_IDLE_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_SNAPSHOT_HASH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_FILE_ENTRY_END</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_FILE_ENTRY_FIXED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_FILE_ENTRY_NAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>PGSTAT_FILE_ENTRY_HASH</code></a></li>
+<li><code>SH_PREFIX</code></li>
+<li><code>SH_ELEMENT_TYPE</code></li>
+<li><code>SH_KEY_TYPE</code></li>
+<li><code>SH_KEY</code></li>
+<li><code>SH_HASH_KEY</code></li>
+<li><code>SH_EQUAL</code></li>
+<li><code>SH_SCOPE</code></li>
+<li><code>SH_DEFINE</code></li>
+<li><code>SH_DECLARE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgstat_track_counts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgstat_fetch_consistency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgStatLocal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgstat_report_fixed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgStatPendingContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgStatPending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgStatForceNextFlush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>force_stats_snapshot_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgstat_kind_builtin_infos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/pgstat.c.html&quot;}, '*');"><code>pgstat_kind_custom_infos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_before_server_shutdown.html&quot;}, '*');"><code>pgstat_before_server_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_shutdown_hook.html&quot;}, '*');"><code>pgstat_shutdown_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_initialize.html&quot;}, '*');"><code>pgstat_initialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L722" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_report_stat.html&quot;}, '*');"><code>pgstat_report_stat</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_force_next_flush.html&quot;}, '*');"><code>pgstat_force_next_flush</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__match_db_entries.html&quot;}, '*');"><code>match_db_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L930" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_clear_snapshot.html&quot;}, '*');"><code>pgstat_clear_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L962" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_fetch_entry.html&quot;}, '*');"><code>pgstat_fetch_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1088" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_have_entry.html&quot;}, '*');"><code>pgstat_have_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_snapshot_fixed.html&quot;}, '*');"><code>pgstat_snapshot_fixed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_prep_snapshot.html&quot;}, '*');"><code>pgstat_prep_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_build_snapshot.html&quot;}, '*');"><code>pgstat_build_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_build_snapshot_fixed.html&quot;}, '*');"><code>pgstat_build_snapshot_fixed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_prep_pending_entry.html&quot;}, '*');"><code>pgstat_prep_pending_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_fetch_pending_entry.html&quot;}, '*');"><code>pgstat_fetch_pending_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_flush_pending_entries.html&quot;}, '*');"><code>pgstat_flush_pending_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_is_kind_valid.html&quot;}, '*');"><code>pgstat_is_kind_valid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_register_kind.html&quot;}, '*');"><code>pgstat_register_kind</code></a></li>
+<li><code>pgstat_assert_is_up</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_write_chunk.html&quot;}, '*');"><code>pgstat_write_chunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_write_statsfile.html&quot;}, '*');"><code>pgstat_write_statsfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1797" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_read_chunk.html&quot;}, '*');"><code>pgstat_read_chunk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L1809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_read_statsfile.html&quot;}, '*');"><code>pgstat_read_statsfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/activity/pgstat.c.html#L2145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__assign_stats_fetch_consistency.html&quot;}, '*');"><code>assign_stats_fetch_consistency</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/xact.h</code></li>
+<li><code>lib/dshash.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pgstat_internal.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>lib/simplehash.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__PgStat_SnapshotEntry.html" target="wiki-view"><code>PgStat_SnapshotEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_restore_stats.html" target="wiki-view"><code>pgstat_restore_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_discard_stats.html" target="wiki-view"><code>pgstat_discard_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_counters.html" target="wiki-view"><code>pgstat_reset_counters</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_reset.html" target="wiki-view"><code>pgstat_reset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_of_kind.html" target="wiki-view"><code>pgstat_reset_of_kind</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_get_stat_snapshot_timestamp.html" target="wiki-view"><code>pgstat_get_stat_snapshot_timestamp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_init_snapshot_fixed.html" target="wiki-view"><code>pgstat_init_snapshot_fixed</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html" target="wiki-view"><code>pgstat_delete_pending_entry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_get_kind_from_str.html" target="wiki-view"><code>pgstat_get_kind_from_str</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_get_kind_info.html" target="wiki-view"><code>pgstat_get_kind_info</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__activity__pgstat_c__pgstat_reset_after_failure.html" target="wiki-view"><code>pgstat_reset_after_failure</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

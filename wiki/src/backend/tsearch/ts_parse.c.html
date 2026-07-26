@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/tsearch/ts_parse.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/ts_parse.c.html&quot;}, '*');">src/backend/tsearch/ts_parse.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/tsearch</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 679</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__ParsedLex.html&quot;}, '*');"><code>ParsedLex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__ListParsedLex.html&quot;}, '*');"><code>ListParsedLex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LexizeData.html&quot;}, '*');"><code>LexizeData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LexizeInit.html&quot;}, '*');"><code>LexizeInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LPLAddTail.html&quot;}, '*');"><code>LPLAddTail</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LPLRemoveHead.html&quot;}, '*');"><code>LPLRemoveHead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LexizeAddLemm.html&quot;}, '*');"><code>LexizeAddLemm</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__RemoveHead.html&quot;}, '*');"><code>RemoveHead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__setCorrLex.html&quot;}, '*');"><code>setCorrLex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__moveToWaste.html&quot;}, '*');"><code>moveToWaste</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__setNewTmpRes.html&quot;}, '*');"><code>setNewTmpRes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__LexizeExec.html&quot;}, '*');"><code>LexizeExec</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tsearch/ts_parse.c.html&quot;}, '*');"><code>IGNORE_LONGLEXEME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__parsetext.html&quot;}, '*');"><code>parsetext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__hladdword.html&quot;}, '*');"><code>hladdword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__hlfinditem.html&quot;}, '*');"><code>hlfinditem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__addHLParsedLex.html&quot;}, '*');"><code>addHLParsedLex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__hlparsetext.html&quot;}, '*');"><code>hlparsetext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tsearch/ts_parse.c.html#L606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__ts_parse_c__generateHeadline.html&quot;}, '*');"><code>generateHeadline</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>tsearch/ts_cache.h</code></li>
+<li><code>tsearch/ts_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__ParsedLex.html" target="wiki-view"><code>ParsedLex</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__ListParsedLex.html" target="wiki-view"><code>ListParsedLex</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LexizeData.html" target="wiki-view"><code>LexizeData</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LexizeInit.html" target="wiki-view"><code>LexizeInit</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LPLAddTail.html" target="wiki-view"><code>LPLAddTail</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LPLRemoveHead.html" target="wiki-view"><code>LPLRemoveHead</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LexizeAddLemm.html" target="wiki-view"><code>LexizeAddLemm</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__RemoveHead.html" target="wiki-view"><code>RemoveHead</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__setCorrLex.html" target="wiki-view"><code>setCorrLex</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__moveToWaste.html" target="wiki-view"><code>moveToWaste</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__setNewTmpRes.html" target="wiki-view"><code>setNewTmpRes</code></a></li>
+<li><a href="../../../symbols/src__backend__tsearch__ts_parse_c__LexizeExec.html" target="wiki-view"><code>LexizeExec</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

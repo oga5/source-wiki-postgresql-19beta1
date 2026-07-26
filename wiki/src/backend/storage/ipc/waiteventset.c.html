@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/ipc/waiteventset.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');">src/backend/storage/ipc/waiteventset.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/ipc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2039</li>
+<li><code>WaitEventSet</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ResourceOwnerRememberWaitEventSet.html&quot;}, '*');"><code>ResourceOwnerRememberWaitEventSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ResourceOwnerForgetWaitEventSet.html&quot;}, '*');"><code>ResourceOwnerForgetWaitEventSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__InitializeWaitEventSupport.html&quot;}, '*');"><code>InitializeWaitEventSupport</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__CreateWaitEventSet.html&quot;}, '*');"><code>CreateWaitEventSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__FreeWaitEventSet.html&quot;}, '*');"><code>FreeWaitEventSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__FreeWaitEventSetAfterFork.html&quot;}, '*');"><code>FreeWaitEventSetAfterFork</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__AddWaitEventToSet.html&quot;}, '*');"><code>AddWaitEventToSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;}, '*');"><code>ModifyWaitEvent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html&quot;}, '*');"><code>WaitEventAdjustEpoll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html&quot;}, '*');"><code>WaitEventAdjustPoll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L837" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueueAdd.html&quot;}, '*');"><code>WaitEventAdjustKqueueAdd</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_EPOLL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_KQUEUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_POLL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_WIN32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_SIGNALFD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>WAIT_USE_SELF_PIPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>wait_event_set_resowner_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/waiteventset.c.html&quot;}, '*');"><code>AccessWaitEvent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueueAddPostmaster.html&quot;}, '*');"><code>WaitEventAdjustKqueueAddPostmaster</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L861" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueueAddLatch.html&quot;}, '*');"><code>WaitEventAdjustKqueueAddLatch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueue.html&quot;}, '*');"><code>WaitEventAdjustKqueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustWin32.html&quot;}, '*');"><code>WaitEventAdjustWin32</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1039" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventSetWait.html&quot;}, '*');"><code>WaitEventSetWait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventSetWaitBlock.html&quot;}, '*');"><code>WaitEventSetWaitBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventSetCanReportClosed.html&quot;}, '*');"><code>WaitEventSetCanReportClosed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__GetNumRegisteredWaitEvents.html&quot;}, '*');"><code>GetNumRegisteredWaitEvents</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__latch_sigurg_handler.html&quot;}, '*');"><code>latch_sigurg_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1905" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__sendSelfPipeByte.html&quot;}, '*');"><code>sendSelfPipeByte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__drain.html&quot;}, '*');"><code>drain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L1998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ResOwnerReleaseWaitEventSet.html&quot;}, '*');"><code>ResOwnerReleaseWaitEventSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L2021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WakeupMyProc.html&quot;}, '*');"><code>WakeupMyProc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/waiteventset.c.html#L2034" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WakeupOtherProc.html&quot;}, '*');"><code>WakeupOtherProc</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/epoll.h</code></li>
+<li><code>sys/event.h</code></li>
+<li><code>sys/signalfd.h</code></li>
+<li><code>poll.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>port/atomics.h</code></li>
+<li><code>portability/instr_time.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/waiteventset.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__WaitEventSet.html" target="wiki-view"><code>WaitEventSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__ResourceOwnerRememberWaitEventSet.html" target="wiki-view"><code>ResourceOwnerRememberWaitEventSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__ResourceOwnerForgetWaitEventSet.html" target="wiki-view"><code>ResourceOwnerForgetWaitEventSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__InitializeWaitEventSupport.html" target="wiki-view"><code>InitializeWaitEventSupport</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__CreateWaitEventSet.html" target="wiki-view"><code>CreateWaitEventSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__FreeWaitEventSet.html" target="wiki-view"><code>FreeWaitEventSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__FreeWaitEventSetAfterFork.html" target="wiki-view"><code>FreeWaitEventSetAfterFork</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__AddWaitEventToSet.html" target="wiki-view"><code>AddWaitEventToSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view"><code>ModifyWaitEvent</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html" target="wiki-view"><code>WaitEventAdjustEpoll</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html" target="wiki-view"><code>WaitEventAdjustPoll</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueueAdd.html" target="wiki-view"><code>WaitEventAdjustKqueueAdd</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

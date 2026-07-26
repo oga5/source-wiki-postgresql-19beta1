@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/d2s.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');">src/common/d2s.c</a></h1>
+<h2>概要</h2>
+<p>/*---------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1076</li>
+<li><code>pow5Factor</code></li>
+<li><code>multipleOfPowerOf5</code></li>
+<li><code>multipleOfPowerOf2</code></li>
+<li><code>mulShift</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__mulShiftAll.html&quot;}, '*');"><code>mulShiftAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__floating_decimal_64.html&quot;}, '*');"><code>floating_decimal_64</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__to_chars_df.html&quot;}, '*');"><code>to_chars_df</code></a></li>
+<li><code>to_chars</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__d2d_small_int.html&quot;}, '*');"><code>d2d_small_int</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__double_to_shortest_decimal_bufn.html&quot;}, '*');"><code>double_to_shortest_decimal_bufn</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__double_to_shortest_decimal_buf.html&quot;}, '*');"><code>double_to_shortest_decimal_buf</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L1069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__double_to_shortest_decimal.html&quot;}, '*');"><code>double_to_shortest_decimal</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>HAS_64_BIT_INTRINSICS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>DOUBLE_MANTISSA_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>DOUBLE_EXPONENT_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>DOUBLE_BIAS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>DOUBLE_POW5_INV_BITCOUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s.c.html&quot;}, '*');"><code>DOUBLE_POW5_BITCOUNT</code></a></li>
+<li><code>decimalLength</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__d2s_c__d2d.html&quot;}, '*');"><code>d2d</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>common/shortest_dec.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/ryu_common.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/ryu_common.h.html&quot;}, '*');"><code>ryu_common.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/digit_table.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/digit_table.h.html&quot;}, '*');"><code>digit_table.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s_full_table.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s_full_table.h.html&quot;}, '*');"><code>d2s_full_table.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/d2s_intrinsics.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/d2s_intrinsics.h.html&quot;}, '*');"><code>d2s_intrinsics.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__d2s_c__pow5Factor.html" target="wiki-view"><code>pow5Factor</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__multipleOfPowerOf5.html" target="wiki-view"><code>multipleOfPowerOf5</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__multipleOfPowerOf2.html" target="wiki-view"><code>multipleOfPowerOf2</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__mulShift.html" target="wiki-view"><code>mulShift</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__mulShiftAll.html" target="wiki-view"><code>mulShiftAll</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__floating_decimal_64.html" target="wiki-view"><code>floating_decimal_64</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__to_chars_df.html" target="wiki-view"><code>to_chars_df</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__to_chars.html" target="wiki-view"><code>to_chars</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__d2d_small_int.html" target="wiki-view"><code>d2d_small_int</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__double_to_shortest_decimal_bufn.html" target="wiki-view"><code>double_to_shortest_decimal_bufn</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__double_to_shortest_decimal_buf.html" target="wiki-view"><code>double_to_shortest_decimal_buf</code></a></li>
+<li><a href="../../symbols/src__common__d2s_c__double_to_shortest_decimal.html" target="wiki-view"><code>double_to_shortest_decimal</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

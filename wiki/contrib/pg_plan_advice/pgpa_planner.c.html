@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_plan_advice/pgpa_planner.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');">contrib/pg_plan_advice/pgpa_planner.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_plan_advice</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2229</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_jo_outcome.html&quot;}, '*');"><code>pgpa_jo_outcome</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_state.html&quot;}, '*');"><code>pgpa_planner_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_state.html&quot;}, '*');"><code>pgpa_join_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_install_hooks.html&quot;}, '*');"><code>pgpa_planner_install_hooks</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_setup.html&quot;}, '*');"><code>pgpa_planner_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_shutdown.html&quot;}, '*');"><code>pgpa_planner_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_build_simple_rel.html&quot;}, '*');"><code>pgpa_build_simple_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_joinrel_setup.html&quot;}, '*');"><code>pgpa_joinrel_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L527" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_path_setup.html&quot;}, '*');"><code>pgpa_join_path_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_get_join_state.html&quot;}, '*');"><code>pgpa_get_join_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.html&quot;}, '*');"><code>pgpa_planner_apply_joinrel_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_join_path_advice.html&quot;}, '*');"><code>pgpa_planner_apply_join_path_advice</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>prev_build_simple_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>prev_join_path_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>prev_joinrel_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>prev_planner_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>prev_planner_shutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>pgpa_planner_generate_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.c.html&quot;}, '*');"><code>planner_extension_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_strategy_mask_from_advice_tag.html&quot;}, '*');"><code>pgpa_join_strategy_mask_from_advice_tag</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_order_permits_join.html&quot;}, '*');"><code>pgpa_join_order_permits_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_method_permits_join.html&quot;}, '*');"><code>pgpa_join_method_permits_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1470" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_opaque_join_permits_join.html&quot;}, '*');"><code>pgpa_opaque_join_permits_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_semijoin_permits_join.html&quot;}, '*');"><code>pgpa_semijoin_permits_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_scan_advice.html&quot;}, '*');"><code>pgpa_planner_apply_scan_advice</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_append_feedback.html&quot;}, '*');"><code>pgpa_planner_append_feedback</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_feedback_warning.html&quot;}, '*');"><code>pgpa_planner_feedback_warning</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L1961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_get_proot.html&quot;}, '*');"><code>pgpa_planner_get_proot</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L2048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_compute_rt_identifier.html&quot;}, '*');"><code>pgpa_compute_rt_identifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L2082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_compute_rt_offsets.html&quot;}, '*');"><code>pgpa_compute_rt_offsets</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L2137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_validate_rt_identifiers.html&quot;}, '*');"><code>pgpa_validate_rt_identifiers</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L2178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_bms_to_cstring.html&quot;}, '*');"><code>pgpa_bms_to_cstring</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L2202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_jointype_to_cstring.html&quot;}, '*');"><code>pgpa_jointype_to_cstring</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pg_plan_advice.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pg_plan_advice.h.html&quot;}, '*');"><code>pg_plan_advice.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_identifier.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_identifier.h.html&quot;}, '*');"><code>pgpa_identifier.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_output.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_output.h.html&quot;}, '*');"><code>pgpa_output.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_planner.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_planner.h.html&quot;}, '*');"><code>pgpa_planner.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_trove.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_trove.h.html&quot;}, '*');"><code>pgpa_trove.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_plan_advice/pgpa_walker.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_plan_advice/pgpa_walker.h.html&quot;}, '*');"><code>pgpa_walker.h</code></a></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>common/hashfn_unstable.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/extendplan.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/plancat.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 17</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_jo_outcome.html" target="wiki-view"><code>pgpa_jo_outcome</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_state.html" target="wiki-view"><code>pgpa_planner_state</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_state.html" target="wiki-view"><code>pgpa_join_state</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_install_hooks.html" target="wiki-view"><code>pgpa_planner_install_hooks</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_setup.html" target="wiki-view"><code>pgpa_planner_setup</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_shutdown.html" target="wiki-view"><code>pgpa_planner_shutdown</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_build_simple_rel.html" target="wiki-view"><code>pgpa_build_simple_rel</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_joinrel_setup.html" target="wiki-view"><code>pgpa_joinrel_setup</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_path_setup.html" target="wiki-view"><code>pgpa_join_path_setup</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_get_join_state.html" target="wiki-view"><code>pgpa_get_join_state</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.html" target="wiki-view"><code>pgpa_planner_apply_joinrel_advice</code></a></li>
+<li><a href="../../symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_join_path_advice.html" target="wiki-view"><code>pgpa_planner_apply_join_path_advice</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

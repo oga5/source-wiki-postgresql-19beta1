@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/pl/plpgsql/src/pl_comp.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');">src/pl/plpgsql/src/pl_comp.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/pl/plpgsql/src</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2351</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__ExceptionLabelMap.html&quot;}, '*');"><code>ExceptionLabelMap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile.html&quot;}, '*');"><code>plpgsql_compile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__compile_error_callback_arg.html&quot;}, '*');"><code>compile_error_callback_arg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_callback.html&quot;}, '*');"><code>plpgsql_compile_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L742" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_inline.html&quot;}, '*');"><code>plpgsql_compile_inline</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_error_callback.html&quot;}, '*');"><code>plpgsql_compile_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L918" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__add_parameter_name.html&quot;}, '*');"><code>add_parameter_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__add_dummy_return.html&quot;}, '*');"><code>add_dummy_return</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parser_setup.html&quot;}, '*');"><code>plpgsql_parser_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_pre_column_ref.html&quot;}, '*');"><code>plpgsql_pre_column_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_post_column_ref.html&quot;}, '*');"><code>plpgsql_post_column_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1059" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_param_ref.html&quot;}, '*');"><code>plpgsql_param_ref</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>datums_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>plpgsql_nDatums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>datums_last</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>plpgsql_DumpExecTree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>plpgsql_check_syntax</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>plpgsql_compile_tmp_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_comp.c.html&quot;}, '*');"><code>exception_label_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1086" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__resolve_column_ref.html&quot;}, '*');"><code>resolve_column_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__make_datum_param.html&quot;}, '*');"><code>make_datum_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_word.html&quot;}, '*');"><code>plpgsql_parse_word</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_dblword.html&quot;}, '*');"><code>plpgsql_parse_dblword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_tripword.html&quot;}, '*');"><code>plpgsql_parse_tripword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_wordtype.html&quot;}, '*');"><code>plpgsql_parse_wordtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_cwordtype.html&quot;}, '*');"><code>plpgsql_parse_cwordtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1675" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_wordrowtype.html&quot;}, '*');"><code>plpgsql_parse_wordrowtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_cwordrowtype.html&quot;}, '*');"><code>plpgsql_parse_cwordrowtype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_build_variable.html&quot;}, '*');"><code>plpgsql_build_variable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_build_record.html&quot;}, '*');"><code>plpgsql_build_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__build_row_from_vars.html&quot;}, '*');"><code>build_row_from_vars</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_build_recfield.html&quot;}, '*');"><code>plpgsql_build_recfield</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_build_datatype.html&quot;}, '*');"><code>plpgsql_build_datatype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L1996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__build_datatype.html&quot;}, '*');"><code>build_datatype</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_build_datatype_arrayof.html&quot;}, '*');"><code>plpgsql_build_datatype_arrayof</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_recognize_err_condition.html&quot;}, '*');"><code>plpgsql_recognize_err_condition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parse_err_condition.html&quot;}, '*');"><code>plpgsql_parse_err_condition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_start_datums.html&quot;}, '*');"><code>plpgsql_start_datums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_adddatum.html&quot;}, '*');"><code>plpgsql_adddatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_finish_datums.html&quot;}, '*');"><code>plpgsql_finish_datums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_comp.c.html#L2300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_add_initdatums.html&quot;}, '*');"><code>plpgsql_add_initdatums</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>parser/parse_node.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/plpgsql.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/plpgsql.h.html&quot;}, '*');"><code>plpgsql.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+<li><code>plerrcodes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__ExceptionLabelMap.html" target="wiki-view"><code>ExceptionLabelMap</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile.html" target="wiki-view"><code>plpgsql_compile</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__compile_error_callback_arg.html" target="wiki-view"><code>compile_error_callback_arg</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_callback.html" target="wiki-view"><code>plpgsql_compile_callback</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_inline.html" target="wiki-view"><code>plpgsql_compile_inline</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_compile_error_callback.html" target="wiki-view"><code>plpgsql_compile_error_callback</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__add_parameter_name.html" target="wiki-view"><code>add_parameter_name</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__add_dummy_return.html" target="wiki-view"><code>add_dummy_return</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_parser_setup.html" target="wiki-view"><code>plpgsql_parser_setup</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_pre_column_ref.html" target="wiki-view"><code>plpgsql_pre_column_ref</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_post_column_ref.html" target="wiki-view"><code>plpgsql_post_column_ref</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_comp_c__plpgsql_param_ref.html" target="wiki-view"><code>plpgsql_param_ref</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

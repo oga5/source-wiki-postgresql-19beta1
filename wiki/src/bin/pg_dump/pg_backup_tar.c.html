@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_dump/pg_backup_tar.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_tar.c.html&quot;}, '*');">src/bin/pg_dump/pg_backup_tar.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_dump</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1197</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__TAR_MEMBER.html&quot;}, '*');"><code>TAR_MEMBER</code></a></li>
+<li><code>lclContext</code></li>
+<li><code>lclTocEntry</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__InitArchiveFmt_Tar.html&quot;}, '*');"><code>InitArchiveFmt_Tar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarOpen.html&quot;}, '*');"><code>tarOpen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarClose.html&quot;}, '*');"><code>tarClose</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarGets.html&quot;}, '*');"><code>tarGets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarRead.html&quot;}, '*');"><code>tarRead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarWrite.html&quot;}, '*');"><code>tarWrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c__tarPrintf.html&quot;}, '*');"><code>tarPrintf</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_tar.c.html&quot;}, '*');"><code>K_STD_BUF_SIZE</code></a></li>
+<li><code>_ArchiveEntry</code></li>
+<li><code>_WriteExtraToc</code></li>
+<li><code>_ReadExtraToc</code></li>
+<li><code>_PrintExtraToc</code></li>
+<li><code>_StartData</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c___tarReadRaw.html&quot;}, '*');"><code>_tarReadRaw</code></a></li>
+<li><code>_WriteData</code></li>
+<li><code>_EndData</code></li>
+<li><code>_PrintFileData</code></li>
+<li><code>_PrintTocData</code></li>
+<li><code>_LoadLOs</code></li>
+<li><code>_WriteByte</code></li>
+<li><code>_ReadByte</code></li>
+<li><code>_WriteBuf</code></li>
+<li><code>_ReadBuf</code></li>
+<li><code>_CloseArchive</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c___scriptOut.html&quot;}, '*');"><code>_scriptOut</code></a></li>
+<li><code>_StartLOs</code></li>
+<li><code>_StartLO</code></li>
+<li><code>_EndLO</code></li>
+<li><code>_EndLOs</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c___tarAddFile.html&quot;}, '*');"><code>_tarAddFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c___tarPositionTo.html&quot;}, '*');"><code>_tarPositionTo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.c.html#L1114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_tar_c___tarGetHeader.html&quot;}, '*');"><code>_tarGetHeader</code></a></li>
+<li><code>_tarWriteHeader</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>ctype.h</code></li>
+<li><code>limits.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>common/file_utils.h</code></li>
+<li><code>fe_utils/string_utils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_archiver.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_archiver.h.html&quot;}, '*');"><code>pg_backup_archiver.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_tar.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_tar.h.html&quot;}, '*');"><code>pg_backup_tar.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_dump/pg_backup_utils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_backup_utils.h.html&quot;}, '*');"><code>pg_backup_utils.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgtar.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtar.h.html&quot;}, '*');"><code>pgtar.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 11</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__TAR_MEMBER.html" target="wiki-view"><code>TAR_MEMBER</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__lclContext.html" target="wiki-view"><code>lclContext</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__lclTocEntry.html" target="wiki-view"><code>lclTocEntry</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__InitArchiveFmt_Tar.html" target="wiki-view"><code>InitArchiveFmt_Tar</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarOpen.html" target="wiki-view"><code>tarOpen</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarClose.html" target="wiki-view"><code>tarClose</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarGets.html" target="wiki-view"><code>tarGets</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarRead.html" target="wiki-view"><code>tarRead</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarWrite.html" target="wiki-view"><code>tarWrite</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_dump__pg_backup_tar_c__tarPrintf.html" target="wiki-view"><code>tarPrintf</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

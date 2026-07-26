@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/path/tidpath.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/tidpath.c.html&quot;}, '*');">src/backend/optimizer/path/tidpath.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/path</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 604</li>
+<li><code>IsCTIDVar</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__IsBinaryTidClause.html&quot;}, '*');"><code>IsBinaryTidClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__IsTidEqualClause.html&quot;}, '*');"><code>IsTidEqualClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__IsTidRangeClause.html&quot;}, '*');"><code>IsTidRangeClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__IsTidEqualAnyClause.html&quot;}, '*');"><code>IsTidEqualAnyClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__IsCurrentOfClause.html&quot;}, '*');"><code>IsCurrentOfClause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__RestrictInfoIsTidQual.html&quot;}, '*');"><code>RestrictInfoIsTidQual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__TidQualFromRestrictInfoList.html&quot;}, '*');"><code>TidQualFromRestrictInfoList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__TidRangeQualFromRestrictInfoList.html&quot;}, '*');"><code>TidRangeQualFromRestrictInfoList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__BuildParameterizedTidPaths.html&quot;}, '*');"><code>BuildParameterizedTidPaths</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__ec_member_matches_ctid.html&quot;}, '*');"><code>ec_member_matches_ctid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/tidpath.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__tidpath_c__create_tidscan_paths.html&quot;}, '*');"><code>create_tidscan_paths</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsCTIDVar.html" target="wiki-view"><code>IsCTIDVar</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsBinaryTidClause.html" target="wiki-view"><code>IsBinaryTidClause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsTidEqualClause.html" target="wiki-view"><code>IsTidEqualClause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsTidRangeClause.html" target="wiki-view"><code>IsTidRangeClause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsTidEqualAnyClause.html" target="wiki-view"><code>IsTidEqualAnyClause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__IsCurrentOfClause.html" target="wiki-view"><code>IsCurrentOfClause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__RestrictInfoIsTidQual.html" target="wiki-view"><code>RestrictInfoIsTidQual</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__TidQualFromRestrictInfoList.html" target="wiki-view"><code>TidQualFromRestrictInfoList</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__TidRangeQualFromRestrictInfoList.html" target="wiki-view"><code>TidRangeQualFromRestrictInfoList</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__BuildParameterizedTidPaths.html" target="wiki-view"><code>BuildParameterizedTidPaths</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__ec_member_matches_ctid.html" target="wiki-view"><code>ec_member_matches_ctid</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__path__tidpath_c__create_tidscan_paths.html" target="wiki-view"><code>create_tidscan_paths</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

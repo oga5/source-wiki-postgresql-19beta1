@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/common/heaptuple.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');">src/backend/access/common/heaptuple.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1549</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__missing_cache_key.html&quot;}, '*');"><code>missing_cache_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__missing_hash.html&quot;}, '*');"><code>missing_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__missing_match.html&quot;}, '*');"><code>missing_match</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__init_missing_cache.html&quot;}, '*');"><code>init_missing_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_compute_data_size.html&quot;}, '*');"><code>heap_compute_data_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__fill_val.html&quot;}, '*');"><code>fill_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_fill_tuple.html&quot;}, '*');"><code>heap_fill_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_attisnull.html&quot;}, '*');"><code>heap_attisnull</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L632" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_getsysattr.html&quot;}, '*');"><code>heap_getsysattr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_copytuple.html&quot;}, '*');"><code>heap_copytuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_copytuple_with_tuple.html&quot;}, '*');"><code>heap_copytuple_with_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1465" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html&quot;}, '*');"><code>heap_free_minimal_tuple</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');"><code>ATT_IS_PACKABLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');"><code>VARLENA_ATT_IS_PACKABLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');"><code>COMPACT_ATTR_IS_PACKABLE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');"><code>missing_cache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__getmissingattr.html&quot;}, '*');"><code>getmissingattr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__nocachegetattr.html&quot;}, '*');"><code>nocachegetattr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__expand_tuple.html&quot;}, '*');"><code>expand_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__minimal_expand_tuple.html&quot;}, '*');"><code>minimal_expand_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_expand_tuple.html&quot;}, '*');"><code>heap_expand_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_copy_tuple_as_datum.html&quot;}, '*');"><code>heap_copy_tuple_as_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1024" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_form_tuple.html&quot;}, '*');"><code>heap_form_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple.html&quot;}, '*');"><code>heap_modify_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;}, '*');"><code>heap_modify_tuple_by_cols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_freetuple.html&quot;}, '*');"><code>heap_freetuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_form_minimal_tuple.html&quot;}, '*');"><code>heap_form_minimal_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_copy_minimal_tuple.html&quot;}, '*');"><code>heap_copy_minimal_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1500" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_tuple_from_minimal_tuple.html&quot;}, '*');"><code>heap_tuple_from_minimal_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__minimal_tuple_from_heap_tuple.html&quot;}, '*');"><code>minimal_tuple_from_heap_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/heaptuple.c.html#L1545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__varsize_any.html&quot;}, '*');"><code>varsize_any</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/tupdesc_details.h</code></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/expandeddatum.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__missing_cache_key.html" target="wiki-view"><code>missing_cache_key</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__missing_hash.html" target="wiki-view"><code>missing_hash</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__missing_match.html" target="wiki-view"><code>missing_match</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__init_missing_cache.html" target="wiki-view"><code>init_missing_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_compute_data_size.html" target="wiki-view"><code>heap_compute_data_size</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__fill_val.html" target="wiki-view"><code>fill_val</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_fill_tuple.html" target="wiki-view"><code>heap_fill_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_attisnull.html" target="wiki-view"><code>heap_attisnull</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_getsysattr.html" target="wiki-view"><code>heap_getsysattr</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_copytuple.html" target="wiki-view"><code>heap_copytuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_copytuple_with_tuple.html" target="wiki-view"><code>heap_copytuple_with_tuple</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html" target="wiki-view"><code>heap_free_minimal_tuple</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/aio/method_worker.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');">src/backend/storage/aio/method_worker.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/aio</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1031</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSubmissionQueue.html&quot;}, '*');"><code>PgAioWorkerSubmissionQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSlot.html&quot;}, '*');"><code>PgAioWorkerSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSet.html&quot;}, '*');"><code>PgAioWorkerSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerControl.html&quot;}, '*');"><code>PgAioWorkerControl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_initialize.html&quot;}, '*');"><code>pgaio_workerset_initialize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_is_empty.html&quot;}, '*');"><code>pgaio_workerset_is_empty</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_singleton.html&quot;}, '*');"><code>pgaio_workerset_singleton</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_all.html&quot;}, '*');"><code>pgaio_workerset_all</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_subtract.html&quot;}, '*');"><code>pgaio_workerset_subtract</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_insert.html&quot;}, '*');"><code>pgaio_workerset_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_remove.html&quot;}, '*');"><code>pgaio_workerset_remove</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__IoWorkerMain.html&quot;}, '*');"><code>IoWorkerMain</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>PGAIO_WORKER_WAKEUP_RATIO_SATURATE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>PGAIO_WORKERSET_BITS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>pgaio_worker_ops</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>io_min_workers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>io_max_workers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>io_worker_idle_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>io_worker_launch_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>io_worker_queue_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/method_worker.c.html&quot;}, '*');"><code>MyIoWorkerId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_remove_lte.html&quot;}, '*');"><code>pgaio_workerset_remove_lte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_get_highest.html&quot;}, '*');"><code>pgaio_workerset_get_highest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_get_lowest.html&quot;}, '*');"><code>pgaio_workerset_get_lowest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_pop_lowest.html&quot;}, '*');"><code>pgaio_workerset_pop_lowest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_contains.html&quot;}, '*');"><code>pgaio_workerset_contains</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_count.html&quot;}, '*');"><code>pgaio_workerset_count</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_shmem_request.html&quot;}, '*');"><code>pgaio_worker_shmem_request</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_shmem_init.html&quot;}, '*');"><code>pgaio_worker_shmem_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_request_grow.html&quot;}, '*');"><code>pgaio_worker_request_grow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_cancel_grow.html&quot;}, '*');"><code>pgaio_worker_cancel_grow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_pm_test_grow_signal_sent.html&quot;}, '*');"><code>pgaio_worker_pm_test_grow_signal_sent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_pm_test_grow.html&quot;}, '*');"><code>pgaio_worker_pm_test_grow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_pm_clear_grow_signal_sent.html&quot;}, '*');"><code>pgaio_worker_pm_clear_grow_signal_sent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_choose_idle.html&quot;}, '*');"><code>pgaio_worker_choose_idle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_wake.html&quot;}, '*');"><code>pgaio_worker_wake</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_wake.html&quot;}, '*');"><code>pgaio_workerset_wake</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_submission_queue_insert.html&quot;}, '*');"><code>pgaio_worker_submission_queue_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_submission_queue_consume.html&quot;}, '*');"><code>pgaio_worker_submission_queue_consume</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_submission_queue_depth.html&quot;}, '*');"><code>pgaio_worker_submission_queue_depth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_needs_synchronous_execution.html&quot;}, '*');"><code>pgaio_worker_needs_synchronous_execution</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_submit.html&quot;}, '*');"><code>pgaio_worker_submit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_die.html&quot;}, '*');"><code>pgaio_worker_die</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_register.html&quot;}, '*');"><code>pgaio_worker_register</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_error_callback.html&quot;}, '*');"><code>pgaio_worker_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_worker_can_timeout.html&quot;}, '*');"><code>pgaio_worker_can_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/aio/method_worker.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workers_enabled.html&quot;}, '*');"><code>pgaio_workers_enabled</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>postmaster/auxprocess.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/aio_internal.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>storage/io_worker.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 22</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSubmissionQueue.html" target="wiki-view"><code>PgAioWorkerSubmissionQueue</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSlot.html" target="wiki-view"><code>PgAioWorkerSlot</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerSet.html" target="wiki-view"><code>PgAioWorkerSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__PgAioWorkerControl.html" target="wiki-view"><code>PgAioWorkerControl</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_initialize.html" target="wiki-view"><code>pgaio_workerset_initialize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_is_empty.html" target="wiki-view"><code>pgaio_workerset_is_empty</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_singleton.html" target="wiki-view"><code>pgaio_workerset_singleton</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_all.html" target="wiki-view"><code>pgaio_workerset_all</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_subtract.html" target="wiki-view"><code>pgaio_workerset_subtract</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_insert.html" target="wiki-view"><code>pgaio_workerset_insert</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__pgaio_workerset_remove.html" target="wiki-view"><code>pgaio_workerset_remove</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__aio__method_worker_c__IoWorkerMain.html" target="wiki-view"><code>IoWorkerMain</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

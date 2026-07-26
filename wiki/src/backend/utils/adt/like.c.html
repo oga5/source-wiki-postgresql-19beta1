@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/like.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');">src/backend/utils/adt/like.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 446</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__wchareq.html&quot;}, '*');"><code>wchareq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__GenericMatchText.html&quot;}, '*');"><code>GenericMatchText</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__Generic_Text_IC_like.html&quot;}, '*');"><code>Generic_Text_IC_like</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__namelike.html&quot;}, '*');"><code>namelike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__namenlike.html&quot;}, '*');"><code>namenlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__textlike.html&quot;}, '*');"><code>textlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__textnlike.html&quot;}, '*');"><code>textnlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__bytealike.html&quot;}, '*');"><code>bytealike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__byteanlike.html&quot;}, '*');"><code>byteanlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__nameiclike.html&quot;}, '*');"><code>nameiclike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__like_escape.html&quot;}, '*');"><code>like_escape</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__like_escape_bytea.html&quot;}, '*');"><code>like_escape_bytea</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>LIKE_TRUE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>LIKE_FALSE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>LIKE_ABORT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>NextByte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>CHAREQ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>NextChar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>CopyAdvChar</code></a></li>
+<li><code>MatchText</code></li>
+<li><code>do_like_escape</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like.c.html&quot;}, '*');"><code>MATCH_LOWER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__nameicnlike.html&quot;}, '*');"><code>nameicnlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__texticlike.html&quot;}, '*');"><code>texticlike</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__like_c__texticnlike.html&quot;}, '*');"><code>texticnlike</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/pg_locale.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_match.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_match.c.html&quot;}, '*');"><code>like_match.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_match.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_match.c.html&quot;}, '*');"><code>like_match.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_match.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_match.c.html&quot;}, '*');"><code>like_match.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/like_match.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/like_match.c.html&quot;}, '*');"><code>like_match.c</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__wchareq.html" target="wiki-view"><code>wchareq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__GenericMatchText.html" target="wiki-view"><code>GenericMatchText</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__Generic_Text_IC_like.html" target="wiki-view"><code>Generic_Text_IC_like</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__namelike.html" target="wiki-view"><code>namelike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__namenlike.html" target="wiki-view"><code>namenlike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__textlike.html" target="wiki-view"><code>textlike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__textnlike.html" target="wiki-view"><code>textnlike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__bytealike.html" target="wiki-view"><code>bytealike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__byteanlike.html" target="wiki-view"><code>byteanlike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__nameiclike.html" target="wiki-view"><code>nameiclike</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__like_escape.html" target="wiki-view"><code>like_escape</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__like_c__like_escape_bytea.html" target="wiki-view"><code>like_escape_bytea</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

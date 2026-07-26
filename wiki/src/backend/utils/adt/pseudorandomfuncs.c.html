@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/pseudorandomfuncs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pseudorandomfuncs.c.html&quot;}, '*');">src/backend/utils/adt/pseudorandomfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 273</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__initialize_prng.html&quot;}, '*');"><code>initialize_prng</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__setseed.html&quot;}, '*');"><code>setseed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__drandom.html&quot;}, '*');"><code>drandom</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__drandom_normal.html&quot;}, '*');"><code>drandom_normal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__int4random.html&quot;}, '*');"><code>int4random</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__int8random.html&quot;}, '*');"><code>int8random</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__numeric_random.html&quot;}, '*');"><code>numeric_random</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__date_random.html&quot;}, '*');"><code>date_random</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__timestamp_random.html&quot;}, '*');"><code>timestamp_random</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pseudorandomfuncs_c__timestamptz_random.html&quot;}, '*');"><code>timestamptz_random</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>prng_state</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pseudorandomfuncs.c.html&quot;}, '*');"><code>prng_seed_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/pseudorandomfuncs.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pseudorandomfuncs.c.html&quot;}, '*');"><code>CHECK_RANGE_BOUNDS</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/date.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/numeric.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__initialize_prng.html" target="wiki-view"><code>initialize_prng</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__setseed.html" target="wiki-view"><code>setseed</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__drandom.html" target="wiki-view"><code>drandom</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__drandom_normal.html" target="wiki-view"><code>drandom_normal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__int4random.html" target="wiki-view"><code>int4random</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__int8random.html" target="wiki-view"><code>int8random</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__numeric_random.html" target="wiki-view"><code>numeric_random</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__date_random.html" target="wiki-view"><code>date_random</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__timestamp_random.html" target="wiki-view"><code>timestamp_random</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__pseudorandomfuncs_c__timestamptz_random.html" target="wiki-view"><code>timestamptz_random</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgcrypto/pgp-decrypt.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');">contrib/pgcrypto/pgp-decrypt.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgcrypto</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1213</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_new_len.html&quot;}, '*');"><code>parse_new_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_old_len.html&quot;}, '*');"><code>parse_old_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_parse_pkt_hdr.html&quot;}, '*');"><code>pgp_parse_pkt_hdr</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__PktData.html&quot;}, '*');"><code>PktData</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pktreader_pull.html&quot;}, '*');"><code>pktreader_pull</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pktreader_free.html&quot;}, '*');"><code>pktreader_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_create_pkt_reader.html&quot;}, '*');"><code>pgp_create_pkt_reader</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__prefix_init.html&quot;}, '*');"><code>prefix_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__decrypt_init.html&quot;}, '*');"><code>decrypt_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__decrypt_read.html&quot;}, '*');"><code>decrypt_read</code></a></li>
+<li><code>mdc_init</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__MDCBufData.html&quot;}, '*');"><code>MDCBufData</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>NO_CTX_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>ALLOW_CTX_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>NO_COMPR</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>ALLOW_COMPR</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>NO_MDC</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>NEED_MDC</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>PKT_NORMAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>PKT_STREAM</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>PKT_CONTEXT</code></a></li>
+<li><code>MAX_CHUNK</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>pktreader_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>prefix_filter</code></a></li>
+<li><code>pgp_decrypt_filter</code></li>
+<li><code>mdc_free</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdc_finish.html&quot;}, '*');"><code>mdc_finish</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdc_read.html&quot;}, '*');"><code>mdc_read</code></a></li>
+<li><code>mdc_filter</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>MDCBUF_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_init.html&quot;}, '*');"><code>mdcbuf_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_finish.html&quot;}, '*');"><code>mdcbuf_finish</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_load_data.html&quot;}, '*');"><code>mdcbuf_load_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_load_mdc.html&quot;}, '*');"><code>mdcbuf_load_mdc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_refill.html&quot;}, '*');"><code>mdcbuf_refill</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_read.html&quot;}, '*');"><code>mdcbuf_read</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__mdcbuf_free.html&quot;}, '*');"><code>mdcbuf_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp-decrypt.c.html&quot;}, '*');"><code>mdcbuf_filter</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__decrypt_key.html&quot;}, '*');"><code>decrypt_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_symenc_sesskey.html&quot;}, '*');"><code>parse_symenc_sesskey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L693" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__copy_crlf.html&quot;}, '*');"><code>copy_crlf</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L743" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_literal_data.html&quot;}, '*');"><code>parse_literal_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_compressed_data.html&quot;}, '*');"><code>parse_compressed_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__process_data_packets.html&quot;}, '*');"><code>process_data_packets</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_symenc_data.html&quot;}, '*');"><code>parse_symenc_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__parse_symenc_mdc_data.html&quot;}, '*');"><code>parse_symenc_mdc_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L1063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_skip_packet.html&quot;}, '*');"><code>pgp_skip_packet</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L1077" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_expect_packet_end.html&quot;}, '*');"><code>pgp_expect_packet_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp-decrypt.c.html#L1092" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_decrypt.html&quot;}, '*');"><code>pgp_decrypt</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/mbuf.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/mbuf.h.html&quot;}, '*');"><code>mbuf.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgp.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgp.h.html&quot;}, '*');"><code>pgp.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__parse_new_len.html" target="wiki-view"><code>parse_new_len</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__parse_old_len.html" target="wiki-view"><code>parse_old_len</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_parse_pkt_hdr.html" target="wiki-view"><code>pgp_parse_pkt_hdr</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__PktData.html" target="wiki-view"><code>PktData</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__pktreader_pull.html" target="wiki-view"><code>pktreader_pull</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__pktreader_free.html" target="wiki-view"><code>pktreader_free</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__pgp_create_pkt_reader.html" target="wiki-view"><code>pgp_create_pkt_reader</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__prefix_init.html" target="wiki-view"><code>prefix_init</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__decrypt_init.html" target="wiki-view"><code>decrypt_init</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__decrypt_read.html" target="wiki-view"><code>decrypt_read</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__mdc_init.html" target="wiki-view"><code>mdc_init</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgp-decrypt_c__MDCBufData.html" target="wiki-view"><code>MDCBufData</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

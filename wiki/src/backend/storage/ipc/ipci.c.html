@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/ipc/ipci.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/ipci.c.html&quot;}, '*');">src/backend/storage/ipc/ipci.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/ipc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 223</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__RequestAddinShmemSpace.html&quot;}, '*');"><code>RequestAddinShmemSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__CalculateShmemSize.html&quot;}, '*');"><code>CalculateShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__AttachSharedMemoryStructs.html&quot;}, '*');"><code>AttachSharedMemoryStructs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__CreateSharedMemoryAndSemaphores.html&quot;}, '*');"><code>CreateSharedMemoryAndSemaphores</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__RegisterBuiltinShmemCallbacks.html&quot;}, '*');"><code>RegisterBuiltinShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipci_c__InitializeShmemGUCs.html&quot;}, '*');"><code>InitializeShmemGUCs</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/ipci.c.html&quot;}, '*');"><code>shared_memory_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/ipci.c.html&quot;}, '*');"><code>shmem_startup_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/ipc/ipci.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/ipc/ipci.c.html&quot;}, '*');"><code>total_addin_request</code></a></li>
+<li><code>PG_SHMEM_SUBSYSTEM</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/dsm.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lock.h</code></li>
+<li><code>storage/pg_shmem.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/shmem_internal.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>storage/subsystemlist.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__RequestAddinShmemSpace.html" target="wiki-view"><code>RequestAddinShmemSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__CalculateShmemSize.html" target="wiki-view"><code>CalculateShmemSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__AttachSharedMemoryStructs.html" target="wiki-view"><code>AttachSharedMemoryStructs</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__CreateSharedMemoryAndSemaphores.html" target="wiki-view"><code>CreateSharedMemoryAndSemaphores</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__RegisterBuiltinShmemCallbacks.html" target="wiki-view"><code>RegisterBuiltinShmemCallbacks</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__ipc__ipci_c__InitializeShmemGUCs.html" target="wiki-view"><code>InitializeShmemGUCs</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

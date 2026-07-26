@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/common/tidstore.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');">src/backend/access/common/tidstore.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 609</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__BlocktableEntry.html&quot;}, '*');"><code>BlocktableEntry</code></a></li>
+<li><code>uint8</code></li>
+<li><code>TidStore</code></li>
+<li><code>TidStoreIter</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreCreateLocal.html&quot;}, '*');"><code>TidStoreCreateLocal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreCreateShared.html&quot;}, '*');"><code>TidStoreCreateShared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreAttach.html&quot;}, '*');"><code>TidStoreAttach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreDetach.html&quot;}, '*');"><code>TidStoreDetach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreLockExclusive.html&quot;}, '*');"><code>TidStoreLockExclusive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreLockShare.html&quot;}, '*');"><code>TidStoreLockShare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreUnlock.html&quot;}, '*');"><code>TidStoreUnlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreDestroy.html&quot;}, '*');"><code>TidStoreDestroy</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>WORDNUM</code></li>
+<li><code>BITNUM</code></li>
+<li><code>WORDS_PER_PAGE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>NUM_FULL_OFFSETS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>MAX_OFFSET_IN_BITMAP</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>MaxBlocktableEntrySize</code></a></li>
+<li><code>RT_PREFIX</code></li>
+<li><code>RT_SCOPE</code></li>
+<li><code>RT_DECLARE</code></li>
+<li><code>RT_DEFINE</code></li>
+<li><code>RT_VALUE_TYPE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>RT_VARLEN_VALUE_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>RT_RUNTIME_EMBEDDABLE_VALUE</code></a></li>
+<li><code>RT_SHMEM</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/tidstore.c.html&quot;}, '*');"><code>TidStoreIsShared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreSetBlockOffsets.html&quot;}, '*');"><code>TidStoreSetBlockOffsets</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreIsMember.html&quot;}, '*');"><code>TidStoreIsMember</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L470" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreBeginIterate.html&quot;}, '*');"><code>TidStoreBeginIterate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreIterateNext.html&quot;}, '*');"><code>TidStoreIterateNext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreEndIterate.html&quot;}, '*');"><code>TidStoreEndIterate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L531" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreMemoryUsage.html&quot;}, '*');"><code>TidStoreMemoryUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreGetDSA.html&quot;}, '*');"><code>TidStoreGetDSA</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreGetHandle.html&quot;}, '*');"><code>TidStoreGetHandle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/common/tidstore.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__tidstore_c__TidStoreGetBlockOffsets.html&quot;}, '*');"><code>TidStoreGetBlockOffsets</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/tidstore.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>storage/lwlock.h</code></li>
+<li><code>utils/dsa.h</code></li>
+<li><code>lib/radixtree.h</code></li>
+<li><code>lib/radixtree.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__BlocktableEntry.html" target="wiki-view"><code>BlocktableEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__uint8.html" target="wiki-view"><code>uint8</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStore.html" target="wiki-view"><code>TidStore</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreIter.html" target="wiki-view"><code>TidStoreIter</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreCreateLocal.html" target="wiki-view"><code>TidStoreCreateLocal</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreCreateShared.html" target="wiki-view"><code>TidStoreCreateShared</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreAttach.html" target="wiki-view"><code>TidStoreAttach</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreDetach.html" target="wiki-view"><code>TidStoreDetach</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreLockExclusive.html" target="wiki-view"><code>TidStoreLockExclusive</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreLockShare.html" target="wiki-view"><code>TidStoreLockShare</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreUnlock.html" target="wiki-view"><code>TidStoreUnlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__common__tidstore_c__TidStoreDestroy.html" target="wiki-view"><code>TidStoreDestroy</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pgcrypto/pgcrypto.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgcrypto.c.html&quot;}, '*');">contrib/pgcrypto/pgcrypto.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pgcrypto</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 518</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__PFN.html&quot;}, '*');"><code>PFN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_digest.html&quot;}, '*');"><code>pg_digest</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_hmac.html&quot;}, '*');"><code>pg_hmac</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_gen_salt.html&quot;}, '*');"><code>pg_gen_salt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_gen_salt_rounds.html&quot;}, '*');"><code>pg_gen_salt_rounds</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_crypt.html&quot;}, '*');"><code>pg_crypt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_encrypt.html&quot;}, '*');"><code>pg_encrypt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_decrypt.html&quot;}, '*');"><code>pg_decrypt</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_encrypt_iv.html&quot;}, '*');"><code>pg_encrypt_iv</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_decrypt_iv.html&quot;}, '*');"><code>pg_decrypt_iv</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_random_bytes.html&quot;}, '*');"><code>pg_random_bytes</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L489" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_check_fipsmode.html&quot;}, '*');"><code>pg_check_fipsmode</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgcrypto.c.html&quot;}, '*');"><code>builtin_crypto_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgcrypto.c.html&quot;}, '*');"><code>builtin_crypto_enabled</code></a></li>
+<li><code>_PG_init</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_random_uuid.html&quot;}, '*');"><code>pg_random_uuid</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__find_provider.html&quot;}, '*');"><code>find_provider</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>parser/scansup.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/pgcrypto.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/pgcrypto.h.html&quot;}, '*');"><code>pgcrypto.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px-crypt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px-crypt.h.html&quot;}, '*');"><code>px-crypt.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pgcrypto/px.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__PFN.html" target="wiki-view"><code>PFN</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_digest.html" target="wiki-view"><code>pg_digest</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_hmac.html" target="wiki-view"><code>pg_hmac</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_gen_salt.html" target="wiki-view"><code>pg_gen_salt</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_gen_salt_rounds.html" target="wiki-view"><code>pg_gen_salt_rounds</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_crypt.html" target="wiki-view"><code>pg_crypt</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_encrypt.html" target="wiki-view"><code>pg_encrypt</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_decrypt.html" target="wiki-view"><code>pg_decrypt</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_encrypt_iv.html" target="wiki-view"><code>pg_encrypt_iv</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_decrypt_iv.html" target="wiki-view"><code>pg_decrypt_iv</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_random_bytes.html" target="wiki-view"><code>pg_random_bytes</code></a></li>
+<li><a href="../../symbols/contrib__pgcrypto__pgcrypto_c__pg_check_fipsmode.html" target="wiki-view"><code>pg_check_fipsmode</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

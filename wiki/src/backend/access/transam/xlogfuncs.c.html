@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/xlogfuncs.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');">src/backend/access/transam/xlogfuncs.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 860</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__GetRecoveryPauseStateString.html&quot;}, '*');"><code>GetRecoveryPauseStateString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_backup_start.html&quot;}, '*');"><code>pg_backup_start</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_backup_stop.html&quot;}, '*');"><code>pg_backup_stop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_switch_wal.html&quot;}, '*');"><code>pg_switch_wal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_log_standby_snapshot.html&quot;}, '*');"><code>pg_log_standby_snapshot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_create_restore_point.html&quot;}, '*');"><code>pg_create_restore_point</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_lsn.html&quot;}, '*');"><code>pg_current_wal_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_insert_lsn.html&quot;}, '*');"><code>pg_current_wal_insert_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_flush_lsn.html&quot;}, '*');"><code>pg_current_wal_flush_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_last_wal_receive_lsn.html&quot;}, '*');"><code>pg_last_wal_receive_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_last_wal_replay_lsn.html&quot;}, '*');"><code>pg_last_wal_replay_lsn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_get_wal_replay_pause_state.html&quot;}, '*');"><code>pg_get_wal_replay_pause_state</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');"><code>backup_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');"><code>tablespace_map</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');"><code>backupcontext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');"><code>PG_BACKUP_STOP_V2_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_walfile_name_offset.html&quot;}, '*');"><code>pg_walfile_name_offset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L468" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_walfile_name.html&quot;}, '*');"><code>pg_walfile_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_split_walfile_name.html&quot;}, '*');"><code>pg_split_walfile_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xlogfuncs.c.html&quot;}, '*');"><code>PG_SPLIT_WALFILE_NAME_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_wal_replay_pause.html&quot;}, '*');"><code>pg_wal_replay_pause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_wal_replay_resume.html&quot;}, '*');"><code>pg_wal_replay_resume</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L602" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_is_wal_replay_paused.html&quot;}, '*');"><code>pg_is_wal_replay_paused</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_last_xact_replay_timestamp.html&quot;}, '*');"><code>pg_last_xact_replay_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_is_in_recovery.html&quot;}, '*');"><code>pg_is_in_recovery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_wal_lsn_diff.html&quot;}, '*');"><code>pg_wal_lsn_diff</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_promote.html&quot;}, '*');"><code>pg_promote</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xlogfuncs.c.html#L777" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogfuncs_c__pg_stat_get_recovery.html&quot;}, '*');"><code>pg_stat_get_recovery</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogbackup.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>utils/acl.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/latch.h</code></li>
+<li><code>storage/standby.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 21</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__GetRecoveryPauseStateString.html" target="wiki-view"><code>GetRecoveryPauseStateString</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_backup_start.html" target="wiki-view"><code>pg_backup_start</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_backup_stop.html" target="wiki-view"><code>pg_backup_stop</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_switch_wal.html" target="wiki-view"><code>pg_switch_wal</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_log_standby_snapshot.html" target="wiki-view"><code>pg_log_standby_snapshot</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_create_restore_point.html" target="wiki-view"><code>pg_create_restore_point</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_lsn.html" target="wiki-view"><code>pg_current_wal_lsn</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_insert_lsn.html" target="wiki-view"><code>pg_current_wal_insert_lsn</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_current_wal_flush_lsn.html" target="wiki-view"><code>pg_current_wal_flush_lsn</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_last_wal_receive_lsn.html" target="wiki-view"><code>pg_last_wal_receive_lsn</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_last_wal_replay_lsn.html" target="wiki-view"><code>pg_last_wal_replay_lsn</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xlogfuncs_c__pg_get_wal_replay_pause_state.html" target="wiki-view"><code>pg_get_wal_replay_pause_state</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

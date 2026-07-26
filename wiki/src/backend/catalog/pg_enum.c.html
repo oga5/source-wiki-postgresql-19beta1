@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/pg_enum.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/pg_enum.c.html&quot;}, '*');">src/backend/catalog/pg_enum.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 919</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EnumValuesCreate.html&quot;}, '*');"><code>EnumValuesCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EnumValuesDelete.html&quot;}, '*');"><code>EnumValuesDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__init_uncommitted_enum_types.html&quot;}, '*');"><code>init_uncommitted_enum_types</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__AddEnumLabel.html&quot;}, '*');"><code>AddEnumLabel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__RenameEnumLabel.html&quot;}, '*');"><code>RenameEnumLabel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L702" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EnumTypeUncommitted.html&quot;}, '*');"><code>EnumTypeUncommitted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EnumUncommitted.html&quot;}, '*');"><code>EnumUncommitted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__AtEOXact_Enum.html&quot;}, '*');"><code>AtEOXact_Enum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__RenumberEnumType.html&quot;}, '*');"><code>RenumberEnumType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EstimateUncommittedEnumsSpace.html&quot;}, '*');"><code>EstimateUncommittedEnumsSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__SerializeUncommittedEnums.html&quot;}, '*');"><code>SerializeUncommittedEnums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L885" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__RestoreUncommittedEnums.html&quot;}, '*');"><code>RestoreUncommittedEnums</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/pg_enum.c.html&quot;}, '*');"><code>binary_upgrade_next_pg_enum_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/pg_enum.c.html&quot;}, '*');"><code>uncommitted_enum_types</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/pg_enum.c.html&quot;}, '*');"><code>uncommitted_enum_values</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__init_uncommitted_enum_values.html&quot;}, '*');"><code>init_uncommitted_enum_values</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_enum.c.html#L809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__sort_order_cmp.html&quot;}, '*');"><code>sort_order_cmp</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/binary_upgrade.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_enum.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/value.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/catcache.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 19</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__EnumValuesCreate.html" target="wiki-view"><code>EnumValuesCreate</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__EnumValuesDelete.html" target="wiki-view"><code>EnumValuesDelete</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__init_uncommitted_enum_types.html" target="wiki-view"><code>init_uncommitted_enum_types</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__AddEnumLabel.html" target="wiki-view"><code>AddEnumLabel</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__RenameEnumLabel.html" target="wiki-view"><code>RenameEnumLabel</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__EnumTypeUncommitted.html" target="wiki-view"><code>EnumTypeUncommitted</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__EnumUncommitted.html" target="wiki-view"><code>EnumUncommitted</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__AtEOXact_Enum.html" target="wiki-view"><code>AtEOXact_Enum</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__RenumberEnumType.html" target="wiki-view"><code>RenumberEnumType</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__EstimateUncommittedEnumsSpace.html" target="wiki-view"><code>EstimateUncommittedEnumsSpace</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__SerializeUncommittedEnums.html" target="wiki-view"><code>SerializeUncommittedEnums</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__pg_enum_c__RestoreUncommittedEnums.html" target="wiki-view"><code>RestoreUncommittedEnums</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

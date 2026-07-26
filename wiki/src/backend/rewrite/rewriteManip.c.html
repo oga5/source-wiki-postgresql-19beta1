@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/rewrite/rewriteManip.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/rewrite/rewriteManip.c.html&quot;}, '*');">src/backend/rewrite/rewriteManip.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/rewrite</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1975</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contain_aggs_of_level_context.html&quot;}, '*');"><code>contain_aggs_of_level_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_agg_of_level_context.html&quot;}, '*');"><code>locate_agg_of_level_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_windowfunc_context.html&quot;}, '*');"><code>locate_windowfunc_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__add_nulling_relids_context.html&quot;}, '*');"><code>add_nulling_relids_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__remove_nulling_relids_context.html&quot;}, '*');"><code>remove_nulling_relids_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__OffsetVarNodes_context.html&quot;}, '*');"><code>OffsetVarNodes_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__OffsetVarNodes_walker.html&quot;}, '*');"><code>OffsetVarNodes_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__IncrementVarSublevelsUp_context.html&quot;}, '*');"><code>IncrementVarSublevelsUp_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__SetVarReturningType_context.html&quot;}, '*');"><code>SetVarReturningType_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__rangeTableEntry_used_context.html&quot;}, '*');"><code>rangeTableEntry_used_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos_context.html&quot;}, '*');"><code>map_variable_attnos_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1754" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ReplaceVarsFromTargetList_context.html&quot;}, '*');"><code>ReplaceVarsFromTargetList_context</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contain_aggs_of_level.html&quot;}, '*');"><code>contain_aggs_of_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contain_aggs_of_level_walker.html&quot;}, '*');"><code>contain_aggs_of_level_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_agg_of_level.html&quot;}, '*');"><code>locate_agg_of_level</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_agg_of_level_walker.html&quot;}, '*');"><code>locate_agg_of_level_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contain_windowfuncs.html&quot;}, '*');"><code>contain_windowfuncs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contain_windowfuncs_walker.html&quot;}, '*');"><code>contain_windowfuncs_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_windowfunc.html&quot;}, '*');"><code>locate_windowfunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__locate_windowfunc_walker.html&quot;}, '*');"><code>locate_windowfunc_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L292" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__checkExprHasSubLink.html&quot;}, '*');"><code>checkExprHasSubLink</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__checkExprHasSubLink_walker.html&quot;}, '*');"><code>checkExprHasSubLink_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__contains_multiexpr_param.html&quot;}, '*');"><code>contains_multiexpr_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__CombineRangeTables.html&quot;}, '*');"><code>CombineRangeTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__OffsetVarNodes.html&quot;}, '*');"><code>OffsetVarNodes</code></a></li>
+<li><code>offset_relid_set</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes_walker.html&quot;}, '*');"><code>ChangeVarNodes_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodesExtended.html&quot;}, '*');"><code>ChangeVarNodesExtended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L733" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;}, '*');"><code>ChangeVarNodes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodesWalkExpression.html&quot;}, '*');"><code>ChangeVarNodesWalkExpression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L772" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__adjust_relid_set.html&quot;}, '*');"><code>adjust_relid_set</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__IncrementVarSublevelsUp_walker.html&quot;}, '*');"><code>IncrementVarSublevelsUp_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L892" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__IncrementVarSublevelsUp.html&quot;}, '*');"><code>IncrementVarSublevelsUp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__IncrementVarSublevelsUp_rtable.html&quot;}, '*');"><code>IncrementVarSublevelsUp_rtable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L948" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__SetVarReturningType_walker.html&quot;}, '*');"><code>SetVarReturningType_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__SetVarReturningType.html&quot;}, '*');"><code>SetVarReturningType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1003" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__rangeTableEntry_used_walker.html&quot;}, '*');"><code>rangeTableEntry_used_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__rangeTableEntry_used.html&quot;}, '*');"><code>rangeTableEntry_used</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__getInsertSelectQuery.html&quot;}, '*');"><code>getInsertSelectQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__AddQual.html&quot;}, '*');"><code>AddQual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__AddInvertedQual.html&quot;}, '*');"><code>AddInvertedQual</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__add_nulling_relids.html&quot;}, '*');"><code>add_nulling_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__add_nulling_relids_mutator.html&quot;}, '*');"><code>add_nulling_relids_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__remove_nulling_relids.html&quot;}, '*');"><code>remove_nulling_relids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__remove_nulling_relids_mutator.html&quot;}, '*');"><code>remove_nulling_relids_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__replace_rte_variables.html&quot;}, '*');"><code>replace_rte_variables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__replace_rte_variables_mutator.html&quot;}, '*');"><code>replace_rte_variables_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos_mutator.html&quot;}, '*');"><code>map_variable_attnos_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;}, '*');"><code>map_variable_attnos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1763" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ReplaceVarsFromTargetList_callback.html&quot;}, '*');"><code>ReplaceVarsFromTargetList_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ReplaceVarFromTargetList.html&quot;}, '*');"><code>ReplaceVarFromTargetList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteManip.c.html#L1953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ReplaceVarsFromTargetList.html&quot;}, '*');"><code>ReplaceVarsFromTargetList</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/attmap.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/pathnodes.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__contain_aggs_of_level_context.html" target="wiki-view"><code>contain_aggs_of_level_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__locate_agg_of_level_context.html" target="wiki-view"><code>locate_agg_of_level_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__locate_windowfunc_context.html" target="wiki-view"><code>locate_windowfunc_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__add_nulling_relids_context.html" target="wiki-view"><code>add_nulling_relids_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__remove_nulling_relids_context.html" target="wiki-view"><code>remove_nulling_relids_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__OffsetVarNodes_context.html" target="wiki-view"><code>OffsetVarNodes_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__OffsetVarNodes_walker.html" target="wiki-view"><code>OffsetVarNodes_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__IncrementVarSublevelsUp_context.html" target="wiki-view"><code>IncrementVarSublevelsUp_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__SetVarReturningType_context.html" target="wiki-view"><code>SetVarReturningType_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__rangeTableEntry_used_context.html" target="wiki-view"><code>rangeTableEntry_used_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos_context.html" target="wiki-view"><code>map_variable_attnos_context</code></a></li>
+<li><a href="../../../symbols/src__backend__rewrite__rewriteManip_c__ReplaceVarsFromTargetList_context.html" target="wiki-view"><code>ReplaceVarsFromTargetList_context</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

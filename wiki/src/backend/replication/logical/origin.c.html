@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/logical/origin.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');">src/backend/replication/logical/origin.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication/logical</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1713</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationState.html&quot;}, '*');"><code>ReplicationState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationStateOnDisk.html&quot;}, '*');"><code>ReplicationStateOnDisk</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationStateCtl.html&quot;}, '*');"><code>ReplicationStateCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_check_prerequisites.html&quot;}, '*');"><code>replorigin_check_prerequisites</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__IsReservedOriginName.html&quot;}, '*');"><code>IsReservedOriginName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_create.html&quot;}, '*');"><code>replorigin_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemRequest.html&quot;}, '*');"><code>ReplicationOriginShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemInit.html&quot;}, '*');"><code>ReplicationOriginShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemAttach.html&quot;}, '*');"><code>ReplicationOriginShmemAttach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__CheckPointReplicationOrigin.html&quot;}, '*');"><code>CheckPointReplicationOrigin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L739" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__StartupReplicationOrigin.html&quot;}, '*');"><code>StartupReplicationOrigin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_get_progress.html&quot;}, '*');"><code>replorigin_get_progress</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>PG_REPLORIGIN_CHECKPOINT_FILENAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>PG_REPLORIGIN_CHECKPOINT_TMPFILE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>max_active_replication_origins</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>replorigin_xact_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>ReplicationOriginShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>session_replication_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>REPLICATION_STATE_MAGIC</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_by_name.html&quot;}, '*');"><code>replorigin_by_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_state_clear.html&quot;}, '*');"><code>replorigin_state_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_drop_by_name.html&quot;}, '*');"><code>replorigin_drop_by_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_by_oid.html&quot;}, '*');"><code>replorigin_by_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_redo.html&quot;}, '*');"><code>replorigin_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L927" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_advance.html&quot;}, '*');"><code>replorigin_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1094" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_reset_internal.html&quot;}, '*');"><code>replorigin_session_reset_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__ReplicationOriginExitCleanup.html&quot;}, '*');"><code>ReplicationOriginExitCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_setup.html&quot;}, '*');"><code>replorigin_session_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_reset.html&quot;}, '*');"><code>replorigin_session_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_advance.html&quot;}, '*');"><code>replorigin_session_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_get_progress.html&quot;}, '*');"><code>replorigin_session_get_progress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_xact_clear.html&quot;}, '*');"><code>replorigin_xact_clear</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_create.html&quot;}, '*');"><code>pg_replication_origin_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_drop.html&quot;}, '*');"><code>pg_replication_origin_drop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_oid.html&quot;}, '*');"><code>pg_replication_origin_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_session_setup.html&quot;}, '*');"><code>pg_replication_origin_session_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1502" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_session_reset.html&quot;}, '*');"><code>pg_replication_origin_session_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_session_is_setup.html&quot;}, '*');"><code>pg_replication_origin_session_is_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_session_progress.html&quot;}, '*');"><code>pg_replication_origin_session_progress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_xact_setup.html&quot;}, '*');"><code>pg_replication_origin_xact_setup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_xact_reset.html&quot;}, '*');"><code>pg_replication_origin_xact_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_advance.html&quot;}, '*');"><code>pg_replication_origin_advance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_replication_origin_progress.html&quot;}, '*');"><code>pg_replication_origin_progress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__pg_show_replication_origin_status.html&quot;}, '*');"><code>pg_show_replication_origin_status</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/replication/logical/origin.c.html#L1649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/logical/origin.c.html&quot;}, '*');"><code>REPLICATION_ORIGIN_PROGRESS_COLS</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/stat.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/execnodes.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 30</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationState.html" target="wiki-view"><code>ReplicationState</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationStateOnDisk.html" target="wiki-view"><code>ReplicationStateOnDisk</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationStateCtl.html" target="wiki-view"><code>ReplicationStateCtl</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__replorigin_check_prerequisites.html" target="wiki-view"><code>replorigin_check_prerequisites</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__IsReservedOriginName.html" target="wiki-view"><code>IsReservedOriginName</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__replorigin_create.html" target="wiki-view"><code>replorigin_create</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemRequest.html" target="wiki-view"><code>ReplicationOriginShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemInit.html" target="wiki-view"><code>ReplicationOriginShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__ReplicationOriginShmemAttach.html" target="wiki-view"><code>ReplicationOriginShmemAttach</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__CheckPointReplicationOrigin.html" target="wiki-view"><code>CheckPointReplicationOrigin</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__StartupReplicationOrigin.html" target="wiki-view"><code>StartupReplicationOrigin</code></a></li>
+<li><a href="../../../../symbols/src__backend__replication__logical__origin_c__replorigin_get_progress.html" target="wiki-view"><code>replorigin_get_progress</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

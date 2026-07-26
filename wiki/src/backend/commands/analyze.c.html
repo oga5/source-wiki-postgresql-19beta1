@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/analyze.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');">src/backend/commands/analyze.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3149</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__AnlIndexData.html&quot;}, '*');"><code>AnlIndexData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__analyze_rel.html&quot;}, '*');"><code>analyze_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__do_analyze_rel.html&quot;}, '*');"><code>do_analyze_rel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compute_index_stats.html&quot;}, '*');"><code>compute_index_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1046" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__validate_va_cols_list.html&quot;}, '*');"><code>validate_va_cols_list</code></a></li>
+<li><code>examine_attribute</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__attribute_is_analyzable.html&quot;}, '*');"><code>attribute_is_analyzable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__block_sampling_read_stream_next.html&quot;}, '*');"><code>block_sampling_read_stream_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__acquire_sample_rows.html&quot;}, '*');"><code>acquire_sample_rows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__ScalarMCVItem.html&quot;}, '*');"><code>ScalarMCVItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__CompareScalarsContext.html&quot;}, '*');"><code>CompareScalarsContext</code></a></li>
+<li><code>TrackItem</code></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');"><code>default_statistics_target</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');"><code>anl_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');"><code>vac_strategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compare_rows.html&quot;}, '*');"><code>compare_rows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__acquire_inherited_sample_rows.html&quot;}, '*');"><code>acquire_inherited_sample_rows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__update_attstats.html&quot;}, '*');"><code>update_attstats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__std_fetch_func.html&quot;}, '*');"><code>std_fetch_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__ind_fetch_func.html&quot;}, '*');"><code>ind_fetch_func</code></a></li>
+<li><code>WIDTH_THRESHOLD</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1905" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');"><code>swapInt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/analyze.c.html&quot;}, '*');"><code>swapDatum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L1949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__std_typanalyze.html&quot;}, '*');"><code>std_typanalyze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L2027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compute_trivial_stats.html&quot;}, '*');"><code>compute_trivial_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L2117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compute_distinct_stats.html&quot;}, '*');"><code>compute_distinct_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L2460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compute_scalar_stats.html&quot;}, '*');"><code>compute_scalar_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L2989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compare_scalars.html&quot;}, '*');"><code>compare_scalars</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L3020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__compare_mcvs.html&quot;}, '*');"><code>compare_mcvs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html#L3038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__analyze_c__analyze_mcv_list.html&quot;}, '*');"><code>analyze_mcv_list</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/vacuum.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>statistics/extended_stats_internal.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>utils/attoptcache.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_rusage.h</code></li>
+<li><code>utils/sampling.h</code></li>
+<li><code>utils/sortsupport.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 41</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__AnlIndexData.html" target="wiki-view"><code>AnlIndexData</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__analyze_rel.html" target="wiki-view"><code>analyze_rel</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__do_analyze_rel.html" target="wiki-view"><code>do_analyze_rel</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__compute_index_stats.html" target="wiki-view"><code>compute_index_stats</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__validate_va_cols_list.html" target="wiki-view"><code>validate_va_cols_list</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__examine_attribute.html" target="wiki-view"><code>examine_attribute</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__attribute_is_analyzable.html" target="wiki-view"><code>attribute_is_analyzable</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__block_sampling_read_stream_next.html" target="wiki-view"><code>block_sampling_read_stream_next</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__acquire_sample_rows.html" target="wiki-view"><code>acquire_sample_rows</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__ScalarMCVItem.html" target="wiki-view"><code>ScalarMCVItem</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__CompareScalarsContext.html" target="wiki-view"><code>CompareScalarsContext</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__analyze_c__TrackItem.html" target="wiki-view"><code>TrackItem</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

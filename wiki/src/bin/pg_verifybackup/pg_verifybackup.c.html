@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_verifybackup/pg_verifybackup.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_verifybackup/pg_verifybackup.c.html&quot;}, '*');">src/bin/pg_verifybackup/pg_verifybackup.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_verifybackup</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1407</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__tar_file.html&quot;}, '*');"><code>tar_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L406" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__parse_manifest_file.html&quot;}, '*');"><code>parse_manifest_file</code></a></li>
+<li><code>report_manifest_error</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_version_cb.html&quot;}, '*');"><code>verifybackup_version_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L551" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_system_identifier.html&quot;}, '*');"><code>verifybackup_system_identifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_per_file_cb.html&quot;}, '*');"><code>verifybackup_per_file_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_per_wal_range_cb.html&quot;}, '*');"><code>verifybackup_per_wal_range_cb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_plain_backup_directory.html&quot;}, '*');"><code>verify_plain_backup_directory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_plain_backup_file.html&quot;}, '*');"><code>verify_plain_backup_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L769" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_control_file.html&quot;}, '*');"><code>verify_control_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_tar_backup.html&quot;}, '*');"><code>verify_tar_backup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__precheck_tar_backup_file.html&quot;}, '*');"><code>precheck_tar_backup_file</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>ESTIMATED_BYTES_PER_MANIFEST_LINE</code></li>
+<li><code>READ_CHUNK_SIZE</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_verifybackup/pg_verifybackup.c.html&quot;}, '*');"><code>show_progress</code></a></li>
+<li><code>total_size</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_verifybackup/pg_verifybackup.c.html&quot;}, '*');"><code>done_size</code></a></li>
+<li><code>main</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_tar_file.html&quot;}, '*');"><code>verify_tar_file</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__report_extra_backup_files.html&quot;}, '*');"><code>report_extra_backup_files</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_backup_checksums.html&quot;}, '*');"><code>verify_backup_checksums</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_file_checksum.html&quot;}, '*');"><code>verify_file_checksum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__parse_required_wal.html&quot;}, '*');"><code>parse_required_wal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__report_backup_error.html&quot;}, '*');"><code>report_backup_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__report_fatal_error.html&quot;}, '*');"><code>report_fatal_error</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__should_ignore_relpath.html&quot;}, '*');"><code>should_ignore_relpath</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.c.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_verifybackup__pg_verifybackup_c__create_archive_verifier.html&quot;}, '*');"><code>create_archive_verifier</code></a></li>
+<li><code>progress_report</code></li>
+<li><code>usage</code></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/parse_manifest.h</code></li>
+<li><code>fe_utils/simple_list.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_verifybackup/pg_verifybackup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_verifybackup/pg_verifybackup.h.html&quot;}, '*');"><code>pg_verifybackup.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgtime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtime.h.html&quot;}, '*');"><code>pgtime.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__tar_file.html" target="wiki-view"><code>tar_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__parse_manifest_file.html" target="wiki-view"><code>parse_manifest_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__report_manifest_error.html" target="wiki-view"><code>report_manifest_error</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_version_cb.html" target="wiki-view"><code>verifybackup_version_cb</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_system_identifier.html" target="wiki-view"><code>verifybackup_system_identifier</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_per_file_cb.html" target="wiki-view"><code>verifybackup_per_file_cb</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verifybackup_per_wal_range_cb.html" target="wiki-view"><code>verifybackup_per_wal_range_cb</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_plain_backup_directory.html" target="wiki-view"><code>verify_plain_backup_directory</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_plain_backup_file.html" target="wiki-view"><code>verify_plain_backup_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_control_file.html" target="wiki-view"><code>verify_control_file</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__verify_tar_backup.html" target="wiki-view"><code>verify_tar_backup</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_verifybackup__pg_verifybackup_c__precheck_tar_backup_file.html" target="wiki-view"><code>precheck_tar_backup_file</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

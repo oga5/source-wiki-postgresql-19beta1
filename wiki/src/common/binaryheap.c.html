@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/common/binaryheap.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/common/binaryheap.c.html&quot;}, '*');">src/common/binaryheap.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/common</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 352</li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_allocate.html&quot;}, '*');"><code>binaryheap_allocate</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_reset.html&quot;}, '*');"><code>binaryheap_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_free.html&quot;}, '*');"><code>binaryheap_free</code></a></li>
+<li><code>left_offset</code></li>
+<li><code>right_offset</code></li>
+<li><code>parent_offset</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_build.html&quot;}, '*');"><code>binaryheap_build</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_first.html&quot;}, '*');"><code>binaryheap_first</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_remove_first.html&quot;}, '*');"><code>binaryheap_remove_first</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_remove_node.html&quot;}, '*');"><code>binaryheap_remove_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_replace_first.html&quot;}, '*');"><code>binaryheap_replace_first</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__sift_up.html&quot;}, '*');"><code>sift_up</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_add_unordered.html&quot;}, '*');"><code>binaryheap_add_unordered</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__binaryheap_add.html&quot;}, '*');"><code>binaryheap_add</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/common/binaryheap.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__binaryheap_c__sift_down.html&quot;}, '*');"><code>sift_down</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/logging.h</code></li>
+<li><code>lib/binaryheap.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_allocate.html" target="wiki-view"><code>binaryheap_allocate</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_reset.html" target="wiki-view"><code>binaryheap_reset</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_free.html" target="wiki-view"><code>binaryheap_free</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__left_offset.html" target="wiki-view"><code>left_offset</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__right_offset.html" target="wiki-view"><code>right_offset</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__parent_offset.html" target="wiki-view"><code>parent_offset</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_build.html" target="wiki-view"><code>binaryheap_build</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_first.html" target="wiki-view"><code>binaryheap_first</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_remove_first.html" target="wiki-view"><code>binaryheap_remove_first</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_remove_node.html" target="wiki-view"><code>binaryheap_remove_node</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__binaryheap_replace_first.html" target="wiki-view"><code>binaryheap_replace_first</code></a></li>
+<li><a href="../../symbols/src__common__binaryheap_c__sift_up.html" target="wiki-view"><code>sift_up</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

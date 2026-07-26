@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/xloginsert.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');">src/backend/access/transam/xloginsert.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1441</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__registered_buffer.html&quot;}, '*');"><code>registered_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogBeginInsert.html&quot;}, '*');"><code>XLogBeginInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html&quot;}, '*');"><code>XLogEnsureRecordSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogResetInsertion.html&quot;}, '*');"><code>XLogResetInsertion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterBuffer.html&quot;}, '*');"><code>XLogRegisterBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterData.html&quot;}, '*');"><code>XLogRegisterData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterBufData.html&quot;}, '*');"><code>XLogRegisterBufData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html&quot;}, '*');"><code>XLogSetRecordFlags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogInsert.html&quot;}, '*');"><code>XLogInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSimpleInsertInt64.html&quot;}, '*');"><code>XLogSimpleInsertInt64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogGetFakeLSN.html&quot;}, '*');"><code>XLogGetFakeLSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__InitXLogInsert.html&quot;}, '*');"><code>InitXLogInsert</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>LZ4_MAX_BLCKSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>ZSTD_MAX_BLCKSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>PGLZ_MAX_BLCKSZ</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>COMPRESS_BUFSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>max_registered_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>max_registered_block_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>mainrdata_last</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>mainrdata_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>curinsert_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>hdr_rdt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>hdr_scratch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>SizeOfXlogOrigin</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>SizeOfXLogTransactionId</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>HEADER_SCRATCH_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>num_rdatas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>max_rdatas</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>begininsert_called</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/xloginsert.c.html&quot;}, '*');"><code>xloginsert_cxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterBlock.html&quot;}, '*');"><code>XLogRegisterBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRecordAssemble.html&quot;}, '*');"><code>XLogRecordAssemble</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1020" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogCompressBackupBlock.html&quot;}, '*');"><code>XLogCompressBackupBlock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogCheckBufferNeedsBackup.html&quot;}, '*');"><code>XLogCheckBufferNeedsBackup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSaveBufferForHint.html&quot;}, '*');"><code>XLogSaveBufferForHint</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__log_newpage.html&quot;}, '*');"><code>log_newpage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__log_newpages.html&quot;}, '*');"><code>log_newpages</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__log_newpage_buffer.html&quot;}, '*');"><code>log_newpage_buffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/xloginsert.c.html#L1317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__log_newpage_range.html&quot;}, '*');"><code>log_newpage_range</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lz4.h</code></li>
+<li><code>zstd.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/pg_control.h</code></li>
+<li><code>common/pg_lzcompress.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><code>replication/origin.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pgstat_internal.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 18</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__registered_buffer.html" target="wiki-view"><code>registered_buffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogBeginInsert.html" target="wiki-view"><code>XLogBeginInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html" target="wiki-view"><code>XLogEnsureRecordSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogResetInsertion.html" target="wiki-view"><code>XLogResetInsertion</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogRegisterBuffer.html" target="wiki-view"><code>XLogRegisterBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogRegisterData.html" target="wiki-view"><code>XLogRegisterData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogRegisterBufData.html" target="wiki-view"><code>XLogRegisterBufData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html" target="wiki-view"><code>XLogSetRecordFlags</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogInsert.html" target="wiki-view"><code>XLogInsert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogSimpleInsertInt64.html" target="wiki-view"><code>XLogSimpleInsertInt64</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__XLogGetFakeLSN.html" target="wiki-view"><code>XLogGetFakeLSN</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__xloginsert_c__InitXLogInsert.html" target="wiki-view"><code>InitXLogInsert</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

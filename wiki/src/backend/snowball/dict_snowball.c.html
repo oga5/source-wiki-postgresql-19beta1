@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/snowball/dict_snowball.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/snowball/dict_snowball.c.html&quot;}, '*');">src/backend/snowball/dict_snowball.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/snowball</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 362</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__snowball__dict_snowball_c__stemmer_module.html&quot;}, '*');"><code>stemmer_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__snowball__dict_snowball_c__DictSnowball.html&quot;}, '*');"><code>DictSnowball</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__snowball__dict_snowball_c__locate_stem_module.html&quot;}, '*');"><code>locate_stem_module</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__snowball__dict_snowball_c__dsnowball_init.html&quot;}, '*');"><code>dsnowball_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__snowball__dict_snowball_c__dsnowball_lexize.html&quot;}, '*');"><code>dsnowball_lexize</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/snowball/dict_snowball.c.html&quot;}, '*');"><code>STEMMER_MODULE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/snowball/dict_snowball.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/snowball/dict_snowball.c.html&quot;}, '*');"><code>stemmer_modules</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_collation_d.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>tsearch/ts_public.h</code></li>
+<li><code>utils/formatting.h</code></li>
+<li><code>snowball/libstemmer/snowball_runtime.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_basque.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_catalan.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_danish.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_dutch.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_dutch_porter.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_english.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_finnish.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_french.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_german.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_indonesian.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_irish.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_italian.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_norwegian.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_porter.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_portuguese.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_spanish.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_1_swedish.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_2_hungarian.h</code></li>
+<li><code>snowball/libstemmer/stem_ISO_8859_2_polish.h</code></li>
+<li><code>snowball/libstemmer/stem_KOI8_R_russian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_arabic.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_armenian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_basque.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_catalan.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_danish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_dutch.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_dutch_porter.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_english.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_esperanto.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_estonian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_finnish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_french.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_german.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_greek.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_hindi.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_hungarian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_indonesian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_irish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_italian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_lithuanian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_nepali.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_norwegian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_polish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_porter.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_portuguese.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_romanian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_russian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_serbian.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_spanish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_swedish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_tamil.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_turkish.h</code></li>
+<li><code>snowball/libstemmer/stem_UTF_8_yiddish.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 60</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__snowball__dict_snowball_c__stemmer_module.html" target="wiki-view"><code>stemmer_module</code></a></li>
+<li><a href="../../../symbols/src__backend__snowball__dict_snowball_c__DictSnowball.html" target="wiki-view"><code>DictSnowball</code></a></li>
+<li><a href="../../../symbols/src__backend__snowball__dict_snowball_c__locate_stem_module.html" target="wiki-view"><code>locate_stem_module</code></a></li>
+<li><a href="../../../symbols/src__backend__snowball__dict_snowball_c__dsnowball_init.html" target="wiki-view"><code>dsnowball_init</code></a></li>
+<li><a href="../../../symbols/src__backend__snowball__dict_snowball_c__dsnowball_lexize.html" target="wiki-view"><code>dsnowball_lexize</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

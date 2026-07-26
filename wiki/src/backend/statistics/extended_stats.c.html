@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/statistics/extended_stats.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/statistics/extended_stats.c.html&quot;}, '*');">src/backend/statistics/extended_stats.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/statistics</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2672</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__StatExtEntry.html&quot;}, '*');"><code>StatExtEntry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__AnlExprData.html&quot;}, '*');"><code>AnlExprData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__BuildRelationExtStatistics.html&quot;}, '*');"><code>BuildRelationExtStatistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__HasRelationExtStatistics.html&quot;}, '*');"><code>HasRelationExtStatistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__ComputeExtStatisticsRows.html&quot;}, '*');"><code>ComputeExtStatisticsRows</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_compute_stattarget.html&quot;}, '*');"><code>statext_compute_stattarget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_is_kind_built.html&quot;}, '*');"><code>statext_is_kind_built</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__fetch_statentries_for_relation.html&quot;}, '*');"><code>fetch_statentries_for_relation</code></a></li>
+<li><code>examine_attribute</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__examine_expression.html&quot;}, '*');"><code>examine_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__lookup_var_attr_stats.html&quot;}, '*');"><code>lookup_var_attr_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_store.html&quot;}, '*');"><code>statext_store</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>WIDTH_THRESHOLD</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__multi_sort_init.html&quot;}, '*');"><code>multi_sort_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__multi_sort_add_dimension.html&quot;}, '*');"><code>multi_sort_add_dimension</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__multi_sort_compare.html&quot;}, '*');"><code>multi_sort_compare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L935" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__multi_sort_compare_dim.html&quot;}, '*');"><code>multi_sort_compare_dim</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L944" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__multi_sort_compare_dims.html&quot;}, '*');"><code>multi_sort_compare_dims</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__compare_scalars_simple.html&quot;}, '*');"><code>compare_scalars_simple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__compare_datums_simple.html&quot;}, '*');"><code>compare_datums_simple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__build_attnums_array.html&quot;}, '*');"><code>build_attnums_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1031" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__build_sorted_items.html&quot;}, '*');"><code>build_sorted_items</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__has_stats_of_kind.html&quot;}, '*');"><code>has_stats_of_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__stat_find_expression.html&quot;}, '*');"><code>stat_find_expression</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__stat_covers_expressions.html&quot;}, '*');"><code>stat_covers_expressions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__choose_best_statistics.html&quot;}, '*');"><code>choose_best_statistics</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_is_compatible_clause_internal.html&quot;}, '*');"><code>statext_is_compatible_clause_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_is_compatible_clause.html&quot;}, '*');"><code>statext_is_compatible_clause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L1742" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_mcv_clauselist_selectivity.html&quot;}, '*');"><code>statext_mcv_clauselist_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;}, '*');"><code>statext_clauselist_selectivity</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__examine_opclause_args.html&quot;}, '*');"><code>examine_opclause_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__compute_expr_stats.html&quot;}, '*');"><code>compute_expr_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__expr_fetch_func.html&quot;}, '*');"><code>expr_fetch_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__build_expr_data.html&quot;}, '*');"><code>build_expr_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__serialize_expr_stats.html&quot;}, '*');"><code>serialize_expr_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_expressions_load.html&quot;}, '*');"><code>statext_expressions_load</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/statistics/extended_stats.c.html#L2506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__make_build_data.html&quot;}, '*');"><code>make_build_data</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_statistic_ext_data.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/autovacuum.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>statistics/extended_stats_internal.h</code></li>
+<li><code>statistics/statistics.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/array.h</code></li>
+<li><code>utils/attoptcache.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/selfuncs.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 31</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__StatExtEntry.html" target="wiki-view"><code>StatExtEntry</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__AnlExprData.html" target="wiki-view"><code>AnlExprData</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__BuildRelationExtStatistics.html" target="wiki-view"><code>BuildRelationExtStatistics</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__HasRelationExtStatistics.html" target="wiki-view"><code>HasRelationExtStatistics</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__ComputeExtStatisticsRows.html" target="wiki-view"><code>ComputeExtStatisticsRows</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__statext_compute_stattarget.html" target="wiki-view"><code>statext_compute_stattarget</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__statext_is_kind_built.html" target="wiki-view"><code>statext_is_kind_built</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__fetch_statentries_for_relation.html" target="wiki-view"><code>fetch_statentries_for_relation</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__examine_attribute.html" target="wiki-view"><code>examine_attribute</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__examine_expression.html" target="wiki-view"><code>examine_expression</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__lookup_var_attr_stats.html" target="wiki-view"><code>lookup_var_attr_stats</code></a></li>
+<li><a href="../../../symbols/src__backend__statistics__extended_stats_c__statext_store.html" target="wiki-view"><code>statext_store</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/lib/integerset.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');">src/backend/lib/integerset.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/lib</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1041</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_node.html&quot;}, '*');"><code>intset_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_leaf_node.html&quot;}, '*');"><code>intset_leaf_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_internal_node.html&quot;}, '*');"><code>intset_internal_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__leaf_item.html&quot;}, '*');"><code>leaf_item</code></a></li>
+<li><code>IntegerSet</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_create.html&quot;}, '*');"><code>intset_create</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_new_internal_node.html&quot;}, '*');"><code>intset_new_internal_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_new_leaf_node.html&quot;}, '*');"><code>intset_new_leaf_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_num_entries.html&quot;}, '*');"><code>intset_num_entries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_memory_usage.html&quot;}, '*');"><code>intset_memory_usage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_update_upper.html&quot;}, '*');"><code>intset_update_upper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__simple8b_mode.html&quot;}, '*');"><code>simple8b_mode</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>SIMPLE8B_MAX_VALUES_PER_CODEWORD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>MAX_INTERNAL_ITEMS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>MAX_LEAF_ITEMS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>MAX_TREE_LEVELS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>MAX_VALUES_PER_LEAF_ITEM</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>MAX_BUFFERED_VALUES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_add_member.html&quot;}, '*');"><code>intset_add_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_flush_buffered_values.html&quot;}, '*');"><code>intset_flush_buffered_values</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_is_member.html&quot;}, '*');"><code>intset_is_member</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_begin_iterate.html&quot;}, '*');"><code>intset_begin_iterate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_iterate_next.html&quot;}, '*');"><code>intset_iterate_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_binsrch_uint64.html&quot;}, '*');"><code>intset_binsrch_uint64</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_binsrch_leaf.html&quot;}, '*');"><code>intset_binsrch_leaf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>simple8b_modes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L856" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/lib/integerset.c.html&quot;}, '*');"><code>EMPTY_CODEWORD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__simple8b_encode.html&quot;}, '*');"><code>simple8b_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__simple8b_decode.html&quot;}, '*');"><code>simple8b_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/lib/integerset.c.html#L1002" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__simple8b_contains.html&quot;}, '*');"><code>simple8b_contains</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/integerset.h</code></li>
+<li><code>utils/memutils.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 3</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_node.html" target="wiki-view"><code>intset_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_leaf_node.html" target="wiki-view"><code>intset_leaf_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_internal_node.html" target="wiki-view"><code>intset_internal_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__leaf_item.html" target="wiki-view"><code>leaf_item</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__IntegerSet.html" target="wiki-view"><code>IntegerSet</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_create.html" target="wiki-view"><code>intset_create</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_new_internal_node.html" target="wiki-view"><code>intset_new_internal_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_new_leaf_node.html" target="wiki-view"><code>intset_new_leaf_node</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_num_entries.html" target="wiki-view"><code>intset_num_entries</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_memory_usage.html" target="wiki-view"><code>intset_memory_usage</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__intset_update_upper.html" target="wiki-view"><code>intset_update_upper</code></a></li>
+<li><a href="../../../symbols/src__backend__lib__integerset_c__simple8b_mode.html" target="wiki-view"><code>simple8b_mode</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/tcop/postgres.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');">src/backend/tcop/postgres.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/tcop</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 5320</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__BindParamCbData.html&quot;}, '*');"><code>BindParamCbData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__InteractiveBackend.html&quot;}, '*');"><code>InteractiveBackend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__SocketBackend.html&quot;}, '*');"><code>SocketBackend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ReadCommand.html&quot;}, '*');"><code>ReadCommand</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ProcessClientReadInterrupt.html&quot;}, '*');"><code>ProcessClientReadInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ProcessClientWriteInterrupt.html&quot;}, '*');"><code>ProcessClientWriteInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2854" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__IsTransactionExitStmt.html&quot;}, '*');"><code>IsTransactionExitStmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__IsTransactionExitStmtList.html&quot;}, '*');"><code>IsTransactionExitStmtList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2886" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__IsTransactionStmtList.html&quot;}, '*');"><code>IsTransactionStmtList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__StatementCancelHandler.html&quot;}, '*');"><code>StatementCancelHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3081" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__FloatExceptionHandler.html&quot;}, '*');"><code>FloatExceptionHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ResetUsage.html&quot;}, '*');"><code>ResetUsage</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>whereToSendOutput</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>Log_disconnections</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>log_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>PostAuthDelay</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>client_connection_check_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>restrict_nonsystem_relation_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>ERRDETAIL_SIGNAL_SENDER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>xact_started</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>DoingCommandRead</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>doing_extended_query_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>ignore_till_sync</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>unnamed_stmt_psrc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>userDoption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>EchoQuery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>UseSemiNewlineNewline</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>row_description_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>row_description_buf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__valgrind_report_error_query.html&quot;}, '*');"><code>valgrind_report_error_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__interactive_getc.html&quot;}, '*');"><code>interactive_getc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_parse_query.html&quot;}, '*');"><code>pg_parse_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L681" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_analyze_and_rewrite_fixedparams.html&quot;}, '*');"><code>pg_analyze_and_rewrite_fixedparams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_analyze_and_rewrite_varparams.html&quot;}, '*');"><code>pg_analyze_and_rewrite_varparams</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L774" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_analyze_and_rewrite_withcb.html&quot;}, '*');"><code>pg_analyze_and_rewrite_withcb</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_rewrite_query.html&quot;}, '*');"><code>pg_rewrite_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_plan_query.html&quot;}, '*');"><code>pg_plan_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_plan_queries.html&quot;}, '*');"><code>pg_plan_queries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L1028" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_simple_query.html&quot;}, '*');"><code>exec_simple_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L1405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_parse_message.html&quot;}, '*');"><code>exec_parse_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L1639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_bind_message.html&quot;}, '*');"><code>exec_bind_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_execute_message.html&quot;}, '*');"><code>exec_execute_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_log_statement.html&quot;}, '*');"><code>check_log_statement</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_log_duration.html&quot;}, '*');"><code>check_log_duration</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__errdetail_execute.html&quot;}, '*');"><code>errdetail_execute</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__errdetail_params.html&quot;}, '*');"><code>errdetail_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__errdetail_recovery_conflict.html&quot;}, '*');"><code>errdetail_recovery_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__bind_param_error_callback.html&quot;}, '*');"><code>bind_param_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_describe_statement_message.html&quot;}, '*');"><code>exec_describe_statement_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2732" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__exec_describe_portal_message.html&quot;}, '*');"><code>exec_describe_portal_message</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2783" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__start_xact_command.html&quot;}, '*');"><code>start_xact_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__finish_xact_command.html&quot;}, '*');"><code>finish_xact_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__drop_unnamed_stmt.html&quot;}, '*');"><code>drop_unnamed_stmt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L2926" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__quickdie.html&quot;}, '*');"><code>quickdie</code></a></li>
+<li><code>die</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__HandleRecoveryConflictInterrupt.html&quot;}, '*');"><code>HandleRecoveryConflictInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ProcessRecoveryConflictInterrupt.html&quot;}, '*');"><code>ProcessRecoveryConflictInterrupt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__report_recovery_conflict.html&quot;}, '*');"><code>report_recovery_conflict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ProcessRecoveryConflictInterrupts.html&quot;}, '*');"><code>ProcessRecoveryConflictInterrupts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ProcessInterrupts.html&quot;}, '*');"><code>ProcessInterrupts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_client_connection_check_interval.html&quot;}, '*');"><code>check_client_connection_check_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3646" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_stage_log_stats.html&quot;}, '*');"><code>check_stage_log_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3660" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_log_stats.html&quot;}, '*');"><code>check_log_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3675" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__assign_transaction_timeout.html&quot;}, '*');"><code>assign_transaction_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_restrict_nonsystem_relation_kind.html&quot;}, '*');"><code>check_restrict_nonsystem_relation_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__assign_restrict_nonsystem_relation_kind.html&quot;}, '*');"><code>assign_restrict_nonsystem_relation_kind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__set_debug_options.html&quot;}, '*');"><code>set_debug_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__set_plan_disabling_options.html&quot;}, '*');"><code>set_plan_disabling_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__get_stats_option_name.html&quot;}, '*');"><code>get_stats_option_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L3874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__process_postgres_switches.html&quot;}, '*');"><code>process_postgres_switches</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L4130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__PostgresSingleUserMain.html&quot;}, '*');"><code>PostgresSingleUserMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L4273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__PostgresMain.html&quot;}, '*');"><code>PostgresMain</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__forbidden_in_wal_sender.html&quot;}, '*');"><code>forbidden_in_wal_sender</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>Save_r</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>Save_t</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ShowUsage.html&quot;}, '*');"><code>ShowUsage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__log_disconnections.html&quot;}, '*');"><code>log_disconnections</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__enable_statement_timeout.html&quot;}, '*');"><code>enable_statement_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L5315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__disable_statement_timeout.html&quot;}, '*');"><code>disable_statement_timeout</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>sys/resource.h</code></li>
+<li><code>sys/socket.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><code>valgrind/valgrind.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>access/printtup.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/async.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/explain_state.h</code></li>
+<li><code>commands/prepare.h</code></li>
+<li><code>commands/repack.h</code></li>
+<li><code>common/pg_prng.h</code></li>
+<li><code>jit/jit.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>libpq/pqsignal.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>mb/stringinfo_mb.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/print.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/analyze.h</code></li>
+<li><code>parser/parser.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>port/pg_getopt_ctx.h</code></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/logicalworker.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>storage/shmem_internal.h</code></li>
+<li><code>storage/sinval.h</code></li>
+<li><code>storage/standby.h</code></li>
+<li><code>tcop/backend_startup.h</code></li>
+<li><code>tcop/fastpath.h</code></li>
+<li><code>tcop/pquery.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>tcop/utility.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/timeout.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 64</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__BindParamCbData.html" target="wiki-view"><code>BindParamCbData</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__InteractiveBackend.html" target="wiki-view"><code>InteractiveBackend</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__SocketBackend.html" target="wiki-view"><code>SocketBackend</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__ReadCommand.html" target="wiki-view"><code>ReadCommand</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__ProcessClientReadInterrupt.html" target="wiki-view"><code>ProcessClientReadInterrupt</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__ProcessClientWriteInterrupt.html" target="wiki-view"><code>ProcessClientWriteInterrupt</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__IsTransactionExitStmt.html" target="wiki-view"><code>IsTransactionExitStmt</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__IsTransactionExitStmtList.html" target="wiki-view"><code>IsTransactionExitStmtList</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__IsTransactionStmtList.html" target="wiki-view"><code>IsTransactionStmtList</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__StatementCancelHandler.html" target="wiki-view"><code>StatementCancelHandler</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__FloatExceptionHandler.html" target="wiki-view"><code>FloatExceptionHandler</code></a></li>
+<li><a href="../../../symbols/src__backend__tcop__postgres_c__ResetUsage.html" target="wiki-view"><code>ResetUsage</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

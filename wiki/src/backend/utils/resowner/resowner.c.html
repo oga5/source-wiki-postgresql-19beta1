@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/resowner/resowner.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');">src/backend/utils/resowner/resowner.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/resowner</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1110</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceElem.html&quot;}, '*');"><code>ResourceElem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerData.html&quot;}, '*');"><code>ResourceOwnerData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceReleaseCallbackItem.html&quot;}, '*');"><code>ResourceReleaseCallbackItem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerAddToHash.html&quot;}, '*');"><code>ResourceOwnerAddToHash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerSort.html&quot;}, '*');"><code>ResourceOwnerSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerReleaseAll.html&quot;}, '*');"><code>ResourceOwnerReleaseAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerCreate.html&quot;}, '*');"><code>ResourceOwnerCreate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L448" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html&quot;}, '*');"><code>ResourceOwnerEnlarge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L520" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerRemember.html&quot;}, '*');"><code>ResourceOwnerRemember</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerForget.html&quot;}, '*');"><code>ResourceOwnerForget</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerDelete.html&quot;}, '*');"><code>ResourceOwnerDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L995" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__CreateAuxProcessResourceOwner.html&quot;}, '*');"><code>CreateAuxProcessResourceOwner</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>RESOWNER_ARRAY_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>RESOWNER_HASH_INIT_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>RESOWNER_HASH_MAX_ITEMS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>MAX_RESOWNER_LOCKS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>CurrentResourceOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>CurTransactionResourceOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>TopTransactionResourceOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>AuxProcessResourceOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/resowner/resowner.c.html&quot;}, '*');"><code>ResourceRelease_callbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__hash_resource_elem.html&quot;}, '*');"><code>hash_resource_elem</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__resource_priority_cmp.html&quot;}, '*');"><code>resource_priority_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerRelease.html&quot;}, '*');"><code>ResourceOwnerRelease</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerReleaseInternal.html&quot;}, '*');"><code>ResourceOwnerReleaseInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerReleaseAllOfKind.html&quot;}, '*');"><code>ResourceOwnerReleaseAllOfKind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerGetParent.html&quot;}, '*');"><code>ResourceOwnerGetParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerNewParent.html&quot;}, '*');"><code>ResourceOwnerNewParent</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L957" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__RegisterResourceReleaseCallback.html&quot;}, '*');"><code>RegisterResourceReleaseCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L971" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__UnregisterResourceReleaseCallback.html&quot;}, '*');"><code>UnregisterResourceReleaseCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ReleaseAuxProcessResources.html&quot;}, '*');"><code>ReleaseAuxProcessResources</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1040" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ReleaseAuxProcessResourcesCallback.html&quot;}, '*');"><code>ReleaseAuxProcessResourcesCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerRememberLock.html&quot;}, '*');"><code>ResourceOwnerRememberLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1078" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerForgetLock.html&quot;}, '*');"><code>ResourceOwnerForgetLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerRememberAioHandle.html&quot;}, '*');"><code>ResourceOwnerRememberAioHandle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/resowner/resowner.c.html#L1106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerForgetAioHandle.html&quot;}, '*');"><code>ResourceOwnerForgetAioHandle</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/predicate.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/resowner.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 10</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceElem.html" target="wiki-view"><code>ResourceElem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerData.html" target="wiki-view"><code>ResourceOwnerData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceReleaseCallbackItem.html" target="wiki-view"><code>ResourceReleaseCallbackItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerAddToHash.html" target="wiki-view"><code>ResourceOwnerAddToHash</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerSort.html" target="wiki-view"><code>ResourceOwnerSort</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerReleaseAll.html" target="wiki-view"><code>ResourceOwnerReleaseAll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerCreate.html" target="wiki-view"><code>ResourceOwnerCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html" target="wiki-view"><code>ResourceOwnerEnlarge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerRemember.html" target="wiki-view"><code>ResourceOwnerRemember</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerForget.html" target="wiki-view"><code>ResourceOwnerForget</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerDelete.html" target="wiki-view"><code>ResourceOwnerDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__resowner__resowner_c__CreateAuxProcessResourceOwner.html" target="wiki-view"><code>CreateAuxProcessResourceOwner</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

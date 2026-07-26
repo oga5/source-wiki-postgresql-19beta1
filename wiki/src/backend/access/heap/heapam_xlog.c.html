@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/heap/heapam_xlog.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/heapam_xlog.c.html&quot;}, '*');">src/backend/access/heap/heapam_xlog.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/heap</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1359</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_prune_freeze.html&quot;}, '*');"><code>heap_xlog_prune_freeze</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__fix_infomask_from_infobits.html&quot;}, '*');"><code>fix_infomask_from_infobits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_delete.html&quot;}, '*');"><code>heap_xlog_delete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_insert.html&quot;}, '*');"><code>heap_xlog_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_multi_insert.html&quot;}, '*');"><code>heap_xlog_multi_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L696" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_update.html&quot;}, '*');"><code>heap_xlog_update</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_confirm.html&quot;}, '*');"><code>heap_xlog_confirm</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_lock.html&quot;}, '*');"><code>heap_xlog_lock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1088" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_lock_updated.html&quot;}, '*');"><code>heap_xlog_lock_updated</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_inplace.html&quot;}, '*');"><code>heap_xlog_inplace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_redo.html&quot;}, '*');"><code>heap_redo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap2_redo.html&quot;}, '*');"><code>heap2_redo</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_mask.html&quot;}, '*');"><code>heap_mask</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/bufmask.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/visibilitymap.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>storage/freespace.h</code></li>
+<li><code>storage/standby.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_prune_freeze.html" target="wiki-view"><code>heap_xlog_prune_freeze</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__fix_infomask_from_infobits.html" target="wiki-view"><code>fix_infomask_from_infobits</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_delete.html" target="wiki-view"><code>heap_xlog_delete</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_insert.html" target="wiki-view"><code>heap_xlog_insert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_multi_insert.html" target="wiki-view"><code>heap_xlog_multi_insert</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_update.html" target="wiki-view"><code>heap_xlog_update</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_confirm.html" target="wiki-view"><code>heap_xlog_confirm</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_lock.html" target="wiki-view"><code>heap_xlog_lock</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_lock_updated.html" target="wiki-view"><code>heap_xlog_lock_updated</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_xlog_inplace.html" target="wiki-view"><code>heap_xlog_inplace</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap_redo.html" target="wiki-view"><code>heap_redo</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__heap__heapam_xlog_c__heap2_redo.html" target="wiki-view"><code>heap2_redo</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

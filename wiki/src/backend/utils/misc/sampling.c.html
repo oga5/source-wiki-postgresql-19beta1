@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/misc/sampling.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/sampling.c.html&quot;}, '*');">src/backend/utils/misc/sampling.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/misc</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 304</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__BlockSampler_Init.html&quot;}, '*');"><code>BlockSampler_Init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__BlockSampler_HasMore.html&quot;}, '*');"><code>BlockSampler_HasMore</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__BlockSampler_Next.html&quot;}, '*');"><code>BlockSampler_Next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__reservoir_init_selection_state.html&quot;}, '*');"><code>reservoir_init_selection_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__reservoir_get_next_S.html&quot;}, '*');"><code>reservoir_get_next_S</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__sampler_random_init_state.html&quot;}, '*');"><code>sampler_random_init_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__sampler_random_fract.html&quot;}, '*');"><code>sampler_random_fract</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__anl_random_fract.html&quot;}, '*');"><code>anl_random_fract</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__anl_init_selection_state.html&quot;}, '*');"><code>anl_init_selection_state</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__sampling_c__anl_get_next_S.html&quot;}, '*');"><code>anl_get_next_S</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/sampling.c.html&quot;}, '*');"><code>oldrs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/sampling.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/misc/sampling.c.html&quot;}, '*');"><code>oldrs_initialized</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>math.h</code></li>
+<li><code>utils/sampling.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 3</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__BlockSampler_Init.html" target="wiki-view"><code>BlockSampler_Init</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__BlockSampler_HasMore.html" target="wiki-view"><code>BlockSampler_HasMore</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__BlockSampler_Next.html" target="wiki-view"><code>BlockSampler_Next</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__reservoir_init_selection_state.html" target="wiki-view"><code>reservoir_init_selection_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__reservoir_get_next_S.html" target="wiki-view"><code>reservoir_get_next_S</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__sampler_random_init_state.html" target="wiki-view"><code>sampler_random_init_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__sampler_random_fract.html" target="wiki-view"><code>sampler_random_fract</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__anl_random_fract.html" target="wiki-view"><code>anl_random_fract</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__anl_init_selection_state.html" target="wiki-view"><code>anl_init_selection_state</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__misc__sampling_c__anl_get_next_S.html" target="wiki-view"><code>anl_get_next_S</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

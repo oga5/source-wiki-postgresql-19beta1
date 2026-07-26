@@ -1,0 +1,145 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/subscriptioncmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');">src/backend/commands/subscriptioncmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3429</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__SubOpts.html&quot;}, '*');"><code>SubOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__PublicationRelKind.html&quot;}, '*');"><code>PublicationRelKind</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__CreateSubscription.html&quot;}, '*');"><code>CreateSubscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription_refresh.html&quot;}, '*');"><code>AlterSubscription_refresh</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__SubRemoveRels.html&quot;}, '*');"><code>SubRemoveRels</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L1269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription_refresh_seq.html&quot;}, '*');"><code>AlterSubscription_refresh_seq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__CheckAlterSubOption.html&quot;}, '*');"><code>CheckAlterSubOption</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L1412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription.html&quot;}, '*');"><code>AlterSubscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__DropSubscription.html&quot;}, '*');"><code>DropSubscription</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__ReplicationSlotDropAtPubNode.html&quot;}, '*');"><code>ReplicationSlotDropAtPubNode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscriptionOwner_internal.html&quot;}, '*');"><code>AlterSubscriptionOwner_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscriptionOwner_oid.html&quot;}, '*');"><code>AlterSubscriptionOwner_oid</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_CONNECT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_ENABLED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_CREATE_SLOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_SLOT_NAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_COPY_DATA</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_SYNCHRONOUS_COMMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_REFRESH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_BINARY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_STREAMING</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_TWOPHASE_COMMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_DISABLE_ON_ERR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_PASSWORD_REQUIRED</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_RUN_AS_OWNER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_FAILOVER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_RETAIN_DEAD_TUPLES</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_MAX_RETENTION_DURATION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_WAL_RECEIVER_TIMEOUT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_LSN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>SUBOPT_ORIGIN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/subscriptioncmds.c.html&quot;}, '*');"><code>IsSet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__parse_subscription_options.html&quot;}, '*');"><code>parse_subscription_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__check_publications.html&quot;}, '*');"><code>check_publications</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__publicationListToArray.html&quot;}, '*');"><code>publicationListToArray</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__AlterSubscriptionOwner.html&quot;}, '*');"><code>AlterSubscriptionOwner</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__check_publications_origin_tables.html&quot;}, '*');"><code>check_publications_origin_tables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__check_publications_origin_sequences.html&quot;}, '*');"><code>check_publications_origin_sequences</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L2986" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__check_pub_dead_tuple_retention.html&quot;}, '*');"><code>check_pub_dead_tuple_retention</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3047" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__CheckSubDeadTupleRetention.html&quot;}, '*');"><code>CheckSubDeadTupleRetention</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3090" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__list_member_rangevar.html&quot;}, '*');"><code>list_member_rangevar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__fetch_relation_list.html&quot;}, '*');"><code>fetch_relation_list</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__ReportSlotConnectionError.html&quot;}, '*');"><code>ReportSlotConnectionError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__check_duplicates_in_publist.html&quot;}, '*');"><code>check_duplicates_in_publist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__merge_publications.html&quot;}, '*');"><code>merge_publications</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/subscriptioncmds.c.html#L3378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__defGetStreamingMode.html&quot;}, '*');"><code>defGetStreamingMode</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/commit_ts.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/objectaddress.h</code></li>
+<li><code>catalog/pg_authid_d.h</code></li>
+<li><code>catalog/pg_database_d.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_subscription_rel.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/subscriptioncmds.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>foreign/foreign.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>replication/logicallauncher.h</code></li>
+<li><code>replication/logicalworker.h</code></li>
+<li><code>replication/origin.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>replication/worker_internal.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 42</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__SubOpts.html" target="wiki-view"><code>SubOpts</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__PublicationRelKind.html" target="wiki-view"><code>PublicationRelKind</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__CreateSubscription.html" target="wiki-view"><code>CreateSubscription</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription_refresh.html" target="wiki-view"><code>AlterSubscription_refresh</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__SubRemoveRels.html" target="wiki-view"><code>SubRemoveRels</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription_refresh_seq.html" target="wiki-view"><code>AlterSubscription_refresh_seq</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__CheckAlterSubOption.html" target="wiki-view"><code>CheckAlterSubOption</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__AlterSubscription.html" target="wiki-view"><code>AlterSubscription</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__DropSubscription.html" target="wiki-view"><code>DropSubscription</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__ReplicationSlotDropAtPubNode.html" target="wiki-view"><code>ReplicationSlotDropAtPubNode</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__AlterSubscriptionOwner_internal.html" target="wiki-view"><code>AlterSubscriptionOwner_internal</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__subscriptioncmds_c__AlterSubscriptionOwner_oid.html" target="wiki-view"><code>AlterSubscriptionOwner_oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

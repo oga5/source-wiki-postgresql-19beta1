@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/encode.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/encode.c.html&quot;}, '*');">src/backend/utils/adt/encode.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1034</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_encoding.html&quot;}, '*');"><code>pg_encoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__binary_encode.html&quot;}, '*');"><code>binary_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__binary_decode.html&quot;}, '*');"><code>binary_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L185" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_encode_scalar.html&quot;}, '*');"><code>hex_encode_scalar</code></a></li>
+<li><code>hex_encode</code></li>
+<li><code>get_hex</code></li>
+<li><code>hex_decode</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_decode_safe_scalar.html&quot;}, '*');"><code>hex_decode_safe_scalar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_decode_simd_helper.html&quot;}, '*');"><code>hex_decode_simd_helper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_decode_safe.html&quot;}, '*');"><code>hex_decode_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_enc_len.html&quot;}, '*');"><code>hex_enc_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__hex_dec_len.html&quot;}, '*');"><code>hex_dec_len</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>hextbl</code></li>
+<li><code>hexlookup</code></li>
+<li><code>_base64</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/encode.c.html&quot;}, '*');"><code>_base64url</code></a></li>
+<li><code>b64lookup</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64_encode_internal.html&quot;}, '*');"><code>pg_base64_encode_internal</code></a></li>
+<li><code>pg_base64_encode</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64url_encode.html&quot;}, '*');"><code>pg_base64url_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64_decode_internal.html&quot;}, '*');"><code>pg_base64_decode_internal</code></a></li>
+<li><code>pg_base64_decode</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64url_decode.html&quot;}, '*');"><code>pg_base64url_decode</code></a></li>
+<li><code>pg_base64_enc_len</code></li>
+<li><code>pg_base64_dec_len</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64url_enc_len.html&quot;}, '*');"><code>pg_base64url_enc_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L644" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_base64url_dec_len.html&quot;}, '*');"><code>pg_base64url_dec_len</code></a></li>
+<li><code>VAL</code></li>
+<li><code>DIG</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__esc_encode.html&quot;}, '*');"><code>esc_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__esc_decode.html&quot;}, '*');"><code>esc_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__esc_enc_len.html&quot;}, '*');"><code>esc_enc_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L785" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__esc_dec_len.html&quot;}, '*');"><code>esc_dec_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L832" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/encode.c.html&quot;}, '*');"><code>base32hex_table</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/encode.c.html&quot;}, '*');"><code>b32hexlookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L845" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__base32hex_enc_len.html&quot;}, '*');"><code>base32hex_enc_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__base32hex_dec_len.html&quot;}, '*');"><code>base32hex_dec_len</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__base32hex_encode.html&quot;}, '*');"><code>base32hex_encode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__base32hex_decode.html&quot;}, '*');"><code>base32hex_decode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/encode.c.html&quot;}, '*');"><code>enclist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/encode.c.html#L1024" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__encode_c__pg_find_encoding.html&quot;}, '*');"><code>pg_find_encoding</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>port/simd.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 7</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__pg_encoding.html" target="wiki-view"><code>pg_encoding</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__binary_encode.html" target="wiki-view"><code>binary_encode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__binary_decode.html" target="wiki-view"><code>binary_decode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_encode_scalar.html" target="wiki-view"><code>hex_encode_scalar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_encode.html" target="wiki-view"><code>hex_encode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__get_hex.html" target="wiki-view"><code>get_hex</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_decode.html" target="wiki-view"><code>hex_decode</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_decode_safe_scalar.html" target="wiki-view"><code>hex_decode_safe_scalar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_decode_simd_helper.html" target="wiki-view"><code>hex_decode_simd_helper</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_decode_safe.html" target="wiki-view"><code>hex_decode_safe</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_enc_len.html" target="wiki-view"><code>hex_enc_len</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__encode_c__hex_dec_len.html" target="wiki-view"><code>hex_dec_len</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

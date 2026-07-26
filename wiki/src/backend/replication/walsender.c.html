@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/replication/walsender.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');">src/backend/replication/walsender.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/replication</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4616</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalTimeSample.html&quot;}, '*');"><code>WalTimeSample</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__LagTracker.html&quot;}, '*');"><code>LagTracker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndSendDataCallback.html&quot;}, '*');"><code>WalSndSendDataCallback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__InitWalSender.html&quot;}, '*');"><code>InitWalSender</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndErrorCleanup.html&quot;}, '*');"><code>WalSndErrorCleanup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndShutdown.html&quot;}, '*');"><code>WalSndShutdown</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__IdentifySystem.html&quot;}, '*');"><code>IdentifySystem</code></a></li>
+<li><code>CreateReplicationSlot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__InitWalSenderSlot.html&quot;}, '*');"><code>InitWalSenderSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3913" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__HandleWalSndInitStopping.html&quot;}, '*');"><code>HandleWalSndInitStopping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndShmemInit.html&quot;}, '*');"><code>WalSndShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4090" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndInitStopping.html&quot;}, '*');"><code>WalSndInitStopping</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>WALSENDER_STATS_FLUSH_INTERVAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>MAX_SEND_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>WalSndCtl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>WalSndShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>MyWalSnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>am_walsender</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>am_cascading_walsender</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>am_db_walsender</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>max_wal_senders</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>wal_sender_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>wal_sender_shutdown_timeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>log_replication_commands</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>wake_wal_senders</code></a></li>
+<li><code>xlogreader</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>uploaded_manifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>uploaded_manifest_mcxt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>sendTimeLine</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>sendTimeLineNextTLI</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>sendTimeLineIsHistoric</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>sendTimeLineValidUpto</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>sentPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>output_message</code></a></li>
+<li><code>reply_message</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>tmpbuf</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>last_processing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>last_reply_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>waiting_for_ping_response</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>shutdown_request_timestamp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>shutdown_stream_done_queued</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>streamingDoneSending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>streamingDoneReceiving</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>WalSndCaughtUp</code></a></li>
+<li><code>got_SIGUSR2</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>got_STOPPING</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>replication_active</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>logical_decoding_ctx</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>LAG_TRACKER_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ReadReplicationSlot.html&quot;}, '*');"><code>ReadReplicationSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>READ_REPLICATION_SLOT_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L610" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__SendTimeLineHistory.html&quot;}, '*');"><code>SendTimeLineHistory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__UploadManifest.html&quot;}, '*');"><code>UploadManifest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__HandleUploadManifestPacket.html&quot;}, '*');"><code>HandleUploadManifestPacket</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__StartReplication.html&quot;}, '*');"><code>StartReplication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1076" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__logical_read_xlog_page.html&quot;}, '*');"><code>logical_read_xlog_page</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__parseCreateReplSlotOptions.html&quot;}, '*');"><code>parseCreateReplSlotOptions</code></a></li>
+<li><code>DropReplicationSlot</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__AlterReplicationSlot.html&quot;}, '*');"><code>AlterReplicationSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__StartLogicalReplication.html&quot;}, '*');"><code>StartLogicalReplication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndPrepareWrite.html&quot;}, '*');"><code>WalSndPrepareWrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1611" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWriteData.html&quot;}, '*');"><code>WalSndWriteData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndHandleConfigReload.html&quot;}, '*');"><code>WalSndHandleConfigReload</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessPendingWrites.html&quot;}, '*');"><code>ProcessPendingWrites</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1735" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndUpdateProgress.html&quot;}, '*');"><code>WalSndUpdateProgress</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>WALSND_LOGICAL_LAG_TRACK_INTERVAL_MS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__PhysicalWakeupLogicalWalSnd.html&quot;}, '*');"><code>PhysicalWakeupLogicalWalSnd</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1825" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__NeedToWaitForStandbys.html&quot;}, '*');"><code>NeedToWaitForStandbys</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__NeedToWaitForWal.html&quot;}, '*');"><code>NeedToWaitForWal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L1885" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWaitForWal.html&quot;}, '*');"><code>WalSndWaitForWal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__exec_replication_command.html&quot;}, '*');"><code>exec_replication_command</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessRepliesIfAny.html&quot;}, '*');"><code>ProcessRepliesIfAny</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessStandbyMessage.html&quot;}, '*');"><code>ProcessStandbyMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__PhysicalConfirmReceivedLocation.html&quot;}, '*');"><code>PhysicalConfirmReceivedLocation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessStandbyReplyMessage.html&quot;}, '*');"><code>ProcessStandbyReplyMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__PhysicalReplicationSlotNewXmin.html&quot;}, '*');"><code>PhysicalReplicationSlotNewXmin</code></a></li>
+<li><code>TransactionIdInRecentPast</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessStandbyHSFeedbackMessage.html&quot;}, '*');"><code>ProcessStandbyHSFeedbackMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__ProcessStandbyPSRequestMessage.html&quot;}, '*');"><code>ProcessStandbyPSRequestMessage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndComputeSleeptime.html&quot;}, '*');"><code>WalSndComputeSleeptime</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndCheckTimeOut.html&quot;}, '*');"><code>WalSndCheckTimeOut</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L2971" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndCheckShutdownTimeout.html&quot;}, '*');"><code>WalSndCheckShutdownTimeout</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndLoop.html&quot;}, '*');"><code>WalSndLoop</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndKill.html&quot;}, '*');"><code>WalSndKill</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndSegmentOpen.html&quot;}, '*');"><code>WalSndSegmentOpen</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__XLogSendPhysical.html&quot;}, '*');"><code>XLogSendPhysical</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__XLogSendLogical.html&quot;}, '*');"><code>XLogSendLogical</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndDoneImmediate.html&quot;}, '*');"><code>WalSndDoneImmediate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3769" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndDone.html&quot;}, '*');"><code>WalSndDone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3857" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__GetStandbyFlushRecPtr.html&quot;}, '*');"><code>GetStandbyFlushRecPtr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3890" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndRqstFileReload.html&quot;}, '*');"><code>WalSndRqstFileReload</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndLastCycleHandler.html&quot;}, '*');"><code>WalSndLastCycleHandler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3945" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndSignals.html&quot;}, '*');"><code>WalSndSignals</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L3964" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndShmemRequest.html&quot;}, '*');"><code>WalSndShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWakeup.html&quot;}, '*');"><code>WalSndWakeup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWait.html&quot;}, '*');"><code>WalSndWait</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWaitStopping.html&quot;}, '*');"><code>WalSndWaitStopping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndSetState.html&quot;}, '*');"><code>WalSndSetState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndGetStateString.html&quot;}, '*');"><code>WalSndGetStateString</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__offset_to_interval.html&quot;}, '*');"><code>offset_to_interval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__pg_stat_get_wal_senders.html&quot;}, '*');"><code>pg_stat_get_wal_senders</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/replication/walsender.c.html&quot;}, '*');"><code>PG_STAT_GET_WAL_SENDERS_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndKeepalive.html&quot;}, '*');"><code>WalSndKeepalive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndKeepaliveIfNecessary.html&quot;}, '*');"><code>WalSndKeepaliveIfNecessary</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4440" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__LagTrackerWrite.html&quot;}, '*');"><code>LagTrackerWrite</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/walsender.c.html#L4498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__LagTrackerRead.html&quot;}, '*');"><code>LagTrackerRead</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>signal.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/timeline.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/twophase.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>access/xlogreader.h</code></li>
+<li><code>access/xlogrecovery.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><code>backup/basebackup.h</code></li>
+<li><code>backup/basebackup_incremental.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>libpq/protocol.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/replnodes.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>postmaster/interrupt.h</code></li>
+<li><code>replication/decode.h</code></li>
+<li><code>replication/logical.h</code></li>
+<li><code>replication/slotsync.h</code></li>
+<li><code>replication/slot.h</code></li>
+<li><code>replication/snapbuild.h</code></li>
+<li><code>replication/syncrep.h</code></li>
+<li><code>replication/walreceiver.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>replication/walsender_private.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>storage/aio_subsys.h</code></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/pmsignal.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+<li><code>tcop/dest.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/pgstat_internal.h</code></li>
+<li><code>utils/ps_status.h</code></li>
+<li><code>utils/timeout.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 54</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalTimeSample.html" target="wiki-view"><code>WalTimeSample</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__LagTracker.html" target="wiki-view"><code>LagTracker</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalSndSendDataCallback.html" target="wiki-view"><code>WalSndSendDataCallback</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__InitWalSender.html" target="wiki-view"><code>InitWalSender</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalSndErrorCleanup.html" target="wiki-view"><code>WalSndErrorCleanup</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalSndShutdown.html" target="wiki-view"><code>WalSndShutdown</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__IdentifySystem.html" target="wiki-view"><code>IdentifySystem</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__CreateReplicationSlot.html" target="wiki-view"><code>CreateReplicationSlot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__InitWalSenderSlot.html" target="wiki-view"><code>InitWalSenderSlot</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__HandleWalSndInitStopping.html" target="wiki-view"><code>HandleWalSndInitStopping</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalSndShmemInit.html" target="wiki-view"><code>WalSndShmemInit</code></a></li>
+<li><a href="../../../symbols/src__backend__replication__walsender_c__WalSndInitStopping.html" target="wiki-view"><code>WalSndInitStopping</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/executor/nodeModifyTable.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeModifyTable.c.html&quot;}, '*');">src/backend/executor/nodeModifyTable.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/executor</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 5863</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__MTTargetRelLookup.html&quot;}, '*');"><code>MTTargetRelLookup</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ModifyTableContext.html&quot;}, '*');"><code>ModifyTableContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__UpdateContext.html&quot;}, '*');"><code>UpdateContext</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitGenerated.html&quot;}, '*');"><code>ExecInitGenerated</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitInsertProjection.html&quot;}, '*');"><code>ExecInitInsertProjection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitUpdateProjection.html&quot;}, '*');"><code>ExecInitUpdateProjection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecDeletePrologue.html&quot;}, '*');"><code>ExecDeletePrologue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecDeleteAct.html&quot;}, '*');"><code>ExecDeleteAct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1797" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecDeleteEpilogue.html&quot;}, '*');"><code>ExecDeleteEpilogue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecDelete.html&quot;}, '*');"><code>ExecDelete</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitMerge.html&quot;}, '*');"><code>ExecInitMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitMergeTupleSlots.html&quot;}, '*');"><code>ExecInitMergeTupleSlots</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecCheckPlanOutput.html&quot;}, '*');"><code>ExecCheckPlanOutput</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecProcessReturning.html&quot;}, '*');"><code>ExecProcessReturning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecCheckTupleVisible.html&quot;}, '*');"><code>ExecCheckTupleVisible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecCheckTIDVisible.html&quot;}, '*');"><code>ExecCheckTIDVisible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecComputeStoredGenerated.html&quot;}, '*');"><code>ExecComputeStoredGenerated</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecGetInsertNewTuple.html&quot;}, '*');"><code>ExecGetInsertNewTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecGetUpdateNewTuple.html&quot;}, '*');"><code>ExecGetUpdateNewTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInsert.html&quot;}, '*');"><code>ExecInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecForPortionOfLeftovers.html&quot;}, '*');"><code>ExecForPortionOfLeftovers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecBatchInsert.html&quot;}, '*');"><code>ExecBatchInsert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L1705" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecPendingInserts.html&quot;}, '*');"><code>ExecPendingInserts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecCrossPartitionUpdate.html&quot;}, '*');"><code>ExecCrossPartitionUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecUpdatePrologue.html&quot;}, '*');"><code>ExecUpdatePrologue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecUpdatePrepareSlot.html&quot;}, '*');"><code>ExecUpdatePrepareSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecUpdateAct.html&quot;}, '*');"><code>ExecUpdateAct</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecUpdateEpilogue.html&quot;}, '*');"><code>ExecUpdateEpilogue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecCrossPartitionUpdateForeignKey.html&quot;}, '*');"><code>ExecCrossPartitionUpdateForeignKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L2761" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecUpdate.html&quot;}, '*');"><code>ExecUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L3011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecOnConflictLockRow.html&quot;}, '*');"><code>ExecOnConflictLockRow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L3133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecOnConflictUpdate.html&quot;}, '*');"><code>ExecOnConflictUpdate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L3266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecOnConflictSelect.html&quot;}, '*');"><code>ExecOnConflictSelect</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L3393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecMerge.html&quot;}, '*');"><code>ExecMerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L3519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecMergeMatched.html&quot;}, '*');"><code>ExecMergeMatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecMergeNotMatched.html&quot;}, '*');"><code>ExecMergeNotMatched</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4447" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__fireBSTriggers.html&quot;}, '*');"><code>fireBSTriggers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__fireASTriggers.html&quot;}, '*');"><code>fireASTriggers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecSetupTransitionCaptureState.html&quot;}, '*');"><code>ExecSetupTransitionCaptureState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecPrepareTupleRouting.html&quot;}, '*');"><code>ExecPrepareTupleRouting</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L4618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecModifyTable.html&quot;}, '*');"><code>ExecModifyTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L5051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecLookupResultRelByOid.html&quot;}, '*');"><code>ExecLookupResultRelByOid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L5100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecInitModifyTable.html&quot;}, '*');"><code>ExecInitModifyTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L5718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeModifyTable.c.html&quot;}, '*');"><code>MT_NRELS_HASH</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L5801" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecEndModifyTable.html&quot;}, '*');"><code>ExecEndModifyTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeModifyTable.c.html#L5855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecReScanModifyTable.html&quot;}, '*');"><code>ExecReScanModifyTable</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/tupconvert.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>executor/execPartition.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/instrument.h</code></li>
+<li><code>executor/nodeModifyTable.h</code></li>
+<li><code>foreign/fdwapi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>rewrite/rewriteHandler.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/rangetypes.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__MTTargetRelLookup.html" target="wiki-view"><code>MTTargetRelLookup</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ModifyTableContext.html" target="wiki-view"><code>ModifyTableContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__UpdateContext.html" target="wiki-view"><code>UpdateContext</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecInitGenerated.html" target="wiki-view"><code>ExecInitGenerated</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecInitInsertProjection.html" target="wiki-view"><code>ExecInitInsertProjection</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecInitUpdateProjection.html" target="wiki-view"><code>ExecInitUpdateProjection</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecDeletePrologue.html" target="wiki-view"><code>ExecDeletePrologue</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecDeleteAct.html" target="wiki-view"><code>ExecDeleteAct</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecDeleteEpilogue.html" target="wiki-view"><code>ExecDeleteEpilogue</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecDelete.html" target="wiki-view"><code>ExecDelete</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecInitMerge.html" target="wiki-view"><code>ExecInitMerge</code></a></li>
+<li><a href="../../../symbols/src__backend__executor__nodeModifyTable_c__ExecInitMergeTupleSlots.html" target="wiki-view"><code>ExecInitMergeTupleSlots</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

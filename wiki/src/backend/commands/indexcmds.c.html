@@ -1,0 +1,143 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/indexcmds.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/indexcmds.c.html&quot;}, '*');">src/backend/commands/indexcmds.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4659</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexIndexCallbackState.html&quot;}, '*');"><code>ReindexIndexCallbackState</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexErrorInfo.html&quot;}, '*');"><code>ReindexErrorInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__CheckIndexCompatible.html&quot;}, '*');"><code>CheckIndexCompatible</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__CompareOpclassOptions.html&quot;}, '*');"><code>CompareOpclassOptions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__WaitForOlderSnapshots.html&quot;}, '*');"><code>WaitForOlderSnapshots</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__DefineIndex.html&quot;}, '*');"><code>DefineIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L1853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__CheckPredicate.html&quot;}, '*');"><code>CheckPredicate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L1880" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ComputeIndexAttrs.html&quot;}, '*');"><code>ComputeIndexAttrs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ResolveOpClass.html&quot;}, '*');"><code>ResolveOpClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__GetDefaultOpClass.html&quot;}, '*');"><code>GetDefaultOpClass</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ChooseRelationName.html&quot;}, '*');"><code>ChooseRelationName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexIndexInfo.html&quot;}, '*');"><code>ReindexIndexInfo</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__GetOperatorFromCompareType.html&quot;}, '*');"><code>GetOperatorFromCompareType</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__makeObjectName.html&quot;}, '*');"><code>makeObjectName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ChooseIndexName.html&quot;}, '*');"><code>ChooseIndexName</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ChooseIndexNameAddition.html&quot;}, '*');"><code>ChooseIndexNameAddition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ChooseIndexColumnNames.html&quot;}, '*');"><code>ChooseIndexColumnNames</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ExecReindex.html&quot;}, '*');"><code>ExecReindex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L2946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexIndex.html&quot;}, '*');"><code>ReindexIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__RangeVarCallbackForReindexIndex.html&quot;}, '*');"><code>RangeVarCallbackForReindexIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3076" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexTable.html&quot;}, '*');"><code>ReindexTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexMultipleTables.html&quot;}, '*');"><code>ReindexMultipleTables</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__reindex_error_callback.html&quot;}, '*');"><code>reindex_error_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexPartitions.html&quot;}, '*');"><code>ReindexPartitions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexMultipleInternal.html&quot;}, '*');"><code>ReindexMultipleInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L3595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexRelationConcurrently.html&quot;}, '*');"><code>ReindexRelationConcurrently</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L4475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__IndexSetParentIndex.html&quot;}, '*');"><code>IndexSetParentIndex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L4607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__update_relispartition.html&quot;}, '*');"><code>update_relispartition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/indexcmds.c.html#L4645" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__set_indexsafe_procflags.html&quot;}, '*');"><code>set_indexsafe_procflags</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/amapi.h</code></li>
+<li><code>access/attmap.h</code></li>
+<li><code>access/gist.h</code></li>
+<li><code>access/heapam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/reloptions.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/tableam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/progress.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>parser/parse_coerce.h</code></li>
+<li><code>parser/parse_oper.h</code></li>
+<li><code>parser/parse_utilcmd.h</code></li>
+<li><code>partitioning/partdesc.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/procarray.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/injection_point.h</code></li>
+<li><code>utils/inval.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/partcache.h</code></li>
+<li><code>utils/pg_rusage.h</code></li>
+<li><code>utils/regproc.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 57</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ReindexIndexCallbackState.html" target="wiki-view"><code>ReindexIndexCallbackState</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ReindexErrorInfo.html" target="wiki-view"><code>ReindexErrorInfo</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__CheckIndexCompatible.html" target="wiki-view"><code>CheckIndexCompatible</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__CompareOpclassOptions.html" target="wiki-view"><code>CompareOpclassOptions</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__WaitForOlderSnapshots.html" target="wiki-view"><code>WaitForOlderSnapshots</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__DefineIndex.html" target="wiki-view"><code>DefineIndex</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__CheckPredicate.html" target="wiki-view"><code>CheckPredicate</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ComputeIndexAttrs.html" target="wiki-view"><code>ComputeIndexAttrs</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ResolveOpClass.html" target="wiki-view"><code>ResolveOpClass</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__GetDefaultOpClass.html" target="wiki-view"><code>GetDefaultOpClass</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ChooseRelationName.html" target="wiki-view"><code>ChooseRelationName</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__indexcmds_c__ReindexIndexInfo.html" target="wiki-view"><code>ReindexIndexInfo</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/pl/plpgsql/src/pl_scanner.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');">src/pl/plpgsql/src/pl_scanner.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/pl/plpgsql/src</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 657</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__TokenAuxData.html&quot;}, '*');"><code>TokenAuxData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_yy_extra_type.html&quot;}, '*');"><code>plpgsql_yy_extra_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__yyguts_t.html&quot;}, '*');"><code>yyguts_t</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_yylex.html&quot;}, '*');"><code>plpgsql_yylex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_token_length.html&quot;}, '*');"><code>plpgsql_token_length</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__internal_yylex.html&quot;}, '*');"><code>internal_yylex</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__push_back_token.html&quot;}, '*');"><code>push_back_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_push_back_token.html&quot;}, '*');"><code>plpgsql_push_back_token</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_token_is_unreserved_keyword.html&quot;}, '*');"><code>plpgsql_token_is_unreserved_keyword</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_append_source_text.html&quot;}, '*');"><code>plpgsql_append_source_text</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L451" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_peek.html&quot;}, '*');"><code>plpgsql_peek</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L470" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_peek2.html&quot;}, '*');"><code>plpgsql_peek2</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>plpgsql_IdentifierLookup</code></a></li>
+<li><code>PG_KEYWORD</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>ReservedPLKeywordTokens</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>UnreservedPLKeywordTokens</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>AT_STMT_START</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>MAX_PUSHBACKS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_scanner.c.html&quot;}, '*');"><code>yyextra</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_scanner_errposition.html&quot;}, '*');"><code>plpgsql_scanner_errposition</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_yyerror.html&quot;}, '*');"><code>plpgsql_yyerror</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_location_to_lineno.html&quot;}, '*');"><code>plpgsql_location_to_lineno</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L596" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__location_lineno_init.html&quot;}, '*');"><code>location_lineno_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_latest_lineno.html&quot;}, '*');"><code>plpgsql_latest_lineno</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_scanner_init.html&quot;}, '*');"><code>plpgsql_scanner_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_scanner.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_scanner_finish.html&quot;}, '*');"><code>plpgsql_scanner_finish</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><code>parser/scanner.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/plpgsql.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/plpgsql.h.html&quot;}, '*');"><code>plpgsql.h</code></a></li>
+<li><code>pl_gram.h</code></li>
+<li><code>pl_reserved_kwlist_d.h</code></li>
+<li><code>pl_unreserved_kwlist_d.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_reserved_kwlist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_reserved_kwlist.h.html&quot;}, '*');"><code>pl_reserved_kwlist.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/pl/plpgsql/src/pl_unreserved_kwlist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_unreserved_kwlist.h.html&quot;}, '*');"><code>pl_unreserved_kwlist.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__TokenAuxData.html" target="wiki-view"><code>TokenAuxData</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_yy_extra_type.html" target="wiki-view"><code>plpgsql_yy_extra_type</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__yyguts_t.html" target="wiki-view"><code>yyguts_t</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_yylex.html" target="wiki-view"><code>plpgsql_yylex</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_token_length.html" target="wiki-view"><code>plpgsql_token_length</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__internal_yylex.html" target="wiki-view"><code>internal_yylex</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__push_back_token.html" target="wiki-view"><code>push_back_token</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_push_back_token.html" target="wiki-view"><code>plpgsql_push_back_token</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_token_is_unreserved_keyword.html" target="wiki-view"><code>plpgsql_token_is_unreserved_keyword</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_append_source_text.html" target="wiki-view"><code>plpgsql_append_source_text</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_peek.html" target="wiki-view"><code>plpgsql_peek</code></a></li>
+<li><a href="../../../../symbols/src__pl__plpgsql__src__pl_scanner_c__plpgsql_peek2.html" target="wiki-view"><code>plpgsql_peek2</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

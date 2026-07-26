@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__bin__pg_ctl__pg_ctl_c__CreateRestrictedProcess.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>CreateRestrictedProcess</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_ctl/pg_ctl.c:1768</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_ctl.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_ctl.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>module:src/bin/pg_ctl</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int CreateRestrictedProcess(char *cmd, PROCESS_INFORMATION *processInfo, bool as_service)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>char *cmd</code>, <code>PROCESS_INFORMATION *processInfo</code>, <code>bool as_service</code></li>
+<li>戻り値: <code>static int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 32)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/common/restricted_token.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__restricted_token_c__get_restricted_token.html&quot;}, '*');"><code>get_restricted_token</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L1625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__pgwin32_ServiceMain.html&quot;}, '*');"><code>pgwin32_ServiceMain</code></a>, <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__spawn_process.html&quot;}, '*');"><code>spawn_process</code></a>, <code>start_postmaster</code></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/common/exec.c.html#L519" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__exec_c__AddUserToTokenDacl.html&quot;}, '*');"><code>AddUserToTokenDacl</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__GetPrivilegesToDelete.html&quot;}, '*');"><code>GetPrivilegesToDelete</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L1744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__InheritStdHandles.html&quot;}, '*');"><code>InheritStdHandles</code></a>, <code>write_stderr</code></li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/port/win32error.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32error_c__DWORD.html&quot;}, '*');"><code>DWORD</code></a>, <code>token</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<p>~~~c static int CreateRestrictedProcess(char *cmd, PROCESS_INFORMATION *processInfo, bool as_service) { int			r; BOOL		b; STARTUPINFO si; HANDLE		origToken; HANDLE		restrictedToken; BOOL		inJob; SID_IDENTIFIER_AUTHORITY NtAuthority = {SECURITY_NT_AUTHORITY}; SID_AND_ATTRIBUTES dropSids[2]; PTOKEN_PRIVILEGES delPrivs;</p>
+<p>ZeroMemory(&amp;si, sizeof(si)); si.cb = sizeof(si);</p>
+<p>/*</p>
+<ul>
+<li>Set stdin/stdout/stderr handles to be inherited in the child process.</li>
+<li>That allows postmaster and the processes it starts to perform</li>
+<li>additional checks to see if running in a service (otherwise they get</li>
+<li>the default console handles - which point to &quot;somewhere&quot;).</li>
+<p>*/ <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L1744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__InheritStdHandles.html&quot;}, '*');">InheritStdHandles</a>(&amp;si);</p>
+</ul>
+<p>/* Open the current token to use as a base for the <a class="wiki-source-link" href="../../source/src/bin/psql/command.c.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/command.c.html&quot;}, '*');">restricted</a> one */ if (!OpenProcessToken(GetCurrentProcess(), TOKEN_ALL_ACCESS, &amp;origToken)) { /*</p>
+<ul>
+<li>Most Windows targets make <a class="wiki-source-link" href="../../source/src/port/win32error.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32error_c__DWORD.html&quot;}, '*');">DWORD</a> a 32-bit unsigned long, but in case</li>
+<li>it doesn&#x27;t cast <a class="wiki-source-link" href="../../source/src/port/win32error.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32error_c__DWORD.html&quot;}, '*');">DWORD</a> <a class="wiki-source-link" href="../../source/src/backend/regex/regc_locale.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_locale_c__before.html&quot;}, '*');">before</a> printing.</li>
+<p>*/ write_stderr(_(&quot;%s: could not <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port.h.html&quot;}, '*');">open</a> process token: error code %lu\n&quot;), progname, GetLastError()); return 0; }</p>
+</ul>
+<p>/* Allocate list of SIDs to remove */ ZeroMemory(&amp;dropSids, sizeof(dropSids)); if (!AllocateAndInitializeSid(&amp;NtAuthority, 2, SECURITY_BUILTIN_DOMAIN_RID, DOMAIN_ALIAS_RID_ADMINS, 0, 0, 0, 0, 0, 0, &amp;dropSids[0].Sid) || !AllocateAndInitializeSid(&amp;NtAuthority, 2, SECURITY_BUILTIN_DOMAIN_RID, DOMAIN_ALIAS_RID_POWER_USERS, 0, 0, 0, 0, 0, 0, &amp;dropSids[1].Sid)) { write_stderr(_(&quot;%s: could not allocate SIDs: error code %lu\n&quot;), progname, GetLastError()); return 0; }</p>
+<p>/* Get list of privileges to remove */ delPrivs = <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_ctl__pg_ctl_c__GetPrivilegesToDelete.html&quot;}, '*');">GetPrivilegesToDelete</a>(origToken); if (delPrivs == NULL) /* Error message already printed */ return 0;</p>
+<p>b = CreateRestrictedToken(origToken, 0, sizeof(dropSids) / sizeof(dropSids[0]), dropSids, ~~~</p>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

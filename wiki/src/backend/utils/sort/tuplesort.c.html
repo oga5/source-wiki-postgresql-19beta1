@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/sort/tuplesort.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');">src/backend/utils/sort/tuplesort.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/sort</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3486</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__SlabSlot.html&quot;}, '*');"><code>SlabSlot</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__TupSortStatus.html&quot;}, '*');"><code>TupSortStatus</code></a></li>
+<li><code>Tuplesortstate</code></li>
+<li><code>Sharedsort</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L511" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__RadixSortInfo.html&quot;}, '*');"><code>RadixSortInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html&quot;}, '*');"><code>tuplesort_begin_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_batch.html&quot;}, '*');"><code>tuplesort_begin_batch</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L734" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_set_bound.html&quot;}, '*');"><code>tuplesort_set_bound</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_free.html&quot;}, '*');"><code>tuplesort_free</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_reset.html&quot;}, '*');"><code>tuplesort_reset</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2395" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_get_stats.html&quot;}, '*');"><code>tuplesort_get_stats</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_attach_shared.html&quot;}, '*');"><code>tuplesort_attach_shared</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>INITIAL_MEMTUPSIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>trace_sort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>SLAB_SLOT_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>MINORDER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>MAXORDER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>TAPE_BUFFER_OVERHEAD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>MERGE_BUFFER_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>IS_SLAB_SLOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>RELEASE_SLAB_SLOT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>REMOVEABBREV</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>COMPARETUP</code></a></li>
+<li><code>WRITETUP</code></li>
+<li><code>READTUP</code></li>
+<li><code>FREESTATE</code></li>
+<li><code>LACKMEM</code></li>
+<li><code>USEMEM</code></li>
+<li><code>FREEMEM</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>SERIAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>WORKER</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>LEADER</code></a></li>
+<li><code>ST_SORT</code></li>
+<li><code>ST_ELEMENT_TYPE</code></li>
+<li><code>ST_COMPARE_RUNTIME_POINTER</code></li>
+<li><code>ST_COMPARE_ARG_TYPE</code></li>
+<li><code>ST_CHECK_FOR_INTERRUPTS</code></li>
+<li><code>ST_SCOPE</code></li>
+<li><code>ST_DECLARE</code></li>
+<li><code>ST_DEFINE</code></li>
+<li><code>ST_COMPARE</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>QSORT_THRESHOLD</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_used_bound.html&quot;}, '*');"><code>tuplesort_used_bound</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L847" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_end.html&quot;}, '*');"><code>tuplesort_end</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_updatemax.html&quot;}, '*');"><code>tuplesort_updatemax</code></a></li>
+<li><code>grow_memtuples</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1065" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_puttuple_common.html&quot;}, '*');"><code>tuplesort_puttuple_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__consider_abort_common.html&quot;}, '*');"><code>consider_abort_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_performsort.html&quot;}, '*');"><code>tuplesort_performsort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_gettuple_common.html&quot;}, '*');"><code>tuplesort_gettuple_common</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_skiptuples.html&quot;}, '*');"><code>tuplesort_skiptuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_merge_order.html&quot;}, '*');"><code>tuplesort_merge_order</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__merge_read_buffer_size.html&quot;}, '*');"><code>merge_read_buffer_size</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1761" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__inittapes.html&quot;}, '*');"><code>inittapes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__inittapestate.html&quot;}, '*');"><code>inittapestate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1844" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__selectnewtape.html&quot;}, '*');"><code>selectnewtape</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__init_slab_allocator.html&quot;}, '*');"><code>init_slab_allocator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L1913" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__mergeruns.html&quot;}, '*');"><code>mergeruns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__mergeonerun.html&quot;}, '*');"><code>mergeonerun</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__beginmerge.html&quot;}, '*');"><code>beginmerge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__mergereadnext.html&quot;}, '*');"><code>mergereadnext</code></a></li>
+<li><code>dumptuples</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_rescan.html&quot;}, '*');"><code>tuplesort_rescan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_markpos.html&quot;}, '*');"><code>tuplesort_markpos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_restorepos.html&quot;}, '*');"><code>tuplesort_restorepos</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_method_name.html&quot;}, '*');"><code>tuplesort_method_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_space_type_name.html&quot;}, '*');"><code>tuplesort_space_type_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__make_bounded_heap.html&quot;}, '*');"><code>make_bounded_heap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2532" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__sort_bounded_heap.html&quot;}, '*');"><code>sort_bounded_heap</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__current_byte.html&quot;}, '*');"><code>current_byte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__normalize_datum.html&quot;}, '*');"><code>normalize_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__radix_sort_recursive.html&quot;}, '*');"><code>radix_sort_recursive</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2840" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__radix_sort_tuple.html&quot;}, '*');"><code>radix_sort_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2979" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__verify_memtuples_sorted.html&quot;}, '*');"><code>verify_memtuples_sorted</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L2996" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_sort_memtuples.html&quot;}, '*');"><code>tuplesort_sort_memtuples</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3049" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_heap_insert.html&quot;}, '*');"><code>tuplesort_heap_insert</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3084" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_heap_delete_top.html&quot;}, '*');"><code>tuplesort_heap_delete_top</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_heap_replace_top.html&quot;}, '*');"><code>tuplesort_heap_replace_top</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__reversedirection.html&quot;}, '*');"><code>reversedirection</code></a></li>
+<li><code>getlen</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__markrunend.html&quot;}, '*');"><code>markrunend</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_readtup_alloc.html&quot;}, '*');"><code>tuplesort_readtup_alloc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_estimate_shared.html&quot;}, '*');"><code>tuplesort_estimate_shared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_initialize_shared.html&quot;}, '*');"><code>tuplesort_initialize_shared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__worker_get_identifier.html&quot;}, '*');"><code>worker_get_identifier</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__worker_freeze_result_tape.html&quot;}, '*');"><code>worker_freeze_result_tape</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__worker_nomergeruns.html&quot;}, '*');"><code>worker_nomergeruns</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__leader_takeover_tapes.html&quot;}, '*');"><code>leader_takeover_tapes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3438" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__free_sort_tuple.html&quot;}, '*');"><code>free_sort_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__ssup_datum_unsigned_cmp.html&quot;}, '*');"><code>ssup_datum_unsigned_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3460" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__ssup_datum_signed_cmp.html&quot;}, '*');"><code>ssup_datum_signed_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/tuplesort.c.html#L3474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__ssup_datum_int32_cmp.html&quot;}, '*');"><code>ssup_datum_int32_cmp</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>commands/tablespace.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>pg_trace.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/pg_rusage.h</code></li>
+<li><code>utils/tuplesort.h</code></li>
+<li><code>lib/sort_template.h</code></li>
+<li><code>lib/sort_template.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 13</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__SlabSlot.html" target="wiki-view"><code>SlabSlot</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__TupSortStatus.html" target="wiki-view"><code>TupSortStatus</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__Tuplesortstate.html" target="wiki-view"><code>Tuplesortstate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__Sharedsort.html" target="wiki-view"><code>Sharedsort</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__RadixSortInfo.html" target="wiki-view"><code>RadixSortInfo</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html" target="wiki-view"><code>tuplesort_begin_common</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_batch.html" target="wiki-view"><code>tuplesort_begin_batch</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_set_bound.html" target="wiki-view"><code>tuplesort_set_bound</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_free.html" target="wiki-view"><code>tuplesort_free</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_reset.html" target="wiki-view"><code>tuplesort_reset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_get_stats.html" target="wiki-view"><code>tuplesort_get_stats</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__sort__tuplesort_c__tuplesort_attach_shared.html" target="wiki-view"><code>tuplesort_attach_shared</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

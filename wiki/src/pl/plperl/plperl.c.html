@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/pl/plperl/plperl.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');">src/pl/plperl/plperl.c</a></h1>
+<h2>概要</h2>
+<p>/**********************************************************************</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/pl/plperl</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 4254</li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_interp_desc.html&quot;}, '*');"><code>plperl_interp_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_proc_desc.html&quot;}, '*');"><code>plperl_proc_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_proc_key.html&quot;}, '*');"><code>plperl_proc_key</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_proc_ptr.html&quot;}, '*');"><code>plperl_proc_ptr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_call_data.html&quot;}, '*');"><code>plperl_call_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_query_desc.html&quot;}, '*');"><code>plperl_query_desc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_query_entry.html&quot;}, '*');"><code>plperl_query_entry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_array_info.html&quot;}, '*');"><code>plperl_array_info</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__SvREFCNT_dec_current.html&quot;}, '*');"><code>SvREFCNT_dec_current</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L709" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_init_interp.html&quot;}, '*');"><code>plperl_init_interp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_create_sub.html&quot;}, '*');"><code>plperl_create_sub</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_init_shared_libs.html&quot;}, '*');"><code>plperl_init_shared_libs</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>TEXTDOMAIN</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>increment_prodesc_refcount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>decrement_prodesc_refcount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_interp_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_proc_hash</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_active_interp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_held_interp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_use_strict</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_on_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_on_plperl_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_on_plperlu_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>plperl_ending</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>current_call_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__setlocale_perl.html&quot;}, '*');"><code>setlocale_perl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__hek2cstr.html&quot;}, '*');"><code>hek2cstr</code></a></li>
+<li><code>_PG_init</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__set_interp_require.html&quot;}, '*');"><code>set_interp_require</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L513" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_fini.html&quot;}, '*');"><code>plperl_fini</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__select_perl_context.html&quot;}, '*');"><code>select_perl_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__activate_interpreter.html&quot;}, '*');"><code>activate_interpreter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L759" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>PLPERL_RESTORE_LOCALE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L884" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__pp_require_safe.html&quot;}, '*');"><code>pp_require_safe</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L922" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_destroy_interp.html&quot;}, '*');"><code>plperl_destroy_interp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_trusted_init.html&quot;}, '*');"><code>plperl_trusted_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1042" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_untrusted_init.html&quot;}, '*');"><code>plperl_untrusted_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1065" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__strip_trailing_ws.html&quot;}, '*');"><code>strip_trailing_ws</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_build_tuple_result.html&quot;}, '*');"><code>plperl_build_tuple_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_hash_to_datum.html&quot;}, '*');"><code>plperl_hash_to_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__get_perl_array_ref.html&quot;}, '*');"><code>get_perl_array_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__array_to_datum_internal.html&quot;}, '*');"><code>array_to_datum_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_array_to_datum.html&quot;}, '*');"><code>plperl_array_to_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c___sv_to_datum_finfo.html&quot;}, '*');"><code>_sv_to_datum_finfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_sv_to_datum.html&quot;}, '*');"><code>plperl_sv_to_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_sv_to_literal.html&quot;}, '*');"><code>plperl_sv_to_literal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_ref_from_pg_array.html&quot;}, '*');"><code>plperl_ref_from_pg_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1564" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__split_array.html&quot;}, '*');"><code>split_array</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__make_array_ref.html&quot;}, '*');"><code>make_array_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_trigger_build_args.html&quot;}, '*');"><code>plperl_trigger_build_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_event_trigger_build_args.html&quot;}, '*');"><code>plperl_event_trigger_build_args</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1767" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_modify_tuple.html&quot;}, '*');"><code>plperl_modify_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_call_handler.html&quot;}, '*');"><code>plperl_call_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_inline_handler.html&quot;}, '*');"><code>plperl_inline_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L1995" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_validator.html&quot;}, '*');"><code>plperl_validator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2073" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperlu_call_handler.html&quot;}, '*');"><code>plperlu_call_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2081" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperlu_inline_handler.html&quot;}, '*');"><code>plperlu_inline_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperlu_validator.html&quot;}, '*');"><code>plperlu_validator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2186" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_call_perl_func.html&quot;}, '*');"><code>plperl_call_perl_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_call_perl_trigger_func.html&quot;}, '*');"><code>plperl_call_perl_trigger_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_call_perl_event_trigger_func.html&quot;}, '*');"><code>plperl_call_perl_event_trigger_func</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_func_handler.html&quot;}, '*');"><code>plperl_func_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_trigger_handler.html&quot;}, '*');"><code>plperl_trigger_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_event_trigger_handler.html&quot;}, '*');"><code>plperl_event_trigger_handler</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__validate_plperl_function.html&quot;}, '*');"><code>validate_plperl_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__free_plperl_function.html&quot;}, '*');"><code>free_plperl_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L2721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__compile_plperl_function.html&quot;}, '*');"><code>compile_plperl_function</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_hash_from_datum.html&quot;}, '*');"><code>plperl_hash_from_datum</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_hash_from_tuple.html&quot;}, '*');"><code>plperl_hash_from_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__check_spi_usage_allowed.html&quot;}, '*');"><code>check_spi_usage_allowed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_exec.html&quot;}, '*');"><code>plperl_spi_exec</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_execute_fetch_result.html&quot;}, '*');"><code>plperl_spi_execute_fetch_result</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_return_next.html&quot;}, '*');"><code>plperl_return_next</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_return_next_internal.html&quot;}, '*');"><code>plperl_return_next_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_query.html&quot;}, '*');"><code>plperl_spi_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_fetchrow.html&quot;}, '*');"><code>plperl_spi_fetchrow</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_cursor_close.html&quot;}, '*');"><code>plperl_spi_cursor_close</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_prepare.html&quot;}, '*');"><code>plperl_spi_prepare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_exec_prepared.html&quot;}, '*');"><code>plperl_spi_exec_prepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_query_prepared.html&quot;}, '*');"><code>plperl_spi_query_prepared</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3966" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_freeplan.html&quot;}, '*');"><code>plperl_spi_freeplan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L3997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_commit.html&quot;}, '*');"><code>plperl_spi_commit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4023" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_spi_rollback.html&quot;}, '*');"><code>plperl_spi_rollback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_util_elog.html&quot;}, '*');"><code>plperl_util_elog</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4099" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__hv_store_string.html&quot;}, '*');"><code>hv_store_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__hv_fetch_string.html&quot;}, '*');"><code>hv_fetch_string</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_exec_callback.html&quot;}, '*');"><code>plperl_exec_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_compile_callback.html&quot;}, '*');"><code>plperl_compile_callback</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.c.html#L4173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_inline_callback.html&quot;}, '*');"><code>plperl_inline_callback</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>fcntl.h</code></li>
+<li><code>limits.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>executor/spi.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>tcop/tcopprot.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/rel.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/tuplestore.h</code></li>
+<li><code>utils/typcache.h</code></li>
+<li><code>perlchunks.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/pl/plperl/plperl.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plperl/plperl.h.html&quot;}, '*');"><code>plperl.h</code></a></li>
+<li><code>plperl_opmask.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 31</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_interp_desc.html" target="wiki-view"><code>plperl_interp_desc</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_proc_desc.html" target="wiki-view"><code>plperl_proc_desc</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_proc_key.html" target="wiki-view"><code>plperl_proc_key</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_proc_ptr.html" target="wiki-view"><code>plperl_proc_ptr</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_call_data.html" target="wiki-view"><code>plperl_call_data</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_query_desc.html" target="wiki-view"><code>plperl_query_desc</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_query_entry.html" target="wiki-view"><code>plperl_query_entry</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_array_info.html" target="wiki-view"><code>plperl_array_info</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__SvREFCNT_dec_current.html" target="wiki-view"><code>SvREFCNT_dec_current</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_init_interp.html" target="wiki-view"><code>plperl_init_interp</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_create_sub.html" target="wiki-view"><code>plperl_create_sub</code></a></li>
+<li><a href="../../../symbols/src__pl__plperl__plperl_c__plperl_init_shared_libs.html" target="wiki-view"><code>plperl_init_shared_libs</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

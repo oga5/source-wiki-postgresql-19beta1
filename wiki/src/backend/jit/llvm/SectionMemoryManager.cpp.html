@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/jit/llvm/SectionMemoryManager.cpp.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/SectionMemoryManager.cpp.html&quot;}, '*');">src/backend/jit/llvm/SectionMemoryManager.cpp</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/jit/llvm</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 405</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__hasSpace.html&quot;}, '*');"><code>hasSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__reserveAllocationSpace.html&quot;}, '*');"><code>reserveAllocationSpace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateDataSection.html&quot;}, '*');"><code>allocateDataSection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateCodeSection.html&quot;}, '*');"><code>allocateCodeSection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateSection.html&quot;}, '*');"><code>allocateSection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__finalizeMemory.html&quot;}, '*');"><code>finalizeMemory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__trimBlockToPageSize.html&quot;}, '*');"><code>trimBlockToPageSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__applyMemoryGroupPermissions.html&quot;}, '*');"><code>applyMemoryGroupPermissions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L352" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__invalidateInstructionCache.html&quot;}, '*');"><code>invalidateInstructionCache</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__SectionMemoryManager.html&quot;}, '*');"><code>SectionMemoryManager</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__MemoryMapper.html&quot;}, '*');"><code>MemoryMapper</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__anchor.html&quot;}, '*');"><code>anchor</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html#L372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/SectionMemoryManager.cpp.html&quot;}, '*');"><code>DefaultMMapper</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>jit/llvmjit_backport.h</code></li>
+<li><code>jit/SectionMemoryManager.h</code></li>
+<li><code>llvm/Support/MathExtras.h</code></li>
+<li><code>llvm/Support/Process.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 4</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__hasSpace.html" target="wiki-view"><code>hasSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__reserveAllocationSpace.html" target="wiki-view"><code>reserveAllocationSpace</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateDataSection.html" target="wiki-view"><code>allocateDataSection</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateCodeSection.html" target="wiki-view"><code>allocateCodeSection</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__allocateSection.html" target="wiki-view"><code>allocateSection</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__finalizeMemory.html" target="wiki-view"><code>finalizeMemory</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__trimBlockToPageSize.html" target="wiki-view"><code>trimBlockToPageSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__applyMemoryGroupPermissions.html" target="wiki-view"><code>applyMemoryGroupPermissions</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__invalidateInstructionCache.html" target="wiki-view"><code>invalidateInstructionCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__SectionMemoryManager.html" target="wiki-view"><code>SectionMemoryManager</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__MemoryMapper.html" target="wiki-view"><code>MemoryMapper</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__SectionMemoryManager_cpp__anchor.html" target="wiki-view"><code>anchor</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

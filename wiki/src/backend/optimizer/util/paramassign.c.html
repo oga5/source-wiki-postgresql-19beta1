@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/paramassign.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/paramassign.c.html&quot;}, '*');">src/backend/optimizer/util/paramassign.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 761</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__assign_param_for_var.html&quot;}, '*');"><code>assign_param_for_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_var.html&quot;}, '*');"><code>replace_outer_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__assign_param_for_placeholdervar.html&quot;}, '*');"><code>assign_param_for_placeholdervar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_placeholdervar.html&quot;}, '*');"><code>replace_outer_placeholdervar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_agg.html&quot;}, '*');"><code>replace_outer_agg</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_grouping.html&quot;}, '*');"><code>replace_outer_grouping</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_merge_support.html&quot;}, '*');"><code>replace_outer_merge_support</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_outer_returning.html&quot;}, '*');"><code>replace_outer_returning</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_nestloop_param_var.html&quot;}, '*');"><code>replace_nestloop_param_var</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__replace_nestloop_param_placeholdervar.html&quot;}, '*');"><code>replace_nestloop_param_placeholdervar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__process_subquery_nestloop_params.html&quot;}, '*');"><code>process_subquery_nestloop_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L621" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__identify_current_nestloop_params.html&quot;}, '*');"><code>identify_current_nestloop_params</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__generate_new_exec_param.html&quot;}, '*');"><code>generate_new_exec_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/paramassign.c.html#L753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__paramassign_c__assign_special_exec_param.html&quot;}, '*');"><code>assign_special_exec_param</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>optimizer/paramassign.h</code></li>
+<li><code>optimizer/placeholder.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__assign_param_for_var.html" target="wiki-view"><code>assign_param_for_var</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_var.html" target="wiki-view"><code>replace_outer_var</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__assign_param_for_placeholdervar.html" target="wiki-view"><code>assign_param_for_placeholdervar</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_placeholdervar.html" target="wiki-view"><code>replace_outer_placeholdervar</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_agg.html" target="wiki-view"><code>replace_outer_agg</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_grouping.html" target="wiki-view"><code>replace_outer_grouping</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_merge_support.html" target="wiki-view"><code>replace_outer_merge_support</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_outer_returning.html" target="wiki-view"><code>replace_outer_returning</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_nestloop_param_var.html" target="wiki-view"><code>replace_nestloop_param_var</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__replace_nestloop_param_placeholdervar.html" target="wiki-view"><code>replace_nestloop_param_placeholdervar</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__process_subquery_nestloop_params.html" target="wiki-view"><code>process_subquery_nestloop_params</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__paramassign_c__identify_current_nestloop_params.html" target="wiki-view"><code>identify_current_nestloop_params</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

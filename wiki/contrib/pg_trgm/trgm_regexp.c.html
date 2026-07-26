@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>contrib/pg_trgm/trgm_regexp.c.md</title><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');">contrib/pg_trgm/trgm_regexp.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>contrib/pg_trgm</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2357</li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__trgm_mb_char.html&quot;}, '*');"><code>trgm_mb_char</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmColorInfo.html&quot;}, '*');"><code>TrgmColorInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPrefix.html&quot;}, '*');"><code>TrgmPrefix</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmStateKey.html&quot;}, '*');"><code>TrgmStateKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmState.html&quot;}, '*');"><code>TrgmState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmArc.html&quot;}, '*');"><code>TrgmArc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmArcInfo.html&quot;}, '*');"><code>TrgmArcInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__ColorTrgmInfo.html&quot;}, '*');"><code>ColorTrgmInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmNFA.html&quot;}, '*');"><code>TrgmNFA</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackedArc.html&quot;}, '*');"><code>TrgmPackedArc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackedState.html&quot;}, '*');"><code>TrgmPackedState</code></a></li>
+<li><code>TrgmPackedGraph</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackArcInfo.html&quot;}, '*');"><code>TrgmPackArcInfo</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>MAX_EXPANDED_STATES</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>MAX_EXPANDED_ARCS</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>MAX_TRGM_COUNT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>WISH_TRGM_PENALTY</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>COLOR_COUNT_LIMIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>penalties</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>TrgmColor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>COLOR_UNKNOWN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>COLOR_BLANK</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__ColorTrgm.html&quot;}, '*');"><code>ColorTrgm</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>TSTATE_INIT</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm_regexp.c.html&quot;}, '*');"><code>TSTATE_FIN</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__createTrgmNFA.html&quot;}, '*');"><code>createTrgmNFA</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__createTrgmNFAInternal.html&quot;}, '*');"><code>createTrgmNFAInternal</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L627" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__trigramsMatchGraph.html&quot;}, '*');"><code>trigramsMatchGraph</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__RE_compile.html&quot;}, '*');"><code>RE_compile</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__getColorInfo.html&quot;}, '*');"><code>getColorInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__convertPgWchar.html&quot;}, '*');"><code>convertPgWchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L896" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__transformGraph.html&quot;}, '*');"><code>transformGraph</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L960" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__processState.html&quot;}, '*');"><code>processState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__addKey.html&quot;}, '*');"><code>addKey</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__addKeyToQueue.html&quot;}, '*');"><code>addKeyToQueue</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__addArcs.html&quot;}, '*');"><code>addArcs</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__addArc.html&quot;}, '*');"><code>addArc</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__validArcLabel.html&quot;}, '*');"><code>validArcLabel</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1386" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__getState.html&quot;}, '*');"><code>getState</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__prefixContains.html&quot;}, '*');"><code>prefixContains</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__selectColorTrigrams.html&quot;}, '*');"><code>selectColorTrigrams</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1778" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__expandColorTrigrams.html&quot;}, '*');"><code>expandColorTrigrams</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__fillTrgm.html&quot;}, '*');"><code>fillTrgm</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__mergeStates.html&quot;}, '*');"><code>mergeStates</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__colorTrgmInfoCmp.html&quot;}, '*');"><code>colorTrgmInfoCmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__colorTrgmInfoPenaltyCmp.html&quot;}, '*');"><code>colorTrgmInfoPenaltyCmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L1933" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__packGraph.html&quot;}, '*');"><code>packGraph</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L2093" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__packArcInfoCmp.html&quot;}, '*');"><code>packArcInfoCmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L2127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__printSourceNFA.html&quot;}, '*');"><code>printSourceNFA</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L2207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__printTrgmNFA.html&quot;}, '*');"><code>printTrgmNFA</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L2269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__printTrgmColor.html&quot;}, '*');"><code>printTrgmColor</code></a></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm_regexp.c.html#L2283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_trgm__trgm_regexp_c__printTrgmPackedGraph.html&quot;}, '*');"><code>printTrgmPackedGraph</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>catalog/pg_collation_d.h</code></li>
+<li><code>regex/regexport.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/contrib/pg_trgm/trgm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pg_trgm/trgm.h.html&quot;}, '*');"><code>trgm.h</code></a></li>
+<li><code>tsearch/ts_locale.h</code></li>
+<li><code>utils/formatting.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 9</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__trgm_mb_char.html" target="wiki-view"><code>trgm_mb_char</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmColorInfo.html" target="wiki-view"><code>TrgmColorInfo</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPrefix.html" target="wiki-view"><code>TrgmPrefix</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmStateKey.html" target="wiki-view"><code>TrgmStateKey</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmState.html" target="wiki-view"><code>TrgmState</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmArc.html" target="wiki-view"><code>TrgmArc</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmArcInfo.html" target="wiki-view"><code>TrgmArcInfo</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__ColorTrgmInfo.html" target="wiki-view"><code>ColorTrgmInfo</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmNFA.html" target="wiki-view"><code>TrgmNFA</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackedArc.html" target="wiki-view"><code>TrgmPackedArc</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackedState.html" target="wiki-view"><code>TrgmPackedState</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackedGraph.html" target="wiki-view"><code>TrgmPackedGraph</code></a></li>
+<li><a href="../../symbols/contrib__pg_trgm__trgm_regexp_c__TrgmPackArcInfo.html" target="wiki-view"><code>TrgmPackArcInfo</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

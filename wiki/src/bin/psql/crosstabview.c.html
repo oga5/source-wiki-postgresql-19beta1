@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/psql/crosstabview.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/crosstabview.c.html&quot;}, '*');">src/bin/psql/crosstabview.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/psql</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 711</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__pivot_field.html&quot;}, '*');"><code>pivot_field</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avl_node.html&quot;}, '*');"><code>avl_node</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avl_tree.html&quot;}, '*');"><code>avl_tree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__PrintResultInCrosstab.html&quot;}, '*');"><code>PrintResultInCrosstab</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__printCrosstab.html&quot;}, '*');"><code>printCrosstab</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlInit.html&quot;}, '*');"><code>avlInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlFree.html&quot;}, '*');"><code>avlFree</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlUpdateHeight.html&quot;}, '*');"><code>avlUpdateHeight</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlRotate.html&quot;}, '*');"><code>avlRotate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlBalance.html&quot;}, '*');"><code>avlBalance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlAdjustBalance.html&quot;}, '*');"><code>avlAdjustBalance</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlInsertNode.html&quot;}, '*');"><code>avlInsertNode</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L556" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlMergeValue.html&quot;}, '*');"><code>avlMergeValue</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__avlCollectFields.html&quot;}, '*');"><code>avlCollectFields</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__rankSort.html&quot;}, '*');"><code>rankSort</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L632" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__indexOfColumn.html&quot;}, '*');"><code>indexOfColumn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__pivotFieldCompare.html&quot;}, '*');"><code>pivotFieldCompare</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__crosstabview_c__rankCompare.html&quot;}, '*');"><code>rankCompare</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres_fe.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_fe.h.html&quot;}, '*');"><code>postgres_fe.h</code></a></li>
+<li><code>common.h</code></li>
+<li><code>common/int.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/crosstabview.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/crosstabview.h.html&quot;}, '*');"><code>crosstabview.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/interfaces/libpq/pqexpbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq/pqexpbuffer.h.html&quot;}, '*');"><code>pqexpbuffer.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/psqlscanslash.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/psqlscanslash.h.html&quot;}, '*');"><code>psqlscanslash.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/psql/settings.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/settings.h.html&quot;}, '*');"><code>settings.h</code></a></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__pivot_field.html" target="wiki-view"><code>pivot_field</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avl_node.html" target="wiki-view"><code>avl_node</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avl_tree.html" target="wiki-view"><code>avl_tree</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__PrintResultInCrosstab.html" target="wiki-view"><code>PrintResultInCrosstab</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__printCrosstab.html" target="wiki-view"><code>printCrosstab</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlInit.html" target="wiki-view"><code>avlInit</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlFree.html" target="wiki-view"><code>avlFree</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlUpdateHeight.html" target="wiki-view"><code>avlUpdateHeight</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlRotate.html" target="wiki-view"><code>avlRotate</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlBalance.html" target="wiki-view"><code>avlBalance</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlAdjustBalance.html" target="wiki-view"><code>avlAdjustBalance</code></a></li>
+<li><a href="../../../symbols/src__bin__psql__crosstabview_c__avlInsertNode.html" target="wiki-view"><code>avlInsertNode</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/access/transam/slru.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');">src/backend/access/transam/slru.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/access/transam</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1905</li>
+<li><code>SlruFileName</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruWriteAllData.html&quot;}, '*');"><code>SlruWriteAllData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruWriteAll.html&quot;}, '*');"><code>SlruWriteAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruErrorCause.html&quot;}, '*');"><code>SlruErrorCause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruShmemSize.html&quot;}, '*');"><code>SimpleLruShmemSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruAutotuneBuffers.html&quot;}, '*');"><code>SimpleLruAutotuneBuffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L245" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruRequestWithOpts.html&quot;}, '*');"><code>SimpleLruRequestWithOpts</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruInternalDeleteSegment.html&quot;}, '*');"><code>SlruInternalDeleteSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1575" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruDeleteSegment.html&quot;}, '*');"><code>SlruDeleteSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1652" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruMayDeleteSegment.html&quot;}, '*');"><code>SlruMayDeleteSegment</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruScanDirCbDeleteCutoff.html&quot;}, '*');"><code>SlruScanDirCbDeleteCutoff</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruScanDirCbDeleteAll.html&quot;}, '*');"><code>SlruScanDirCbDeleteAll</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>MAX_WRITEALL_BUFFERS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>SLRU_BANK_BITSHIFT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>SLRU_BANK_SIZE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>SlotGetBankNumber</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>INIT_SLRUFILETAG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>slru_errcause</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/transam/slru.c.html&quot;}, '*');"><code>slru_errno</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__shmem_slru_init.html&quot;}, '*');"><code>shmem_slru_init</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__shmem_slru_attach.html&quot;}, '*');"><code>shmem_slru_attach</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__check_slru_buffers.html&quot;}, '*');"><code>check_slru_buffers</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruZeroPage.html&quot;}, '*');"><code>SimpleLruZeroPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruZeroLSNs.html&quot;}, '*');"><code>SimpleLruZeroLSNs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L465" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruZeroAndWritePage.html&quot;}, '*');"><code>SimpleLruZeroAndWritePage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruWaitIO.html&quot;}, '*');"><code>SimpleLruWaitIO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;}, '*');"><code>SimpleLruReadPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage_ReadOnly.html&quot;}, '*');"><code>SimpleLruReadPage_ReadOnly</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruInternalWritePage.html&quot;}, '*');"><code>SlruInternalWritePage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruWritePage.html&quot;}, '*');"><code>SimpleLruWritePage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruDoesPhysicalPageExist.html&quot;}, '*');"><code>SimpleLruDoesPhysicalPageExist</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruPhysicalReadPage.html&quot;}, '*');"><code>SlruPhysicalReadPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruPhysicalWritePage.html&quot;}, '*');"><code>SlruPhysicalWritePage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruReportIOError.html&quot;}, '*');"><code>SlruReportIOError</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruRecentlyUsed.html&quot;}, '*');"><code>SlruRecentlyUsed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruSelectLRUPage.html&quot;}, '*');"><code>SlruSelectLRUPage</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruWriteAll.html&quot;}, '*');"><code>SimpleLruWriteAll</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruTruncate.html&quot;}, '*');"><code>SimpleLruTruncate</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruPagePrecedesTestOffset.html&quot;}, '*');"><code>SlruPagePrecedesTestOffset</code></a></li>
+<li><code>SlruPagePrecedesUnitTests</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruScanDirCbReportPresence.html&quot;}, '*');"><code>SlruScanDirCbReportPresence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruCorrectSegmentFilenameLength.html&quot;}, '*');"><code>SlruCorrectSegmentFilenameLength</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1843" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruScanDirectory.html&quot;}, '*');"><code>SlruScanDirectory</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/slru.c.html#L1883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SlruSyncFileTag.html&quot;}, '*');"><code>SlruSyncFileTag</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/slru.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlogutils.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>storage/fd.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/shmem_internal.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/wait_event.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 16</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruFileName.html" target="wiki-view"><code>SlruFileName</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruWriteAllData.html" target="wiki-view"><code>SlruWriteAllData</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruWriteAll.html" target="wiki-view"><code>SlruWriteAll</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruErrorCause.html" target="wiki-view"><code>SlruErrorCause</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SimpleLruShmemSize.html" target="wiki-view"><code>SimpleLruShmemSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SimpleLruAutotuneBuffers.html" target="wiki-view"><code>SimpleLruAutotuneBuffers</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SimpleLruRequestWithOpts.html" target="wiki-view"><code>SimpleLruRequestWithOpts</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruInternalDeleteSegment.html" target="wiki-view"><code>SlruInternalDeleteSegment</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruDeleteSegment.html" target="wiki-view"><code>SlruDeleteSegment</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruMayDeleteSegment.html" target="wiki-view"><code>SlruMayDeleteSegment</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruScanDirCbDeleteCutoff.html" target="wiki-view"><code>SlruScanDirCbDeleteCutoff</code></a></li>
+<li><a href="../../../../symbols/src__backend__access__transam__slru_c__SlruScanDirCbDeleteAll.html" target="wiki-view"><code>SlruScanDirCbDeleteAll</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

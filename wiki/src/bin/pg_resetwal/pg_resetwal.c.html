@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/bin/pg_resetwal/pg_resetwal.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');">src/bin/pg_resetwal/pg_resetwal.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/bin/pg_resetwal</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1317</li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__CheckDataVersion.html&quot;}, '*');"><code>CheckDataVersion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__read_controlfile.html&quot;}, '*');"><code>read_controlfile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L669" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__GuessControlValues.html&quot;}, '*');"><code>GuessControlValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L753" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__PrintControlValues.html&quot;}, '*');"><code>PrintControlValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__PrintNewControlValues.html&quot;}, '*');"><code>PrintNewControlValues</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__RewriteControlFile.html&quot;}, '*');"><code>RewriteControlFile</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__FindEndOfXLOG.html&quot;}, '*');"><code>FindEndOfXLOG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingXLOG.html&quot;}, '*');"><code>KillExistingXLOG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingArchiveStatus.html&quot;}, '*');"><code>KillExistingArchiveStatus</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1087" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingWALSummaries.html&quot;}, '*');"><code>KillExistingWALSummaries</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__WriteEmptyXLOG.html&quot;}, '*');"><code>WriteEmptyXLOG</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__strtouint32_strict.html&quot;}, '*');"><code>strtouint32_strict</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>FRONTEND</code></li>
+<li><code>ControlFile</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>newXlogSegNo</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>guessed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_xid_epoch_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_xid_epoch_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>oldest_xid_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>oldest_xid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_xid_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_xid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>commit_ts_xids_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>oldest_commit_ts_xid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>newest_commit_ts_xid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_oid_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_oid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>mxids_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_mxid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>oldest_mxid_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_mxoff_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>next_mxoff_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>wal_segsize_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>wal_segsize_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>char_signedness_given</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>char_signedness_val</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>minXlogTli</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>minXlogSegNo</code></a></li>
+<li><code>WalSegSz</code></li>
+<li><code>main</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>ARCHSTATDIR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1090" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>WALSUMMARYDIR</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_resetwal/pg_resetwal.c.html&quot;}, '*');"><code>WALSUMMARY_NHEXCHARS</code></a></li>
+<li><code>usage</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/bin/pg_resetwal/pg_resetwal.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_resetwal__pg_resetwal_c__strtouint64_strict.html&quot;}, '*');"><code>strtouint64_strict</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/dirent.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/dirent.h.html&quot;}, '*');"><code>dirent.h</code></a></li>
+<li><code>fcntl.h</code></li>
+<li><code>sys/stat.h</code></li>
+<li><code>sys/time.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/sys/time.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/sys/time.h.html&quot;}, '*');"><code>time.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>access/heaptoast.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlog_internal.h</code></li>
+<li><code>common/controldata_utils.h</code></li>
+<li><code>common/fe_memutils.h</code></li>
+<li><code>common/file_perm.h</code></li>
+<li><code>common/logging.h</code></li>
+<li><code>common/restricted_token.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>fe_utils/option_utils.h</code></li>
+<li><code>fe_utils/version.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/getopt_long.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/getopt_long.h.html&quot;}, '*');"><code>getopt_long.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/pg_getopt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_getopt.h.html&quot;}, '*');"><code>pg_getopt.h</code></a></li>
+<li><code>storage/large_object.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__CheckDataVersion.html" target="wiki-view"><code>CheckDataVersion</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__read_controlfile.html" target="wiki-view"><code>read_controlfile</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__GuessControlValues.html" target="wiki-view"><code>GuessControlValues</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__PrintControlValues.html" target="wiki-view"><code>PrintControlValues</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__PrintNewControlValues.html" target="wiki-view"><code>PrintNewControlValues</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__RewriteControlFile.html" target="wiki-view"><code>RewriteControlFile</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__FindEndOfXLOG.html" target="wiki-view"><code>FindEndOfXLOG</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingXLOG.html" target="wiki-view"><code>KillExistingXLOG</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingArchiveStatus.html" target="wiki-view"><code>KillExistingArchiveStatus</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__KillExistingWALSummaries.html" target="wiki-view"><code>KillExistingWALSummaries</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__WriteEmptyXLOG.html" target="wiki-view"><code>WriteEmptyXLOG</code></a></li>
+<li><a href="../../../symbols/src__bin__pg_resetwal__pg_resetwal_c__strtouint32_strict.html" target="wiki-view"><code>strtouint32_strict</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

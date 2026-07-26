@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/util/inherit.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/inherit.c.html&quot;}, '*');">src/backend/optimizer/util/inherit.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/util</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 958</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html&quot;}, '*');"><code>expand_inherited_rtentry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_partitioned_rtentry.html&quot;}, '*');"><code>expand_partitioned_rtentry</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html&quot;}, '*');"><code>expand_single_inheritance_child</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__get_rel_all_updated_cols.html&quot;}, '*');"><code>get_rel_all_updated_cols</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__translate_col_privs.html&quot;}, '*');"><code>translate_col_privs</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__translate_col_privs_multilevel.html&quot;}, '*');"><code>translate_col_privs_multilevel</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_appendrel_subquery.html&quot;}, '*');"><code>expand_appendrel_subquery</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L838" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__apply_child_basequals.html&quot;}, '*');"><code>apply_child_basequals</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>limits.h</code></li>
+<li><code>access/sysattr.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>catalog/partition.h</code></li>
+<li><code>catalog/pg_inherits.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/appendinfo.h</code></li>
+<li><code>optimizer/inherit.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/plancat.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>partitioning/partdesc.h</code></li>
+<li><code>partitioning/partprune.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html" target="wiki-view"><code>expand_inherited_rtentry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_partitioned_rtentry.html" target="wiki-view"><code>expand_partitioned_rtentry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html" target="wiki-view"><code>expand_single_inheritance_child</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__get_rel_all_updated_cols.html" target="wiki-view"><code>get_rel_all_updated_cols</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__translate_col_privs.html" target="wiki-view"><code>translate_col_privs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__translate_col_privs_multilevel.html" target="wiki-view"><code>translate_col_privs_multilevel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_appendrel_subquery.html" target="wiki-view"><code>expand_appendrel_subquery</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__apply_child_basequals.html" target="wiki-view"><code>apply_child_basequals</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

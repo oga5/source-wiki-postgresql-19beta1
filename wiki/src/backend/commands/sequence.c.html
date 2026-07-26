@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/sequence.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/sequence.c.html&quot;}, '*');">src/backend/commands/sequence.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1915</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__SeqTableData.html&quot;}, '*');"><code>SeqTableData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__SeqTable.html&quot;}, '*');"><code>SeqTable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__DefineSequence.html&quot;}, '*');"><code>DefineSequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__ResetSequence.html&quot;}, '*');"><code>ResetSequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__fill_seq_with_data.html&quot;}, '*');"><code>fill_seq_with_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__fill_seq_fork_with_data.html&quot;}, '*');"><code>fill_seq_fork_with_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__AlterSequence.html&quot;}, '*');"><code>AlterSequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L541" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__SequenceChangePersistence.html&quot;}, '*');"><code>SequenceChangePersistence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L570" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__DeleteSequenceTuple.html&quot;}, '*');"><code>DeleteSequenceTuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L945" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__SetSequence.html&quot;}, '*');"><code>SetSequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__pg_get_sequence_data.html&quot;}, '*');"><code>pg_get_sequence_data</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1905" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__ResetSequenceCaches.html&quot;}, '*');"><code>ResetSequenceCaches</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/sequence.c.html&quot;}, '*');"><code>SEQ_LOG_VALS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/sequence.c.html&quot;}, '*');"><code>seqhashtab</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/sequence.c.html&quot;}, '*');"><code>last_used_seq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__nextval.html&quot;}, '*');"><code>nextval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__nextval_oid.html&quot;}, '*');"><code>nextval_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__nextval_internal.html&quot;}, '*');"><code>nextval_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__currval_oid.html&quot;}, '*');"><code>currval_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L897" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__lastval.html&quot;}, '*');"><code>lastval</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1049" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__setval_oid.html&quot;}, '*');"><code>setval_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__setval3_oid.html&quot;}, '*');"><code>setval3_oid</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__lock_and_open_sequence.html&quot;}, '*');"><code>lock_and_open_sequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__create_seq_hashtable.html&quot;}, '*');"><code>create_seq_hashtable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__init_sequence.html&quot;}, '*');"><code>init_sequence</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__read_seq_tuple.html&quot;}, '*');"><code>read_seq_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__init_params.html&quot;}, '*');"><code>init_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__process_owned_by.html&quot;}, '*');"><code>process_owned_by</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__sequence_options.html&quot;}, '*');"><code>sequence_options</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__pg_sequence_parameters.html&quot;}, '*');"><code>pg_sequence_parameters</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/sequence.c.html&quot;}, '*');"><code>PG_GET_SEQUENCE_DATA_COLS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/sequence.c.html#L1858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__sequence_c__pg_sequence_last_value.html&quot;}, '*');"><code>pg_sequence_last_value</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/multixact.h</code></li>
+<li><code>access/relation.h</code></li>
+<li><code>access/sequence.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/transam.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xloginsert.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_sequence.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/storage_xlog.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/sequence.h</code></li>
+<li><code>commands/sequence_xlog.h</code></li>
+<li><code>commands/tablecmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>parser/parse_type.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/pg_lsn.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 35</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__SeqTableData.html" target="wiki-view"><code>SeqTableData</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__SeqTable.html" target="wiki-view"><code>SeqTable</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__DefineSequence.html" target="wiki-view"><code>DefineSequence</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__ResetSequence.html" target="wiki-view"><code>ResetSequence</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__fill_seq_with_data.html" target="wiki-view"><code>fill_seq_with_data</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__fill_seq_fork_with_data.html" target="wiki-view"><code>fill_seq_fork_with_data</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__AlterSequence.html" target="wiki-view"><code>AlterSequence</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__SequenceChangePersistence.html" target="wiki-view"><code>SequenceChangePersistence</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__DeleteSequenceTuple.html" target="wiki-view"><code>DeleteSequenceTuple</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__SetSequence.html" target="wiki-view"><code>SetSequence</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__pg_get_sequence_data.html" target="wiki-view"><code>pg_get_sequence_data</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__sequence_c__ResetSequenceCaches.html" target="wiki-view"><code>ResetSequenceCaches</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

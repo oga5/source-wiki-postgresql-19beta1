@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/rowtypes.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/rowtypes.c.html&quot;}, '*');">src/backend/utils/adt/rowtypes.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2052</li>
+<li><code>ColumnIOData</code></li>
+<li><code>RecordIOData</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__ColumnCompareData.html&quot;}, '*');"><code>ColumnCompareData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__RecordCompareData.html&quot;}, '*');"><code>RecordCompareData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_in.html&quot;}, '*');"><code>record_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_out.html&quot;}, '*');"><code>record_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L479" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_recv.html&quot;}, '*');"><code>record_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_send.html&quot;}, '*');"><code>record_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_cmp.html&quot;}, '*');"><code>record_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_eq.html&quot;}, '*');"><code>record_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_ne.html&quot;}, '*');"><code>record_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_lt.html&quot;}, '*');"><code>record_lt</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_gt.html&quot;}, '*');"><code>record_gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_le.html&quot;}, '*');"><code>record_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_ge.html&quot;}, '*');"><code>record_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__btrecordcmp.html&quot;}, '*');"><code>btrecordcmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_larger.html&quot;}, '*');"><code>record_larger</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_smaller.html&quot;}, '*');"><code>record_smaller</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_cmp.html&quot;}, '*');"><code>record_image_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_eq.html&quot;}, '*');"><code>record_image_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_ne.html&quot;}, '*');"><code>record_image_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1776" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_lt.html&quot;}, '*');"><code>record_image_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_gt.html&quot;}, '*');"><code>record_image_gt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_le.html&quot;}, '*');"><code>record_image_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_ge.html&quot;}, '*');"><code>record_image_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__btrecordimagecmp.html&quot;}, '*');"><code>btrecordimagecmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1811" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__hash_record.html&quot;}, '*');"><code>hash_record</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/rowtypes.c.html#L1931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__hash_record_extended.html&quot;}, '*');"><code>hash_record_extended</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/detoast.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/typcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 12</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__ColumnIOData.html" target="wiki-view"><code>ColumnIOData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__RecordIOData.html" target="wiki-view"><code>RecordIOData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__ColumnCompareData.html" target="wiki-view"><code>ColumnCompareData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__RecordCompareData.html" target="wiki-view"><code>RecordCompareData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_in.html" target="wiki-view"><code>record_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_out.html" target="wiki-view"><code>record_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_recv.html" target="wiki-view"><code>record_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_send.html" target="wiki-view"><code>record_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_cmp.html" target="wiki-view"><code>record_cmp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_eq.html" target="wiki-view"><code>record_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_ne.html" target="wiki-view"><code>record_ne</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__rowtypes_c__record_lt.html" target="wiki-view"><code>record_lt</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

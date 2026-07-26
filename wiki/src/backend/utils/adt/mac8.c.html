@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/utils/adt/mac8.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/mac8.c.html&quot;}, '*');">src/backend/utils/adt/mac8.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/utils/adt</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 569</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__hex2_to_uchar.html&quot;}, '*');"><code>hex2_to_uchar</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_in.html&quot;}, '*');"><code>macaddr8_in</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_out.html&quot;}, '*');"><code>macaddr8_out</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_recv.html&quot;}, '*');"><code>macaddr8_recv</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_send.html&quot;}, '*');"><code>macaddr8_send</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_cmp_internal.html&quot;}, '*');"><code>macaddr8_cmp_internal</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_cmp.html&quot;}, '*');"><code>macaddr8_cmp</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_lt.html&quot;}, '*');"><code>macaddr8_lt</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_le.html&quot;}, '*');"><code>macaddr8_le</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_eq.html&quot;}, '*');"><code>macaddr8_eq</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_ge.html&quot;}, '*');"><code>macaddr8_ge</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_gt.html&quot;}, '*');"><code>macaddr8_gt</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><code>hibits</code></li>
+<li><code>lobits</code></li>
+<li><code>hexlookup</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_ne.html&quot;}, '*');"><code>macaddr8_ne</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L394" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__hashmacaddr8.html&quot;}, '*');"><code>hashmacaddr8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__hashmacaddr8extended.html&quot;}, '*');"><code>hashmacaddr8extended</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L414" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_not.html&quot;}, '*');"><code>macaddr8_not</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_and.html&quot;}, '*');"><code>macaddr8_and</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L453" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_or.html&quot;}, '*');"><code>macaddr8_or</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_trunc.html&quot;}, '*');"><code>macaddr8_trunc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L499" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8_set7bit.html&quot;}, '*');"><code>macaddr8_set7bit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddrtomacaddr8.html&quot;}, '*');"><code>macaddrtomacaddr8</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/mac8.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__mac8_c__macaddr8tomacaddr.html&quot;}, '*');"><code>macaddr8tomacaddr</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>common/hashfn.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>nodes/nodes.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/inet.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 6</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__hex2_to_uchar.html" target="wiki-view"><code>hex2_to_uchar</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_in.html" target="wiki-view"><code>macaddr8_in</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_out.html" target="wiki-view"><code>macaddr8_out</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_recv.html" target="wiki-view"><code>macaddr8_recv</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_send.html" target="wiki-view"><code>macaddr8_send</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_cmp_internal.html" target="wiki-view"><code>macaddr8_cmp_internal</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_cmp.html" target="wiki-view"><code>macaddr8_cmp</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_lt.html" target="wiki-view"><code>macaddr8_lt</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_le.html" target="wiki-view"><code>macaddr8_le</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_eq.html" target="wiki-view"><code>macaddr8_eq</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_ge.html" target="wiki-view"><code>macaddr8_ge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__adt__mac8_c__macaddr8_gt.html" target="wiki-view"><code>macaddr8_gt</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

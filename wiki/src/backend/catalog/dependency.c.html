@@ -1,0 +1,180 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/catalog/dependency.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');">src/backend/catalog/dependency.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/catalog</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3021</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__ObjectAddressExtra.html&quot;}, '*');"><code>ObjectAddressExtra</code></a></li>
+<li><code>ObjectAddresses</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__ObjectAddressStack.html&quot;}, '*');"><code>ObjectAddressStack</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__ObjectAddressAndFlags.html&quot;}, '*');"><code>ObjectAddressAndFlags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__find_expr_references_context.html&quot;}, '*');"><code>find_expr_references_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__DropObjectById.html&quot;}, '*');"><code>DropObjectById</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__AcquireDeletionLock.html&quot;}, '*');"><code>AcquireDeletionLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1598" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__ReleaseDeletionLock.html&quot;}, '*');"><code>ReleaseDeletionLock</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1800" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__find_expr_references_walker.html&quot;}, '*');"><code>find_expr_references_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2450" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__process_function_rte_ref.html&quot;}, '*');"><code>process_function_rte_ref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2524" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__find_temp_object.html&quot;}, '*');"><code>find_temp_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__DeleteInitPrivs.html&quot;}, '*');"><code>DeleteInitPrivs</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_ORIGINAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_NORMAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_AUTO</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_INTERNAL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_PARTITION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_EXTENSION</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_REVERSE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_IS_PART</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/dependency.c.html&quot;}, '*');"><code>DEPFLAG_SUBOBJECT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__deleteObjectsInList.html&quot;}, '*');"><code>deleteObjectsInList</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__performDeletion.html&quot;}, '*');"><code>performDeletion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L337" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__performDeletionCheck.html&quot;}, '*');"><code>performDeletionCheck</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__performMultipleDeletions.html&quot;}, '*');"><code>performMultipleDeletions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__findDependentObjects.html&quot;}, '*');"><code>findDependentObjects</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__reportDependentObjects.html&quot;}, '*');"><code>reportDependentObjects</code></a></li>
+<li><code>MAX_REPORTED_DEPS</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__deleteOneObject.html&quot;}, '*');"><code>deleteOneObject</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__doDeletion.html&quot;}, '*');"><code>doDeletion</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__recordDependencyOnExpr.html&quot;}, '*');"><code>recordDependencyOnExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__collectDependenciesOfExpr.html&quot;}, '*');"><code>collectDependenciesOfExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L1698" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__recordDependencyOnSingleRelExpr.html&quot;}, '*');"><code>recordDependencyOnSingleRelExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2559" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__query_uses_temp_object.html&quot;}, '*');"><code>query_uses_temp_object</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__eliminate_duplicate_dependencies.html&quot;}, '*');"><code>eliminate_duplicate_dependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__object_address_comparator.html&quot;}, '*');"><code>object_address_comparator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__new_object_addresses.html&quot;}, '*');"><code>new_object_addresses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__add_object_address.html&quot;}, '*');"><code>add_object_address</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2730" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__add_exact_object_address.html&quot;}, '*');"><code>add_exact_object_address</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__add_exact_object_address_extra.html&quot;}, '*');"><code>add_exact_object_address_extra</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__object_address_present.html&quot;}, '*');"><code>object_address_present</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__object_address_present_add_flags.html&quot;}, '*');"><code>object_address_present_add_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__stack_address_present_add_flags.html&quot;}, '*');"><code>stack_address_present_add_flags</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__record_object_address_dependencies.html&quot;}, '*');"><code>record_object_address_dependencies</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2958" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__sort_object_addresses.html&quot;}, '*');"><code>sort_object_addresses</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/dependency.c.html#L2970" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__free_object_addresses.html&quot;}, '*');"><code>free_object_addresses</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/genam.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/table.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/dependency.h</code></li>
+<li><code>catalog/heap.h</code></li>
+<li><code>catalog/index.h</code></li>
+<li><code>catalog/namespace.h</code></li>
+<li><code>catalog/objectaccess.h</code></li>
+<li><code>catalog/pg_am.h</code></li>
+<li><code>catalog/pg_amop.h</code></li>
+<li><code>catalog/pg_amproc.h</code></li>
+<li><code>catalog/pg_attrdef.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>catalog/pg_auth_members.h</code></li>
+<li><code>catalog/pg_cast.h</code></li>
+<li><code>catalog/pg_collation.h</code></li>
+<li><code>catalog/pg_constraint.h</code></li>
+<li><code>catalog/pg_conversion.h</code></li>
+<li><code>catalog/pg_database.h</code></li>
+<li><code>catalog/pg_default_acl.h</code></li>
+<li><code>catalog/pg_depend.h</code></li>
+<li><code>catalog/pg_event_trigger.h</code></li>
+<li><code>catalog/pg_extension.h</code></li>
+<li><code>catalog/pg_foreign_data_wrapper.h</code></li>
+<li><code>catalog/pg_foreign_server.h</code></li>
+<li><code>catalog/pg_init_privs.h</code></li>
+<li><code>catalog/pg_language.h</code></li>
+<li><code>catalog/pg_largeobject.h</code></li>
+<li><code>catalog/pg_namespace.h</code></li>
+<li><code>catalog/pg_opclass.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_opfamily.h</code></li>
+<li><code>catalog/pg_parameter_acl.h</code></li>
+<li><code>catalog/pg_policy.h</code></li>
+<li><code>catalog/pg_proc.h</code></li>
+<li><code>catalog/pg_propgraph_element.h</code></li>
+<li><code>catalog/pg_propgraph_element_label.h</code></li>
+<li><code>catalog/pg_propgraph_label.h</code></li>
+<li><code>catalog/pg_propgraph_label_property.h</code></li>
+<li><code>catalog/pg_propgraph_property.h</code></li>
+<li><code>catalog/pg_publication.h</code></li>
+<li><code>catalog/pg_publication_namespace.h</code></li>
+<li><code>catalog/pg_publication_rel.h</code></li>
+<li><code>catalog/pg_rewrite.h</code></li>
+<li><code>catalog/pg_statistic_ext.h</code></li>
+<li><code>catalog/pg_subscription.h</code></li>
+<li><code>catalog/pg_tablespace.h</code></li>
+<li><code>catalog/pg_transform.h</code></li>
+<li><code>catalog/pg_trigger.h</code></li>
+<li><code>catalog/pg_ts_config.h</code></li>
+<li><code>catalog/pg_ts_dict.h</code></li>
+<li><code>catalog/pg_ts_parser.h</code></li>
+<li><code>catalog/pg_ts_template.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>catalog/pg_user_mapping.h</code></li>
+<li><code>commands/comment.h</code></li>
+<li><code>commands/defrem.h</code></li>
+<li><code>commands/event_trigger.h</code></li>
+<li><code>commands/extension.h</code></li>
+<li><code>commands/policy.h</code></li>
+<li><code>commands/publicationcmds.h</code></li>
+<li><code>commands/seclabel.h</code></li>
+<li><code>commands/sequence.h</code></li>
+<li><code>commands/trigger.h</code></li>
+<li><code>commands/typecmds.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteRemove.h</code></li>
+<li><code>storage/lmgr.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 77</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__ObjectAddressExtra.html" target="wiki-view"><code>ObjectAddressExtra</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__ObjectAddresses.html" target="wiki-view"><code>ObjectAddresses</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__ObjectAddressStack.html" target="wiki-view"><code>ObjectAddressStack</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__ObjectAddressAndFlags.html" target="wiki-view"><code>ObjectAddressAndFlags</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__find_expr_references_context.html" target="wiki-view"><code>find_expr_references_context</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__DropObjectById.html" target="wiki-view"><code>DropObjectById</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__AcquireDeletionLock.html" target="wiki-view"><code>AcquireDeletionLock</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__ReleaseDeletionLock.html" target="wiki-view"><code>ReleaseDeletionLock</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__find_expr_references_walker.html" target="wiki-view"><code>find_expr_references_walker</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__process_function_rte_ref.html" target="wiki-view"><code>process_function_rte_ref</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__find_temp_object.html" target="wiki-view"><code>find_temp_object</code></a></li>
+<li><a href="../../../symbols/src__backend__catalog__dependency_c__DeleteInitPrivs.html" target="wiki-view"><code>DeleteInitPrivs</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

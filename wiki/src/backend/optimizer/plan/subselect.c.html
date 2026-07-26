@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/optimizer/plan/subselect.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/plan/subselect.c.html&quot;}, '*');">src/backend/optimizer/plan/subselect.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/optimizer/plan</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 3380</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_testexpr_context.html&quot;}, '*');"><code>convert_testexpr_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__process_sublinks_context.html&quot;}, '*');"><code>process_sublinks_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__finalize_primnode_context.html&quot;}, '*');"><code>finalize_primnode_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__inline_cte_walker_context.html&quot;}, '*');"><code>inline_cte_walker_context</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L883" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_process_ctes.html&quot;}, '*');"><code>SS_process_ctes</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_replace_correlation_vars.html&quot;}, '*');"><code>SS_replace_correlation_vars</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_process_sublinks.html&quot;}, '*');"><code>SS_process_sublinks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_identify_outer_params.html&quot;}, '*');"><code>SS_identify_outer_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2428" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_charge_for_initplans.html&quot;}, '*');"><code>SS_charge_for_initplans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_compute_initplan_cost.html&quot;}, '*');"><code>SS_compute_initplan_cost</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2533" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_attach_initplans.html&quot;}, '*');"><code>SS_attach_initplans</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_finalize_plan.html&quot;}, '*');"><code>SS_finalize_plan</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__get_first_col_type.html&quot;}, '*');"><code>get_first_col_type</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__make_subplan.html&quot;}, '*');"><code>make_subplan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__build_subplan.html&quot;}, '*');"><code>build_subplan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__generate_subquery_params.html&quot;}, '*');"><code>generate_subquery_params</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L618" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__generate_subquery_vars.html&quot;}, '*');"><code>generate_subquery_vars</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_testexpr.html&quot;}, '*');"><code>convert_testexpr</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_testexpr_mutator.html&quot;}, '*');"><code>convert_testexpr_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__subplan_is_hashable.html&quot;}, '*');"><code>subplan_is_hashable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L739" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__subpath_is_hashable.html&quot;}, '*');"><code>subpath_is_hashable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__testexpr_is_hashable.html&quot;}, '*');"><code>testexpr_is_hashable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__test_opexpr_is_hashable.html&quot;}, '*');"><code>test_opexpr_is_hashable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__hash_ok_operator.html&quot;}, '*');"><code>hash_ok_operator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__contain_dml.html&quot;}, '*');"><code>contain_dml</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1064" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__contain_dml_walker.html&quot;}, '*');"><code>contain_dml_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1085" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__contain_outer_selfref.html&quot;}, '*');"><code>contain_outer_selfref</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1099" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__contain_outer_selfref_walker.html&quot;}, '*');"><code>contain_outer_selfref_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__inline_cte.html&quot;}, '*');"><code>inline_cte</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__inline_cte_walker.html&quot;}, '*');"><code>inline_cte_walker</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_VALUES_to_ANY.html&quot;}, '*');"><code>convert_VALUES_to_ANY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_ANY_sublink_to_join.html&quot;}, '*');"><code>convert_ANY_sublink_to_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__sublink_testexpr_is_not_nullable.html&quot;}, '*');"><code>sublink_testexpr_is_not_nullable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_EXISTS_sublink_to_join.html&quot;}, '*');"><code>convert_EXISTS_sublink_to_join</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__simplify_EXISTS_query.html&quot;}, '*');"><code>simplify_EXISTS_query</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L1907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__convert_EXISTS_to_ANY.html&quot;}, '*');"><code>convert_EXISTS_to_ANY</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__replace_correlation_vars_mutator.html&quot;}, '*');"><code>replace_correlation_vars_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__process_sublinks_mutator.html&quot;}, '*');"><code>process_sublinks_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L2586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__finalize_plan.html&quot;}, '*');"><code>finalize_plan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__finalize_primnode.html&quot;}, '*');"><code>finalize_primnode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__finalize_agg_primnode.html&quot;}, '*');"><code>finalize_agg_primnode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_make_initplan_output_param.html&quot;}, '*');"><code>SS_make_initplan_output_param</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_make_initplan_from_plan.html&quot;}, '*');"><code>SS_make_initplan_from_plan</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__sublinktype_to_string.html&quot;}, '*');"><code>sublinktype_to_string</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_operator.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>executor/executor.h</code></li>
+<li><code>executor/nodeSubplan.h</code></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/clauses.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/paramassign.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>optimizer/subselect.h</code></li>
+<li><code>parser/parse_relation.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 23</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__convert_testexpr_context.html" target="wiki-view"><code>convert_testexpr_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__process_sublinks_context.html" target="wiki-view"><code>process_sublinks_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__finalize_primnode_context.html" target="wiki-view"><code>finalize_primnode_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__inline_cte_walker_context.html" target="wiki-view"><code>inline_cte_walker_context</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_process_ctes.html" target="wiki-view"><code>SS_process_ctes</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_replace_correlation_vars.html" target="wiki-view"><code>SS_replace_correlation_vars</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_process_sublinks.html" target="wiki-view"><code>SS_process_sublinks</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_identify_outer_params.html" target="wiki-view"><code>SS_identify_outer_params</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_charge_for_initplans.html" target="wiki-view"><code>SS_charge_for_initplans</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_compute_initplan_cost.html" target="wiki-view"><code>SS_compute_initplan_cost</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_attach_initplans.html" target="wiki-view"><code>SS_attach_initplans</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__subselect_c__SS_finalize_plan.html" target="wiki-view"><code>SS_finalize_plan</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/commands/variable.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/variable.c.html&quot;}, '*');">src/backend/commands/variable.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/commands</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1295</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_datestyle.html&quot;}, '*');"><code>check_datestyle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_datestyle.html&quot;}, '*');"><code>assign_datestyle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_timezone.html&quot;}, '*');"><code>check_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_timezone.html&quot;}, '*');"><code>assign_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_timezone.html&quot;}, '*');"><code>show_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L417" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_log_timezone.html&quot;}, '*');"><code>check_log_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_log_timezone.html&quot;}, '*');"><code>assign_log_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_log_timezone.html&quot;}, '*');"><code>show_log_timezone</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_timezone_abbreviations.html&quot;}, '*');"><code>check_timezone_abbreviations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_timezone_abbreviations.html&quot;}, '*');"><code>assign_timezone_abbreviations</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L545" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_transaction_read_only.html&quot;}, '*');"><code>check_transaction_read_only</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__role_auth_extra.html&quot;}, '*');"><code>role_auth_extra</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_transaction_isolation.html&quot;}, '*');"><code>check_transaction_isolation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_transaction_deferrable.html&quot;}, '*');"><code>check_transaction_deferrable</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_random_seed.html&quot;}, '*');"><code>check_random_seed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L667" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_random_seed.html&quot;}, '*');"><code>assign_random_seed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_random_seed.html&quot;}, '*');"><code>show_random_seed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_client_encoding.html&quot;}, '*');"><code>check_client_encoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L785" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_client_encoding.html&quot;}, '*');"><code>assign_client_encoding</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L814" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_session_authorization.html&quot;}, '*');"><code>check_session_authorization</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_session_authorization.html&quot;}, '*');"><code>assign_session_authorization</code></a></li>
+<li><code>check_role</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_role.html&quot;}, '*');"><code>assign_role</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_role.html&quot;}, '*');"><code>show_role</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1058" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_canonical_path.html&quot;}, '*');"><code>check_canonical_path</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_application_name.html&quot;}, '*');"><code>check_application_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_application_name.html&quot;}, '*');"><code>assign_application_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_cluster_name.html&quot;}, '*');"><code>check_cluster_name</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_maintenance_io_concurrency.html&quot;}, '*');"><code>assign_maintenance_io_concurrency</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_io_max_combine_limit.html&quot;}, '*');"><code>assign_io_max_combine_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__assign_io_combine_limit.html&quot;}, '*');"><code>assign_io_combine_limit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_data_directory_mode.html&quot;}, '*');"><code>show_data_directory_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_log_file_mode.html&quot;}, '*');"><code>show_log_file_mode</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__show_unix_socket_permissions.html&quot;}, '*');"><code>show_unix_socket_permissions</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_bonjour.html&quot;}, '*');"><code>check_bonjour</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_default_with_oids.html&quot;}, '*');"><code>check_default_with_oids</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_ssl.html&quot;}, '*');"><code>check_ssl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_ssl_sni.html&quot;}, '*');"><code>check_ssl_sni</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/variable.c.html#L1282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__variable_c__check_standard_conforming_strings.html&quot;}, '*');"><code>check_standard_conforming_strings</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>ctype.h</code></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>access/parallel.h</code></li>
+<li><code>access/xact.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>access/xlogprefetcher.h</code></li>
+<li><code>catalog/pg_authid.h</code></li>
+<li><code>common/string.h</code></li>
+<li><code>mb/pg_wchar.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>postmaster/syslogger.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>utils/acl.h</code></li>
+<li><code>utils/backend_status.h</code></li>
+<li><code>utils/datetime.h</code></li>
+<li><code>utils/fmgrprotos.h</code></li>
+<li><code>utils/guc_hooks.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+<li><code>utils/syscache.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+<li><code>utils/tzparser.h</code></li>
+<li><code>utils/varlena.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 24</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__commands__variable_c__check_datestyle.html" target="wiki-view"><code>check_datestyle</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__assign_datestyle.html" target="wiki-view"><code>assign_datestyle</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__check_timezone.html" target="wiki-view"><code>check_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__assign_timezone.html" target="wiki-view"><code>assign_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__show_timezone.html" target="wiki-view"><code>show_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__check_log_timezone.html" target="wiki-view"><code>check_log_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__assign_log_timezone.html" target="wiki-view"><code>assign_log_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__show_log_timezone.html" target="wiki-view"><code>show_log_timezone</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__check_timezone_abbreviations.html" target="wiki-view"><code>check_timezone_abbreviations</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__assign_timezone_abbreviations.html" target="wiki-view"><code>assign_timezone_abbreviations</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__check_transaction_read_only.html" target="wiki-view"><code>check_transaction_read_only</code></a></li>
+<li><a href="../../../symbols/src__backend__commands__variable_c__role_auth_extra.html" target="wiki-view"><code>role_auth_extra</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

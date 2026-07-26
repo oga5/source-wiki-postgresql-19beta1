@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/storage/buffer/freelist.c.md</title><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/freelist.c.html&quot;}, '*');">src/backend/storage/buffer/freelist.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/storage/buffer</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 770</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__BufferStrategyControl.html&quot;}, '*');"><code>BufferStrategyControl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__BufferAccessStrategyData.html&quot;}, '*');"><code>BufferAccessStrategyData</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__ClockSweepTick.html&quot;}, '*');"><code>ClockSweepTick</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategyGetBuffer.html&quot;}, '*');"><code>StrategyGetBuffer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategySyncStart.html&quot;}, '*');"><code>StrategySyncStart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategyNotifyBgWriter.html&quot;}, '*');"><code>StrategyNotifyBgWriter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L385" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategyCtlShmemRequest.html&quot;}, '*');"><code>StrategyCtlShmemRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L397" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategyCtlShmemInit.html&quot;}, '*');"><code>StrategyCtlShmemInit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategy.html&quot;}, '*');"><code>GetAccessStrategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategyWithSize.html&quot;}, '*');"><code>GetAccessStrategyWithSize</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategyBufferCount.html&quot;}, '*');"><code>GetAccessStrategyBufferCount</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__FreeAccessStrategy.html&quot;}, '*');"><code>FreeAccessStrategy</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/freelist.c.html&quot;}, '*');"><code>INT_ACCESS_ONCE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/freelist.c.html&quot;}, '*');"><code>StrategyControl</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/buffer/freelist.c.html&quot;}, '*');"><code>StrategyCtlShmemCallbacks</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L573" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategyPinLimit.html&quot;}, '*');"><code>GetAccessStrategyPinLimit</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L622" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__GetBufferFromRing.html&quot;}, '*');"><code>GetBufferFromRing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__AddBufferToRing.html&quot;}, '*');"><code>AddBufferToRing</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__IOContextForStrategy.html&quot;}, '*');"><code>IOContextForStrategy</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/storage/buffer/freelist.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__freelist_c__StrategyRejectBuffer.html&quot;}, '*');"><code>StrategyRejectBuffer</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>port/atomics.h</code></li>
+<li><code>storage/buf_internals.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+<li><code>storage/proc.h</code></li>
+<li><code>storage/shmem.h</code></li>
+<li><code>storage/subsystems.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 8</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__BufferStrategyControl.html" target="wiki-view"><code>BufferStrategyControl</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__BufferAccessStrategyData.html" target="wiki-view"><code>BufferAccessStrategyData</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__ClockSweepTick.html" target="wiki-view"><code>ClockSweepTick</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__StrategyGetBuffer.html" target="wiki-view"><code>StrategyGetBuffer</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__StrategySyncStart.html" target="wiki-view"><code>StrategySyncStart</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__StrategyNotifyBgWriter.html" target="wiki-view"><code>StrategyNotifyBgWriter</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__StrategyCtlShmemRequest.html" target="wiki-view"><code>StrategyCtlShmemRequest</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__StrategyCtlShmemInit.html" target="wiki-view"><code>StrategyCtlShmemInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategy.html" target="wiki-view"><code>GetAccessStrategy</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategyWithSize.html" target="wiki-view"><code>GetAccessStrategyWithSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__GetAccessStrategyBufferCount.html" target="wiki-view"><code>GetAccessStrategyBufferCount</code></a></li>
+<li><a href="../../../../symbols/src__backend__storage__buffer__freelist_c__FreeAccessStrategy.html" target="wiki-view"><code>FreeAccessStrategy</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

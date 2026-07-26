@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/libpq/auth.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');">src/backend/libpq/auth.c</a></h1>
+<h2>概要</h2>
+<p>/*-------------------------------------------------------------------------</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/libpq</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 2779</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__PCtxtHandle.html&quot;}, '*');"><code>PCtxtHandle</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__auth_failed.html&quot;}, '*');"><code>auth_failed</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__ClientAuthentication.html&quot;}, '*');"><code>ClientAuthentication</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L792" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckPasswordAuth.html&quot;}, '*');"><code>CheckPasswordAuth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckPWChallengeAuth.html&quot;}, '*');"><code>CheckPWChallengeAuth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckMD5Auth.html&quot;}, '*');"><code>CheckMD5Auth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2042" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckPAMAuth.html&quot;}, '*');"><code>CheckPAMAuth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckBSDAuth.html&quot;}, '*');"><code>CheckBSDAuth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__InitializeLDAPConnection.html&quot;}, '*');"><code>InitializeLDAPConnection</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__FormatSearchFilter.html&quot;}, '*');"><code>FormatSearchFilter</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckLDAPAuth.html&quot;}, '*');"><code>CheckLDAPAuth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__CheckCertAuth.html&quot;}, '*');"><code>CheckCertAuth</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>IDENT_USERNAME_MAX</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>IDENT_PORT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>PGSQL_PAM_SERVICE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>PG_PAM_CONST</code></a></li>
+<li><code>LDAP_DEPRECATED</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>LDAP_OPT_DIAGNOSTIC_MESSAGE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L175" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>pg_krb_caseins_users</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>pg_gss_accept_delegation</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>ClientAuthentication_hook</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__set_authn_id.html&quot;}, '*');"><code>set_authn_id</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>HOSTNAME_LOOKUP_DETAIL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L681" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__sendAuthRequest.html&quot;}, '*');"><code>sendAuthRequest</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__recv_password_packet.html&quot;}, '*');"><code>recv_password_packet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pg_GSS_recvauth.html&quot;}, '*');"><code>pg_GSS_recvauth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1078" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pg_GSS_checkauth.html&quot;}, '*');"><code>pg_GSS_checkauth</code></a></li>
+<li><code>pg_SSPI_error</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pg_SSPI_recvauth.html&quot;}, '*');"><code>pg_SSPI_recvauth</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pg_SSPI_make_upn.html&quot;}, '*');"><code>pg_SSPI_make_upn</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1591" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__is_ident_whitespace.html&quot;}, '*');"><code>is_ident_whitespace</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__interpret_ident_response.html&quot;}, '*');"><code>interpret_ident_response</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1684" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__ident_inet.html&quot;}, '*');"><code>ident_inet</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__auth_peer.html&quot;}, '*');"><code>auth_peer</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L1941" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pam_passwd_conv_proc.html&quot;}, '*');"><code>pam_passwd_conv_proc</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>LPH_USERNAME</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>LPH_USERNAME_LEN</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>LDAP_NO_ATTRS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/libpq/auth.c.html&quot;}, '*');"><code>LDAPS_PORT</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__dummy_ldap_password_mutator.html&quot;}, '*');"><code>dummy_ldap_password_mutator</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/auth.c.html#L2676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__errdetail_for_ldap.html&quot;}, '*');"><code>errdetail_for_ldap</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>sys/param.h</code></li>
+<li><code>sys/select.h</code></li>
+<li><code>sys/socket.h</code></li>
+<li><code>netinet/in.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/netdb.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/netdb.h.html&quot;}, '*');"><code>netdb.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32/pwd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32/pwd.h.html&quot;}, '*');"><code>pwd.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_msvc/unistd.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_msvc/unistd.h.html&quot;}, '*');"><code>unistd.h</code></a></li>
+<li><code>commands/user.h</code></li>
+<li><code>common/ip.h</code></li>
+<li><code>common/md5.h</code></li>
+<li><code>libpq/auth.h</code></li>
+<li><code>libpq/crypt.h</code></li>
+<li><code>libpq/libpq.h</code></li>
+<li><code>libpq/oauth.h</code></li>
+<li><code>libpq/pqformat.h</code></li>
+<li><code>libpq/sasl.h</code></li>
+<li><code>libpq/scram.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>port/pg_bswap.h</code></li>
+<li><code>postmaster/postmaster.h</code></li>
+<li><code>replication/walsender.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>tcop/backend_startup.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>pam/pam_appl.h</code></li>
+<li><code>security/pam_appl.h</code></li>
+<li><code>bsd_auth.h</code></li>
+<li><code>ldap.h</code></li>
+<li><code>winldap.h</code></li>
+<li><code>libpq/be-gssapi-common.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 31</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__PCtxtHandle.html" target="wiki-view"><code>PCtxtHandle</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__auth_failed.html" target="wiki-view"><code>auth_failed</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__ClientAuthentication.html" target="wiki-view"><code>ClientAuthentication</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckPasswordAuth.html" target="wiki-view"><code>CheckPasswordAuth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckPWChallengeAuth.html" target="wiki-view"><code>CheckPWChallengeAuth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckMD5Auth.html" target="wiki-view"><code>CheckMD5Auth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckPAMAuth.html" target="wiki-view"><code>CheckPAMAuth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckBSDAuth.html" target="wiki-view"><code>CheckBSDAuth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__InitializeLDAPConnection.html" target="wiki-view"><code>InitializeLDAPConnection</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__FormatSearchFilter.html" target="wiki-view"><code>FormatSearchFilter</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckLDAPAuth.html" target="wiki-view"><code>CheckLDAPAuth</code></a></li>
+<li><a href="../../../symbols/src__backend__libpq__auth_c__CheckCertAuth.html" target="wiki-view"><code>CheckCertAuth</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

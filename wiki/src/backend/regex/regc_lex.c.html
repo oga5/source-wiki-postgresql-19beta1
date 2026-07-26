@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>src/backend/regex/regc_lex.c.md</title><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');">src/backend/regex/regc_lex.c</a></h1>
+<h2>概要</h2>
+<p>/*</p>
+<h2>モジュール内での役割</h2>
+<p>このファイルは <code>src/backend/regex</code> に属し、そのモジュール内のソースレベルの振る舞いを担います。</p>
+<h2>責務</h2>
+<ul>
+<li>このソースファイルが表す実装を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>Lines: 1045</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__lexstart.html&quot;}, '*');"><code>lexstart</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__prefixes.html&quot;}, '*');"><code>prefixes</code></a></li>
+<li><code>next</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__lexescape.html&quot;}, '*');"><code>lexescape</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L779" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__lexdigits.html&quot;}, '*');"><code>lexdigits</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__brenext.html&quot;}, '*');"><code>brenext</code></a></li>
+<li><code>skip</code></li>
+<li><code>newline</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L1021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_lex_c__chrnamed.html&quot;}, '*');"><code>chrnamed</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>静的 worker はまだ制御フローを推論しません。</p>
+<h2>追加の索引済みシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>ATEOS</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>HAVE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>NEXT1</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>NEXT2</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>NEXT3</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>SET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>SETV</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>RET</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>RETV</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>FAILW</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>LASTTYPE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_ERE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_BRE</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_Q</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_EBND</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_BBND</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_BRACK</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_CEL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_ECL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>L_CCL</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>INTOCON</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>INCON</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>ENDOF</code></a></li>
+</ul>
+<h2>直接依存</h2>
+<p><code>#include</code> または import 文は検出されませんでした。</p>
+<h2>関連コード</h2>
+<p>静的 worker はまだ関連コードを推論しません。</p>
+<h2>読者向けメモ</h2>
+<ul>
+<li>検出した include/import 数: 0</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__lexstart.html" target="wiki-view"><code>lexstart</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__prefixes.html" target="wiki-view"><code>prefixes</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__next.html" target="wiki-view"><code>next</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__lexescape.html" target="wiki-view"><code>lexescape</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__lexdigits.html" target="wiki-view"><code>lexdigits</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__brenext.html" target="wiki-view"><code>brenext</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__skip.html" target="wiki-view"><code>skip</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__newline.html" target="wiki-view"><code>newline</code></a></li>
+<li><a href="../../../symbols/src__backend__regex__regc_lex_c__chrnamed.html" target="wiki-view"><code>chrnamed</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
