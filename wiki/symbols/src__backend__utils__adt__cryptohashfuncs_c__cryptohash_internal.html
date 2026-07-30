@@ -19,88 +19,67 @@
 <p>ctx = pg_cryptohash_create(type); if (pg_cryptohash_init(ctx) &lt; 0) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">elog</a>(ERROR, &quot;could not <a class="wiki-source-link" href="../../source/src/backend/regex/rege_dfa.c.html#L739" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__rege_dfa_c__initialize.html&quot;}, '*');">initialize</a> %s context: %s&quot;, typestr, pg_cryptohash_error(ctx)); if (pg_cryptohash_update(ctx, data, len) &lt; 0) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">elog</a>(ERROR, &quot;could not update %s context: %s&quot;, typestr, pg_cryptohash_error(ctx)); if (pg_cryptohash_final(ctx, (unsigned char *) <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA.html&quot;}, '*');">VARDATA</a>(<a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');">result</a>), digest_len) &lt; 0) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">elog</a>(ERROR, &quot;could not finalize %s context: %s&quot;, typestr, pg_cryptohash_error(ctx)); pg_cryptohash_free(ctx);</p>
 <p><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__SET_VARSIZE.html&quot;}, '*');">SET_VARSIZE</a>(<a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');">result</a>, digest_len + <a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">VARHDRSZ</a>);</p>
 <p>return <a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');">result</a>; } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/cryptohashfuncs.c:79</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>指定された暗号学的ハッシュアルゴリズム (<a class="wiki-source-link" href="../../source/src/include/common/cryptohash.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__cryptohash_h__pg_cryptohash_type.html&quot;}, '*');"><code>pg_cryptohash_type</code></a>) と入力バッファ (<code>bytea *input</code>) を使用して、対応するハッシュダイジェストを計算し、結果を PostgreSQL の <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> 型として返す。</p>
+<p>指定された暗号学的ハッシュアルゴリズム (<a class="wiki-source-link" href="../../source/src/include/common/cryptohash.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__cryptohash_h__pg_cryptohash_type.html&quot;}, '*');"><code>pg_cryptohash_type</code></a>) を用いて、入力された <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> データのハッシュ値を計算し、結果を新しい <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> として返します。</p>
 <h2>シグネチャまたは形状</h2>
-<ul>
-<li>シグネチャ: <code>static inline bytea * cryptohash_internal(pg_cryptohash_type type, bytea *input)</code></li>
-</ul>
+<p><code>static inline bytea * cryptohash_internal(pg_cryptohash_type type, bytea *input)</code></p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>pg_cryptohash_type type</code>: 計算に使用する暗号学的ハッシュアルゴリズムの種類（<code>PG_SHA224</code>, <code>PG_SHA256</code>, <code>PG_SHA384</code>, <code>PG_SHA512</code> など）</li>
-<li><code>bytea *input</code>: ハッシュ計算の対象となる入力データ</li>
-<li>出力:</li>
-<li><code>static inline bytea *</code>: 計算されたハッシュダイジェストを格納した新しく割り当てられた <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> 構造体へのポインタ</li>
+<li>**入力**:</li>
+<li><code>type</code>: 計算に使用する暗号学的ハッシュの種別 (<a class="wiki-source-link" href="../../source/src/include/common/cryptohash.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__cryptohash_h__pg_cryptohash_type.html&quot;}, '*');"><code>pg_cryptohash_type</code></a>)</li>
+<li><code>input</code>: ハッシュ化対象のバイナリデータ (<code>bytea *</code>)</li>
+<li>**出力**:</li>
+<li>ハッシュダイジェストを格納した新しく割り当てられた <code>bytea *</code></li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>type</code> には <code>PG_SHA224</code>、<code>PG_SHA256</code>、<code>PG_SHA384</code>、<code>PG_SHA512</code> のいずれかを指定する必要がある。<code>PG_MD5</code> や <code>PG_SHA1</code> などのサポート外の型が渡された場合はエラーとなる。</li>
-<li><code>input</code> は有効な PostgreSQL の可変長バイナリデータ（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a>）である必要がある。</li>
+<li><code>type</code> に指定できるのはサポートされている SHA-2 系列（<code>PG_SHA224</code>, <code>PG_SHA256</code>, <code>PG_SHA384</code>, <code>PG_SHA512</code>）のみであり、<code>PG_MD5</code> や <code>PG_SHA1</code> などの未サポート種別が渡された場合はエラーが発生します。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **ハッシュ種別の検証と設定**:</p>
+<p>1. **アルゴリズム判定**:</p>
 <ul>
-<li><code>switch (type)</code> 文により、<code>type</code> に応じて文字列形式の名前 (<code>typestr</code>) とダイジェストの長さ (<code>digest_len</code>) を決定する。</li>
-<li>サポートされていない型（<code>PG_MD5</code>, <code>PG_SHA1</code> 等）の場合は <code>elog(ERROR, ...)</code> を呼び出して処理を中断する。</li>
-<p>2. **メモリの割り当てと入力の取得**:</p>
-<li><code>digest_len + VARHDRSZ</code> のサイズで結果用の <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> 領域を <code>palloc0</code> でゼロ初期化しつつ割り当てる (<a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a>)。</li>
-<li><code>VARSIZE_ANY_EXHDR(input)</code> により入力データの長さを取得し、<code>VARDATA_ANY(input)</code> により入力データのポインタ (<code>data</code>) を取得する。</li>
-<p>3. **ハッシュコンテキストの初期化**:</p>
-<li><code>pg_cryptohash_create(type)</code> を呼び出してコンテキストを生成する (<code>ctx</code>)。</li>
-<li><code>pg_cryptohash_init(ctx)</code> を実行し、失敗した場合は <code>pg_cryptohash_error(ctx)</code> のエラーメッセージと共に <code>elog(ERROR, ...)</code> を発生させる。</li>
-<p>4. **データの更新（ハッシュの計算）**:</p>
-<li><code>pg_cryptohash_update(ctx, data, len)</code> を実行して入力データをハッシュコンテキストに送り込む。失敗した場合は <code>elog(ERROR, ...)</code> を発生させる。</li>
-<p>5. **ハッシュのファイナライズとクリーンアップ**:</p>
-<li><code>pg_cryptohash_final(ctx, (unsigned char *) VARDATA(result), digest_len)</code> を実行してダイジェストを生成し、<a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> のデータ領域に書き込む。失敗した場合は <code>elog(ERROR, ...)</code> を発生させる。</li>
-<li><code>pg_cryptohash_free(ctx)</code> を呼び出してコンテキストを解放する。</li>
-<p>6. **メタデータの付与と返却**:</p>
-<li><code>SET_VARSIZE(result, digest_len + VARHDRSZ)</code> を実行して <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> のヘッダサイズを設定する。</li>
-<li>計算済みの <a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> を返す。</li>
+<li><code>switch (type)</code> 文により、<code>type</code> に応じた文字列名 (<code>typestr</code>) とダイジェスト長 (<code>digest_len</code>) を決定します。</li>
+<li><code>PG_MD5</code> または <code>PG_SHA1</code> の場合は <code>elog(ERROR)</code> で失敗します。</li>
+<p>2. **領域確保と入力の取得**:</p>
+<li>ダイジェスト長に <a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>VARHDRSZ</code></a> を加えたサイズで結果用 <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> 領域を <code>palloc0</code> でゼロ初期化確保します。</li>
+<li><code>VARSIZE_ANY_EXHDR(input)</code> および <code>VARDATA_ANY(input)</code> を使用して、入力 <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> の実データ長とデータポインタを取得します。</li>
+<p>3. **ハッシュコンテキストのライフサイクル管理**:</p>
+<li><code>pg_cryptohash_create(type)</code> でコンテキストを作成します。</li>
+<li><code>pg_cryptohash_init(ctx)</code> でコンテキストを初期化します。失敗時は <code>pg_cryptohash_error(ctx)</code> のメッセージ付きで <code>elog(ERROR)</code> を呼び出します。</li>
+<li><code>pg_cryptohash_update(ctx, data, len)</code> でデータを更新します。失敗時はエラーを出力します。</li>
+<li><code>pg_cryptohash_final(ctx, ...)</code> でダイジェストを計算し、結果用 <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> のデータ領域 (<code>VARDATA(result)</code>) に書き込みます。失敗時はエラーを出力します。</li>
+<li><code>pg_cryptohash_free(ctx)</code> でコンテキストを解放します。</li>
+<p>4. **サイズ設定と返却**:</p>
+<li><code>SET_VARSIZE(result, digest_len + VARHDRSZ)</code> により、出力 <a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a> の有効サイズを設定します。</li>
+<li>計算された結果の <code>bytea *</code> を返します。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元（直接の証拠に基づく参照先）:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/cryptohashfuncs.c.html&quot;}, '*');"><code>src/backend/utils/adt/cryptohashfuncs.c</code></a> 内の以下の関数から呼び出されている。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha224_bytea.html&quot;}, '*');"><code>sha224_bytea</code></a> (行 142 付近)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha256_bytea.html&quot;}, '*');"><code>sha256_bytea</code></a> (行 150 付近)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha384_bytea.html&quot;}, '*');"><code>sha384_bytea</code></a> (行 158 付近)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha512_bytea.html&quot;}, '*');"><code>sha512_bytea</code></a> (行 166 付近)</li>
-<li>呼び出し先:</li>
-<li><code>palloc0</code></li>
+<li>**呼び出し元**:</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha224_bytea.html&quot;}, '*');"><code>sha224_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha256_bytea.html&quot;}, '*');"><code>sha256_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha384_bytea.html&quot;}, '*');"><code>sha384_bytea</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/cryptohashfuncs.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__cryptohashfuncs_c__sha512_bytea.html&quot;}, '*');"><code>sha512_bytea</code></a></li>
+<li>**呼び出し先**:</li>
 <li><code>pg_cryptohash_create</code></li>
 <li><code>pg_cryptohash_init</code></li>
-<li><code>pg_cryptohash_error</code></li>
 <li><code>pg_cryptohash_update</code></li>
 <li><code>pg_cryptohash_final</code></li>
 <li><code>pg_cryptohash_free</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__SET_VARSIZE.html&quot;}, '*');"><code>SET_VARSIZE</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA.html&quot;}, '*');"><code>VARDATA</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY_EXHDR.html&quot;}, '*');"><code>VARSIZE_ANY_EXHDR</code></a></li>
+<li><code>pg_cryptohash_error</code></li>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a></li>
+<li><code>palloc0</code></li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a>: PostgreSQL の可変長バイナリ型</li>
-<li><code>pg_cryptohash_ctx</code>: ハッシュコンテキスト構造体</li>
-<li><a class="wiki-source-link" href="../../source/src/include/common/cryptohash.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__cryptohash_h__pg_cryptohash_type.html&quot;}, '*');"><code>pg_cryptohash_type</code></a>: ハッシュアルゴリズムの種類を表す列挙型</li>
-<li><code>uint8</code>: 符号なし 8 ビット整数</li>
+<li><a class="wiki-source-link" href="../../source/src/include/common/cryptohash.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__cryptohash_h__pg_cryptohash_type.html&quot;}, '*');"><code>pg_cryptohash_type</code></a>: ハッシュアルゴリズムの種別を識別する列挙型。</li>
+<li><code>pg_cryptohash_ctx</code>: 暗号学的ハッシュの演算状態を保持するコンテキスト構造体。</li>
+<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L788" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a>: PostgreSQLの可変長バイト列データ型。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>サポートされていないハッシュ型 (<code>PG_MD5</code>, <code>PG_SHA1</code> など) が渡された場合、<code>elog(ERROR, ...)</code> によりバックエンドセッションエラーが発生する。</li>
-<li>ハッシュの初期化 (<code>pg_cryptohash_init</code>)、更新 (<code>pg_cryptohash_update</code>)、ファイナライズ (<code>pg_cryptohash_final</code>) のいずれかが負の値を返して失敗した場合、<code>pg_cryptohash_error(ctx)</code> から取得したエラーメッセージを含めて <code>elog(ERROR, ...)</code> が発生する。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>本関数は <code>static inline</code> として定義されているため、同一ファイル内でのみ展開・利用される。</li>
-<li>新しいハッシュアルゴリズムを追加する場合は、<code>switch (type)</code> 文に新しい <code>case</code> を追加し、対応する <code>typestr</code> と <code>digest_len</code> を定義する必要がある。</li>
+<li>**未サポートのハッシュ種別**: <code>PG_MD5</code> や <code>PG_SHA1</code> が指定された場合、<code>elog(ERROR)</code> によりトランザクションがアボートします。</li>
+<li>**コンテキスト操作の失敗**: 初期化 (<code>pg_cryptohash_init</code>)、更新 (<code>pg_cryptohash_update</code>)、ファイナライズ (<code>pg_cryptohash_final</code>) のいずれかが負の値を返して失敗した場合、<code>elog(ERROR)</code> を通じて対応するエラーメッセージがログに記録され処理が中断されます。</li>
 </ul><script>
 (function() {
   function notifyParent() {

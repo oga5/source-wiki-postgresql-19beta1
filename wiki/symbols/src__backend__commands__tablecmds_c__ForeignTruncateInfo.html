@@ -13,49 +13,12 @@
 </ul>
 <h3>ソース抜粋</h3>
 <p>~~~c typedef struct <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ForeignTruncateInfo.html&quot;}, '*');">ForeignTruncateInfo</a> { Oid			serverid; List	   *rels; } <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ForeignTruncateInfo.html&quot;}, '*');">ForeignTruncateInfo</a>; ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>struct</code></li>
-<li>定義箇所: <code>src/backend/commands/tablecmds.c:356</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>外部テーブルの切り詰め（TRUNCATE）処理において、外部サーバーごとに該当するリレーションのリストを管理・保持する目的で使用される構造体です。</p>
-<h2>シグネチャまたは形状</h2>
-<pre><code>typedef struct ForeignTruncateInfo
-{
-	Oid			serverid;
-	List	   *rels;
-} ForeignTruncateInfo;</code></pre>
-<h2>入力と出力</h2>
+<p>外部テーブルの切り詰め（TRUNCATE）操作に関する情報を保持する構造体であり、特定の外部サーバー（<code>serverid</code>）ごとに切り詰める対象のリレーションのリストをグループ化して管理する。</p>
+<h2>フィールドと表現</h2>
 <ul>
-<li>入力: 該当構造体のフィールドとして、外部サーバーの識別子 (<code>serverid</code>, 型は <code>Oid</code>) とリレーションのリスト (<code>rels</code>, 型は <code>List *</code>) を保持する。</li>
-<li>出力: なし（データ構造の定義）。</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li><code>serverid</code> は有効な外部サーバーのオブジェクト識別子（Oid）であること。</li>
-<li><code>rels</code> は対応するリレーション要素を含む PostgreSQL の <code>List</code> ポインタであること。</li>
-</ul>
-<h2>アルゴリズムまたは振る舞い</h2>
-<p>関数ではなく <code>struct</code> 定義であるため、直接的なアルゴリズムや制御フローは持たない。切り詰め対象の外部テーブル群を外部サーバー単位でグループ化するためにハッシュエントリなどの構造の一部として利用される。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元: 実際の関数呼び出し関係や、コード上の利用箇所に関する詳細情報はソース抜粋から得られない（ツール情報として <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内の複数行での参照が示されているが、具体的な呼び出し元・呼び出し先の関数名や関係性は提供された文脈に含まれていない）。</li>
-<li>呼び出し先: なし。</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>Oid</code></li>
-<li><code>List</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>構造体自体の定義であるため、失敗モードや境界条件は提供された文脈内では定義されていない。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>関連する具体的な関数や詳細な呼び出し元・呼び出し先の関係性については、ソースコード全体からの追加の情報が必要となる。</li>
+<li><code>Oid serverid</code>: 対象の外部サーバーを一意に識別するオブジェクトID（Oid）。</li>
+<li><code>List *rels</code>: 当該外部サーバーに属し、同時に切り詰めを実行する対象のリレーション（または関連する識別子）のリスト。</li>
 </ul><script>
 (function() {
   function notifyParent() {

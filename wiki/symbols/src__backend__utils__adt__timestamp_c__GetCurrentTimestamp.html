@@ -19,21 +19,26 @@
 <p>return <a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');">result</a>; } ~~~</p>
 <h2>定義</h2>
 <ul>
-<li>種別: 関数</li>
+<li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/utils/adt/timestamp.c:1648</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>現在のシステム時刻を取得し、PostgreSQLのエポック（2000年1月1日）を基準としたマイクロ秒精度のタイムゾーン付きタイムスタンプ（<code>TimestampTz</code>）として返します。</p>
+<p>現在のカレンダー時刻を取得し、PostgreSQLのエポックを基準としたタイムスタンプ値（<code>TimestampTz</code>）に変換して返します。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>TimestampTz GetCurrentTimestamp(void)</code></pre>
+<ul>
+<li>シグネチャ: <code>TimestampTz GetCurrentTimestamp(void)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
-<li>**入力**: なし (<code>void</code>)</li>
-<li>**戻り値**: <code>TimestampTz</code></li>
-<li>PostgreSQLエポックからの経過マイクロ秒数で表された、現在のシステム時刻。</li>
+<li>戻り値: <code>TimestampTz</code>（PostgreSQLエポック起算のマイクロ秒単位のタイムスタンプ）</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <a class="wiki-source-link" href="../../source/src/port/win32gettimeofday.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32gettimeofday_c__gettimeofday.html&quot;}, '*');"><code>gettimeofday</code></a> を呼び出して、現在のシステム時刻の秒数 (<code>tv_sec</code>) とマイクロ秒数 (<code>tv_usec</code>) を取得します。 2. 取得した秒数から、PostgreSQLエポック (<a class="wiki-source-link" href="../../source/src/include/datatype/timestamp.h.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/datatype/timestamp.h.html&quot;}, '*');"><code>POSTGRES_EPOCH_JDATE</code></a>) とUNIXエポック (<a class="wiki-source-link" href="../../source/src/include/datatype/timestamp.h.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/datatype/timestamp.h.html&quot;}, '*');"><code>UNIX_EPOCH_JDATE</code></a>) の差分に相当する秒数（<code>SECS_PER_DAY</code> 換算）を減算します。 3. 調整された秒数をマイクロ秒単位に換算（<code>USECS_PER_SEC</code> を乗算）し、そこに <code>tv_usec</code> を加算して <code>TimestampTz</code> 値を算出して返します。</p>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/port/win32gettimeofday.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32gettimeofday_c__gettimeofday.html&quot;}, '*');"><code>gettimeofday</code></a> を呼び出して、現在のシステム時刻（秒およびマイクロ秒）を取得します。</li>
+<li>取得した秒数から、PostgreSQLエポック（<a class="wiki-source-link" href="../../source/src/include/datatype/timestamp.h.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/datatype/timestamp.h.html&quot;}, '*');"><code>POSTGRES_EPOCH_JDATE</code></a>）とUNIXエポック（<a class="wiki-source-link" href="../../source/src/include/datatype/timestamp.h.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/datatype/timestamp.h.html&quot;}, '*');"><code>UNIX_EPOCH_JDATE</code></a>）の差分日数に1日の秒数を掛けた値を差し引きます。</li>
+<li>計算された秒数をマイクロ秒単位に変換し、取得したマイクロ秒数（<code>tp.tv_usec</code>）を加算して最終的な <code>TimestampTz</code> 値を算出します。</li>
+</ul>
 <h2>関連データ構造</h2>
 <ul>
 <li><code>TimestampTz</code></li>

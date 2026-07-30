@@ -35,55 +35,48 @@
 <p><a class="wiki-source-link" href="../../source/src/backend/utils/adt/ddlutils.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ddlutils_c__append_ddl_option.html&quot;}, '*');">append_ddl_option</a>(&amp;buf, pretty, 4, &quot;%s&quot;, roleform-&gt;rolcreaterole ? &quot;CREATEROLE&quot; : &quot;NOCREATEROLE&quot;);</p>
 <p><a class="wiki-source-link" href="../../source/src/backend/utils/adt/ddlutils.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ddlutils_c__append_ddl_option.html&quot;}, '*');">append_ddl_option</a>(&amp;buf, pretty, 4, &quot;%s&quot;, ~~~</p>
 <h2>目的</h2>
-<p>指定されたロールの定義、ロール固有の設定（<code>pg_db_role_setting</code>）、およびロールメンバーシップ（<code>pg_auth_members</code>）を表す DDL ステートメントのリストを構築して返します。</p>
+<p>指定されたロールの定義内容を読み込み、<code>CREATE ROLE</code> 文、<code>ALTER ROLE SET</code> 設定、および <code>GRANT</code> メンバーシップ情報を構築して SQL 文のリストとして返します。</p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
+<li>入力: </li>
 <li><code>Oid roleid</code>: 対象ロールのOID</li>
-<li><code>bool pretty</code>: 綺麗に整形されたオプション出力を付与するかどうか</li>
-<li><code>bool memberships</code>: メンバーシップに関する DDL を含めるかどうか</li>
-<li>戻り値:</li>
-<li><code>List *</code>: 生成された SQL ステートメント（<code>char *</code>）のリスト</li>
+<li><code>bool pretty</code>: 属性の整形出力や改行などを制御するフラグ</li>
+<li><code>bool memberships</code>: ロールメンバーシップ情報を含めるかどうかのフラグ</li>
+<li>戻り値: 構築された SQL 文文字列のリスト (<code>List *</code>)</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>呼び出し元ユーザーが <code>pg_authid</code> テーブルに対する <code>SELECT</code> 権限を保持している必要があります。</li>
-<li>対象ロールが存在する必要があります。</li>
-<li>システムロール（<code>pg_</code> で始まる名前を持つロール）に対しては DDL 生成をサポートしていません。</li>
+<li>呼び出し元ユーザーは <code>pg_authid</code> カタログに対する <code>SELECT</code> 権限を保持している必要があります。</li>
+<li>接頭辞 <code>pg_</code> で始まるシステムロールに対しては DDL 生成を行えません。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **ロール情報の取得と検証**</p>
+<p>1. **ロールの検索と権限検証**:</p>
 <ul>
-<li><code>AUTHOID</code> システムキャッシュから <code>roleid</code> に一致する <code>pg_authid</code> タプルを検索します。タプルが存在しない場合は <code>ERRCODE_UNDEFINED_OBJECT</code> エラーを送出します。</li>
-<li>ユーザーが <code>AuthIdRelationId</code> に対して <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ACL_SELECT</code></a> 権限を持っているか検証し、持っていない場合は <code>ERRCODE_INSUFFICIENT_PRIVILEGE</code> エラーを送出します。</li>
-<li>ロール名が <a class="wiki-source-link" href="../../source/src/backend/catalog/catalog.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsReservedName.html&quot;}, '*');"><code>IsReservedName</code></a> に該当するシステムロールである場合は、<code>ERRCODE_RESERVED_NAME</code> エラーを送出します。</li>
-<p>2. **<code>CREATE ROLE</code> ステートメントの構築**</p>
-<li><code>CREATE ROLE &lt;rolname&gt;</code> をバッファに初期化します。</li>
-<li><code>super</code>, <code>inherit</code>, <code>createrole</code>, <a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__createdb.html&quot;}, '*');"><code>createdb</code></a>, <code>canlogin</code>, <code>replication</code>, <code>bypassrls</code> の各属性について、設定状態に応じた <code>SUPERUSER</code>/<code>NOSUPERUSER</code> などの句を付与します。</li>
-<li>コネクション制限（<code>rolconnlimit</code> が 0 以上）および有効期限（<code>rolevaliduntil</code>）が存在する場合は、対応するオプション句を追加します。パスワードはセキュリティ上の理由により意図的に除外されます。</li>
+<li><code>AUTHOID</code> システムキャッシュから <code>roleid</code> に該当する <code>pg_authid</code> タプルを検索し、存在しない場合はエラーを送出します。</li>
+<li>ユーザーの <a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L4082" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__pg_class_aclcheck.html&quot;}, '*');"><code>pg_class_aclcheck</code></a> 権限と <a class="wiki-source-link" href="../../source/src/backend/catalog/catalog.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsReservedName.html&quot;}, '*');"><code>IsReservedName</code></a> チェックを行い、権限不足や予約名の場合はエラーとします。</li>
+<p>2. **<code>CREATE ROLE</code> 文の構築**:</p>
+<li>基本構文 (<code>CREATE ROLE &lt;rolname&gt;</code>) をバッファに初期化します。</li>
+<li><code>SUPERUSER</code>, <code>INHERIT</code>, <code>CREATEROLE</code>, <code>CREATEDB</code>, <code>LOGIN</code>, <code>REPLICATION</code>, <code>BYPASSRLS</code> などの属性を順次追加します。</li>
+<li><code>rolconnlimit</code> が 0 以上の場合、<code>CONNECTION LIMIT</code> を追加します。</li>
+<li><code>rolvaliduntil</code> 属性が存在する場合は、有効期限のタイムスタンプ文字列をデコードして <code>VALID UNTIL</code> 句を追加します。</li>
+<li>パスワードはセキュリティ上の理由により意図的に省略されます。</li>
 <li>完成したステートメントを結果リストに追加します。</li>
-<p>3. **<code>pg_db_role_setting</code> のスキャンと <code>ALTER ROLE</code> の追加**</p>
-<li><code>DbRoleSettingRelationId</code> テーブルを開き、<code>roleid</code> に一致するレコードをインデックススキャンします。</li>
-<li>各レコードの <code>setdatabase</code>（データベース OID）を取得し、データベース名が存在する場合は <code>IN DATABASE &lt;datname&gt;</code> を含む構文を組み立てます。</li>
-<li><code>setconfig</code> 属性配列を展開し、<code>name=value</code> 形式の各設定について <code>ALTER ROLE ... SET ... TO ...</code> ステートメントを生成してリストに追加します。</li>
-<li>スキャンおよびテーブルをクローズします。</li>
-<p>4. **ロールメンバーシップのスキャンと <code>GRANT</code> の追加（<code>memberships</code> が真の場合）**</p>
-<li><code>memberships</code> が真の場合、<code>AuthMemRelationId</code> テーブルを開き、<code>member = roleid</code> に一致するレコードをインデックススキャンします。</li>
-<li>メンバーシップの各レコードから付与されたロール名と授与者名を取得し、<code>GRANT &lt;granted_role&gt; TO &lt;rolname&gt; WITH ADMIN ... GRANTED BY ...</code> ステートメントを生成してリストに追加します。</li>
-<li>スキャンおよびテーブルをクローズします。</li>
-<p>5. **クリーンアップと返却**</p>
-<li>確保した作業用バッファや文字列を解放し、生成されたステートメントのリストを返します。</li>
+<p>3. **<code>ALTER ROLE SET</code> 設定の走査**:</p>
+<li><code>pg_db_role_setting</code> テーブルをスキャンし、該当ロールのデータベース固有またはロール全体の設定を取得します。</li>
+<li>データベースOIDが有効な場合はデータベース名を取得し、データベースが削除済みの場合はスキップします。</li>
+<li><code>setconfig</code> 配列を展開し、各 <code>name=value</code> ペアを分解して <code>ALTER ROLE ... SET ... TO ...</code> 文を構築し、結果リストに追加します。</li>
+<p>4. **ロールメンバーシップの走査 (オプション)**:</p>
+<li><code>memberships</code> が真の場合、<code>pg_auth_members</code> テーブルをスキャンして当該ロールが属するメンバーシップ関係を検索します。</li>
+<li>権限委譲情報 (<code>GRANT ... TO ... WITH ADMIN ... INHERIT ... SET ... GRANTED BY ...</code>) を構築し、結果リストに追加します。</li>
+<p>5. **クリーンアップと返却**:</p>
+<li>使用したバッファや一時メモリを解放し、生成されたステートメントのリストを返します。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>対象ロールの OID が存在しない場合: <code>ERRCODE_UNDEFINED_OBJECT</code> エラー。</li>
-<li>権限不足の場合: <code>ERRCODE_INSUFFICIENT_PRIVILEGE</code> エラー。</li>
-<li>予約されたシステムロール名の場合: <code>ERRCODE_RESERVED_NAME</code> エラー。</li>
-<li>有効期限のタイムスタンプ値が範囲外の場合: <code>ERRCODE_DATETIME_VALUE_OUT_OF_RANGE</code> エラー。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>パスワードハッシュからの復元が不可能であること、またセキュリティ上の懸念から、<code>CREATE ROLE</code> ステートメントにはパスワード句が意図的に含まれていません。</li>
+<li>対象のロール OID がシステム上に存在しない場合、<code>ERRCODE_UNDEFINED_OBJECT</code> エラーを送出します。</li>
+<li><code>pg_authid</code> に対する <code>SELECT</code> 権限がない場合、<code>ERRCODE_INSUFFICIENT_PRIVILEGE</code> エラーを送出します。</li>
+<li>ロール名が <code>pg_</code> で始まるシステム名である場合、<code>ERRCODE_RESERVED_NAME</code> エラーを送出します。</li>
+<li>有効期限タイムスタンプのパースに失敗した場合、範囲外エラーを送出します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

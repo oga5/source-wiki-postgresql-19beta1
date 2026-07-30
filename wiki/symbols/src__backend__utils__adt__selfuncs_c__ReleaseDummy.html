@@ -21,38 +21,28 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>渡された <code>HeapTuple</code> を解放するためのコールバック関数。</p>
+<p>不要になったダミーのヒープタプルメモリを解放する。</p>
 <h2>シグネチャまたは形状</h2>
-<p><code>static void ReleaseDummy(HeapTuple tuple)</code></p>
+<ul>
+<li>シグネチャ: <code>static void ReleaseDummy(HeapTuple tuple)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力: <code>HeapTuple tuple</code>（解放対象のヒープタプル）</li>
-<li>出力: なし（<code>void</code>）</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li>引数 <code>tuple</code> は有効なポインタであること。</li>
+<li>引数: <code>HeapTuple tuple</code>（解放対象のタプル）</li>
+<li>戻り値: <code>void</code></li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. 引数として受け取った <code>tuple</code> を <code>pfree</code> に渡し、メモリを解放する。</p>
+<ul>
+<li>受け取った <code>HeapTuple</code> に対し <code>pfree(tuple)</code> を呼び出してメモリを解放する。</li>
+</ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: </li>
-<li><code>src/backend/utils/adt/selfuncs.c:5934</code> にて <code>vardata-&gt;freefunc = ReleaseDummy;</code> として関数ポインタに代入されている（直接の呼び出し元情報はソースから限定的なため、この代入箇所が主な参照元となる）。</li>
-<li>呼び出し先: </li>
-<li><code>pfree</code></li>
+<li>呼び出し先: <code>pfree</code> (<code>src/backend/utils/adt/selfuncs.c:5602</code>)</li>
+<li>参照箇所: <code>vardata-&gt;freefunc = ReleaseDummy;</code> (<code>src/backend/utils/adt/selfuncs.c:5934</code>)</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
 <li><code>HeapTuple</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>特になし（渡されたポインタに対して単純に <code>pfree</code> を実行する）。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
 </ul><script>
 (function() {
   function notifyParent() {

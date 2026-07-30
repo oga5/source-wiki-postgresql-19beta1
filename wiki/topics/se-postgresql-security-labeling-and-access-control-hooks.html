@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>topics/se-postgresql-security-labeling-and-access-control-hooks.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>SE-PostgreSQL Security Labeling and Access Control Hooks</h1>
+<h2>概念</h2>
+<p>**SE-PostgreSQL** (<code>contrib/sepgsql</code>) は、PostgreSQL に SELinux (Security-Enhanced Linux) の強制アクセス制御 (MAC: Mandatory Access Control) を統合する拡張モジュールです。</p>
+<p>PostgreSQL コアが提供するオブジェクトアクセスフック (<a class="wiki-source-link" href="../../source/src/backend/catalog/objectaccess.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/catalog/objectaccess.c.html&quot;}, '*');"><code>object_access_hook</code></a>) などの統合ポイントを利用し、データベースオブジェクト（データベース、スキーマ、テーブル、列、プロシージャなど）の作成、変更、削除、および DML 実行時にセキュリティラベルの検証と割り当てを行います。アクセス決定は、SELinux のポリシーおよびユーザー空間の Access Vector Cache (AVC) を介して行われます。</p>
+<h2>なぜ重要か</h2>
+<p>PostgreSQL 標準の任意アクセス制御 (DAC: Discretionary Access Control) では、オブジェクトの所有者やスーパーユーザーが権限を自由に変更できるため、集中管理されたセキュリティポリシーを強制することが困難です。</p>
+<p>SE-PostgreSQL を導入することで、OS レベルの SELinux ポリシーとデータベース内のアクセス制御を一元化できます。これにより、たとえデータベースのスーパーユーザーであっても、システム全体の SELinux ポリシーで許可されていない機密データへのアクセスや不正なスキーマ変更を強力に阻止（最小特権の原則を強制）することが可能になります。</p>
+<h2>関与するモジュール</h2>
+<ul>
+<li><a class="wiki-entity-link" href="../modules/contrib__sepgsql.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__sepgsql.html&quot;, &quot;source&quot;: &quot;source/contrib/sepgsql/database.c.html&quot;}, '*');"><code>module:contrib/sepgsql</code></a></li>
+</ul>
+<h2>主要エンティティ</h2>
+<ul>
+<li>**<a class="wiki-source-link" href="../../source/contrib/sepgsql/hooks.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__hooks_c__sepgsql_object_access.html&quot;}, '*');"><code>sepgsql_object_access</code></a>** (<a class="wiki-source-link" href="../../source/contrib/sepgsql/hooks.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/hooks.c.html&quot;}, '*');"><code>contrib/sepgsql/hooks.c</code></a>):</li>
+<p>PostgreSQL のオブジェクトアクセスフックの実装。オブジェクトの作成、削除、属性変更などのイベントをインターセプトし、適切なセキュリティ制御関数へディスパッチします。</p>
+<li>**<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__label_c__sepgsql_get_client_label.html&quot;}, '*');"><code>sepgsql_get_client_label</code></a>** (<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/label.c.html&quot;}, '*');"><code>contrib/sepgsql/label.c</code></a>):</li>
+<p>現在のクライアントセッションに適用されている SELinux セキュリティコンテキスト（ラベル）を決定・取得します。</p>
+<li>**<a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__selinux_c__sepgsql_compute_avd.html&quot;}, '*');"><code>sepgsql_compute_avd</code></a>** (<a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/selinux.c.html&quot;}, '*');"><code>contrib/sepgsql/selinux.c</code></a>):</li>
+<p>指定されたソースコンテキスト、ターゲットコンテキスト、およびオブジェクトクラスに基づいて、SELinux カーネルまたはポリシーからアクセス決定（Access Vector Decision: <code>av_decision</code>）を計算・取得します。</p>
+</ul>
+<h2>エンドツーエンドの流れ</h2>
+<p>PostgreSQL 内でオブジェクトが作成またはアクセスされる際、SE-PostgreSQL は以下の流れでセキュリティ検証とラベリングを実行します。</p>
+<pre><code>[PostgreSQL コア]
+       │
+       ▼ (オブジェクト作成/アクセス)
+1. sepgsql_object_access(access, classId, objectId, subId, arg)
+       │
+       ├─► [内部処理 (is_internal) の場合はバイパス]
+       │
+       ▼ (権限検証・ラベル割り当ての開始)
+2. sepgsql_get_client_label() ──► クライアントのコンテキストを決定
+       │
+       ▼
+3. sepgsql_compute_avd(scontext, tcontext, tclass, &amp;avd)
+       │
+       ├─► [SELinux 未サポートクラス] ──► security_deny_unknown() に従いフォールバック
+       │
+       ▼ (SELinux API 呼び出し)
+4. security_compute_av_flags_raw() ──► 外部表現から内部表現へ変換して適用</code></pre>
+<h3>1. フックの起動とフィルタリング</h3>
+<p>PostgreSQL コアでオブジェクトが作成されると、<a class="wiki-source-link" href="../../source/contrib/sepgsql/hooks.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__hooks_c__sepgsql_object_access.html&quot;}, '*');"><code>sepgsql_object_access</code></a> が呼び出されます (<code>contrib/sepgsql/hooks.c:88</code>)。</p>
+<ul>
+<li>引数 <code>arg</code> から <a class="wiki-source-link" href="../../source/src/include/catalog/objectaccess.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessPostCreate.html&quot;}, '*');"><code>ObjectAccessPostCreate</code></a> などのコンテキスト情報を取得し、<code>is_internal</code> フラグを評価します。</li>
+<li>**状態遷移の制約**: <code>is_internal</code> が <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> の場合（トーストテーブルの作成、インデックスの再構築、<code>ALTER TABLE</code> による内部的な再作成など）、セキュリティラベルの割り当てやアクセスチェックは不要であるため、処理を即座にバイパスします (<code>contrib/sepgsql/hooks.c:124-132</code>)。</li>
+</ul>
+<h3>2. クライアントコンテキストの特定</h3>
+<p>アクセス制御の主体となるクライアントのセキュリティラベルを特定するため、<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__label_c__sepgsql_get_client_label.html&quot;}, '*');"><code>sepgsql_get_client_label</code></a> が呼び出されます (<code>contrib/sepgsql/label.c:78</code>)。</p>
+<ul>
+<li>ラベルは以下の優先順位で解決されます：</li>
+<p>1. 信頼されたプロシージャ（Trusted Procedure）実行中の一時的なオーバーライドラベル (<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/label.c.html&quot;}, '*');"><code>client_label_func</code></a>) 2. <code>sepgsql_setcon()</code> によって設定された未コミットのトランザクション内ラベル (<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/label.c.html&quot;}, '*');"><code>client_label_pending</code></a>) 3. コミット済みの <code>sepgsql_setcon()</code> ラベル (<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/label.c.html&quot;}, '*');"><code>client_label_committed</code></a>) 4. 接続ピアから取得したデフォルトのラベル (<a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/label.c.html&quot;}, '*');"><code>client_label_peer</code></a>)</p>
+</ul>
+<h3>3. SELinux への問い合わせと決定の計算</h3>
+<p>対象オブジェクトのラベル（ターゲットコンテキスト）とクライアントラベル（ソースコンテキスト）が揃うと、<a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__selinux_c__sepgsql_compute_avd.html&quot;}, '*');"><code>sepgsql_compute_avd</code></a> によってアクセス決定が計算されます (<code>contrib/sepgsql/selinux.c:738</code>)。</p>
+<ul>
+<li><a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/selinux.c.html&quot;}, '*');"><code>selinux_catalog</code></a> を参照し、内部のオブジェクトクラスコード (<code>tclass</code>) を SELinux 外部のクラス名にマッピングします (<code>contrib/sepgsql/selinux.c:748-751</code>)。</li>
+<li><code>security_compute_av_flags_raw</code> を呼び出して SELinux カーネルから生のアクセス決定 (<code>avd_ex</code>) を取得し、それを SE-PostgreSQL の内部表現である <code>av_decision</code> 構造体に変換して呼び出し元に返します (<code>contrib/sepgsql/selinux.c:772-784</code>)。</li>
+</ul>
+<h2>重要な不変条件</h2>
+<ul>
+<li>**内部操作のバイパス不変条件**:</li>
+<p>システム内部で自動生成されるオブジェクト（トーストテーブルやインデックス再構築など）に対しては、SELinux 権限チェックや新規ラベル割り当てを行ってはなりません (<code>contrib/sepgsql/hooks.c:124-132</code>)。これに違反すると、システム内部のクリーンアップや最適化処理がポリシーによって拒否され、データベースの整合性が損なわれる可能性があります。</p>
+<li>**クライアントラベルの厳格な解決順序**:</li>
+<p><a class="wiki-source-link" href="../../source/contrib/sepgsql/label.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__label_c__sepgsql_get_client_label.html&quot;}, '*');"><code>sepgsql_get_client_label</code></a> におけるラベルの解決順序（信頼されたプロシージャ ＞ 未コミット ＞ コミット済み ＞ ピア）は、トランザクションの分離性とセキュリティコンテキストの伝播を保証するために厳密に維持されなければなりません (<code>contrib/sepgsql/label.c:81-96</code>)。</p>
+<li>**カタログ整合性の表明 (Assertion)**:</li>
+<p><a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__selinux_c__sepgsql_compute_avd.html&quot;}, '*');"><code>sepgsql_compute_avd</code></a> に渡される <code>tclass</code> は、必ず <a class="wiki-source-link" href="../../source/contrib/sepgsql/sepgsql.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/sepgsql.h.html&quot;}, '*');"><code>SEPG_CLASS_MAX</code></a> 未満であり、かつ <code>selinux_catalog[tclass].class_code</code> と一致していなければなりません (<code>contrib/sepgsql/selinux.c:748-749</code>)。</p>
+</ul>
+<h2>よくある落とし穴</h2>
+<ul>
+<li>**未知のオブジェクトクラスに対する挙動の不整合**:</li>
+<p>ロードされている SELinux ポリシーが、データベースオブジェクトクラス（スキーマやプロシージャなど）をサポートしていない場合、<a class="wiki-source-link" href="../../source/contrib/sepgsql/selinux.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__sepgsql__selinux_c__sepgsql_compute_avd.html&quot;}, '*');"><code>sepgsql_compute_avd</code></a> は <code>security_deny_unknown()</code> の値に従ってフォールバックします (<code>contrib/sepgsql/selinux.c:754-766</code>)。</p>
+<li><code>security_deny_unknown()</code> が正の値を返す場合、未定義の権限はすべて**拒否**されます (<code>allowed = 0</code>)。</li>
+<li>そうでない場合、すべて**許可**されます (<code>allowed = ~0</code>)。</li>
+<p>OS 側の SELinux 設定（<code>deny_unknown</code>）が適切に同期されていないと、データベースが予期せず完全に閉塞するか、あるいはセキュリティチェックが完全にバイパスされる危険性があります。</p>
+</ul>
+<h2>次に読む場所</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/contrib/sepgsql/dml.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/dml.c.html&quot;}, '*');"><code>contrib/sepgsql/dml.c</code></a>: DML（SELECT, INSERT, UPDATE, DELETE）実行時のアクセス制御ロジック。</li>
+<li><a class="wiki-source-link" href="../../source/contrib/sepgsql/relation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/relation.c.html&quot;}, '*');"><code>contrib/sepgsql/relation.c</code></a>: テーブルおよび列レベルのセキュリティラベル管理。</li>
+<li><a class="wiki-source-link" href="../../source/contrib/sepgsql/uavc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/sepgsql/uavc.c.html&quot;}, '*');"><code>contrib/sepgsql/uavc.c</code></a>: ユーザー空間 Access Vector Cache (AVC) の実装とキャッシュ無効化メカニズム。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -18,78 +18,50 @@
 <p>arg1val = <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_DETOAST_DATUM_PACKED</a>(value1); arg2val = <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_DETOAST_DATUM_PACKED</a>(value2);</p>
 <p><a class="wiki-source-link" href="../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/checksum_block_internal.h.html&quot;}, '*');">result</a> = (memcmp(<a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');">VARDATA_ANY</a>(arg1val), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');">VARDATA_ANY</a>(arg2val), len1 - <a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">VARHDRSZ</a>) == 0);</p>
 <p>/* Only <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/snowball/snowball_runtime.h.html&quot;}, '*');">free</a> memory if it&#x27;s a copy made here. */ if (arg1val != <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');">DatumGetPointer</a>(value1)) pfree(arg1val); if (arg2val != <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');">DatumGetPointer</a>(value2)) pfree(arg2val); } } else if (typLen == -2) { char	   *s1, ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/datum.c:270</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>2つの <code>Datum</code> 値の間で、物理的表現やバイナリイメージに基づいた等値比較（equal-image comparison）を行う。</p>
+<p>2つの <code>Datum</code> 値がバイナリレベル（バイト列）で等しいかどうかを、指定された型の長短や値渡し特性（<code>typByVal</code> と <code>typLen</code>）に基づいて比較します。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>bool datum_image_eq(Datum value1, Datum value2, bool typByVal, int typLen)</code></pre>
+<p><code>bool datum_image_eq(Datum value1, Datum value2, bool typByVal, int typLen)</code></p>
 <h2>入力と出力</h2>
 <ul>
-<li>**入力**:</li>
+<li>引数:</li>
 <li><code>Datum value1</code>: 比較対象の1つ目の Datum 値</li>
 <li><code>Datum value2</code>: 比較対象の2つ目の Datum 値</li>
-<li><code>bool typByVal</code>: 値が値渡し（by-value）か参照渡し（by-reference）かを示すフラグ</li>
-<li><code>int typLen</code>: データ型の長さを表すバイト数（正の値、可変長を示す <code>-1</code> や <code>-2</code> など）</li>
-<li>**出力**:</li>
-<li><code>bool</code>: 2つの値がバイナリイメージとして等しい場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a>、そうでない場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a></li>
+<li><code>bool typByVal</code>: 値がインラインで渡される（by-value）かどうかを示すフラグ</li>
+<li><code>int typLen</code>: 型のバイト長（固定長型の場合は正の値、可変長型（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a>）の場合は <code>-1</code>、C文字列型の場合は <code>-2</code>）</li>
+<li>戻り値:</li>
+<li><code>bool</code>: 2つの値がバイナリ的に等しい場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a>、そうでない場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a></li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>typLen</code> には予期される型長（正数、または <code>-1</code>、<code>-2</code>）が渡される前提となっており、それ以外の予期しない値が渡された場合はエラーが発生する。</li>
+<li><code>typLen == -1</code> の場合、TOAST されたデータは必要に応じてパックされた状態でデトーストされる。</li>
+<li>メモリの解放は、デトースト処理によって新しく割り当てられたコピーに対してのみ行われる。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **値渡し型 (<code>typByVal == true</code>) の処理**:</p>
+<p>1. **値渡し型（<code>typByVal</code> が真の場合）**:</p>
 <ul>
-<li><code>typLen</code> のサイズ（<code>sizeof(char)</code>, <code>sizeof(int16)</code>, <code>sizeof(int32)</code> など）に応じたスイッチ分岐を行う。</li>
-<li>各サイズに対応する抽出マクロ（<a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetChar.html&quot;}, '*');"><code>DatumGetChar</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt16.html&quot;}, '*');"><code>DatumGetInt16</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt32.html&quot;}, '*');"><code>DatumGetInt32</code></a>）を用いて値を抽出し比較する。</li>
-<li>一致しないサイズの場合は、<code>value1</code> と <code>value2</code> の生の値同士を直接比較する。</li>
-<p>2. **固定長参照渡し型 (<code>typLen &gt; 0</code>) の処理**:</p>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');"><code>DatumGetPointer</code></a> を用いてポインタを取得し、<code>memcmp</code> を使って <code>typLen</code> バイト分のメモリ領域を比較する。</li>
-<p>3. **可変長型 (<code>typLen == -1</code>) の処理**:</p>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/detoast.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__detoast_c__toast_raw_datum_size.html&quot;}, '*');"><code>toast_raw_datum_size</code></a> を用いて、双方の Datum の生サイズ（<code>len1</code>, <code>len2</code>）を取得する。</li>
-<li>長さが一致しない場合は即座に <code>result = false</code> とする。</li>
-<li>長さが一致する場合、<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_DETOAST_DATUM_PACKED</code></a> を用いてパックされた脱トースト（detoast）バッファを取得する。</li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a> を用いてデータ本体の領域を指すポインタを取り出し、ヘッダーサイズ（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>VARHDRSZ</code></a>）を除いた長さに従って <code>memcmp</code> で比較する。</li>
-<li>作成された脱トーストのコピーが元のポインタと異なる場合のみ、<code>pfree</code> でメモリを解放する。</li>
-<p>4. **C文字列型 (<code>typLen == -2</code>) の処理**:</p>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetCString.html&quot;}, '*');"><code>DatumGetCString</code></a> を用いて <code>s1</code>, <code>s2</code> の文字列ポインタを取得する。</li>
-<li>それぞれの長さを <code>strlen</code> で求め、終端文字を含めて比較するため <code>+1</code> した上で長さを比較する。</li>
-<li>長さが異なる場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返し、等しければ <code>memcmp</code> で比較する。</li>
-<p>5. **例外処理**:</p>
-<li>上記のいずれにも該当しない <code>typLen</code> の場合は、<code>elog(ERROR, ...)</code> を呼び出してエラーとする。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>**呼び出し元 (ツールによる参照候補)**:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtutils.c.html#L910" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtutils_c___bt_keep_natts_fast.html&quot;}, '*');"><code>_bt_keep_natts_fast</code></a> (<code>src/backend/access/nbtree/nbtutils.c:934</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/executor/nodeMemoize.c.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeMemoize_c__MemoizeHash_equal.html&quot;}, '*');"><code>MemoizeHash_equal</code></a> (<code>src/backend/executor/nodeMemoize.c:260</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/ri_triggers.c.html#L3863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ri_triggers_c__ri_KeysEqual.html&quot;}, '*');"><code>ri_KeysEqual</code></a> (<code>src/backend/utils/adt/ri_triggers.c:3907</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/rowtypes.c.html#L1594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rowtypes_c__record_image_eq.html&quot;}, '*');"><code>record_image_eq</code></a> (<code>src/backend/utils/adt/rowtypes.c:1734</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/selfuncs.c.html#L3133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__mcvs_equal.html&quot;}, '*');"><code>mcvs_equal</code></a> (<code>src/backend/utils/adt/selfuncs.c:3147</code>)</li>
-<li>**呼び出し先**:</li>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetChar.html&quot;}, '*');"><code>DatumGetChar</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt16.html&quot;}, '*');"><code>DatumGetInt16</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt32.html&quot;}, '*');"><code>DatumGetInt32</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');"><code>DatumGetPointer</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetCString.html&quot;}, '*');"><code>DatumGetCString</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/detoast.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__detoast_c__toast_raw_datum_size.html&quot;}, '*');"><code>toast_raw_datum_size</code></a>, <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_DETOAST_DATUM_PACKED</code></a>, <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a></li>
-<li><code>memcmp</code>, <code>strlen</code>, <code>pfree</code>, <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a></li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>Datum</code></li>
-<li><code>int16</code>, <code>int32</code>, <code>Size</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a></li>
+<li><code>typLen</code> のサイズ（<code>sizeof(char)</code>、<code>sizeof(int16)</code>、<code>sizeof(int32)</code>）に応じて、それぞれ <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetChar.html&quot;}, '*');"><code>DatumGetChar</code></a>、<a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt16.html&quot;}, '*');"><code>DatumGetInt16</code></a>、<a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetInt32.html&quot;}, '*');"><code>DatumGetInt32</code></a> を用いてキャストし比較する。</li>
+<li>その他のサイズの場合は、単純な <code>value1 == value2</code> の比較を行う。</li>
+<p>2. **固定長ポインタ型（<code>typLen &gt; 0</code> の場合）**:</p>
+<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');"><code>DatumGetPointer</code></a> でポインタを取得し、指定された <code>typLen</code> のバイト数だけ <code>memcmp</code> で比較する。</li>
+<p>3. **可変長型（<code>typLen == -1</code> の場合）**:</p>
+<li><a class="wiki-source-link" href="../../source/src/backend/access/common/detoast.c.html#L544" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__detoast_c__toast_raw_datum_size.html&quot;}, '*');"><code>toast_raw_datum_size</code></a> を用いて両者の生データサイズ <code>len1</code> および <code>len2</code> を取得する。</li>
+<li>長さが異なる場合は比較を終了し <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返す。</li>
+<li>長さが同じ場合、<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_DETOAST_DATUM_PACKED</code></a> を用いてパックされたデトースト済みポインタを取得し、<a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a> のデータを <code>memcmp</code> で比較する。</li>
+<li>処理の最後に、新しく割り当てられたメモリ領域（元の Datum ポインタと一致しないもの）に対して <code>pfree</code> を実行してクリーンアップを行う。</li>
+<p>4. **C文字列型（<code>typLen == -2</code> の場合）**:</p>
+<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetCString.html&quot;}, '*');"><code>DatumGetCString</code></a> で文字列を取得し、<code>strlen</code> に基づく長さを比較する。</li>
+<li>長さが同じ場合、<code>memcmp</code> で文字列の中身を比較する。</li>
+<p>5. **想定外の型長**:</p>
+<li>上記いずれにも該当しない <code>typLen</code> が渡された場合、<code>elog(ERROR)</code> によりエラーを送出する。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li><code>typLen == -1</code> の場合において、<code>len1</code> と <code>len2</code> の長官が一致しない場合はメモリ比較をスキップして <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返す。</li>
-<li>サポートされていない <code>typLen</code> が指定された場合、<code>elog(ERROR)</code> により処理が中断される。</li>
+<li>想定外の <code>typLen</code> が渡された場合、エラーログ（<code>ERROR</code> レベル）がスローされ処理が中断する。</li>
 </ul>
 <h2>保守担当者向けメモ</h2>
 <ul>
-<li>本関数は、等値比較の結果がバイナリレベルで完全に一致することを前提とするすべての状況（B-tree インデックスの equalimage サポートや各種ハッシュ・メモ化比較など）で利用される。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__btequalimage.html&quot;}, '*');"><code>btequalimage</code></a> サポートの一部として、型ごとのバイナリ等価性判定に利用される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

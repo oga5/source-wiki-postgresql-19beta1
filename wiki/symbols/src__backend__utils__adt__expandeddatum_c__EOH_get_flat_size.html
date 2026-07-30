@@ -14,48 +14,22 @@
 </ul>
 <h3>ソース抜粋</h3>
 <p>~~~c Size <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandeddatum.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandeddatum_c__EOH_get_flat_size.html&quot;}, '*');">EOH_get_flat_size</a>(ExpandedObjectHeader *eohptr) { return eohptr-&gt;eoh_methods-&gt;get_flat_size(eohptr); } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandeddatum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/expandeddatum.c.html&quot;}, '*');"><code>src/backend/utils/adt/expandeddatum.c</code></a> の行 74 に定義されている関数。</li>
-</ul>
 <h2>目的</h2>
-<p>拡張オブジェクトヘッダー（<code>ExpandedObjectHeader</code>）がフラット化された際に必要となるサイズを取得する。</p>
+<p>拡張オブジェクトのフラット化されたサイズを取得する。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>Size EOH_get_flat_size(ExpandedObjectHeader *eohptr)</code></pre>
+<p><code>Size EOH_get_flat_size(ExpandedObjectHeader *eohptr)</code></p>
 <h2>入力と出力</h2>
 <ul>
-<li>**入力**: <code>ExpandedObjectHeader *eohptr</code> （対象の拡張オブジェクトヘッダーへのポインタ）</li>
-<li>**出力**: <code>Size</code> （フラット化後のサイズ）</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li><code>eohptr</code> は有効なポインタであり、かつ <code>eoh_methods</code> およびそのメンバ <code>get_flat_size</code> が正しく初期化されていること。</li>
+<li>引数: <code>ExpandedObjectHeader *eohptr</code> （対象の拡張オブジェクトヘッダーへのポインタ）</li>
+<li>戻り値: <code>Size</code> （フラット化表現のバイトサイズ）</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. 引数として渡された <code>eohptr</code> のメソッドテーブル（<code>eoh_methods</code>）にアクセスする。 2. メソッドテーブル内の <code>get_flat_size</code> 関数ポインタを呼び出し、<code>eohptr</code> を渡す。 3. その戻り値をそのまま返す。</p>
-<h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>**呼び出し元**: </li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/detoast.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/detoast.c.html&quot;}, '*');"><code>src/backend/access/common/detoast.c</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/common/heaptuple.c.html&quot;}, '*');"><code>src/backend/access/common/heaptuple.c</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/execTuples.c.html&quot;}, '*');"><code>src/backend/executor/execTuples.c</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/datum.c.html&quot;}, '*');"><code>src/backend/utils/adt/datum.c</code></a></li>
-<li>（※ソース上の直接の参照として上記ファイル群からの呼び出しが検出されている）</li>
-<li>**呼び出し先**: </li>
-<li><code>eohptr-&gt;eoh_methods-&gt;get_flat_size(eohptr)</code> （メソッドテーブルを介した関数ポインタ呼び出し）</li>
+<li><code>eohptr</code> が指す <code>ExpandedObjectHeader</code> 内のメソッドテーブル (<code>eoh_methods</code>) に定義されている <code>get_flat_size</code> 関数を呼び出し、その結果をそのまま返す。</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
 <li><code>ExpandedObjectHeader</code></li>
-<li><code>Size</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li><code>eohptr</code> または <code>eohptr-&gt;eoh_methods</code> が不正な場合、セグメンテーション違反などの未定義動作を引き起こす可能性がある（追加のバリデーションは本関数内では行われていない）。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>本関数は単なるメソッドラッパーであり、実際のサイズ計算ロジックは各拡張オブジェクトの実装側（メソッドポインタ）に委譲されている。</li>
 </ul><script>
 (function() {
   function notifyParent() {

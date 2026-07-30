@@ -32,7 +32,7 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>任意の複合型（レコード型）のヒープタプルヘッダを入力として受け取り、外部表現としてのテキスト形式の文字列表現へシリアライズする。</p>
+<p>任意の複合型（レコード型）のヒープタプルを外部表現のテキスト文字列へ変換する。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
 <li>シグネチャ: <code>Datum record_out(PG_FUNCTION_ARGS)</code></li>
@@ -40,64 +40,58 @@
 <h2>入力と出力</h2>
 <ul>
 <li>入力:</li>
-<li><code>PG_FUNCTION_ARGS</code>: 関数呼び出しコンテキスト。第1引数に <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a> 型のレコード値を取る。</li>
+<li><code>PG_FUNCTION_ARGS</code>: 関数呼び出し情報。第1引数に <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a>（レコード型データ）を受け取る。</li>
 <li>出力:</li>
-<li>戻り値: <code>Datum</code> (<code>cstring</code> 形式の文字列表現を <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_CSTRING</code></a> で返す)</li>
+<li><code>Datum</code>: 構築されたC文字列（CSTRING）へのポインタ（<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_CSTRING</code></a> により返却される）。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>前提条件: 呼び出し時に有効な関数コンテキストと、有効な <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a> が第1引数として渡されていること。レコード型カラムの再帰処理のためスタック深度のチェックを通過すること。</li>
+<li>再帰的なレコード型カラムの処理を行うため、事前に <code>check_stack_depth()</code> を呼び出してスタック枯渇を防ぐ。</li>
+<li>レコード型が変化しない前提のもと、関数キャッシュ（<code>fcinfo-&gt;flinfo-&gt;fn_extra</code> 内の <code>RecordIOData</code>）を利用して各列のI/O関数情報を再利用する。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **初期化と型情報の抽出**</p>
+<p>1. **スタック深度チェック**: <code>check_stack_depth()</code> を実行する。 2. **型情報の抽出**:</p>
 <ul>
-<li><code>check_stack_depth()</code> を呼び出し、ネストしたレコード型カラムによるスタックオーバーフローを防止する。</li>
-<li><code>HeapTupleHeaderGetTypeId(rec)</code> および <code>HeapTupleHeaderGetTypMod(rec)</code> により、タプル自体の型IDとタイプモディファイアを取得する。</li>
-<li><code>lookup_rowtype_tupdesc(tupType, tupTypmod)</code> を呼び出してタプルディスクリプタ（<code>TupleDesc</code>）を取得し、カラム数（<code>ncolumns</code>）を特定する。</li>
-<p>2. **一時タプル制御構造体の構築**</p>
-<li><code>HeapTupleHeaderGetDatumLength(rec)</code> からタプルの長さを取得し、<a class="wiki-source-link" href="../../source/src/include/storage/itemptr.h.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemptr_h__ItemPointerSetInvalid.html&quot;}, '*');"><code>ItemPointerSetInvalid</code></a> や <a class="wiki-source-link" href="../../source/src/include/postgres_ext.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_ext.h.html&quot;}, '*');"><code>InvalidOid</code></a> を用いて一時的な <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleData.html&quot;}, '*');"><code>HeapTupleData</code></a> を初期化する。</li>
-<p>3. **I/O情報のキャッシュ管理**</p>
-<li><code>fcinfo-&gt;flinfo-&gt;fn_extra</code> から既存の <code>RecordIOData</code>（<code>my_extra</code>）を取得する。</li>
-<li><code>my_extra</code> が存在しない、またはカラム数が異なる場合は、<a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> を使用してメモリコンテキスト上に新しく領域を割り当てる。</li>
-<li>レコード型またはタイプモディファイアが変更されている場合は、<a class="wiki-source-link" href="../../source/src/include/c.h.html#L1107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MemSet</code></a> でキャッシュを初期化し、新しい型情報を設定する。</li>
-<p>4. **タプルの分解**</p>
-<li><code>palloc_array</code> を用いて <code>values</code> および <code>nulls</code> 配列用のメモリを確保し、<a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a> を呼び出してタプルを各フィールドの値とNULLフラグに分解する。</li>
-<p>5. **文字列バッファの構築と各カラムの処理**</p>
-<li><code>initStringInfo(&amp;buf)</code> で文字列バッファを初期化し、先頭に <code>&#x27;(&#x27;</code> を追加する。</li>
-<li>0 から <code>ncolumns - 1</code> までループを回す:</li>
-<li>削除されたカラム（<code>attisdropped</code>）はスキップする。</li>
-<li>2番目以降の有効なカラムの前にはカンマ（<code>,</code>）を追加する。</li>
-<li>NULL値の場合は何も出力せずにスキップする。</li>
-<li>各カラムの型出力関数が未キャッシュまたは型が変わっている場合、<a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeOutputInfo.html&quot;}, '*');"><code>getTypeOutputInfo</code></a> と <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a> を用いて出力関数情報をルックアップする。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L1683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__OutputFunctionCall.html&quot;}, '*');"><code>OutputFunctionCall</code></a> を呼び出してカラム値をテキスト表現に変換する。</li>
-<li>値にダブルクォート、バックスラッシュ、括弧、カンマ、空白文字が含まれる場合、または空文字列の場合はダブルクォートで囲むフラグ（<code>nq</code>）を立て、エスケープ処理を行いながらバッファに追加する。</li>
-<p>6. **クリーンアップと終了**</p>
-<li>ループ終了後、バッファに <code>&#x27;)&#x27;</code> を追加する。</li>
-<li><code>palloc_array</code> で確保した <code>values</code> および <code>nulls</code> を <code>pfree</code> で解放し、<code>ReleaseTupleDesc(tupdesc)</code> を呼び出してタプルディスクリプタを解放する。</li>
-<li><code>buf.data</code> を <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_CSTRING</code></a> で返す。</li>
+<li><code>HeapTupleHeaderGetTypeId(rec)</code> および <code>HeapTupleHeaderGetTypMod(rec)</code> により、レコードの型Oidとtypmodを取得する。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_rowtype_tupdesc.html&quot;}, '*');"><code>lookup_rowtype_tupdesc</code></a> を呼び出してタプル記述子（<code>TupleDesc</code>）を取得し、列数（<code>ncolumns</code>）を決定する。</li>
+<p>3. **一時タプル制御構造体の構築**:</p>
+<li><code>HeapTupleHeaderGetDatumLength(rec)</code> を用いて長さを設定し、<a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleData.html&quot;}, '*');"><code>HeapTupleData</code></a> を初期化する。</li>
+<p>4. **I/Oキャッシュの取得・初期化**:</p>
+<li><code>fcinfo-&gt;flinfo-&gt;fn_extra</code> から <code>RecordIOData</code> を取得する。</li>
+<li>キャッシュが未初期化、あるいは列数が一致しない、または型やtypmodが一致しない場合はメモリを割り当てて再初期化する。</li>
+<p>5. **タプルの分解**:</p>
+<li><code>palloc_array</code> で <code>values</code> および <code>nulls</code> 配列を確保し、<a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a> を用いてタプルを各列の値に分解する。</li>
+<p>6. **文字列表現の構築**:</p>
+<li><a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a> により文字列バッファを初期化し、先頭に <code>&#x27;(&#x27;</code> を追加する。</li>
+<li>各列をループで走査する:</li>
+<li>削除された列（<code>attisdropped</code>）やNULL値の列をスキップする。</li>
+<li>2番目以降の有効な列の前にはスプリッタとしてのコンマ（<code>,</code>）を追加する。</li>
+<li>キャッシュされた列型が一致しない場合は、<a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeOutputInfo.html&quot;}, '*');"><code>getTypeOutputInfo</code></a> および <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a> で出力関数情報を更新する。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L1683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__OutputFunctionCall.html&quot;}, '*');"><code>OutputFunctionCall</code></a> を呼び出してカラムの値をテキスト表現に変換する。</li>
+<li>空文字列である場合や、ダブルクォート (<code>&quot;</code>)、バックスラッシュ (<code>\</code>)、括弧、コンマ、空白文字が含まれる場合はダブルクォートで囲むようエスケープ処理を行う。</li>
+<li>末尾に <code>&#x27;)&#x27;</code> を追加する。</li>
+<p>7. **クリーンアップと返却**:</p>
+<li>割り当てた <code>values</code>、<code>nulls</code>、およびタプル記述子（<a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupdesc.h.html&quot;}, '*');"><code>ReleaseTupleDesc</code></a>）を解放し、構築したC文字列を返す。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: </li>
-<li>ソースコード内の直接的な呼び出し元情報は提供されていない（SQL経由の間接呼び出しや、<a class="wiki-source-link" href="../../source/contrib/pageinspect/gistfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pageinspect/gistfuncs.c.html&quot;}, '*');"><code>contrib/pageinspect/gistfuncs.c</code></a> などでの実装の模倣・類似参照が存在する）。</li>
+<li>呼び出し元: PostgreSQLの型I/O機構（ダイレクトなC言語レベルの呼び出し元はソース内に明示されていないが、レコード型の出力関数として機能する）。</li>
 <li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfoChar.html&quot;}, '*');"><code>appendStringInfoChar</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/lib/stringinfo.h.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/lib/stringinfo.h.html&quot;}, '*');"><code>appendStringInfoCharMacro</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/misc/stack_depth.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__stack_depth_c__check_stack_depth.html&quot;}, '*');"><code>check_stack_depth</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeOutputInfo.html&quot;}, '*');"><code>getTypeOutputInfo</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetDatumLength.html&quot;}, '*');"><code>HeapTupleHeaderGetDatumLength</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetTypeId.html&quot;}, '*');"><code>HeapTupleHeaderGetTypeId</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetTypMod.html&quot;}, '*');"><code>HeapTupleHeaderGetTypMod</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetTypeId.html&quot;}, '*');"><code>HeapTupleHeaderGetTypeId</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L506" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetTypMod.html&quot;}, '*');"><code>HeapTupleHeaderGetTypMod</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_rowtype_tupdesc.html&quot;}, '*');"><code>lookup_rowtype_tupdesc</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetDatumLength.html&quot;}, '*');"><code>HeapTupleHeaderGetDatumLength</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/include/storage/itemptr.h.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemptr_h__ItemPointerSetInvalid.html&quot;}, '*');"><code>ItemPointerSetInvalid</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L1946" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_rowtype_tupdesc.html&quot;}, '*');"><code>lookup_rowtype_tupdesc</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L1107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MemSet</code></a></li>
+<li><code>palloc_array</code></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfoChar.html&quot;}, '*');"><code>appendStringInfoChar</code></a>, <a class="wiki-source-link" href="../../source/src/include/lib/stringinfo.h.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/lib/stringinfo.h.html&quot;}, '*');"><code>appendStringInfoCharMacro</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__TupleDescAttr.html&quot;}, '*');"><code>TupleDescAttr</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeOutputInfo.html&quot;}, '*');"><code>getTypeOutputInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L1683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__OutputFunctionCall.html&quot;}, '*');"><code>OutputFunctionCall</code></a></li>
+<li><code>isspace</code></li>
 <li><code>pfree</code></li>
 <li><a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupdesc.h.html&quot;}, '*');"><code>ReleaseTupleDesc</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__TupleDescAttr.html&quot;}, '*');"><code>TupleDescAttr</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_CSTRING</code></a></li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
@@ -107,7 +101,6 @@
 <li><code>HeapTuple</code></li>
 <li><a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleData.html&quot;}, '*');"><code>HeapTupleData</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a></li>
-<li><code>int32</code></li>
 <li><code>Oid</code></li>
 <li><code>PG_FUNCTION_ARGS</code></li>
 <li><code>RecordIOData</code></li>
@@ -116,12 +109,12 @@
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>スタック深度超過: ネストした複合型が深すぎる場合、<code>check_stack_depth()</code> によりエラーが検出される。</li>
-<li>メモリ割り当て: キャッシュや配列確保時のメモリ不足時にはバックエンドのエラー機構により処理が中断される。</li>
+<li>再帰的なレコード構造のネードが深すぎる場合、<code>check_stack_depth()</code> によりスタックオーバーフローエラーが検出され送出される。</li>
+<li>空文字列や特殊文字（<code>,</code>, <code>()</code>, <code>&quot;</code>, <code>\</code>, 空白）を含む値に対しては、正しいパースを維持するために自動的にダブルクォートによるエスケープが適用される。</li>
 </ul>
 <h2>保守担当者向けメモ</h2>
 <ul>
-<li>本関数の実装パターン（タプルの分解、I/O関数のキャッシュ、文字列のエスケープ処理）は、<code>contrib/hstore</code> や <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonfuncs.c.html&quot;}, '*');"><code>jsonfuncs.c</code></a> などの他のシリアライズ処理の参考または流用元となっている。改修時は一貫性に注意すること。</li>
+<li>本関数は <code>contrib/hstore</code> の <a class="wiki-source-link" href="../../source/contrib/hstore/hstore_io.c.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_io_c__hstore_from_record.html&quot;}, '*');"><code>hstore_from_record</code></a> や <a class="wiki-source-link" href="../../source/contrib/pageinspect/gistfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/pageinspect/gistfuncs.c.html&quot;}, '*');"><code>contrib/pageinspect/gistfuncs.c</code></a> など、他の類似したレコード解析処理の基盤または設計の参考にされている。</li>
 </ul><script>
 (function() {
   function notifyParent() {

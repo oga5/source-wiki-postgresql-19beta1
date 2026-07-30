@@ -22,39 +22,27 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>2つの <a class="wiki-source-link" href="../../source/src/include/tsearch/ts_utils.h.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tsearch__ts_utils_h__TSQuerySign.html&quot;}, '*');"><code>TSQuerySign</code></a> 値の間でハミング距離（設定されているビットの差の数）を計算する。</p>
+<p>2つの <a class="wiki-source-link" href="../../source/src/include/tsearch/ts_utils.h.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tsearch__ts_utils_h__TSQuerySign.html&quot;}, '*');"><code>TSQuerySign</code></a> 値間のハミング距離を計算します。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>static int hemdist(TSQuerySign a, TSQuerySign b)</code></pre>
+<ul>
+<li>シグネチャ: <code>static int hemdist(TSQuerySign a, TSQuerySign b)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>TSQuerySign a</code>: 比較元のクエリシグネチャ</li>
-<li><code>TSQuerySign b</code>: 比較先のクエリシグネチャ</li>
-<li>出力:</li>
-<li><code>static int</code>: 両者のハミング距離を表す整数値</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li>引数 <code>a</code> および <code>b</code> は有効な <a class="wiki-source-link" href="../../source/src/include/tsearch/ts_utils.h.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tsearch__ts_utils_h__TSQuerySign.html&quot;}, '*');"><code>TSQuerySign</code></a> 値であること。</li>
+<li>引数:</li>
+<li><code>TSQuerySign a</code>: 比較元のシグネチャ</li>
+<li><code>TSQuerySign b</code>: 比較先のシグネチャ</li>
+<li>戻り値:</li>
+<li><code>int</code>: 2つのシグネチャ間のハミング距離（設定されているビット数の差）</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>a</code> と <code>b</code> の排他的論理和 (<code>a ^ b</code>) を計算して差異のビットパターン (<code>res</code>) を得る。 2. <code>sizebitvec(res)</code> を呼び出して、そのビットパターンに含まれるセットビットの総数を数える。 3. そのカウント結果を整数として返す。</p>
-<h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: 提供されたソースコンテキスト内では直接特定されていない（周辺ファイル等からの参照候補はあるが、本ファイル内における直接の呼び出し元情報は与えられていない）。</li>
-<li>呼び出し先: <code>sizebitvec</code></li>
+<li><code>a</code> と <code>b</code> の排他的論理和 (<code>a ^ b</code>) をとり、異なっているビットの位置を抽出します。</li>
+<li>抽出されたビットベクトルのセットサイズを <code>sizebitvec</code> 関数によってカウントし、その結果を返します。</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
 <li><a class="wiki-source-link" href="../../source/src/include/tsearch/ts_utils.h.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tsearch__ts_utils_h__TSQuerySign.html&quot;}, '*');"><code>TSQuerySign</code></a></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>失敗モードやエラー送出パス、および特殊な境界条件の処理はソース上には存在しない。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>外部ファイル（例: <code>contrib/hstore</code> や <code>contrib/intarray</code>）にある同名関数との混同に注意すること。本定義は <a class="wiki-source-link" href="../../source/src/backend/utils/adt/tsquery_gist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/tsquery_gist.c.html&quot;}, '*');"><code>src/backend/utils/adt/tsquery_gist.c</code></a> 内の静的関数である。</li>
 </ul><script>
 (function() {
   function notifyParent() {

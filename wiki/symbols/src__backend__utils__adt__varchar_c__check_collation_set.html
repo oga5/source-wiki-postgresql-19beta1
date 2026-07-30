@@ -19,55 +19,44 @@
 <li>of implicit collations, so report it that way.</li>
 <p>*/ <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_INDETERMINATE_COLLATION), errmsg(&quot;could not determine which collation to use for string comparison&quot;), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');">errhint</a>(&quot;Use the COLLATE clause to set the collation explicitly.&quot;))); } } ~~~</p>
 </ul>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/varchar.c:729</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>文字列比較などで使用される照合順序（collation）の OID が有効であるかを検証し、無効な場合にエラーを報告する。</p>
+<p>文字列比較等において、指定された照合順序（collation）のOIDが有効かどうかを検証する。有効でない場合はエラーを報告する。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
-<li>シグネチャ: <code>static void check_collation_set(Oid collid)</code></li>
+<li><code>static void check_collation_set(Oid collid)</code></li>
 </ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力: </li>
-<li><code>collid</code> (<code>Oid</code>): 検証対象の照合順序の OID。</li>
-<li>出力: </li>
-<li>なし（<code>static void</code>）</li>
+<li>**入力**: <code>collid</code> (<code>Oid</code>) - 検証対象の照合順序のOID。</li>
+<li>**出力**: なし (<code>void</code>)</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>引数 <code>collid</code> が <code>OidIsValid()</code> によって有効な OID であると判定されること。無効である場合はエラーとなり制御が戻らない。</li>
+<li>パーサが暗黙の照合順序の競合を解決できなかった場合、<code>collid</code>が無効な値（非有効なOID）となる。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>!OidIsValid(collid)</code> により、指定された照合順序 OID が有効かどうかを判定する。 2. 無効である場合、パーサが暗黙の照合順序の衝突を解決できなかったと見なし、<a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> を用いて <code>ERROR</code> レベルのログを発生させる。 3. エラー時には以下の詳細情報を報告する:</p>
+<p>1. 引数 <code>collid</code> が有効なOIDであるかを <code>OidIsValid(collid)</code> により判定する。 2. 無効なOIDである場合、パーサが暗黙の照合順序の競合を解決できなかったものとみなし、エラーコード <code>ERRCODE_INDETERMINATE_COLLATION</code> を用いてエラーを発生させる。</p>
 <ul>
-<li>エラーコード: <code>ERRCODE_INDETERMINATE_COLLATION</code></li>
-<li>メッセージ: <code>&quot;could not determine which collation to use for string comparison&quot;</code></li>
+<li>エラーメッセージ: <code>&quot;could not determine which collation to use for string comparison&quot;</code></li>
 <li>ヒント: <code>&quot;Use the COLLATE clause to set the collation explicitly.&quot;</code></li>
+<p>3. 有効なOIDである場合は何も行わずに処理を完了する。</p>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元（ツールによる検出情報に基づく）:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varchar.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varchar.c.html&quot;}, '*');"><code>src/backend/utils/adt/varchar.c</code></a> 内の複数箇所（例: 行 730, 756, 797 付近）</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varlena.c.html&quot;}, '*');"><code>src/backend/utils/adt/varlena.c</code></a> 内の複数箇所（例: 行 147, 921, 967, 1326, 1360, 1435, 1490, 1603, 1679 付近）</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a>（エラー送出マクロ、内部で <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> を呼び出す）</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>Oid</code></li>
+<li>**呼び出し元**: </li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varchar.c.html#L745" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpchareq.html&quot;}, '*');"><code>bpchareq</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/varchar.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varchar.c.html&quot;}, '*');"><code>src/backend/utils/adt/varchar.c</code></a>)</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varchar.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varchar_c__bpcharne.html&quot;}, '*');"><code>bpcharne</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/varchar.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varchar.c.html&quot;}, '*');"><code>src/backend/utils/adt/varchar.c</code></a>)</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/varlena.c.html&quot;}, '*');"><code>src/backend/utils/adt/varlena.c</code></a> 内の複数関数</li>
+<li>**呼び出し先**: </li>
+<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a></li>
+<li><code>errcode</code></li>
+<li><code>errmsg</code></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a></li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li><code>collid</code> が無効値（<code>OidIsValid(collid)</code> が偽となる値）の場合、<code>ERROR</code> が発生してトランザクションまたは該当クエリの処理が中断される。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>パーサが暗黙の照合順序の競合を解決できなかった場合のエラーメッセージやエラーコードを一元的に管理するための共通チェック関数として機能している。</li>
+<li><code>collid</code> が有効なOIDではない（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> が偽を返す）場合、<code>ERROR</code> レベルのログおよび例外が発生し、処理が中断される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

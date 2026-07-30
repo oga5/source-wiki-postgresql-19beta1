@@ -16,32 +16,35 @@
 <p>~~~c long <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;}, '*');">TimestampDifferenceMilliseconds</a>(TimestampTz <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');">start_time</a>, TimestampTz stop_time) { TimestampTz diff;</p>
 <p>/* Deal with zero or negative elapsed time quickly. */ if (<a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');">start_time</a> &gt;= stop_time) return 0; /* To not fail with <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');">timestamp</a> infinities, we must detect overflow. */ if (<a class="wiki-source-link" href="../../source/src/include/common/int.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__int_h__pg_sub_s64_overflow.html&quot;}, '*');">pg_sub_s64_overflow</a>(stop_time, <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');">start_time</a>, &amp;diff)) return (long) INT_MAX; if (diff &gt;= (INT_MAX * <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(1000) - 999)) return (long) INT_MAX; else return (long) ((diff + 999) / 1000); } ~~~</p>
 <h2>目的</h2>
-<p>2つのタイムスタンプ（<code>TimestampTz</code>）間の経過時間をミリ秒単位で計算し、<code>long</code> 型として返します。</p>
+<p><a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> と <code>stop_time</code> の間の経過時間をミリ秒単位で計算し、<code>long</code> 型として返します。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>long TimestampDifferenceMilliseconds(TimestampTz start_time, TimestampTz stop_time)</code></pre>
+<ul>
+<li>シグネチャ: <code>long TimestampDifferenceMilliseconds(TimestampTz start_time, TimestampTz stop_time)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
 <li>引数:</li>
-<li><code>TimestampTz start_time</code>: 開始時刻</li>
-<li><code>TimestampTz stop_time</code>: 終了時刻</li>
+<li><code>TimestampTz start_time</code>: 起点となるタイムスタンプ</li>
+<li><code>TimestampTz stop_time</code>: 終点となるタイムスタンプ</li>
 <li>戻り値:</li>
-<li><code>long</code>: 経過ミリ秒数。上限は <code>INT_MAX</code> にクランプされます。</li>
+<li><code>long</code>: 2つのタイムスタンプ間の経過ミリ秒数。無限大やオーバーフロー時は <code>INT_MAX</code> にクランプされます。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> と <code>stop_time</code> は無限大の表現やオーバフローを考慮して安全に処理されます。</li>
+<li><a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> が <code>stop_time</code> 以降である場合、経過時間は 0 または負とみなされ、即座に <code>0</code> が返されます。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>start_time &gt;= stop_time</code> である場合、経過時間はゼロまたは負数であるため直ちに <code>0</code> を返します。 2. <a class="wiki-source-link" href="../../source/src/include/common/int.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__int_h__pg_sub_s64_overflow.html&quot;}, '*');"><code>pg_sub_s64_overflow</code></a> を用いて <code>stop_time - start_time</code> の引き算を行い、オーバーフローが発生する場合はタイムスタンプの無限大表現とみなして <code>INT_MAX</code> を返します。 3. 計算された差分 <code>diff</code> が、ミリ秒変換時に <code>INT_MAX</code> を超える閾値 (<code>INT_MAX * INT64CONST(1000) - 999</code>) 以上である場合も <code>INT_MAX</code> を返します。 4. それ以外の場合は、<code>diff</code> に <code>999</code> を加算して <code>1000</code> で除算し、マイクロ秒単位の差分をミリ秒単位（切り上げ方向）に変換して返します。</p>
-<h2>関連データ構造</h2>
 <ul>
-<li><code>TimestampTz</code></li>
+<li>まず <code>start_time &gt;= stop_time</code> をチェックし、真の場合は <code>0</code> を返します。</li>
+<li>タイムスタンプの無限大などによる失敗を防ぐため、<a class="wiki-source-link" href="../../source/src/include/common/int.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__int_h__pg_sub_s64_overflow.html&quot;}, '*');"><code>pg_sub_s64_overflow</code></a> を用いて <code>stop_time - start_time</code> のオーバーフロー検出を行います。</li>
+<li>オーバーフローが発生した場合は <code>(long) INT_MAX</code> を返します。</li>
+<li>計算された差分 <code>diff</code> が <code>INT_MAX</code> をミリ秒換算した許容閾値以上である場合も、<code>(long) INT_MAX</code> を返します。</li>
+<li>それ以外の場合は、ミリ秒単位への切り上げに近い丸め処理を行いつつ <code>(long) ((diff + 999) / 1000)</code> を計算して返します。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>ゼロまたは負の経過時間（<code>start_time &gt;= stop_time</code>）が入力された場合は <code>0</code> を返します。</li>
-<li>差分の計算時にオーバーフローが発生した場合は <code>INT_MAX</code> を返します。</li>
-<li>変換後のミリ秒数が <code>INT_MAX</code> を超える場合は <code>INT_MAX</code> にクランプされます。</li>
+<li><code>start_time &gt;= stop_time</code> の境界では、マイナスの経過時間を返す代わりに <code>0</code> が返されます。</li>
+<li>減算時のオーバーフロー、あるいは許容値を超える大きな差分を検出した場合は、エラーを起こさずに <code>INT_MAX</code> にクランプされます。</li>
 </ul><script>
 (function() {
   function notifyParent() {

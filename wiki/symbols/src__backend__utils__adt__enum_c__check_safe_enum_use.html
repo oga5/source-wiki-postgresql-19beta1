@@ -40,76 +40,40 @@
 <li>unsafe conditions, but for <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__now.html&quot;}, '*');">now</a> just raise an exception.</li>
 <p>*/ <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_UNSAFE_NEW_ENUM_VALUE_USAGE), errmsg(&quot;unsafe use of new <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a> \&quot;%s\&quot; of enum type %s&quot;, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">NameStr</a>(en-&gt;enumlabel), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');">format_type_be</a>(en-&gt;enumtypid)), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');">errhint</a>(&quot;New enum values must be committed <a class="wiki-source-link" href="../../source/src/backend/regex/regc_locale.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_locale_c__before.html&quot;}, '*');">before</a> they can be used.&quot;))); } ~~~</p>
 </ul>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/enum.c:62</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>列挙型（enum）の値が安全に使用可能かどうかを検証し、コミットされていない新しい列挙値の不正な使用を検出してエラーを送出する。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
-<li>シグネチャ: <code>static void check_safe_enum_use(HeapTuple enumval_tup)</code></li>
-</ul>
+<p>指定された列挙型エントリ（<code>HeapTuple</code>）の使用が安全かどうかを検証し、未確定または安全でない新しい列挙値の使用である場合にエラーを送出します。</p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>enumval_tup</code>: <code>HeapTuple</code> 型。検証対象の <code>pg_enum</code> 行のヒープタプル。</li>
-<li>出力:</li>
-<li>なし（戻り値 <code>void</code>）。ただし検証に失敗した場合はエラー（<code>ERROR</code>）を送出する。</li>
+<li>入力: <code>HeapTuple enumval_tup</code>（検証対象の <code>pg_enum</code> 行タプル）</li>
+<li>戻り値: なし（<code>void</code>）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>引数 <code>enumval_tup</code> は有効な <code>pg_enum</code> カタログタプルを指していること。</li>
-<li>新しい列挙値は使用される前にコミットされている必要がある（不変条件）。</li>
+<li>引数 <code>enumval_tup</code> は <code>pg_enum</code> カタログの有効なヒープタプルであり、<a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> を通じて <code>Form_pg_enum</code> 構造体へ安全にキャストできること。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **タプル構造体の取得**:</p>
+<p>1. **コミット済みヒントの高速パス確認**:</p>
 <ul>
-<li><code>enumval_tup</code> から <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> マクロを用いて <code>Form_pg_enum</code> 型の構造体ポインタ <code>en</code> を取得する。</li>
-<p>2. **ヒントビットによるコミット済みの高速パス確認**:</p>
-<li><code>HeapTupleHeaderXminCommitted(enumval_tup-&gt;t_data)</code> を評価し、タプルヘッダにコミット済みのヒントが設定されている場合は、そのまま安全とみなして処理を終了する。</li>
-<p>3. **トランザクションID (xmin) の直接確認**:</p>
-<li><code>HeapTupleHeaderGetXmin(enumval_tup-&gt;t_data)</code> を取得し、変数 <code>xmin</code> に格納する。</li>
-<li><code>TransactionIdIsInProgress(xmin)</code> が偽であり、かつ <code>TransactionIdDidCommit(xmin)</code> が真である場合は、トランザクションがコミットされていると判定し、処理を終了する。</li>
-<p>4. **未コミットリストの確認**:</p>
-<li><code>EnumUncommitted(en-&gt;oid)</code> を呼び出し、該当する列挙値が未コミットリストに登録されているか確認する。登録されていない場合は、所有する型よりも短命であり得ないため安全と判断し、処理を終了する。</li>
-<p>5. **例外（エラー）の送出**:</p>
-<li>上記のどの安全条件も満たさない場合、<code>ereport(ERROR, ...)</code> を呼び出して処理を中断する。エラーコードには <code>ERRCODE_UNSAFE_NEW_ENUM_VALUE_USAGE</code> を指定し、ラベル名と型名をフォーマットしたメッセージおよびヒントを付与する。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/enum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/enum.c.html&quot;}, '*');"><code>src/backend/utils/adt/enum.c</code></a> 内の複数箇所（<a class="wiki-source-link" href="../../source/src/backend/utils/adt/enum.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__enum_c__enum_in.html&quot;}, '*');"><code>enum_in</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/enum.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__enum_c__enum_recv.html&quot;}, '*');"><code>enum_recv</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/enum.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__enum_c__enum_range_internal.html&quot;}, '*');"><code>enum_range_internal</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/enum.c.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__enum_c__enum_endpoint.html&quot;}, '*');"><code>enum_endpoint</code></a>）</li>
-<li>※ <code>src/backend/catalog/pg_enum.c:47</code> のコメントに言及がある。</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L341" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderXminCommitted.html&quot;}, '*');"><code>HeapTupleHeaderXminCommitted</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetXmin.html&quot;}, '*');"><code>HeapTupleHeaderGetXmin</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html&quot;}, '*');"><code>TransactionIdIsInProgress</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/transam/transam.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html&quot;}, '*');"><code>TransactionIdDidCommit</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/catalog/pg_enum.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_enum_c__EnumUncommitted.html&quot;}, '*');"><code>EnumUncommitted</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a></li>
-<li><code>errcode</code></li>
-<li><code>errmsg</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L835" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>NameStr</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a></li>
+<li><code>HeapTupleHeaderXminCommitted(enumval_tup-&gt;t_data)</code> を評価し、タプルヘッダにコミット済みヒントが設定されている場合は安全とみなして直ちに処理を終了します。</li>
+<p>2. **直接的なトランザクションID（xmin）の検証**:</p>
+<li><code>HeapTupleHeaderGetXmin(enumval_tup-&gt;t_data)</code> から作成トランザクションの <code>xmin</code> を取得します。</li>
+<li><code>xmin</code> が進行中でなく（<code>!TransactionIdIsInProgress(xmin)</code>）、かつコミットされている（<code>TransactionIdDidCommit(xmin)</code>）場合は安全とみなして終了します。</li>
+<p>3. **未コミット状態のカタログ確認**:</p>
+<li><code>EnumUncommitted(en-&gt;oid)</code> を呼び出し、該当する列挙値が明示的に未コミットとしてリストされているか確認します。</li>
+<li>リストされていない場合は、所有する型より短命であり得ないため安全とみなして終了します。</li>
+<p>4. **安全でない使用のエラー送出**:</p>
+<li>すべての検証を通過しなかった場合、<code>ereport(ERROR, ...)</code> を用いて <code>ERRCODE_UNSAFE_NEW_ENUM_VALUE_USAGE</code> エラーを送出します。この際、列挙値のラベル名（<code>NameStr(en-&gt;enumlabel)</code>）と型名（<code>format_type_be(en-&gt;enumtypid)</code>）を含めたメッセージとヒントを提示します。</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
-<li><code>HeapTuple</code></li>
-<li><code>TransactionId</code></li>
-<li><code>Form_pg_enum</code></li>
+<li><code>HeapTuple</code>: 検証対象のカタログ行を表す構造体。</li>
+<li><code>Form_pg_enum</code>: <code>pg_enum</code> カタログ行のフィールド構造にアクセスするための構造体（<code>oid</code>, <code>enumtypid</code>, <code>enumlabel</code> 等を保持）。</li>
+<li><code>TransactionId</code>: トランザクション識別子。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>**未コミットの新しい列挙値の使用**: トランザクションがコミットされていない新しい列挙値を操作しようとした場合、<code>ERRCODE_UNSAFE_NEW_ENUM_VALUE_USAGE</code> エラー（レベル <code>ERROR</code>）が発生し、トランザクションがアボートまたはエラーハンドリングに移行する。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
+<li>**安全ではない新しい列挙値の使用**:</li>
+<li>トランザクションがコミット済みと判定されず、かつ未コミット列挙値として登録されている値を使用しようとした場合、<code>ERRCODE_UNSAFE_NEW_ENUM_VALUE_USAGE</code> エラー（エラーレベル <code>ERROR</code>）が発生します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

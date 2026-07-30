@@ -20,39 +20,39 @@
 <p>out = <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertToJsonb.html&quot;}, '*');">convertToJsonb</a>(pstate.result); } else if (val-&gt;type == jbvObject || val-&gt;type == jbvArray) { out = <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertToJsonb.html&quot;}, '*');">convertToJsonb</a>(val); } else { <a class="wiki-source-link" href="../../source/src/include/c.h.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">Assert</a>(val-&gt;type == jbvBinary); out = palloc(<a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">VARHDRSZ</a> + val-&gt;val.binary.len); <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__SET_VARSIZE.html&quot;}, '*');">SET_VARSIZE</a>(out, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">VARHDRSZ</a> + val-&gt;val.binary.len); memcpy(<a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA.html&quot;}, '*');">VARDATA</a>(out), val-&gt;val.binary.data, val-&gt;val.binary.len); }</p>
 <p>return out; } ~~~</p>
 <h2>目的</h2>
-<p><code>JsonbValue</code> 構造体表現を評価・変換し、PostgreSQL が保持・返却可能な <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> ポインタ形式に変換する。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
-<li><code>Jsonb *JsonbValueToJsonb(JsonbValue *val)</code></li>
-</ul>
+<p><code>JsonbValue</code> 構造体表現をディスクリートなストレージフォーマットである <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> 形式へ変換します。</p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力: <code>JsonbValue *val</code> （変換対象の JSONB 値表現へのポインタ）</li>
-<li>出力: <code>Jsonb *</code> （変換された可変長 <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> データへのポインタ）</li>
+<li>入力: <code>JsonbValue *val</code>（変換対象の JSONB 値）</li>
+<li>戻り値: <code>Jsonb *</code>（変換されたストレージ用の <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> ポインタ）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>引数 <code>val</code> がバイナリ型 (<code>jbvBinary</code>) である場合、<code>val-&gt;type == jbvBinary</code> のアサーションが成立する。</li>
+<li><code>val</code> がスカラー値の場合、配列にラップされて変換されます。</li>
+<li><code>val-&gt;type</code> が <code>jbvBinary</code> の場合、そのバイナリデータ長にヘッダーサイズを加算したメモリ領域が確保され、中身がコピーされます。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. スカラー値判定分岐 (<code>IsAJsonbScalar(val)</code>):</p>
+<p>1. 入力された <code>JsonbValue *val</code> がスカラー値であるか (<code>IsAJsonbScalar(val)</code>) を判定します。 2. スカラー値の場合:</p>
 <ul>
-<li><code>val</code> がスカラー値の場合、配列としてラップする処理を行う。</li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbInState.html&quot;}, '*');"><code>JsonbInState</code></a> 構造体を初期化し、配列型 (<code>jbvArray</code>) の <code>JsonbValue</code>（<code>rawScalar = true</code>, <code>nElems = 1</code>）を構成する。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__pushJsonbValue.html&quot;}, '*');"><code>pushJsonbValue</code></a> を用いて、順に <code>WJB_BEGIN_ARRAY</code>、要素としての <code>val</code> (<code>WJB_ELEM</code>)、<code>WJB_END_ARRAY</code> をプッシュする。</li>
-<li><code>convertToJsonb(pstate.result)</code> を呼び出して <code>Jsonb *</code> を生成する。</li>
-<p>2. オブジェクトまたは配列型分岐 (<code>val-&gt;type == jbvObject || val-&gt;type == jbvArray</code>):</p>
-<li><code>convertToJsonb(val)</code> を直接呼び出して <code>Jsonb *</code> を生成する。</li>
-<p>3. バイナリ型分岐（上記以外）:</p>
-<li><code>val-&gt;type == jbvBinary</code> であることをアサーションで検証する。</li>
-<li>バイナリ長 (<code>val-&gt;val.binary.len</code>) に基づき、<code>palloc</code> を用いて必要なメモリ領域を割り当てる。</li>
-<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__SET_VARSIZE.html&quot;}, '*');"><code>SET_VARSIZE</code></a> で可変長ヘッダサイズを設定する。</li>
-<li><code>memcpy</code> を用いて <code>VARDATA(out)</code> へバイナリデータをコピーする。</li>
-<p>4. 最終的に生成された <code>Jsonb *out</code> を返す。</p>
+<li>要素数が 1 で <code>rawScalar</code> が有効な一時的配列用の <code>JsonbValue</code>（<code>scalarArray</code>）を構築します。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__pushJsonbValue.html&quot;}, '*');"><code>pushJsonbValue</code></a> を用いて、配列の開始、要素（<code>val</code>）、配列の終了を <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbInState.html&quot;}, '*');"><code>JsonbInState</code></a> に順次プッシュします。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertToJsonb.html&quot;}, '*');"><code>convertToJsonb</code></a> を呼び出して <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> 構造体を生成します。</li>
+<p>3. オブジェクト (<code>jbvObject</code>) または配列 (<code>jbvArray</code>) の場合:</p>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1674" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__convertToJsonb.html&quot;}, '*');"><code>convertToJsonb</code></a> を直接呼び出して <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a> 構造体を生成します。</li>
+<p>4. その他の場合（バイナリ表現）:</p>
+<li>アサーションにより <code>val-&gt;type == jbvBinary</code> であることを検証します。</li>
+<li><code>VARHDRSZ + val-&gt;val.binary.len</code> 分のメモリを <code>palloc</code> で割り当て、可変長ヘッダーサイズを設定した後、バイナリデータをコピーします。</li>
+<p>5. 生成またはコピーされた <code>Jsonb *out</code> を返します。</p>
+</ul>
+<h2>関連データ構造</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbInState.html&quot;}, '*');"><code>JsonbInState</code></a></li>
+<li><code>JsonbValue</code></li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li><code>val-&gt;type</code> がスカラー、オブジェクト、配列、バイナリのいずれにも該当しない不正な値であり、かつ <code>jbvBinary</code> 以外である場合、<code>Assert(val-&gt;type == jbvBinary)</code> のアサーションにより失敗する。</li>
+<li><code>val-&gt;type</code> がスカラー、オブジェクト、配列、バイナリのいずれでもない場合、<code>jbvBinary</code> のアサーションに失敗して処理が中断されます。</li>
 </ul><script>
 (function() {
   function notifyParent() {

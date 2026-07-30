@@ -15,35 +15,22 @@
 <h3>ソース抜粋</h3>
 <p>~~~c Datum <a class="wiki-source-link" href="../../source/src/backend/utils/adt/quote.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__quote_c__quote_ident.html&quot;}, '*');">quote_ident</a>(PG_FUNCTION_ARGS) { <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">text</a>	   *t = <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_GETARG_TEXT_PP</a>(0); const char *qstr; char	   *str;</p>
 <p>str = <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;}, '*');">text_to_cstring</a>(t); qstr = quote_identifier(str); <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_RETURN_TEXT_P</a>(<a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');">cstring_to_text</a>(qstr)); } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>ファイル位置: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/quote.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/quote.c.html&quot;}, '*');"><code>src/backend/utils/adt/quote.c</code></a> の 24 行目</li>
-<li>シンボル種別: 関数 (<code>Datum quote_ident(PG_FUNCTION_ARGS)</code>)</li>
-</ul>
 <h2>目的</h2>
-<p>SQL文中で安全に使用できるように入力された識別子を適切にクォート（必要に応じてダブルクォートで囲むなど）し、PostgreSQLの <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型の値として返す。</p>
-<h2>シグネチャまたは形状</h2>
-<pre><code>Datum quote_ident(PG_FUNCTION_ARGS)</code></pre>
+<p>PostgreSQLのSQL関数インタフェースを介して、入力された識別子（テキスト型）をSQL識別子として適切に引用符で囲むか、必要に応じてエスケープしたテキスト型として返します。</p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力: </li>
-<li><code>PG_FUNCTION_ARGS</code> マクロ経由で渡される PostgreSQL 関数引数。第1引数として <code>text *t</code>（<code>PG_GETARG_TEXT_PP(0)</code> により取得）を受け取る。</li>
-<li>出力: </li>
-<li>戻り値の型: <code>Datum</code></li>
-<li>クォート処理済みの識別子を表す <code>text *</code> 型の値を <code>PG_RETURN_TEXT_P()</code> マクロを介して返す。</li>
+<li>入力: <code>PG_FUNCTION_ARGS</code>（内部の関数マネージャ経由で渡される <code>text *</code> 型の識別子引数。インデックス 0）</li>
+<li>戻り値: <code>Datum</code>（引用符処理および必要に応じたエスケープが適用された結果の <code>text *</code> 型データ）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>引数として有効な <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型のポインタが渡されること。</li>
+<li>引数として渡される <code>text *</code> は <code>PG_GETARG_TEXT_PP(0)</code> によりポインタ形式で安全に取得されます。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>PG_GETARG_TEXT_PP(0)</code> を使用して、第1引数から <code>text *t</code> を取得する。 2. <code>text_to_cstring(t)</code> を呼び出して、入力された <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型のデータを null 終端の C 文字列 (<code>char *str</code>) に変換する。 3. <code>quote_identifier(str)</code> を呼び出して、C 文字列の識別子に対するクォート処理を行い、結果の文字列ポインタ (<code>const char *qstr</code>) を得る。 4. <code>cstring_to_text(qstr)</code> を呼び出して、クォート済み C 文字列を再び PostgreSQL の <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型に変換する。 5. <code>PG_RETURN_TEXT_P(...)</code> マクロを使用して、変換された <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型のデータを <code>Datum</code> として返す。</p>
+<p>1. <code>PG_GETARG_TEXT_PP(0)</code> を用いて、関数引数から入力の <code>text *</code> 型の値を取得します。 2. <code>text_to_cstring(t)</code> を呼び出し、入力された <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型データをC言語のヌル終端文字列（<code>char *</code>）に変換します。 3. <code>quote_identifier(str)</code> を呼び出し、識別子として安全に利用できるように必要に応じた引用符の付与やエスケープ処理を行います。 4. <code>cstring_to_text(qstr)</code> を用いて、結果のC文字列を再びPostgreSQLの <code>text *</code> 型へ変換します。 5. <code>PG_RETURN_TEXT_P(...)</code> マクロを介して、変換された <code>text *</code> データを <code>Datum</code> として返却します。</p>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: </li>
-<li>直接的なコード上の証拠として、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/quote.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/quote.c.html&quot;}, '*');"><code>src/backend/utils/adt/quote.c</code></a> 内で定義されている。</li>
-<li>ツール所見の参照情報によると、<a class="wiki-source-link" href="../../source/contrib/dblink/dblink.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/dblink/dblink.c.html&quot;}, '*');"><code>contrib/dblink/dblink.c</code></a>、<a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_dump.c.html&quot;}, '*');"><code>src/bin/pg_dump/pg_dump.c</code></a>、<a class="wiki-source-link" href="../../source/src/bin/psql/describe.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/psql/describe.c.html&quot;}, '*');"><code>src/bin/psql/describe.c</code></a> などのSQLクエリや関数呼び出しで参照・利用されている可能性がある。</li>
-<li>呼び出し先: </li>
+<li>呼び出し先:</li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;}, '*');"><code>text_to_cstring</code></a></li>
 <li><code>quote_identifier</code></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a></li>
@@ -56,11 +43,7 @@
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>サプライされたソース抜粋の範囲内では、明示的なエラーチェックや分岐処理は記述されていない。基底の関数 (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;}, '*');"><code>text_to_cstring</code></a>、<code>quote_identifier</code>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a>) の失敗モードに依存する。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
+<li>入力引数が NULL の場合、<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_TEXT_PP</code></a> や後続の処理における関数呼び出し規約やマクロの挙動に依存します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

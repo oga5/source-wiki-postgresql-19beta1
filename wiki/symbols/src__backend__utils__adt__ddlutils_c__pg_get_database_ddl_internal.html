@@ -32,82 +32,61 @@
 <p><a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');">initStringInfo</a>(&amp;buf);</p>
 <p>/* --- Build CREATE DATABASE <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__statement.html&quot;}, '*');">statement</a> --- */ <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');">appendStringInfo</a>(&amp;buf, &quot;CREATE DATABASE %s&quot;, quote_identifier(<a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/streamutil.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/streamutil.c.html&quot;}, '*');">dbname</a>));</p>
 <p>/* ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/ddlutils.c:856</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>指定されたデータベースのOIDに基づいて、そのデータベースを作成・設定するためのSQL文（<code>CREATE DATABASE</code> や <code>ALTER DATABASE</code>、データベース固有の設定）を構築し、文のリストとして返します。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
-<li>シグネチャ: <code>static List * pg_get_database_ddl_internal(Oid dbid, bool pretty, bool no_owner, bool no_tablespace)</code></li>
-</ul>
+<p>指定されたデータベースのOIDに対応する <code>CREATE DATABASE</code> 文および関連する <code>ALTER DATABASE</code> 文・設定ステートメント群を生成し、リストとして返します。</p>
 <h2>入力と出力</h2>
 <ul>
 <li>引数:</li>
 <li><code>Oid dbid</code>: 対象データベースのOID</li>
-<li><code>bool pretty</code>: 整形出力を有効にするかどうかのフラグ</li>
-<li><code>bool no_owner</code>: 所有者設定の出力を抑制するフラグ</li>
-<li><code>bool no_tablespace</code>: テーブルスペース設定の出力を抑制するフラグ</li>
+<li><code>bool pretty</code>: フォーマット時に見やすいインデントや改行を適用するかどうか</li>
+<li><code>bool no_owner</code>: オーナー指定（<code>OWNER TO</code>）を含めない場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a></li>
+<li><code>bool no_tablespace</code>: テーブルスペース指定を含めない場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a></li>
 <li>戻り値:</li>
-<li><code>List *</code>: 生成されたSQL文（文字列）を格納したリスト</li>
+<li><code>List *</code>: 生成されたSQL文（文字列の <code>palloc</code> 済みポインタ）を保持するリスト</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>対象データベースが存在していること。</li>
-<li>実行ユーザーが対象データベースに対する接続権限 (<a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ACL_CONNECT</code></a>) を保持していること。</li>
-<li>対象データベースが無効な状態（<a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L3235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__database_is_invalid_form.html&quot;}, '*');"><code>database_is_invalid_form</code></a> が真）ではないこと。</li>
-<li>テンプレートデータベースである <code>template0</code> および <code>template1</code> ではないこと。</li>
+<li>対象データベースが存在しない場合、あるいはシステムデータベース（<code>template0</code> や <code>template1</code>）である場合、または無効なフォームの状態にある場合はエラーとなります。</li>
+<li>呼び出し元ユーザーは対象データベースに対する接続権限（<a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ACL_CONNECT</code></a>）を持っている必要があります。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **システムキャッシュからの取得と検証**:</p>
+<p>1. **データベース情報の取得と検証**:</p>
 <ul>
-<li><code>DATABASEOID</code> システムキャッシュから <code>dbid</code> に該当するタプルを取得する。タプルが存在しない場合は <code>ERRCODE_UNDEFINED_OBJECT</code> エラーを送出する。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L3879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclcheck.html&quot;}, '*');"><code>object_aclcheck</code></a> を用いて、現在のユーザーが対象データベースに対する <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ACL_CONNECT</code></a> 権限を持っているか検証し、持っていない場合は <a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error.html&quot;}, '*');"><code>aclcheck_error</code></a> を呼び出す。</li>
-<li>取得した <code>pg_database</code> タプルが不正な状態である場合や、データベース名が <code>template0</code> または <code>template1</code> である場合はエラーを送出する。</li>
-<p>2. **<code>CREATE DATABASE</code> 文の構築**:</p>
-<li>データベース名やエンコーディング、ロケールプロバイダ、照合順序、文字セット、ロケール、ICU設定、テーブルスペースのオプションを収集し、<code>CREATE DATABASE</code> 文を構築してリストに追加する。</li>
-<li>テーブルスペースについては、<code>no_tablespace</code> が偽であり、かつデフォルト（<code>pg_default</code>）以外の有効なテーブルスペースが指定されている場合に出力する。</li>
-<p>3. **<code>ALTER DATABASE</code> 文（属性設定）の構築**:</p>
-<li><code>no_owner</code> が偽であり有効な所有者OIDが存在する場合、<code>ALTER DATABASE ... OWNER TO ...</code> 文を追加する。</li>
-<li>接続制限 (<code>CONNECTION LIMIT</code>) が設定されている場合は <code>ALTER DATABASE ... CONNECTION LIMIT = ...</code> 文を追加する。</li>
-<li>テンプレートフラグ (<code>IS_TEMPLATE</code>) や接続許可フラグ (<code>ALLOW_CONNECTIONS</code>) の状態に応じて対応する <code>ALTER DATABASE</code> 文を追加する。</li>
-<li>システムキャッシュを解放する。</li>
-<p>4. **データベース単位のロール設定のスキャン**:</p>
-<li><code>pg_db_role_setting</code> テーブルをスキャンし、指定された <code>dbid</code> に紐づくデータベース全体のパラメータ設定（<code>setrole = 0</code>）を取得する。</li>
-<li>各設定項目を解析し、<code>ALTER DATABASE ... SET ... TO ...</code> 文を構築してステートメントリストに追加する。</li>
-<p>5. **クリーンアップと返却**:</p>
-<li>スキャンで使用したリソースを解放し、構築したSQL文のリストを返す。</li>
+<li><code>DATABASEOID</code> システムキャッシュから <code>dbid</code> に一致する <code>pg_database</code> タプルを取得します。取得できない場合はエラーをスローします。</li>
+<li>データベースに対する <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>ACL_CONNECT</code></a> 権限をチェックし、持っていなければエラーを報告します。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L3235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__database_is_invalid_form.html&quot;}, '*');"><code>database_is_invalid_form</code></a> を用いて、無効な状態のデータベースではないかを検証します。</li>
+<li>データベース名が <code>template0</code> または <code>template1</code> のシステムデータベースである場合は、DDL生成をサポートしないためエラーをスローします。</li>
 </ul>
-<h2>呼び出し元と呼び出し先</h2>
+<p>2. **<code>CREATE DATABASE</code> ステートメントの構築**:</p>
 <ul>
-<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/ddlutils.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ddlutils_c__pg_get_database_ddl.html&quot;}, '*');"><code>pg_get_database_ddl</code></a></li>
-<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html&quot;}, '*');"><code>SearchSysCache1</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L3879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__object_aclcheck.html&quot;}, '*');"><code>object_aclcheck</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L469" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserId.html&quot;}, '*');"><code>GetUserId</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error.html&quot;}, '*');"><code>aclcheck_error</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_database_name.html&quot;}, '*');"><code>get_database_name</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L3235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__database_is_invalid_form.html&quot;}, '*');"><code>database_is_invalid_form</code></a>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');"><code>appendStringInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/ddlutils.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ddlutils_c__append_ddl_option.html&quot;}, '*');"><code>append_ddl_option</code></a>, <code>pg_encoding_to_char</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/quote.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__quote_c__quote_literal_cstr.html&quot;}, '*');"><code>quote_literal_cstr</code></a>, <code>collprovider_name</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttr.html&quot;}, '*');"><code>SysCacheGetAttr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/tablespace.c.html#L1485" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablespace_c__get_tablespace_name.html&quot;}, '*');"><code>get_tablespace_name</code></a>, <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;}, '*');"><code>pg_strcasecmp</code></a>, <code>quote_identifier</code>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L241" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfoChar.html&quot;}, '*');"><code>appendStringInfoChar</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L989" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetUserNameFromId.html&quot;}, '*');"><code>GetUserNameFromId</code></a>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__resetStringInfo.html&quot;}, '*');"><code>resetStringInfo</code></a>, <code>pfree</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;}, '*');"><code>ReleaseSysCache</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/scankey.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__scankey_c__ScanKeyInit.html&quot;}, '*');"><code>ScanKeyInit</code></a>, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/genam.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__systable_beginscan.html&quot;}, '*');"><code>systable_beginscan</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/genam.c.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__systable_getnext.html&quot;}, '*');"><code>systable_getnext</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__heap_getattr.html&quot;}, '*');"><code>heap_getattr</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetDescr</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/array.h.html&quot;}, '*');"><code>DatumGetArrayTypePCopy</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L3704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__deconstruct_array_builtin.html&quot;}, '*');"><code>deconstruct_array_builtin</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>TextDatumGetCString</code></a>, <code>strchr</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/ddlutils.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__ddlutils_c__append_guc_value.html&quot;}, '*');"><code>append_guc_value</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/genam.c.html#L603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__systable_endscan.html&quot;}, '*');"><code>systable_endscan</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a></li>
+<li>データベース名とテンプレート（<code>WITH TEMPLATE = template0</code>）を基にバッファへ書き込みます。</li>
+<li>エンコーディング、ロケールプロバイダー、コレーション、Cタイプ、ビルトイン/ICUロケール、ICUルールなどのオプションを順次追加します。</li>
+<li><code>no_tablespace</code> が偽で有効なテーブルスペースかつ <code>pg_default</code> でない場合は <code>TABLESPACE</code> オプションを追加します。</li>
+<li>文末に <code>;</code> を付与してステートメントリストへ追加します。</li>
 </ul>
-<h2>関連データ構造</h2>
+<p>3. **付加的な属性に対する <code>ALTER DATABASE</code> ステートメントの構築**:</p>
 <ul>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/acl.h.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__acl_h__AclResult.html&quot;}, '*');"><code>AclResult</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__array_h__ArrayType.html&quot;}, '*');"><code>ArrayType</code></a></li>
-<li><code>Datum</code></li>
-<li><code>Form_pg_database</code></li>
-<li><code>HeapTuple</code></li>
-<li><code>List</code></li>
-<li><code>Oid</code></li>
-<li><code>Relation</code></li>
-<li><code>ScanKeyData</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/lib/stringinfo.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__stringinfo_h__StringInfoData.html&quot;}, '*');"><code>StringInfoData</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/genam.h.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__genam_h__SysScanDesc.html&quot;}, '*');"><code>SysScanDesc</code></a></li>
+<li><code>no_owner</code> が偽で有効なデータベース所有者（<code>datdba</code>）が存在する場合は <code>ALTER DATABASE ... OWNER TO ...</code> 文を追加します。</li>
+<li>コネクション数制限（<code>datconnlimit</code> が <code>-1</code> 以外）、テンプレートフラグ（<code>datistemplate</code>）、接続許可フラグ（<code>datallowconn</code>）の各状態に応じて対応する <code>ALTER DATABASE</code> 文を追加します。</li>
+<li>キャッシュタプルを解放します。</li>
+</ul>
+<p>4. **データベース固有のGUC設定の処理**:</p>
+<ul>
+<li><code>pg_db_role_setting</code> リレーションをスキャンし、指定データベース（<code>setdatabase = dbid</code>, <code>setrole = 0</code>）に関連付けられた設定を取得します。</li>
+<li>取得した設定配列（<code>setconfig</code>）の各要素を分解し、<code>name=value</code> のペアから <code>ALTER DATABASE ... SET ... TO ...;</code> 文を生成してステートメントリストに追加します。</li>
+</ul>
+<p>5. **クリーンアップと終了**:</p>
+<ul>
+<li>スキャンおよびリレーションをクローズし、ローカルの作業用メモリ（バッファやデータベース名文字列）を解放した上で、生成されたステートメントリストを返します。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>存在しないデータベースOIDが指定された場合、<code>ERRCODE_UNDEFINED_OBJECT</code> エラーが発生する。</li>
-<li>接続権限がない場合、アクセス権限エラーが発生する。</li>
-<li>無効な状態のデータベースに対してDDL生成を試みた場合、<code>ERRCODE_OBJECT_NOT_IN_PREREQUISITE_STATE</code> エラーが発生する。</li>
-<li><code>template0</code> または <code>template1</code> を対象とした場合、<code>ERRCODE_RESERVED_NAME</code> エラーが発生する。</li>
-<li>テーブルスペースが存在しない場合（同時削除等）、<code>ERRCODE_UNDEFINED_OBJECT</code> エラーが発生する。</li>
-<li>サポートされていないロケールプロバイダが指定されている場合、<code>ERRCODE_INVALID_OBJECT_DEFINITION</code> エラーが発生する。</li>
+<li>対象データベースのOIDが存在しない場合、<code>ERRCODE_UNDEFINED_OBJECT</code> エラーが発生します。</li>
+<li>ユーザーに接続権限がない場合、権限チェックエラー（<a class="wiki-source-link" href="../../source/src/backend/catalog/aclchk.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__aclchk_c__aclcheck_error.html&quot;}, '*');"><code>aclcheck_error</code></a>）が発生します。</li>
+<li>データベースが無効な状態である場合、<code>ERRCODE_OBJECT_NOT_IN_PREREQUISITE_STATE</code> エラーが発生します。</li>
+<li>対象が <code>template0</code> または <code>template1</code> の場合、<code>ERRCODE_RESERVED_NAME</code> エラーが発生します。</li>
+<li>ロケールプロバイダーの値が認識できないものである場合、<code>ERRCODE_INVALID_OBJECT_DEFINITION</code> エラーが発生します。</li>
+<li>テーブルスペースのOIDが存在しない（並行して削除された可能性がある）場合、<code>ERRCODE_UNDEFINED_OBJECT</code> エラーが発生します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

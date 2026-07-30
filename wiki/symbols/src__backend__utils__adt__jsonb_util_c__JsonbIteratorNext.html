@@ -40,63 +40,49 @@
 <p><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/jsonb.h.html&quot;}, '*');">JBE_ADVANCE_OFFSET</a>((*it)-&gt;curDataOffset, (*it)-&gt;children[(*it)-&gt;curIndex]); (*it)-&gt;curIndex++;</p>
 <p>if (!<a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/jsonb.h.html&quot;}, '*');">IsAJsonbScalar</a>(val) &amp;&amp; !skipNested) { /* Recurse into container. */ ~~~</p>
 <h2>目的</h2>
-<p><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIterator.html&quot;}, '*');"><code>JsonbIterator</code></a> を進めながら、JSONB コンテナ（配列やオブジェクト）内の要素やキー、値を順次走査して返す。</p>
+<p>JSONBイテレータを進めて次のトークンを取得し、対応するJSONB値を抽出する。</p>
 <h2>入力と出力</h2>
 <ul>
-<li>引数:</li>
-<li><code>JsonbIterator **it</code>: 走査状態を保持するイテレータへのポインタのポインタ</li>
-<li><code>JsonbValue *val</code>: 現在の要素情報を格納する <code>JsonbValue</code> 構造体へのポインタ</li>
-<li><code>bool skipNested</code>: ネストしたコンテナ内部へ再帰的に潜り込まずにスキップするかどうかを示すフラグ</li>
+<li>入力:</li>
+<li><code>JsonbIterator **it</code>: 走査対象のイテレータへのポインタ。</li>
+<li><code>JsonbValue *val</code>: 現在の要素またはコンテナ情報を格納する値構造体へのポインタ。</li>
+<li><code>bool skipNested</code>: 子コンテナへの再帰的な突入をスキップするかどうかを示すフラグ。</li>
 <li>戻り値:</li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIteratorToken.html&quot;}, '*');"><code>JsonbIteratorToken</code></a>: 走査トークン（<code>WJB_DONE</code>, <code>WJB_BEGIN_ARRAY</code>, <code>WJB_END_ARRAY</code>, <code>WJB_ELEM</code>, <code>WJB_BEGIN_OBJECT</code>, <code>WJB_END_OBJECT</code>, <code>WJB_KEY</code>, <code>WJB_VALUE</code> など）</li>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIteratorToken.html&quot;}, '*');"><code>JsonbIteratorToken</code></a>: 走査状態やトークン種別（<code>WJB_DONE</code>, <code>WJB_BEGIN_ARRAY</code>, <code>WJB_END_ARRAY</code>, <code>WJB_ELEM</code>, <code>WJB_BEGIN_OBJECT</code>, <code>WJB_KEY</code>, <code>WJB_VALUE</code>, <code>WJB_END_OBJECT</code> 等）。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>*it</code> が <code>NULL</code> の場合、<code>val-&gt;type</code> に <code>jbvNull</code> が設定され、<code>WJB_DONE</code> が返される。</li>
-<li>オブジェクトのキーを処理する際、取得された値の型が文字列（<code>jbvString</code>）ではない場合はエラーとなる。</li>
+<li>引数のイテレータポインタ <code>*it</code> が <code>NULL</code> の場合、<code>val-&gt;type</code> に <code>jbvNull</code> が設定され <code>WJB_DONE</code> が返される。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **初期チェック**:</p>
+<p>1. <code>*it</code> が <code>NULL</code> であるかを検査し、該当する場合は <code>val-&gt;type = jbvNull</code> として <code>WJB_DONE</code> を返す。 2. <code>recurse</code> ラベルを起点として、現在位置のイテレータ状態（<code>((*it)-&gt;state)</code>）に基づき以下のスイッチ処理を行う：</p>
 <ul>
-<li><code>*it</code> が <code>NULL</code> の場合、<code>val-&gt;type = jbvNull</code> を設定して <code>WJB_DONE</code> を返す。</li>
-<p>2. **状態分岐 (<code>recurse:</code> ラベル)**:</p>
 <li><code>JBI_ARRAY_START</code>:</li>
-<li><code>val-&gt;type</code> を <code>jbvArray</code> に設定し、要素数、スカラーフラグを設定する。</li>
-<li>インデックスやオフセットを初期化し、状態を <code>JBI_ARRAY_ELEM</code> に更新して <code>WJB_BEGIN_ARRAY</code> を返す。</li>
+<li><code>val-&gt;type</code> を <code>jbvArray</code> に設定し、要素数やスカラーフラグをイテレータから反映する。</li>
+<li>インデックスやオフセット関連の状態変数を初期化し、状態を <code>JBI_ARRAY_ELEM</code> に更新して <code>WJB_BEGIN_ARRAY</code> を返す。</li>
 <li><code>JBI_ARRAY_ELEM</code>:</li>
-<li>現在のインデックス (<code>curIndex</code>) が要素数 (<code>nElems</code>) に達している場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__freeAndGetParent.html&quot;}, '*');"><code>freeAndGetParent</code></a> を使って親イテレータに戻し、<code>val-&gt;type = jbvNull</code> を設定して <code>WJB_END_ARRAY</code> を返す。</li>
-<li>達していない場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> で現在の要素を <code>val</code> に読み込み、データオフセットを進めてインデックスをインクリメントする。</li>
-<li><code>skipNested</code> が偽かつ要素がスカラーでない場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__iteratorFromContainer.html&quot;}, '*');"><code>iteratorFromContainer</code></a> で子コンテナのイテレータを取得し、<code>recurse</code> ラベルへジャンプする。</li>
+<li>すでに全要素を処理し終えている場合は、親イテレータを取得して <code>*it</code> を更新し、<code>val-&gt;type = jbvNull</code> として <code>WJB_END_ARRAY</code> を返す。</li>
+<li>未処理の要素がある場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> を用いて値を抽出し、データオフセットを進めてインデックスをインクリメントする。</li>
+<li>抽出された値がスカラーではなく、かつ <code>skipNested</code> が偽である場合は、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__iteratorFromContainer.html&quot;}, '*');"><code>iteratorFromContainer</code></a> により子コンテナ用の子イテレータを生成して <code>*it</code> を置き換え、<code>recurse</code> へジャンプする。</li>
 <li>それ以外の場合は <code>WJB_ELEM</code> を返す。</li>
 <li><code>JBI_OBJECT_START</code>:</li>
-<li><code>val-&gt;type</code> を <code>jbvObject</code> に設定し、ペア数 (<code>nElems</code>)、値オフセットを設定する。</li>
-<li>状態を <code>JBI_OBJECT_KEY</code> に更新して <code>WJB_BEGIN_OBJECT</code> を返す。</li>
+<li><code>val-&gt;type</code> を <code>jbvObject</code> に設定し、ペア数を反映する。</li>
+<li>インデックスとデータオフセットを初期化し、値オフセットを <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getJsonbOffset.html&quot;}, '*');"><code>getJsonbOffset</code></a> で取得して設定後、状態を <code>JBI_OBJECT_KEY</code> に更新して <code>WJB_BEGIN_OBJECT</code> を返す。</li>
 <li><code>JBI_OBJECT_KEY</code>:</li>
-<li>現在のインデックスがペア数に達している場合、親イテレータに戻し、<code>val-&gt;type = jbvNull</code> を設定して <code>WJB_END_OBJECT</code> を返す。</li>
-<li>達していない場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> でキーを取得する。取得した型が <code>jbvString</code> でなければエラーとする。</li>
+<li>全ペアを処理し終えている場合は、親イテレータを取得して <code>*it</code> を更新し、<code>val-&gt;type = jbvNull</code> として <code>WJB_END_OBJECT</code> を返す。</li>
+<li>未処理のペアがある場合、キーを <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> で取得する。取得した値の型が文字列（<code>jbvString</code>）でない場合はエラーとする。</li>
 <li>状態を <code>JBI_OBJECT_VALUE</code> に更新して <code>WJB_KEY</code> を返す。</li>
 <li><code>JBI_OBJECT_VALUE</code>:</li>
-<li>状態を <code>JBI_OBJECT_KEY</code> に戻す。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> で値を取得し、データオフセットおよび値オフセットを進めてインデックスをインクリメントする。</li>
-<li><code>skipNested</code> が偽かつ値がスカラーでない場合、子イテレータを取得して <code>recurse</code> へジャンプする。</li>
+<li>状態を <code>JBI_OBJECT_KEY</code> に戻し、対応するオブジェクトの値を <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a> で取得する。</li>
+<li>データオフセットと値オフセットを進め、インデックスをインクリメントする。</li>
+<li>値がコンテナであり、かつ <code>skipNested</code> が偽である場合は、子イテレータを生成して <code>*it</code> を置き換え、<code>recurse</code> へジャンプする。</li>
 <li>それ以外の場合は <code>WJB_VALUE</code> を返す。</li>
-<p>3. **無効な状態**:</p>
-<li>上記のどの状態にも一致しない場合、エラー (<code>elog(ERROR)</code>) を発生させる。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__freeAndGetParent.html&quot;}, '*');"><code>freeAndGetParent</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__fillJsonbValue.html&quot;}, '*');"><code>fillJsonbValue</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__getJsonbOffset.html&quot;}, '*');"><code>getJsonbOffset</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L1125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__iteratorFromContainer.html&quot;}, '*');"><code>iteratorFromContainer</code></a></li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIterator.html&quot;}, '*');"><code>JsonbIterator</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIteratorToken.html&quot;}, '*');"><code>JsonbIteratorToken</code></a></li>
-<li><code>JsonbValue</code></li>
+<p>3. 想定外のイテレータ状態に遭遇した場合は、エラー（<code>elog(ERROR)</code>）を送出する。</p>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>イテレータが無効な状態（定義された <code>JBI_*</code> 状態以外）にある場合、<code>elog(ERROR)</code> により処理が中断される。</li>
-<li>オブジェクトのキーとして予期しない JSONB 型（文字列以外）が検出された場合、<code>elog(ERROR)</code> により中断される。</li>
+<li>オブジェクトのキーとして期待される値の型が文字列（<code>jbvString</code>）でなかった場合、<code>elog(ERROR)</code> により異常終了する。</li>
+<li>定義されていない不正なイテレータ状態に陥った場合、<code>elog(ERROR)</code> により異常終了する。</li>
 </ul><script>
 (function() {
   function notifyParent() {

@@ -30,76 +30,59 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>入力された文字列 (<code>string</code>) の先頭および/または末尾から、指定された文字セット (<code>set</code>) に含まれる文字を除去（トリム）し、結果を新しい <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型として返します。マルチバイトエンコーディングとシングルバイトエンコーディングの両方に対応しています。</p>
+<p>入力文字列の先頭および／または末尾から、指定された文字セットに含まれる文字を削除（トリム）し、結果を新しい <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型として返します。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>static text * dotrim(const char *string, int stringlen, const char *set, int setlen, bool doltrim, bool dortrim)</code></pre>
+<ul>
+<li>シグネチャ: <code>static text * dotrim(const char *string, int stringlen, const char *set, int setlen, bool doltrim, bool dortrim)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
-<li>**引数**:</li>
-<li><code>const char *string</code>: トリム対象の文字列のポインタ</li>
+<li>引数:</li>
+<li><code>const char *string</code>: 対象文字列のポインタ</li>
 <li><code>int stringlen</code>: 対象文字列のバイト長</li>
-<li><code>const char *set</code>: 除去する文字セットの文字列ポインタ</li>
-<li><code>int setlen</code>: 文字セットのバイト長</li>
+<li><code>const char *set</code>: 削除対象文字セットのポインタ</li>
+<li><code>int setlen</code>: 削除対象文字セットのバイト長</li>
 <li><code>bool doltrim</code>: 先頭のトリムを行うかどうか</li>
 <li><code>bool dortrim</code>: 末尾のトリムを行うかどうか</li>
-<li>**戻り値**:</li>
-<li><code>static text *</code>: トリム後の文字列を格納した新しい <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> 型ポインタ</li>
+<li>戻り値: <code>text *</code>: トリム後の文字列を格納した新しい <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> ポインタ</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>stringlen &gt; 0</code> かつ <code>setlen &gt; 0</code> であること。どちらか一方が空の場合、トリム処理は行われず元の文字列部分がそのまま返されます。</li>
-<li>マルチバイトエンコーディングの場合、データベースの最大文字長が <code>1</code> より大きいため、文字境界を正しく識別するためのポインタ配列と文字長配列が構築されます。</li>
+<li><code>string</code> および <code>set</code> が有効な文字列ポインタであり、それぞれの長さが渡されること。</li>
+<li>データベースのエンコーディング最大長に応じて、マルチバイト処理とシングルバイト処理の分岐を行う。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **初期チェック**:</p>
+<p>1. **早期リターン評価**:</p>
 <ul>
-<li><code>stringlen &gt; 0</code> かつ <code>setlen &gt; 0</code> かどうかを判定します。条件を満たさない場合はトリム処理をスキップします。</li>
-<p>2. **エンコーディング分岐**:</p>
-<li><code>pg_database_encoding_max_length() &gt; 1</code>（マルチバイトエンコーディング）の場合:</li>
-<li><code>string</code> 内の各文字の開始位置ポインタと文字長を保持する配列 (<code>stringchars</code>, <code>stringmblen</code>) を <code>palloc</code> で割り当て、<a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_mblen_range.html&quot;}, '*');"><code>pg_mblen_range</code></a> を用いて走査・構築します。</li>
-<li><code>set</code> 内の各文字の開始位置ポインタと文字長を保持する配列 (<code>setchars</code>, <code>setmblen</code>) 同様に <code>palloc</code> で割り当てて構築します。</li>
+<li><code>stringlen &gt; 0</code> かつ <code>setlen &gt; 0</code> の両方が真である場合のみトリム処理を実行する。それ以外の場合は入力をそのまま <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text_with_len.html&quot;}, '*');"><code>cstring_to_text_with_len</code></a> に渡す。</li>
+<p>2. **マルチバイトエンコーディング処理 (<code>pg_database_encoding_max_length() &gt; 1</code>)**:</p>
+<li>文字列とセットのそれぞれについて、ポインタ配列 (<code>stringchars</code>, <code>setchars</code>) と文字長配列 (<code>stringmblen</code>, <code>setmblen</code>) を <code>palloc</code> で割り当てる。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_mblen_range.html&quot;}, '*');"><code>pg_mblen_range</code></a> を用いて文字列およびセットを1文字ずつ走査し、各文字の開始位置とバイト長を配列に格納する。</li>
 <li><code>doltrim</code> が真の場合:</li>
-<li>先頭から順に文字を取り出し、<code>setchars</code> 内のいずれかの文字と一致（バイト長と内容が一致）するか検証します。一致する場合は対象文字列のポインタを進め、インデックスを進めて文字数を減らし、一致しなくなるまでループを継続します。</li>
+<li>先頭から順に文字を走査し、<code>setchars</code> 内のいずれかの文字とバイト長および内容 (<code>memcmp</code>) が一致する間、開始位置を進め、対象長と残りの文字数を減算する。一致しない文字が現れた時点でループを抜ける。</li>
 <li><code>dortrim</code> が真の場合:</li>
-<li>末尾から順に文字を取り出し、<code>setchars</code> 内のいずれかの文字と一致するか検証します。一致する場合は残りの文字数を減らし、一致しなくなるまでループを継続します。</li>
-<li>割り当てた4つの配列 (<code>stringchars</code>, <code>stringmblen</code>, <code>setchars</code>, <code>setmblen</code>) を <code>pfree</code> で解放します。</li>
-<li>シングルバイトエンコーディングの場合（マルチバイトではない場合）:</li>
-<li>メモリ割り当てのオーバーヘッドを避け、直接ポインタとインデックス操作を行って文字比較を行います。</li>
+<li>末尾から順に文字を走査し、<code>setchars</code> 内のいずれかの文字と一致する間、対象長と残りの文字数を減算する。一致しない文字が現れた時点でループを抜ける。</li>
+<li>割り当てた各配列 (<code>stringchars</code>, <code>stringmblen</code>, <code>setchars</code>, <code>setmblen</code>) を <code>pfree</code> で解放する。</li>
+<p>3. **シングルバイトエンコーディング処理 (<code>pg_database_encoding_max_length() &lt;= 1</code>)**:</p>
+<li>補助配列の割り当てを行わず、直接バイト単位で操作する。</li>
 <li><code>doltrim</code> が真の場合:</li>
-<li>先頭の1文字 <code>*string</code> と <code>set</code> の各文字を比較し、一致する限り <code>string</code> をインクリメントし <code>stringlen</code> をデクリメントします。</li>
+<li>先頭の1バイトが <code>set</code> 内のいずれかの文字と一致する間、ポインタを進め、長さを減算する。</li>
 <li><code>dortrim</code> が真の場合:</li>
-<li>末尾の1文字 <code>string[stringlen - 1]</code> と <code>set</code> の各文字を比較し、一致する限り <code>stringlen</code> をデクリメントします。</li>
-<p>3. **結果の生成と返却**:</p>
-<li>処理後の文字列ポインタと長さを引数として <code>cstring_to_text_with_len(string, stringlen)</code> を呼び出し、結果の <a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a> ポインタを返します。</li>
+<li>末尾の1バイトが <code>set</code> 内のいずれかの文字と一致する間、長さを減算する。</li>
+<p>4. **結果の生成**:</p>
+<li>処理後の文字列ポインタと長さを <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text_with_len.html&quot;}, '*');"><code>cstring_to_text_with_len</code></a> に渡し、結果の <code>text *</code> を返す。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>**呼び出し元**:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__btrim.html&quot;}, '*');"><code>btrim</code></a> (<code>src/backend/utils/adt/oracle_compat.c:365</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__btrim1.html&quot;}, '*');"><code>btrim1</code></a> (<code>src/backend/utils/adt/oracle_compat.c:384</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__ltrim.html&quot;}, '*');"><code>ltrim</code></a> (<code>src/backend/utils/adt/oracle_compat.c:725</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__ltrim1.html&quot;}, '*');"><code>ltrim1</code></a> (<code>src/backend/utils/adt/oracle_compat.c:744</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__rtrim.html&quot;}, '*');"><code>rtrim</code></a> (<code>src/backend/utils/adt/oracle_compat.c:773</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__rtrim1.html&quot;}, '*');"><code>rtrim1</code></a> (<code>src/backend/utils/adt/oracle_compat.c:792</code>)</li>
-<li>**呼び出し先**:</li>
-<li><code>pg_database_encoding_max_length()</code></li>
-<li><code>pg_mblen_range()</code></li>
-<li><code>palloc()</code></li>
-<li><code>pfree()</code></li>
-<li><code>cstring_to_text_with_len()</code></li>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__btrim.html&quot;}, '*');"><code>btrim</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__btrim1.html&quot;}, '*');"><code>btrim1</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L718" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__ltrim.html&quot;}, '*');"><code>ltrim</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__ltrim1.html&quot;}, '*');"><code>ltrim1</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__rtrim.html&quot;}, '*');"><code>rtrim</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oracle_compat.c.html#L786" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oracle_compat_c__rtrim1.html&quot;}, '*');"><code>rtrim1</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_database_encoding_max_length.html&quot;}, '*');"><code>pg_database_encoding_max_length</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_mblen_range.html&quot;}, '*');"><code>pg_mblen_range</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text_with_len.html&quot;}, '*');"><code>cstring_to_text_with_len</code></a>, <code>palloc</code>, <code>pfree</code>, <code>memcmp</code></li>
 </ul>
 <h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a>: トリム結果を格納および返却するために使用される PostgreSQL の可変長テキスト型データ構造。</li>
-</ul>
+<p><a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <code>string</code></p>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>**空文字列または空セット**: <code>stringlen</code> または <code>setlen</code> が <code>0</code> 以下の場合、トリム処理は実行されず、入力文字列がそのまま返されます。</li>
-<li>**メモリ不足**: マルチバイト処理時に <code>palloc</code> が失敗した場合、PostgreSQL のメモリ管理機構によりエラーが送出されます。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>マルチバイトエンコーディング経路では <code>palloc</code> を用いて一時的な配列を確保するため、関数終了時に必ずすべての割り当て領域が <code>pfree</code> されていることを確認してください。</li>
+<li><code>stringlen &lt;= 0</code> または <code>setlen &lt;= 0</code> の場合、文字の削除は行われず、入力文字列がそのまま返される。</li>
+<li>マルチバイト処理時における <code>palloc</code> によるメモリ割り当てが失敗した場合はメモリ不足エラーとなる。</li>
 </ul><script>
 (function() {
   function notifyParent() {

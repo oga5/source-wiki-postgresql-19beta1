@@ -26,34 +26,37 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>データ型のOIDとオプショナルな型修飾子（typemod）を受け取り、対応するSQL型の文字列表現を構築してテキスト型のDatumとして返します。</p>
+<p>PostgreSQLのデータ型OIDと型修飾子（typmod）から、人間が読めるSQL形式の型名文字列を生成して返します。</p>
 <h2>シグネチャまたは形状</h2>
-<p><code>Datum format_type(PG_FUNCTION_ARGS)</code></p>
+<ul>
+<li>シグネチャ: <code>Datum format_type(PG_FUNCTION_ARGS)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
 <li>入力:</li>
-<li>第1引数 (<code>PG_GETARG_OID(0)</code>): 対象のデータ型を表す <code>Oid</code> (<code>type_oid</code>)。</li>
-<li>第2引数 (<code>PG_ARGISNULL(1)</code> の反対): 型修飾子を表す <code>int32</code> (<code>typemod</code>)。省略時（NULL時）は <code>-1</code>。</li>
+<li>第1引数: 型のOID（<code>Oid</code>）</li>
+<li>第2引数: 型修飾子（<code>int32</code>、省略またはNULLの場合は <code>-1</code>）</li>
 <li>出力:</li>
-<li>戻り値: 型の文字列表現を格納したテキスト型の <code>Datum</code>。第1引数がNULLの場合はSQL NULL (<code>PG_RETURN_NULL()</code>)。</li>
+<li>戻り値: フォーマットされた型名を表すテキスト型のDatum（<code>Datum</code>）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>この関数は strict ではないため、第1引数がNULLかどうかのチェックを手動で行う必要があります。</li>
-<li>第2引数が指定された場合、フラグに <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_TYPEMOD_GIVEN</code></a> が追加されます。</li>
+<li>この関数はstrictではないため、引数のNULLチェックを行います。</li>
+<li>不変条件として、無効な型OIDの許容フラグ（<a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_ALLOW_INVALID</code></a>）が常時有効に設定されます。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>PG_ARGISNULL(0)</code> により第1引数がNULLか判定し、NULLであれば <code>PG_RETURN_NULL()</code> で直ちにリターンします。 2. 第1引数から型OID (<code>type_oid</code>) を取得します。 3. <code>PG_ARGISNULL(1)</code> により第2引数（typemod）がNULLか判定します。</p>
+<p>1. **引数の検査**:</p>
 <ul>
-<li>NULLの場合: <code>typemod</code> を <code>-1</code> に設定し、フラグは初期値の <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_ALLOW_INVALID</code></a> のままにします。</li>
-<li>非NULLの場合: <code>typemod</code> を <code>PG_GETARG_INT32(1)</code> から取得し、フラグに <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_TYPEMOD_GIVEN</code></a> をビット単位ORで追加します。</li>
-<p>4. <code>format_type_extended(type_oid, typemod, flags)</code> を呼び出し、C文字列形式の型表現を取得します。 5. 取得したC文字列を <code>cstring_to_text(result)</code> でテキスト型に変換し、さらに <code>PG_RETURN_TEXT_P()</code> を通して <code>Datum</code> として返します。</p>
+<li>第1引数（型OID）がNULLであるかを判定します。NULLの場合は即座に処理を中断し、NULLを返します。</li>
+<li>第1引数から型OIDを取得します。</li>
+<li>第2引数（型修飾子）がNULLであるかを判定します。NULLの場合は修飾子を <code>-1</code> とし、NULLでない場合は修飾子を取得した上で、フラグに <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_TYPEMOD_GIVEN</code></a> を追加します。</li>
+<p>2. **型名の生成**:</p>
+<li>取得した型OID、修飾子、およびフラグを渡し、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_extended.html&quot;}, '*');"><code>format_type_extended</code></a> 関数を呼び出してC文字列の型名を取得します。</li>
+<p>3. **結果の返却**:</p>
+<li>取得したC文字列を <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a> でテキスト型に変換し、<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_TEXT_P</code></a> を経由してDatumとして返却します。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: </li>
-<li>直接的なコード上の位置情報に基づく参照候補として <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/postgres_fdw/postgres_fdw.c.html&quot;}, '*');"><code>contrib/postgres_fdw/postgres_fdw.c</code></a> (<code>format_type(atttypid, atttypmod)</code>) が存在します。</li>
-<li>その他のSQL層やダンプ・システムカタログ関数群からの呼び出しが想定されますが、正確な関数単位の直接呼び出し元リストは提供されたコンテキストには含まれていません。</li>
 <li>呼び出し先:</li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_extended.html&quot;}, '*');"><code>format_type_extended</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a></li>
@@ -68,12 +71,8 @@
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>第1引数がNULLの場合、早期にSQL NULLを返します。</li>
-<li>第2引数が省略（NULL）された場合、<code>typemod</code> は <code>-1</code> として扱われます。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
+<li>第1引数（型OID）がNULLの場合、<code>PG_RETURN_NULL()</code> により即座にNULLが返されます。</li>
+<li>第2引数（型修飾子）がNULLの場合、typmodは <code>-1</code> として扱われ、<a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>FORMAT_TYPE_TYPEMOD_GIVEN</code></a> フラグは付与されません。</li>
 </ul><script>
 (function() {
   function notifyParent() {

@@ -22,46 +22,39 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>2つのタイムスタンプ（<a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> と <code>stop_time</code>）の差分を計算し、経過時間を秒数とマイクロ秒数に分解して出力する。</p>
+<p>2つのタイムスタンプ（<a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> と <code>stop_time</code>）の差を計算し、秒単位およびマイクロ秒単位の経過時間に変換して出力する。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>void TimestampDifference(TimestampTz start_time, TimestampTz stop_time, long *secs, int *microsecs)</code></pre>
+<ul>
+<li>シグネチャ: <code>void TimestampDifference(TimestampTz start_time, TimestampTz stop_time, long *secs, int *microsecs)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> (<code>TimestampTz</code>): 開始時刻</li>
-<li><code>stop_time</code> (<code>TimestampTz</code>): 終了時刻</li>
-<li>出力:</li>
-<li><code>secs</code> (<code>long *</code>): 差分の秒数を格納するポインタ</li>
-<li><code>microsecs</code> (<code>int *</code>): 差分のマイクロ秒数（秒未満の部分）を格納するポインタ</li>
-<li>戻り値: なし (<code>void</code>)</li>
+<li>引数:</li>
+<li><code>TimestampTz start_time</code>: 開始時刻</li>
+<li><code>TimestampTz stop_time</code>: 終了時刻</li>
+<li><code>long *secs</code>: 秒数を格納するポインタ（出力先）</li>
+<li><code>int *microsecs</code>: 残りのマイクロ秒数を格納するポインタ（出力先）</li>
+<li>戻り値: なし（<code>void</code>）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>secs</code> および <code>microsecs</code> は有効な書き込み可能なメモリを指すポインタでなければならない。</li>
-<li><code>stop_time - start_time</code> の結果が 0 以下である場合、出力される秒数とマイクロ秒数は共に 0 にクランプされる。</li>
+<li><code>secs</code> および <code>microsecs</code> には、有効な書き込み先ポインタが渡される必要がある。</li>
+<li><code>stop_time</code> が <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> 以前である場合、時間差は非正とみなされ、出力される秒数とマイクロ秒数は共に <code>0</code> に設定される。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>stop_time</code> から <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> を減算して差分 <code>diff</code> (<code>TimestampTz</code>) を計算する。 2. <code>diff</code> が 0 以下であるかを判定する:</p>
+<p>1. <code>stop_time</code> から <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> を減算して時間差 <code>diff</code> (<code>TimestampTz</code>) を求める。 2. <code>diff</code> が <code>0</code> 以下であるかを判定する。</p>
 <ul>
-<li>0 以下の場合: <code>*secs</code> に <code>0</code> を代入し、<code>*microsecs</code> に <code>0</code> を代入する。</li>
-<li>0 より大きい場合:</li>
-<li><code>*secs</code> に <code>(long)(diff / USECS_PER_SEC)</code> を代入する。</li>
-<li><code>*microsecs</code> になめらかな余りとして <code>(int)(diff % USECS_PER_SEC)</code> を代入する。</li>
+<li><code>diff &lt;= 0</code> の場合:</li>
+<li><code>*secs</code> に <code>0</code> を代入する。</li>
+<li><code>*microsecs</code> に <code>0</code> を代入する。</li>
+<li><code>diff &gt; 0</code> の場合:</li>
+<li><code>diff</code> を <code>USECS_PER_SEC</code>（1秒あたりのマイクロ秒数）で除算した商を <code>long</code> にキャストして <code>*secs</code> に格納する。</li>
+<li><code>diff</code> を <code>USECS_PER_SEC</code> で割った余りを <code>int</code> にキャストして <code>*microsecs</code> に格納する。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元 (ツールによる候補):</li>
-<li><code>src/backend/access/heap/vacuumlazy.c:1016</code></li>
-<li><code>src/backend/postmaster/autovacuum.c:877</code></li>
-<li><code>src/backend/postmaster/startup.c:370</code></li>
-<li><code>src/backend/replication/slot.c:2090</code></li>
-<li><code>src/backend/storage/ipc/standby.c:291</code></li>
-<li><code>src/backend/storage/lmgr/proc.c:1608</code></li>
-<li><code>src/backend/tcop/postgres.c:2449</code></li>
-<li><code>src/backend/tcop/postgres.c:5268</code></li>
-<li><code>src/backend/utils/activity/backend_status.c:604</code></li>
-<li><code>src/backend/utils/activity/pgstat_database.c:364</code></li>
-<li>呼び出し先: なし（直接的な関数呼び出しはない）</li>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/tcop/postgres.c.html#L2436" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__check_log_duration.html&quot;}, '*');"><code>check_log_duration</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/startup.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__startup_c__has_startup_progress_timeout_expired.html&quot;}, '*');"><code>has_startup_progress_timeout_expired</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_rel.html&quot;}, '*');"><code>heap_vacuum_rel</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/slot.c.html#L1973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__InvalidatePossiblyObsoleteSlot.html&quot;}, '*');"><code>InvalidatePossiblyObsoleteSlot</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/autovacuum.c.html#L852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__autovacuum_c__launcher_determine_sleep.html&quot;}, '*');"><code>launcher_determine_sleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/tcop/postgres.c.html#L5257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__log_disconnections.html&quot;}, '*');"><code>log_disconnections</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/standby.c.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogRecoveryConflict.html&quot;}, '*');"><code>LogRecoveryConflict</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_status_c__pgstat_report_activity.html&quot;}, '*');"><code>pgstat_report_activity</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_database.c.html#L332" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_database_c__pgstat_update_dbstats.html&quot;}, '*');"><code>pgstat_update_dbstats</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcSleep.html&quot;}, '*');"><code>ProcSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/misc/timeout.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__timeout_c__schedule_alarm.html&quot;}, '*');"><code>schedule_alarm</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1802" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceExceedsSeconds.html&quot;}, '*');"><code>TimestampDifferenceExceedsSeconds</code></a></li>
+<li>呼び出し先: なし</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
@@ -69,12 +62,7 @@
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>エラー検出機構や例外送出パスは存在しない。</li>
-<li><code>stop_time</code> が <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> よりも過去の時刻である場合（<code>diff &lt;= 0</code>）、負の経過時間とはならず、<code>secs</code> と <code>microsecs</code> の両方に 0 が設定される境界条件を持つ。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>タイムスタンプの差分計算において秒単位とマイクロ秒単位へ分解する共通処理として利用されているため、時間単位の定数やスケーリング（<code>USECS_PER_SEC</code>）を変更する際は影響範囲に注意すること。</li>
+<li><code>stop_time</code> が <a class="wiki-source-link" href="../../source/src/bin/pg_ctl/pg_ctl.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_ctl/pg_ctl.c.html&quot;}, '*');"><code>start_time</code></a> より前、あるいは同一時刻である場合、計算結果の <code>diff</code> は 0 以下となり、エラーを発生させずに <code>*secs</code> と <code>*microsecs</code> は強制的に <code>0</code> に初期化される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

@@ -33,7 +33,7 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbContainer.html&quot;}, '*');"><code>JsonbContainer</code></a> から単一のルートスカラー値を取り出し、<code>JsonbValue</code> に格納する。</p>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbContainer.html&quot;}, '*');"><code>JsonbContainer</code></a> から単一のスカラー値（root scalar）を取り出し、呼び出し元へ返す。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
 <li>シグネチャ: <code>bool JsonbExtractScalar(JsonbContainer *jbc, JsonbValue *res)</code></li>
@@ -41,58 +41,36 @@
 <h2>入力と出力</h2>
 <ul>
 <li>引数:</li>
-<li><code>JsonbContainer *jbc</code>: 抽出対象の JSONB コンテナ</li>
-<p>要素数が 1 で、かつスカラー値としてマークされている必要がある。</p>
-<li><code>JsonbValue *res</code>: 抽出されたスカラー値、または失敗時にコンテナの実際の方 (<code>jbvArray</code> または <code>jbvObject</code>) を受け取る出力先バッファ</li>
+<li><code>JsonbContainer *jbc</code>: 処理対象の JSONB コンテナ。</li>
+<li><code>JsonbValue *res</code>: スカラー値を受け取る出力先ポインタ。コンテナが実際にはスカラーでない場合は、実際のコンテナ型（<code>jbvArray</code> または <code>jbvObject</code>）が設定される。</li>
 <li>戻り値:</li>
-<li><code>bool</code>: 抽出に成功した場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a>、失敗した場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a></li>
+<li><code>bool</code>: ルートスカラーの抽出に成功した場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a>、それ以外の場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a>。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>引数 <code>jbc</code> は配列コンテナかつスカラーコンテナであること (<code>JsonContainerIsArray(jbc) &amp;&amp; JsonContainerIsScalar(jbc)</code>)。</li>
-<li>ルートスカラーは要素数 1 の配列として格納されており、<code>rawScalar</code> フラグが立っていること。</li>
+<li>ルートスカラーは1要素の配列として格納されており、<code>rawScalar</code> フラグが有効である。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **コンテナ検証**:</p>
+<p>1. **コンテナ型の検証**:</p>
 <ul>
-<li><code>jbc</code> が配列コンテナかつスカラーコンテナであるかを検証する。</li>
-<li>条件を満たさない場合、<code>res-&gt;type</code> に <code>jbc</code> の実際のコンテナ型（配列の場合は <code>jbvArray</code>、それ以外は <code>jbvObject</code>）を設定し、<a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返す。</li>
+<li>入力コンテナ <code>jbc</code> が配列かつスカラーであるかを <code>JsonContainerIsArray(jbc)</code> および <code>JsonContainerIsScalar(jbc)</code> で検証する。</li>
+<li>条件を満たさない場合、<code>res-&gt;type</code> に実際のコンテナ型（<code>jbvArray</code> または <code>jbvObject</code>）を設定し、<a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返して終了する。</li>
 <p>2. **イテレータの初期化**:</p>
-<li><code>JsonbIteratorInit(jbc)</code> を呼び出してイテレータを作成する。</li>
-<p>3. **配列開始トークンの検証**:</p>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a> を呼び出し、トークンが <code>WJB_BEGIN_ARRAY</code> であること、および要素数が 1 で <code>rawScalar</code> が有効であることをアサーションで検証する。</li>
-<p>4. **スカラー要素の抽出**:</p>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a> を呼び出して要素を取得し、トークンが <code>WJB_ELEM</code> であること、かつ結果が有効な JSONB スカラーである (<code>IsAJsonbScalar(res)</code>) ことをアサーションで検証する。</li>
-<p>5. **走査の終了確認**:</p>
-<li>配列終了トークン (<code>WJB_END_ARRAY</code>) を経て、走査完了トークン (<code>WJB_DONE</code>) に到達していることをアサーションで確認する。</li>
-<p>6. **リターン**:</p>
-<li><a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> を返す。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元 (直接証拠に基づく):</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonb.c.html&quot;}, '*');"><code>src/backend/utils/adt/jsonb.c</code></a> 内の複数箇所 (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonpath_exec.c.html#L714" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonpath_exec_c__executeJsonPath.html&quot;}, '*');"><code>executeJsonPath</code></a> に似たコンテキスト、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1819" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_bool.html&quot;}, '*');"><code>jsonb_bool</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_float4.html&quot;}, '*');"><code>jsonb_float4</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_float8.html&quot;}, '*');"><code>jsonb_float8</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_int2.html&quot;}, '*');"><code>jsonb_int2</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1899" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_int4.html&quot;}, '*');"><code>jsonb_int4</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1926" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_int8.html&quot;}, '*');"><code>jsonb_int8</code></a>、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb.c.html#L1842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_c__jsonb_numeric.html&quot;}, '*');"><code>jsonb_numeric</code></a> などから呼び出されている直接の痕跡あり)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonpath_exec.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonpath_exec.c.html&quot;}, '*');"><code>src/backend/utils/adt/jsonpath_exec.c</code></a> 内の複数箇所 (例: 行 727, 3378)</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html&quot;}, '*');"><code>JsonbIteratorInit</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a></li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbContainer.html&quot;}, '*');"><code>JsonbContainer</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIterator.html&quot;}, '*');"><code>JsonbIterator</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIteratorToken.html&quot;}, '*');"><code>JsonbIteratorToken</code></a></li>
-<li><code>JsonbValue</code></li>
+<li><code>JsonbIteratorInit(jbc)</code> を用いてコンテナのイテレータを作成する。</li>
+<p>3. **配列コンテナの走査と検証**:</p>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a> により <code>WJB_BEGIN_ARRAY</code> トークンを取得し、要素数が1かつ <code>rawScalar</code> が有効であることをアサートで確認する。</li>
+<li><code>WJB_ELEM</code> トークンを取得して要素を <code>res</code> に格納し、それがスカラーであることを確認する。</li>
+<li><code>WJB_END_ARRAY</code> トークンおよび <code>WJB_DONE</code> トークンを順次取得し、コンテナの終端に達したことを検証する。</li>
+<p>4. **正常終了**:</p>
+<li>抽出成功として <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> を返す。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li><code>jbc</code> が配列ではない場合、またはスカラーではない場合、<code>res-&gt;type</code> に <code>jbvArray</code> または <code>jbvObject</code> が設定され、<a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> が返される。</li>
-<li>内部の期待されるイテレータトークン順序（<code>WJB_BEGIN_ARRAY</code> -&gt; <code>WJB_ELEM</code> -&gt; <code>WJB_END_ARRAY</code> -&gt; <code>WJB_DONE</code>）に違反している場合は、アサーション（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a>）により異常終了する。</li>
+<li><code>jbc</code> が配列またはスカラーでない場合、抽出は失敗し、<code>res-&gt;type</code> に <code>jbvArray</code> または <code>jbvObject</code> が設定された上で <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> が返される。</li>
 </ul>
 <h2>保守担当者向けメモ</h2>
 <ul>
-<li>クリーンアップ動作に関するコードやメモリ解放処理は、提供されたソース抜粋内には存在しない（イテレータはスタック上のポインタとしてのみ使用されている）。</li>
-<li>並行性制御に関する操作は含まれていない。</li>
+<li>ルートスカラーは内部的に単一要素の配列として保持されるため、イテレータを用いて配列の開始・要素・終了の各ステップを順にたどる構造になっている。</li>
 </ul><script>
 (function() {
   function notifyParent() {

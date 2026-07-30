@@ -21,48 +21,40 @@
 <p>realSize = <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumGetSize.html&quot;}, '*');">datumGetSize</a>(<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>, typByVal, typLen);</p>
 <p>resultptr = (char *) palloc(realSize); memcpy(resultptr, <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');">DatumGetPointer</a>(<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>), realSize); res = <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');">PointerGetDatum</a>(resultptr); } return res; } ~~~</p>
 <h2>目的</h2>
-<p>指定された <code>Datum</code> 値のコピーを作成する。値が値渡し（<code>typByVal</code> が真）であるか、可変長データ型（<code>typLen</code> が <code>-1</code>）であるか、または参照渡し（その他の <code>typLen</code>）であるかに応じて、適切なメモリ確保とコピー処理を行う。</p>
+<p>指定されたデータ型（<code>typByVal</code> および <code>typLen</code>）の規則に従って、<code>Datum</code> 値のコピーを作成して返す。</p>
 <h2>入力と出力</h2>
 <ul>
 <li>引数:</li>
-<li><code>Datum value</code>: コピー対象のDatum値</li>
-<li><code>bool typByVal</code>: 値渡し（by-<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>）の型であるかどうかを示す真偽値</li>
-<li><code>int typLen</code>: 型の長さ（バイト数、可変長の場合は <code>-1</code>）</li>
+<li><code>Datum value</code>: コピー対象の Datum 値</li>
+<li><code>bool typByVal</code>: 値渡し（pass-by-<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');">value</a>）の型であるかどうか</li>
+<li><code>int typLen</code>: 型の長さをバイト単位で指定する。可変長データ型の場合は <code>-1</code></li>
 <li>戻り値:</li>
-<li><code>Datum</code>: 新たに確保されたメモリ上に複製されたDatum値</li>
+<li><code>Datum</code>: コピーされた新しい Datum 値</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>typByVal</code> が真の場合、<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> 自体が値として返されるためメモリ確保は行われない。</li>
-<li><code>typLen == -1</code> の場合、対象は可変長データ型（<a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a>）として扱われる。</li>
-<li>可変長データが外部拡張オブジェクト（<code>VARATT_IS_EXTERNAL_EXPANDED(vl)</code>）である場合、呼び出し元のメモリコンテキストへフラット化される。</li>
+<li>引数 <code>typByVal</code> が真の場合、<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> はそのまま返される（ポインタのコピーやメモリ割当は行われない）。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **値渡しの判定**:</p>
+<p>1. **値渡しの判定**: <code>typByVal</code> が真の場合、<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> をそのまま <code>res</code> に代入して終了する。 2. **可変長データ型の処理 (<code>typLen == -1</code>)**:</p>
 <ul>
-<li><code>typByVal</code> が真である場合、<a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> をそのまま <code>res</code> に代入して終了する。</li>
-<p>2. **可変長データ型の処理 (<code>typLen == -1</code>)**:</p>
-<li><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> を <code>varlena *vl</code> として取得する。</li>
-<li>拡張外部オブジェクトであるかを <code>VARATT_IS_EXTERNAL_EXPANDED(vl)</code> で判定する。</li>
-<li>**外部拡張オブジェクトの場合**: <code>DatumGetEOHP(value)</code> を通じて <code>ExpandedObjectHeader *eoh</code> を取得し、<code>EOH_get_flat_size(eoh)</code> で必要なサイズを計算する。<code>palloc</code> でメモリを確保し、<code>EOH_flatten_into(eoh, resultptr, resultsize)</code> でフラット化してコピーを行う。</li>
-<li>**通常の可変長データの場合**: <code>VARSIZE_ANY(vl)</code> により実際のサイズを取得し、<code>palloc</code> でメモリを確保した上で、<code>memcpy</code> によりデータをそのまま（verbatim）複製する。</li>
-<p>3. **参照渡し型（非可変長）の処理**:</p>
-<li><code>datumGetSize(value, typByVal, typLen)</code> を用いてデータのサイズを取得する。</li>
-<li><code>palloc</code> でメモリを確保し、<code>DatumGetPointer(value)</code> から取得したポインタの領域を <code>memcpy</code> で新しい領域にコピーする。</li>
-<p>4. **結果の返却**:</p>
-<li>新しく確保・コピーされたポインタを <code>PointerGetDatum(resultptr)</code> に変換して <code>res</code> として返す。</li>
+<li><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> を <code>varlena *</code> 型のポインタとして解釈する。</li>
+<li>外部展開オブジェクト（<a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARATT_IS_EXTERNAL_EXPANDED.html&quot;}, '*');"><code>VARATT_IS_EXTERNAL_EXPANDED</code></a>）である場合:</li>
+<li>展開オブジェクトヘッダを取得する。</li>
+<li>フラット化サイズを計算し、呼び出し元のメモリコンテキストにメモリを割り当てる。</li>
+<li>オブジェクトを割り当て先へフラット化して書き込み、そのポインタを Datum として返す。</li>
+<li>通常の可変長データ型である場合:</li>
+<li><a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY.html&quot;}, '*');"><code>VARSIZE_ANY</code></a> を用いて実際のサイズを取得し、メモリを割り当てる。</li>
+<li>バイト列をコピーし、そのポインタを Datum として返す。</li>
+<p>3. **参照渡し型（固定長）の処理**:</p>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumGetSize.html&quot;}, '*');"><code>datumGetSize</code></a> を用いて実サイズを取得する。</li>
+<li>呼び出し元のメモリコンテキストにメモリを割り当て、データをコピーして Datum として返す。</li>
 </ul>
 <h2>関連データ構造</h2>
-<ul>
-<li><code>Datum</code></li>
-<li><code>ExpandedObjectHeader</code></li>
-<li><code>Size</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a></li>
-</ul>
+<p><code>Datum</code>, <code>ExpandedObjectHeader</code>, <code>Size</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L775" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a></p>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>メモリ確保関数（<code>palloc</code>）の内部仕様により、要求されたサイズ分のメモリ割り当てに失敗した場合はエラーとなる。</li>
-<li>可変長データのサイズ計算時における不正なポインタや長さ指定がある場合、<a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY.html&quot;}, '*');"><code>VARSIZE_ANY</code></a> や <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumGetSize.html&quot;}, '*');"><code>datumGetSize</code></a> の挙動に依存する。</li>
+<li>メモリ不足時には <code>palloc</code> によりエラーが送出される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

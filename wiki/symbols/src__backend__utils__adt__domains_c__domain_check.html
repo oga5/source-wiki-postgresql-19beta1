@@ -21,51 +21,25 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>指定された Datum 値がドメインの制約を満たしているかどうかを検証する。</p>
+<p>指定された値がドメイン制約を満たしているかを検証する。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
 <li>シグネチャ: <code>void domain_check(Datum value, bool isnull, Oid domainType, void **extra, MemoryContext mcxt)</code></li>
 </ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>Datum value</code>: 検証する値</li>
-<li><code>bool isnull</code>: 値が NULL かどうかを示すフラグ</li>
-<li><code>Oid domainType</code>: 対象のドメイン型の OID</li>
-<li><code>void **extra</code>: キャッシュされたドメイン状態（IO データなど）へのポインタ</li>
-<li><code>MemoryContext mcxt</code>: 割り当てやキャッシュを構築する際に使用するメモリコンテキスト</li>
-<li>出力: なし (<code>void</code>)</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li>前提条件: 該当する <code>domainType</code> が有効なドメイン型であること。</li>
+<li>引数:</li>
+<li><code>Datum value</code>: 検証対象の値</li>
+<li><code>bool isnull</code>: 値がNULLかどうかを示すフラグ</li>
+<li><code>Oid domainType</code>: 対象のドメイン型のOid</li>
+<li><code>void **extra</code>: キャッシュされたドメイン制約情報を格納するポインタへのポインタ</li>
+<li><code>MemoryContext mcxt</code>: 割り当てやキャッシュに使用するメモリコンテキスト</li>
+<li>戻り値: なし (<code>void</code>)</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
+<p>内部のワークホース関数である <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> に処理を委譲し、制約違反がある場合はエラーをスローする。</p>
 <ul>
-<li>内部で <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> を呼び出し、追加のエラーコンテキストや検証オプションなしでドメイン制約のチェックを実行する。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元（ツールによるヒューリスティックな検出）:</li>
-<li><code>contrib/hstore/hstore_io.c:1199</code> (<a class="wiki-source-link" href="../../source/contrib/hstore/hstore_io.c.html#L993" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__hstore__hstore_io_c__hstore_populate_record.html&quot;}, '*');"><code>hstore_populate_record</code></a> に関連する箇所)</li>
-<li><code>src/backend/executor/nodeModifyTable.c:1572</code> (<a class="wiki-source-link" href="../../source/src/backend/executor/nodeModifyTable.c.html#L1404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeModifyTable_c__ExecForPortionOfLeftovers.html&quot;}, '*');"><code>ExecForPortionOfLeftovers</code></a>)</li>
-<li><code>src/backend/utils/adt/expandedrecord.c:1359</code>, <code>1561</code> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L1248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__expanded_record_set_fields.html&quot;}, '*');"><code>expanded_record_set_fields</code></a> 等に関連する箇所)</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a></li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>Datum</code></li>
-<li><code>MemoryContext</code></li>
-<li><code>Oid</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>制約違反やエラー時は <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> を経由してエラーが送出される（詳細なエラー条件は <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> 側に依存する）。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check.html&quot;}, '*');"><code>domain_check</code></a> は追加の制約ハンドリング用コールバックを指定せず、末尾に <code>NULL</code> を渡して <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> を呼び出す単純なラッパーである。</li>
+<li>呼び出し先: <code>domain_check_internal(value, isnull, domainType, extra, mcxt, NULL)</code></li>
 </ul><script>
 (function() {
   function notifyParent() {

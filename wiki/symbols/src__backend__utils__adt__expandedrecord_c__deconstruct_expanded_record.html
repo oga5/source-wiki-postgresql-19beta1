@@ -32,72 +32,49 @@
 </ul>
 <p>if (erh-&gt;flags &amp; <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');">ER_FLAG_FVALUE_VALID</a>) { /* Deconstruct tuple */ <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');">heap_deform_tuple</a>(erh-&gt;fvalue, tupdesc, dvalues, dnulls); } else { /* If record was empty, instantiate it as a row of nulls */ memset(dvalues, 0, nfields * sizeof(Datum)); memset(dnulls, <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');">true</a>, nfields * sizeof(bool)); }</p>
 <p>/* Mark the dvalues as valid */ erh-&gt;flags |= <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');">ER_FLAG_DVALUES_VALID</a>; } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/expandedrecord.c:951</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>拡張レコード（<a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');">ExpandedRecordHeader</a>）のデータ値配列（<code>dvalues</code> および <code>dnulls</code>）が有効になっていない場合に、タプル記述子（TupleDesc）を取得し、必要に応じてメモリ領域を割り当てた上で、基となるタプル値の分解やデフォルトの NULL 初期化を行って値配列を構築・有効化する。</p>
+<p>展開されたレコードヘッダ（<a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');"><code>ExpandedRecordHeader</code></a>）内のフィールド値配列（<code>dvalues</code> および <code>dnulls</code>）が未構築の場合に、タプルディスクリプタと保持されている物理タプル（または空レコードの初期値）をもとにそれらの値を展開・構築する。</p>
 <h2>シグネチャまたは形状</h2>
-<ul>
-<li>シグネチャ: <code>void deconstruct_expanded_record(ExpandedRecordHeader *erh)</code></li>
-</ul>
+<p><code>void deconstruct_expanded_record(ExpandedRecordHeader *erh)</code></p>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>ExpandedRecordHeader *erh</code>: 分解・検証対象の拡張レコードヘッダーへのポインタ。</li>
-<li>出力:</li>
-<li>なし（<code>void</code>）</li>
+<li>**入力**: <code>ExpandedRecordHeader *erh</code>（展開されたレコードのヘッダ構造体ポインタ）</li>
+<li>**出力**: なし（<code>void</code>）。ただし、<code>erh</code> 内部の <code>dvalues</code>, <code>dnulls</code>, <code>nfields</code>, <code>flags</code> がインプレースで更新される。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
 <li>引数 <code>erh</code> は有効な <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');"><code>ExpandedRecordHeader</code></a> ポインタであること。</li>
-<li><code>erh-&gt;flags &amp; ER_FLAG_DVALUES_VALID</code> が既に真である場合、値配列は既に有効であるため処理を行わずに直ちにリターンする。</li>
+<li><code>erh-&gt;flags &amp; ER_FLAG_DVALUES_VALID</code> が既に立っている場合、関数は何も行わずに即座にリターンする。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **早期リターンチェック**:</p>
+<p>1. **既存チェック**:</p>
 <ul>
-<li><code>erh-&gt;flags</code> に <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ER_FLAG_DVALUES_VALID</code></a> フラグが立っているか確認し、立っている場合は何もせずに処理を終了する。</li>
-<p>2. **タプル記述子の取得**:</p>
-<li><code>expanded_record_get_tupdesc(erh)</code> を呼び出し、レコードの <code>tupdesc</code> を取得する。</li>
-<p>3. **配列のメモリ割り当てまたは再利用**:</p>
-<li><code>nfields = tupdesc-&gt;natts</code> としてフィールド数を取得する。</li>
-<li><code>erh-&gt;dvalues == NULL</code> または <code>erh-&gt;nfields != nfields</code> の場合、<code>Datum</code> 配列と <code>bool</code>（isnull）配列を格納するためのメモリチャンクを <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> により <code>erh-&gt;hdr.eoh_context</code> から一度の割り当てで確保する。</li>
-<li>確保した領域を <code>dvalues</code> および <code>dnulls</code> ポインタへ割り当て、<code>erh-&gt;dvalues</code>、<code>erh-&gt;dnulls</code>、<code>erh-&gt;nfields</code> を更新する。</li>
-<li>条件に一致しない場合は既存の <code>erh-&gt;dvalues</code> と <code>erh-&gt;dnulls</code> を再利用する。</li>
-<p>4. **タプルの分解または NULL 初期化**:</p>
-<li><code>erh-&gt;flags &amp; ER_FLAG_FVALUE_VALID</code> が真の場合、<code>heap_deform_tuple(erh-&gt;fvalue, tupdesc, dvalues, dnulls)</code> を呼び出してタプルを分解する。</li>
-<li>偽の場合（レコードが空の場合）、レコードをすべて NULL の行として初期化するため、<code>memset(dvalues, 0, nfields * sizeof(Datum))</code> および <code>memset(dnulls, true, nfields * sizeof(bool))</code> を実行する。</li>
-<p>5. **有効フラグの設定**:</p>
-<li><code>erh-&gt;flags</code> に <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ER_FLAG_DVALUES_VALID</code></a> を付与し、値配列が有効になったことをマークする。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元（直接の証拠に基づく参照先）:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/expandedrecord.c.html&quot;}, '*');"><code>src/backend/utils/adt/expandedrecord.c</code></a> 内の複数箇所（行 690, 1075, 1135, 1264, 1511）</li>
-<li><a class="wiki-source-link" href="../../source/src/pl/plpgsql/src/pl_exec.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/pl/plpgsql/src/pl_exec.c.html&quot;}, '*');"><code>src/pl/plpgsql/src/pl_exec.c</code></a> 内の複数箇所（行 3441, 7073, 7782）</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__expanded_record_get_tupdesc.html&quot;}, '*');"><code>expanded_record_get_tupdesc</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a></li>
-<li><code>memset</code></li>
+<li><code>erh-&gt;flags</code> の <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ER_FLAG_DVALUES_VALID</code></a> フラグを検査する。設定済みであれば処理をスキップして終了する。</li>
+<p>2. **タプルディスクリプタの取得**:</p>
+<li><code>expanded_record_get_tupdesc(erh)</code> を呼び出し、レコードのフィールド構成を定義するタプルディスクリプタ（<code>TupleDesc</code>）を取得する。</li>
+<p>3. **フィールド配列の割り当てまたは再利用**:</p>
+<li>フィールド数 <code>nfields</code> を <code>tupdesc-&gt;natts</code> から取得する。</li>
+<li><code>erh-&gt;dvalues</code> が <code>NULL</code> であるか、あるいはフィールド数 <code>nfields</code> が既存の <code>erh-&gt;nfields</code> と一致しない場合は、新たな配列領域を割り当てる。</li>
+<li>1回の <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> 呼び出しにより、<code>Datum</code> 配列と <code>bool</code>（isnull）配列に必要なメモリチャンクを連続して確保する。</li>
+<li><code>erh-&gt;dvalues</code>、<code>erh-&gt;dnulls</code>、<code>erh-&gt;nfields</code> を更新する。</li>
+<li>既存の配列が利用可能な場合はそれらを再利用する。</li>
+<p>4. **レコード値の構築**:</p>
+<li><code>erh-&gt;flags</code> に <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ER_FLAG_FVALUE_VALID</code></a> が立っている場合:</li>
+<li><code>heap_defrom_tuple</code> を用いて、物理タプル（<code>erh-&gt;fvalue</code>）から各フィールドの Datum および null フラグを切り出し、<code>dvalues</code> と <code>dnulls</code> に展開する。</li>
+<li>そうでない場合（空のレコードである場合）:</li>
+<li><code>memset</code> を使用して <code>dvalues</code> を <code>0</code> で初期化し、<code>dnulls</code> をすべて <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> に設定することで、すべてが null の行としてインスタンス化する。</li>
+<p>5. **フラグの更新**:</p>
+<li><code>erh-&gt;flags</code> に <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ER_FLAG_DVALUES_VALID</code></a> フラグを追加し、配列の内容が有効になったことをマークする。</li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');"><code>ExpandedRecordHeader</code></a></li>
-<li><code>TupleDesc</code></li>
-<li><code>Datum</code></li>
+<li><a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');"><code>ExpandedRecordHeader</code></a>: 展開されたレコードの状態、フラグ、値のキャッシュ、およびメモリコンテキストを管理するヘッダ構造体。</li>
+<li><code>TupleDesc</code>: タプルの属性数やデータ型などの構造を記述するディスクリプタ。</li>
+<li><code>Datum</code>: PostgreSQLの内部データ表現型。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>メモリ不足時に <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> が失敗する場合がある（PostgreSQL の通常のエラーハンドリングに従う）。</li>
-<li><code>erh</code> が指す構造体のフラグ状態に応じて、タプルのデフォーム処理と空行（NULL埋め）の初期化パスに分岐する。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li><code>nfields</code> の変更が発生しない想定となっているため、古い配列のメモリリーク回避処理は意図的に省略されている。</li>
+<li>メモリ割り当て時に <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> が失敗した場合、底层のメモリ管理機構に従いエラーが送出される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

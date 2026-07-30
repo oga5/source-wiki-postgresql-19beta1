@@ -13,53 +13,22 @@
 </ul>
 <h3>ソース抜粋</h3>
 <p>~~~c typedef struct { bool		attHasFullScan[<a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">INDEX_MAX_KEYS</a>]; bool		attHasNormalScan[<a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');">INDEX_MAX_KEYS</a>]; double		partialEntries; double		exactEntries; double		searchEntries; double		arrayScans; } <a class="wiki-source-link" href="../../source/src/backend/utils/adt/selfuncs.c.html#L8339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__GinQualCounts.html&quot;}, '*');">GinQualCounts</a>; ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>struct</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/selfuncs.c:8339</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>GIN インデックスの選択率見積もり時における修飾子やエントリの統計的カウント情報を保持する。</p>
-<h2>シグネチャまたは形状</h2>
-<pre><code>typedef struct
-{
-	bool		attHasFullScan[INDEX_MAX_KEYS];
-	bool		attHasNormalScan[INDEX_MAX_KEYS];
-	double		partialEntries;
-	double		exactEntries;
-	double		searchEntries;
-	double		arrayScans;
-} GinQualCounts;</code></pre>
-<h2>入力と出力</h2>
+<p>GINインデックスの条件評価やコスト見積もりの際に、インデックスの属性ごとのスキャン状態や検索エントリ数を集計・保持するための構造体。</p>
+<h2>フィールドと表現</h2>
 <ul>
-<li>入力: なし（データ構造の定義）</li>
-<li>出力: なし（データ構造の定義）</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li><code>attHasFullScan</code> および <code>attHasNormalScan</code> 配列の要素数は <a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>INDEX_MAX_KEYS</code></a> によって制限される。</li>
-<li>各 <code>double</code> フィールドは、カウントまたは見積もり値としての数値を保持する。</li>
-</ul>
-<h2>アルゴリズムまたは振る舞い</h2>
-<p>ランタイムのアルゴリズムや関数処理は保持せず、GIN インデックスのクエリ評価に関連する各種フラグとカウントの集約データ保持構造として機能する。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元: </li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/selfuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/selfuncs.c.html&quot;}, '*');"><code>src/backend/utils/adt/selfuncs.c</code></a> 内の GIN コスト見積もり関連関数（<a class="wiki-source-link" href="../../source/src/backend/utils/adt/selfuncs.c.html#L8634" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__selfuncs_c__gincostestimate.html&quot;}, '*');"><code>gincostestimate</code></a> 周辺）で変数として参照されている（例: 行 8357, 8473, 8524, 8535, 8578, 8649）。</li>
-<li>呼び出し先: なし</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>INDEX_MAX_KEYS</code></a>: インデックスキーの最大数を定義する定数（<code>attHasFullScan</code> および <code>attHasNormalScan</code> 配列のサイズ指定に使用）。</li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>配列フィールドのインデックスアクセス時に <a class="wiki-source-link" href="../../source/src/include/pg_config_manual.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>INDEX_MAX_KEYS</code></a> の範囲を超える境界条件に注意する必要がある。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>GIN インデックスの選択率・コスト見積もりロジックを変更する際は、構造体メンバ（エントリ数やスキャン種別フラグ）の追加・削除に伴う影響範囲を確認すること。</li>
+<li><code>bool attHasFullScan[INDEX_MAX_KEYS]</code></li>
+<p>インデックスの各キー（属性）に対してフルスキャンが発生したかどうかを示す真偽値の配列。</p>
+<li><code>bool attHasNormalScan[INDEX_MAX_KEYS]</code></li>
+<p>インデックスの各キー（属性）に対して通常のスキャンが発生したかどうかを示す真偽値の配列。</p>
+<li><code>double partialEntries</code></li>
+<p>部分一致または部分的な条件に一致するエントリの推定数。</p>
+<li><code>double exactEntries</code></li>
+<p>正確な条件に一致するエントリの推定数。</p>
+<li><code>double searchEntries</code></li>
+<p>検索対象となるエントリの総数または見積もり数。</p>
+<li><code>double arrayScans</code></li>
+<p>配列を用いたスキャンの実行回数または見積もり数。</p>
 </ul><script>
 (function() {
   function notifyParent() {

@@ -16,53 +16,35 @@
 <p>~~~c static void <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__check_acl.html&quot;}, '*');">check_acl</a>(const <a class="wiki-source-link" href="../../source/src/include/utils/acl.h.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__acl_h__Acl.html&quot;}, '*');">Acl</a> *acl) { if (<a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L292" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/array.h.html&quot;}, '*');">ARR_ELEMTYPE</a>(acl) != ACLITEMOID) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_INVALID_PARAMETER_VALUE), errmsg(&quot;ACL array contains wrong data type&quot;))); if (<a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/array.h.html&quot;}, '*');">ARR_NDIM</a>(acl) != 1) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_INVALID_PARAMETER_VALUE), errmsg(&quot;ACL arrays must be one-dimensional&quot;))); if (<a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/array.h.html&quot;}, '*');">ARR_HASNULL</a>(acl)) <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">ereport</a>(ERROR, (errcode(ERRCODE_NULL_VALUE_NOT_ALLOWED), errmsg(&quot;ACL arrays must not contain null values&quot;))); } ~~~</p>
 <h2>定義</h2>
 <ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/acl.c:603</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+<li><code>static void check_acl(const Acl *acl)</code> (<code>src/backend/utils/adt/acl.c:603</code>)</li>
 </ul>
 <h2>目的</h2>
-<p>引数として渡されたアクセス制御リスト（ACL）を表す配列の構造およびデータ型が、有効なACLの要件を満たしているかを検証する。</p>
+<p>渡されたアクセスクロールリスト（ACL）配列のデータ型、次元数、およびNULL値の有無を検証する。</p>
 <h2>シグネチャまたは形状</h2>
-<ul>
-<li>シグネチャ: <code>static void check_acl(const Acl *acl)</code></li>
-</ul>
+<pre><code>static void check_acl(const Acl *acl)</code></pre>
 <h2>入力と出力</h2>
 <ul>
-<li>入力:</li>
-<li><code>const Acl *acl</code>: 検証対象のACL配列へのポインタ</li>
-<li>出力:</li>
-<li>なし（戻り値 <code>void</code>）。検証に失敗した場合はエラーを送出して処理を中断する。</li>
+<li>入力: <code>const Acl *acl</code>（検証対象のACL配列へのポインタ）</li>
+<li>出力: なし（条件を満たさない場合はエラーを送出する）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>acl</code> ポインタが指す配列は、要素型が <code>ACLITEMOID</code> であること。</li>
-<li>配列の次元数は 1 次元であること。</li>
-<li>配列内に NULL 値が含まれていないこと。</li>
+<li>ACL配列の要素型は <code>ACLITEMOID</code> でなければならない。</li>
+<li>ACL配列は1次元でなければならない。</li>
+<li>ACL配列はNULL値を含んでいてはならない。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>ARR_ELEMTYPE(acl)</code> を使用して配列の要素型を取得し、それが <code>ACLITEMOID</code> と一致するかを評価する。一致しない場合は <code>ERROR</code> レベルのエラーを送出する。 2. <code>ARR_NDIM(acl)</code> を使用して配列の次元数を取得し、それが 1 であるかを評価する。1 でない場合は <code>ERROR</code> レベルのエラーを送出する。 3. <code>ARR_HASNULL(acl)</code> を使用して配列内に NULL 値が含まれているかを評価する。NULL 値が含まれている場合は <code>ERROR</code> レベルのエラーを送出する。</p>
+<p>1. <code>ARR_ELEMTYPE(acl)</code> を評価し、要素型が <code>ACLITEMOID</code> と一致するか確認する。一致しない場合は <code>ERRCODE_INVALID_PARAMETER_VALUE</code> エラーを送出する。 2. <code>ARR_NDIM(acl)</code> を評価し、次元数が1であるか確認する。1ではない場合は <code>ERRCODE_INVALID_PARAMETER_VALUE</code> エラーを送出する。 3. <code>ARR_HASNULL(acl)</code> を評価し、配列内にNULL値が含まれていないか確認する。含まれている場合は <code>ERRCODE_NULL_VALUE_NOT_ALLOWED</code> エラーを送出する。</p>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元:</li>
-<li>直接的な参照証拠に基づく呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclcontains.html&quot;}, '*');"><code>aclcontains</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclexplode.html&quot;}, '*');"><code>aclexplode</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmask.html&quot;}, '*');"><code>aclmask</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmask_direct.html&quot;}, '*');"><code>aclmask_direct</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmembers.html&quot;}, '*');"><code>aclmembers</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclnewowner.html&quot;}, '*');"><code>aclnewowner</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1019" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclupdate.html&quot;}, '*');"><code>aclupdate</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__check_circularity.html&quot;}, '*');"><code>check_circularity</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__recursive_revoke.html&quot;}, '*');"><code>recursive_revoke</code></a> （すべて <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>src/backend/utils/adt/acl.c</code></a> 内）</li>
-<li>呼び出し先:</li>
-<li><code>errcode</code></li>
-<li><code>errmsg</code></li>
-<li>（※注: <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> マクロ内で呼び出される関数群）</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/acl.h.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__acl_h__Acl.html&quot;}, '*');"><code>Acl</code></a>: ACLデータを格納する配列構造。</li>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1019" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclupdate.html&quot;}, '*');"><code>aclupdate</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclnewowner.html&quot;}, '*');"><code>aclnewowner</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__check_circularity.html&quot;}, '*');"><code>check_circularity</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__recursive_revoke.html&quot;}, '*');"><code>recursive_revoke</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmask.html&quot;}, '*');"><code>aclmask</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1504" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmask_direct.html&quot;}, '*');"><code>aclmask_direct</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclmembers.html&quot;}, '*');"><code>aclmembers</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1639" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclcontains.html&quot;}, '*');"><code>aclcontains</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/acl.c.html#L1817" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__acl_c__aclexplode.html&quot;}, '*');"><code>aclexplode</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code></li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>**要素型不一致**: <code>ARR_ELEMTYPE(acl) != ACLITEMOID</code> の場合、エラーコード <code>ERRCODE_INVALID_PARAMETER_VALUE</code> およびメッセージ <code>&quot;ACL array contains wrong data type&quot;</code> で <code>ereport(ERROR, ...)</code> を呼び出す。</li>
-<li>**次元数不正**: <code>ARR_NDIM(acl) != 1</code> の場合、エラーコード <code>ERRCODE_INVALID_PARAMETER_VALUE</code> およびメッセージ <code>&quot;ACL arrays must be one-dimensional&quot;</code> で <code>ereport(ERROR, ...)</code> を呼び出す。</li>
-<li>**NULL値含有**: <code>ARR_HASNULL(acl)</code> が真を返す場合、エラーコード <code>ERRCODE_NULL_VALUE_NOT_ALLOWED</code> およびメッセージ <code>&quot;ACL arrays must not contain null values&quot;</code> で <code>ereport(ERROR, ...)</code> を呼び出す。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>エラー検出時には例外レベル <code>ERROR</code> が指定されているため、関数は正常終了するか、例外送出により即座に処理を抜けるかのいずれかとなる。</li>
+<li>配列の要素型が <code>ACLITEMOID</code> 以外の場合、<code>ERRCODE_INVALID_PARAMETER_VALUE</code> および <code>&quot;ACL array contains wrong data type&quot;</code> メッセージで <code>ERROR</code> が発生する。</li>
+<li>配列の次元数が1以外の場合、<code>ERRCODE_INVALID_PARAMETER_VALUE</code> および <code>&quot;ACL arrays must be one-dimensional&quot;</code> メッセージで <code>ERROR</code> が発生する。</li>
+<li>配列内にNULL値が存在する場合、<code>ERRCODE_NULL_VALUE_NOT_ALLOWED</code> および <code>&quot;ACL arrays must not contain null values&quot;</code> メッセージで <code>ERROR</code> が発生する。</li>
 </ul><script>
 (function() {
   function notifyParent() {

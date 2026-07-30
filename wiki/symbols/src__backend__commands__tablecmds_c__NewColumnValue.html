@@ -13,56 +13,19 @@
 </ul>
 <h3>ソース抜粋</h3>
 <p>~~~c typedef struct <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewColumnValue.html&quot;}, '*');">NewColumnValue</a> { AttrNumber	attnum;			/* which column */ <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');">Expr</a>	   *expr;			/* expression to compute */ ExprState  *exprstate;		/* execution state */ bool		is_generated;	/* <a class="wiki-source-link" href="../../source/src/interfaces/libpq-oauth/test-oauth-curl.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/interfaces/libpq-oauth/test-oauth-curl.c.html&quot;}, '*');">is</a> it a GENERATED expression? */ } <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewColumnValue.html&quot;}, '*');">NewColumnValue</a>; ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>struct</code></li>
-<li>定義箇所: <code>src/backend/commands/tablecmds.c:238</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>テーブル操作等の処理において、計算対象となる列番号、計算式、実行状態、およびそれが GENERATED 式であるかどうかのフラグを保持する。</p>
-<h2>シグネチャまたは形状</h2>
-<pre><code>typedef struct NewColumnValue
-{
-	AttrNumber	attnum;			/* which column */
-	Expr	   *expr;			/* expression to compute */
-	ExprState  *exprstate;		/* execution state */
-	bool		is_generated;	/* is it a GENERATED expression? */
-} NewColumnValue;</code></pre>
-<h2>入力と出力</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__NewColumnValue.html&quot;}, '*');"><code>NewColumnValue</code></a>構造体は、テーブル定義の変更（列の追加や式の設定など）において、特定の列に対して計算される式や値に関する情報を保持するために使用されます。</p>
+<h2>フィールドと表現</h2>
 <ul>
-<li>入力: 該当しない（構造体定義のため直接の関数入力はない）</li>
-<li>出力: 該当しない</li>
+<li><code>AttrNumber attnum</code>: 対象となる列の識別子（列番号）。</li>
+<li><code>Expr *expr</code>: 計算対象となる式（表現木）。</li>
+<li><code>ExprState *exprstate</code>: 式を実行するための評価状態。</li>
+<li><code>bool is_generated</code>: 生成列（GENERATED expression）の式であるかどうかを示す真偽値。</li>
 </ul>
-<h2>前提条件と不変条件</h2>
+<h2>参照・更新する処理</h2>
 <ul>
-<li><code>attnum</code>: 対象の列番号を示す <code>AttrNumber</code>。</li>
-<li><code>expr</code>: 計算を行うための式を表す <code>Expr *</code>。</li>
-<li><code>exprstate</code>: 実行状態を表す <code>ExprState *</code>。</li>
-<li><code>is_generated</code>: 生成列（GENERATED expression）であるかどうかを示すブール値。</li>
-</ul>
-<h2>アルゴリズムまたは振る舞い</h2>
-<p>構造体型であるため、直接のアルゴリズムや実行時振る舞いは持たない。関連する文脈（<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内の各行）においてポインタやリスト経由でインスタンスが操作される。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元: 呼び出し関係を示す直接的な関数呼び出し元情報はソースから得られないが、参考情報として <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内の複数箇所（例: 192行目、6298行目、6488行目、6510行目、7604行目、7610行目、8728行目、8834行目、14670行目、14814行目、22449行目）でリストやオブジェクトとして参照されている。</li>
-<li>呼び出し先: なし</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>AttrNumber</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a></li>
-<li><code>ExprState</code></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__AlteredTableInfo.html&quot;}, '*');"><code>AlteredTableInfo</code></a>（<code>tab-&gt;newvals</code> を介して関連する可能性がある）</li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>構造体定義であるため、このシンボル単体での失敗モードや境界条件のコード上の記述はない。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>ソースファイル <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内で <code>newvals</code> リストの要素として使用される。</li>
-<li>正確な呼び出し元関数の特定には、参照している各行の周辺関数の静的解析結果が必要である。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a> 内のテーブル操作処理において、リスト（<code>newvals</code>）の要素として走査および参照されます。</li>
+<li><code>palloc0_object(NewColumnValue)</code> によってメモリ領域の割り当てと初期化が行われます。</li>
 </ul><script>
 (function() {
   function notifyParent() {

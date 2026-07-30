@@ -23,47 +23,32 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>現在のデータベース名を取得して PostgreSQL の <a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型として返す SQL 呼び出し可能な関数。</p>
+<p>現在のデータベース名を <a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型として取得し、SQL関数 <code>current_database()</code> の結果として返却します。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
 <li>シグネチャ: <code>Datum current_database(PG_FUNCTION_ARGS)</code></li>
 </ul>
 <h2>入力と出力</h2>
 <ul>
-<li>入力: <code>PG_FUNCTION_ARGS</code> (関数呼び出しコンテキスト)</li>
-<li>出力: <code>Datum</code> (<a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型として構築されたデータベース名)</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li>グローバル変数 <a class="wiki-source-link" href="../../source/src/backend/utils/init/globals.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>MyDatabaseId</code></a> を介して、現在接続しているデータベースの OID が有効であること。</li>
+<li>引数: <code>PG_FUNCTION_ARGS</code> (通常関数呼び出し用の情報)</li>
+<li>戻り値: <code>Datum</code> (<a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型の値)</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>NAMEDATALEN</code> バイトのメモリ領域を <code>palloc</code> で割り当て、<a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型のポインタ <code>db</code> として保持する。 2. <a class="wiki-source-link" href="../../source/src/backend/utils/init/globals.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>MyDatabaseId</code></a> を引数に <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_database_name.html&quot;}, '*');"><code>get_database_name</code></a> を呼び出して現在のデータベース名（文字列）を取得する。 3. <a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a> を使用して、取得したデータベース名を <code>db</code> にコピーする。 4. <code>PG_RETURN_NAME(db)</code> マクロにより、構築した <a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> データを <code>Datum</code> として返す。</p>
+<p>1. <code>NAMEDATALEN</code> バイトのメモリ領域を <code>palloc</code> で割り当てて <a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a> 型の構造体 <code>db</code> を作成します。 2. 現在のデータベースOID <a class="wiki-source-link" href="../../source/src/backend/utils/init/globals.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>MyDatabaseId</code></a> をキーとして <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_database_name.html&quot;}, '*');"><code>get_database_name</code></a> を呼び出し、データベース名（文字列）を取得します。 3. 取得したデータベース名を <a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a> により <code>db</code> にコピーします。 4. <code>PG_RETURN_NAME(db)</code> を介して <code>db</code> を <code>Datum</code> として返却します。</p>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元 (ツールヒューリスティックによる参照):</li>
-<li><code>src/backend/executor/execExprInterp.c:3251</code> (<code>current_database(fcinfo)</code>)</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/misc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/misc.c.html&quot;}, '*');"><code>src/backend/utils/adt/misc.c</code></a> 内の定義および宣言</li>
-<li>その他外部ツール等の参照 (<a class="wiki-source-link" href="../../source/contrib/oid2name/oid2name.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/contrib/oid2name/oid2name.c.html&quot;}, '*');"><code>contrib/oid2name/oid2name.c</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_basebackup/pg_createsubscriber.c.html&quot;}, '*');"><code>src/bin/pg_basebackup/pg_createsubscriber.c</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_dump/pg_dump.c.html&quot;}, '*');"><code>src/bin/pg_dump/pg_dump.c</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_upgrade/check.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/bin/pg_upgrade/check.c.html&quot;}, '*');"><code>src/bin/pg_upgrade/check.c</code></a> 等の SQL クエリ内)</li>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execExprInterp.c.html#L3204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalSQLValueFunction.html&quot;}, '*');"><code>ExecEvalSQLValueFunction</code></a> (<code>src/backend/executor/execExprInterp.c:3251</code>)</li>
 <li>呼び出し先:</li>
 <li><code>palloc</code></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_database_name.html&quot;}, '*');"><code>get_database_name</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_database_name.html&quot;}, '*');"><code>get_database_name</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/cache/lsyscache.c.html&quot;}, '*');"><code>src/backend/utils/cache/lsyscache.c</code></a>)</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/name.c.html&quot;}, '*');"><code>src/backend/utils/adt/name.c</code></a>)</li>
+<li><a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L365" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_NAME</code></a></li>
 </ul>
 <h2>関連データ構造</h2>
 <ul>
 <li><code>Datum</code></li>
 <li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Name</code></a></li>
 <li><code>PG_FUNCTION_ARGS</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>メモリ割り当て時の <code>palloc</code> によるエラー処理は PostgreSQL のメモリ管理機構に依存する。</li>
-<li>失敗モードや境界条件に関する明示的な追加のエラーチェックコードはソース抜粋内には存在しない。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
 </ul><script>
 (function() {
   function notifyParent() {

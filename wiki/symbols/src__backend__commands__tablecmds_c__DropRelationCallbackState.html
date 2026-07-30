@@ -13,59 +13,21 @@
 </ul>
 <h3>ソース抜粋</h3>
 <p>~~~c struct <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L324" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__DropRelationCallbackState.html&quot;}, '*');">DropRelationCallbackState</a> { /* These fields are set by <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');">RemoveRelations</a>: */ char		expected_relkind; LOCKMODE	heap_lockmode; /* These fields are state to track which subsidiary locks are held: */ Oid			heapOid; Oid			partParentOid; /* These fields are passed back by <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');">RangeVarCallbackForDropRelation</a>: */ char		actual_relkind; char		actual_relpersistence; }; ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>struct</code></li>
-<li>定義箇所: <code>src/backend/commands/tablecmds.c:324</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
-</ul>
 <h2>目的</h2>
-<p>リレーションの削除処理（<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a>）および関連するコールバック（<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a>）の間で、期待されるリレーションの種類、ヒープのロックモード、追跡対象のオブジェクト識別子（OID）、および実際に取得・判別されたリレーショングローバル情報を保持・受渡しするための状態構造体です。</p>
-<h2>シグネチャまたは形状</h2>
-<pre><code>struct DropRelationCallbackState
-{
-	/* These fields are set by RemoveRelations: */
-	char		expected_relkind;
-	LOCKMODE	heap_lockmode;
-	/* These fields are state to track which subsidiary locks are held: */
-	Oid			heapOid;
-	Oid			partParentOid;
-	/* These fields are passed back by RangeVarCallbackForDropRelation: */
-	char		actual_relkind;
-	char		actual_relpersistence;
-};</code></pre>
-<h2>入力と出力</h2>
+<p>リレーション削除処理（<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a>）およびそのコールバック関数（<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a>）の間で、期待されるリレーションの種類や保持している補助ロックの状態、およびコールバックから返却される実際のリレーション情報を保持・追跡するための構造体です。</p>
+<h2>フィールドと表現</h2>
 <ul>
-<li>入力: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a> によって <code>expected_relkind</code> と <code>heap_lockmode</code> が設定されます。また、コールバック関数へ渡される <code>arg</code> ポインタを介してインスタンスにアクセスされます。</li>
-<li>出力: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a> から呼び出し元へ <code>actual_relkind</code> および <code>actual_relpersistence</code> が書き戻されます。</li>
+<li><code>expected_relkind</code> (<code>char</code>): <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a> によって設定される、期待されるリレーションの種類。</li>
+<li><code>heap_lockmode</code> (<code>LOCKMODE</code>): <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a> によって設定される、ヒープリレーションに対するロックモード。</li>
+<li><code>heapOid</code> (<code>Oid</code>): 保持されている補助ロックを追跡するためのヒープリレーションのOID。</li>
+<li><code>partParentOid</code> (<code>Oid</code>): パーティションの親リレーションのOIDを追跡するためのフィールド。</li>
+<li><code>actual_relkind</code> (<code>char</code>): <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a> によって書き戻される、実際のリレーションの種類。</li>
+<li><code>actual_relpersistence</code> (<code>char</code>): <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a> によって書き戻される、実際のリレーションの永続性。</li>
 </ul>
-<h2>前提条件と不変条件</h2>
+<h2>参照・更新する処理</h2>
 <ul>
-<li><code>expected_relkind</code> および <code>heap_lockmode</code> は、リレーション削除処理の開始時に適切に設定されている必要があります。</li>
-<li><code>heapOid</code> および <code>partParentOid</code> は、どの副次的なロックが保持されているかを追跡するために使用されます。</li>
-</ul>
-<h2>アルゴリズムまたは振る舞い</h2>
-<p>構造体自体はデータを保持するコンテナであり、独自の制御フローを持ちません。<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a> 内でインスタンスが生成・初期化され、<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a> に引数として渡されることで、削除対象のリレーションに関するメタデータや状態を共有するために利用されます。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元 (構造体の利用箇所・参照箇所):</li>
-<li><code>src/backend/commands/tablecmds.c:1669</code> (<code>struct DropRelationCallbackState state;</code> として宣言)</li>
-<li><code>src/backend/commands/tablecmds.c:1761</code> (<code>struct DropRelationCallbackState *state;</code> として宣言)</li>
-<li><code>src/backend/commands/tablecmds.c:1768</code> (<code>state = (struct DropRelationCallbackState *) arg;</code> としてキャストおよび取得)</li>
-<li>呼び出し先: なし（データ構造のため）</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>LOCKMODE</code></li>
-<li><code>Oid</code></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>該当するコンテキスト情報が不十分であるため、具体的な失敗モードや境界条件の証拠はありません。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>この構造体のフィールドを変更する際は、<a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a> および <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a> における値の設定・参照箇所との整合性を維持してください。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1588" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RemoveRelations.html&quot;}, '*');"><code>RemoveRelations</code></a>: この構造体のインスタンスを初期化し、<code>expected_relkind</code> や <code>heap_lockmode</code> などのフィールドを設定します。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L1756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__RangeVarCallbackForDropRelation.html&quot;}, '*');"><code>RangeVarCallbackForDropRelation</code></a>: 引数として渡されたこの構造体を参照し、対象リレーションの実際の種別や永続性を <code>actual_relkind</code> および <code>actual_relpersistence</code> に格納（返却）します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

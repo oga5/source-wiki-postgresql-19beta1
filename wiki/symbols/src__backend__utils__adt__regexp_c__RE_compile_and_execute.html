@@ -17,56 +17,25 @@
 <p>/* Use <a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');">REG_NOSUB</a> if caller does not want sub-match details */ if (nmatch &lt; 2) cflags |= <a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');">REG_NOSUB</a>;</p>
 <p>/* Compile RE */ re = <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_cache.html&quot;}, '*');">RE_compile_and_cache</a>(text_re, cflags, collation);</p>
 <p>return <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_execute.html&quot;}, '*');">RE_execute</a>(re, dat, dat_len, nmatch, pmatch); } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>関数: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_execute.html&quot;}, '*');"><code>RE_compile_and_execute</code></a> (定義箇所: <code>src/backend/utils/adt/regexp.c:357</code>)</li>
-</ul>
 <h2>目的</h2>
-<p>正規表現をコンパイルおよびキャッシュし、対象文字列に対して実行する。</p>
+<p>正規表現のコンパイルと実行を連続して行い、マッチするかどうかを判定する。</p>
 <h2>シグネチャまたは形状</h2>
-<pre><code>bool RE_compile_and_execute(text *text_re, char *dat, int dat_len, int cflags, Oid collation, int nmatch, regmatch_t *pmatch)</code></pre>
+<p><code>bool RE_compile_and_execute(text *text_re, char *dat, int dat_len, int cflags, Oid collation, int nmatch, regmatch_t *pmatch)</code></p>
 <h2>入力と出力</h2>
 <ul>
 <li>入力:</li>
-<li><code>text *text_re</code>: コンパイルする正規表現のテキスト</li>
+<li><code>text *text_re</code>: コンパイルする正規表現パターンを表すテキスト</li>
 <li><code>char *dat</code>: 検索対象の文字列データ</li>
-<li><code>int dat_len</code>: 対象文字列のバイト長</li>
-<li><code>int cflags</code>: 正規表現のコンパイルフラグ</li>
-<li><code>Oid collation</code>: 照合順序 (Collation) の Oid</li>
-<li><code>int nmatch</code>: マッチ結果を格納する配列 <code>pmatch</code> のサイズ</li>
-<li><code>regmatch_t *pmatch</code>: サブマッチの詳細を格納する配列</li>
+<li><code>int dat_len</code>: 検索対象データの長さ</li>
+<li><code>int cflags</code>: 正規表現コンパイルフラグ</li>
+<li><code>Oid collation</code>: 照合順序（Collation）のOID</li>
+<li><code>int nmatch</code>: マッチ結果を格納する配列の要素数</li>
+<li><code>regmatch_t *pmatch</code>: マッチ結果（サブマッチ詳細）を格納する構造体ポインタ</li>
 <li>出力:</li>
-<li>戻り値 (<code>bool</code>): マッチした場合は真、それ以外は偽</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li><code>nmatch &lt; 2</code> の場合、サブマッチの詳細が不要であるとみなされ、<code>cflags</code> に <a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');"><code>REG_NOSUB</code></a> が自動的に追加される。</li>
+<li><code>bool</code>: マッチした場合は真、それ以外の場合は偽</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. <code>nmatch &lt; 2</code> であるかを検査し、真の場合は <code>cflags</code> に <a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');"><code>REG_NOSUB</code></a> フラグを追加する。 2. <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_cache.html&quot;}, '*');"><code>RE_compile_and_cache</code></a> を呼び出して <code>text_re</code>、<code>cflags</code>、<code>collation</code> から正規表現オブジェクト (<code>regex_t *re</code>) を取得（またはキャッシュからコンパイル）する。 3. <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_execute.html&quot;}, '*');"><code>RE_execute</code></a> を呼び出してコンパイル済み正規表現 <code>re</code> を <code>dat</code>（長さ <code>dat_len</code>）に対して実行し、その結果を返す。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元:</li>
-<li>ツールにより以下の参照が検出されている: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonpath_exec.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/jsonpath_exec.c.html&quot;}, '*');"><code>src/backend/utils/adt/jsonpath_exec.c</code></a> および <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/regexp.c.html&quot;}, '*');"><code>src/backend/utils/adt/regexp.c</code></a> 内の複数箇所（<a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonpath_exec.c.html#L2372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonpath_exec_c__executeLikeRegex.html&quot;}, '*');"><code>executeLikeRegex</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L521" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__nameicregexeq.html&quot;}, '*');"><code>nameicregexeq</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__nameregexeq.html&quot;}, '*');"><code>nameregexeq</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L1328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__regexp_like.html&quot;}, '*');"><code>regexp_like</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__textregexeq.html&quot;}, '*');"><code>textregexeq</code></a> など）。</li>
-<li>呼び出し先:</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_cache.html&quot;}, '*');"><code>RE_compile_and_cache</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_execute.html&quot;}, '*');"><code>RE_execute</code></a></li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><a class="wiki-source-link" href="../../source/src/include/c.h.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>text</code></a></li>
-<li><code>Oid</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');"><code>regmatch_t</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');"><code>regex_t</code></a></li>
-</ul>
-<h2>失敗モードと境界条件</h2>
-<ul>
-<li>失敗モードやエラー処理に関する固有の記述はソース抜粋に含まれていない（下位の <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_cache.html&quot;}, '*');"><code>RE_compile_and_cache</code></a> や <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_execute.html&quot;}, '*');"><code>RE_execute</code></a> に依存する）。</li>
-</ul>
-<h2>保守担当者向けメモ</h2>
-<ul>
-<li>特になし。</li>
-</ul><script>
+<p>1. <code>nmatch</code> が 2 未満の場合、呼び出し元がサブマッチの詳細を要求していないとみなし、コンパイルフラグ <code>cflags</code> に <a class="wiki-source-link" href="../../source/src/include/regex/regex.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/regex/regex.h.html&quot;}, '*');"><code>REG_NOSUB</code></a> を追加する。 2. <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_compile_and_cache.html&quot;}, '*');"><code>RE_compile_and_cache</code></a> を呼び出して正規表現パターンをコンパイル（またはキャッシュから取得）する。 3. <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regexp.c.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regexp_c__RE_execute.html&quot;}, '*');"><code>RE_execute</code></a> を呼び出して、対象データに対する正規表現の実行結果（bool値）を返す。</p><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;

@@ -32,7 +32,7 @@
 <li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
 </ul>
 <h2>目的</h2>
-<p>データベースクラスタ内の全バックエンドまたは指定されたPIDのバックエンドの活動状況（アクティビティ）を収集し、複数行のセットとして構築・返却する。</p>
+<p>稼働中のすべてのバックエンド、補助プロセス、ウォームスタンバイ、または指定された特定のプロセスIDに関するアクティビティ情報を収集し、マテリアライズド・セット返却関数（SRF）として返す。</p>
 <h2>シグネチャまたは形状</h2>
 <ul>
 <li>シグネチャ: <code>Datum pg_stat_get_activity(PG_FUNCTION_ARGS)</code></li>
@@ -40,92 +40,70 @@
 <h2>入力と出力</h2>
 <ul>
 <li>入力: </li>
-<li><code>fcinfo-&gt;resultinfo</code>: 苗床となる <a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ReturnSetInfo.html&quot;}, '*');"><code>ReturnSetInfo</code></a> 構造体</li>
-<li>引数0（任意）: 対象とするバックエンドのプロセスID（PID）。省略またはNULLの場合は全バックエンドを対象とする。</li>
+<li><code>PG_FUNCTION_ARGS</code>: 第0引数として対象のプロセスID（<code>pid</code>, <code>int32</code>）を受け取る。省略（NULL）の場合はすべてのバックエンドを対象とする。</li>
 <li>出力: </li>
-<li>戻り値: <code>Datum</code> （マテリアライズドされたSRF構造体のセット）</li>
+<li><code>Datum</code>: 31列の属性を持つマテリアライズド行集合（tuplestore）のSRF結果。</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li>前提条件: 呼び出し元が関数引数を適切に渡し、<code>fcinfo-&gt;resultinfo</code> が <a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ReturnSetInfo.html&quot;}, '*');"><code>ReturnSetInfo</code></a> を指していること。</li>
-<li>不変条件: 走査するバックエンドのインデックスは1から始まり、<code>pgstat_fetch_stat_numbackends()</code> で取得したバックエンド数まで順次処理される。</li>
+<li>マテリアライズドSRFとして動作するため、初回呼び出し時に <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__InitMaterializedSRF.html&quot;}, '*');"><code>InitMaterializedSRF</code></a> によって結果格納用のtuplestoreとコンテキストが初期化される。</li>
+<li>特定のPIDが指定された場合、一致しないエントリはスキップされる。</li>
+<li>呼び出し元が対象エントリに対する権限（ロールメンバーシップまたは <code>pg_read_all_stats</code>）を持たない場合、権限依存の列（プロセス状態、クエリ文字列、待機イベント、タイムスタンプ、クライアントアドレス、SSL/GSS情報など）はマスクまたは除外される。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. **初期化ステージ**:</p>
+<p>1. **初期化とバックエンド数の取得**:</p>
 <ul>
-<li><code>pgstat_fetch_stat_numbackends()</code> を呼び出して、現在のバックエンド数を取得する。</li>
-<li><code>PG_ARGISNULL(0)</code> を用いて第1引数をチェックし、指定があればそのPIDを、なければ <code>-1</code> を <code>pid</code> 変数に設定する。</li>
-<li><code>InitMaterializedSRF(fcinfo, 0)</code> を呼び出して、マテリアライズドセット返却用の初期化を行う。</li>
-<p>2. **ループステージ（1から <code>num_backends</code> まで1-basedで走査）**:</p>
-<li>2.1. 各バックエンドのエントリ取得: <code>pgstat_get_local_beentry_by_index(curr_backend)</code> を用いてローカルのバックエンドステータスを取得する。</li>
-<li>2.2. PIDフィルタリング: 指定された <code>pid</code> が <code>-1</code> でなく、かつエントリのPID (<code>beentry-&gt;st_procpid</code>) と一致しない場合は、当該行をスキップする (<code>continue</code>)。</li>
-<li>2.3. 共通情報の割り当て: 全ての呼び出し元で利用可能な情報（データベースOID、プロセスID、ユーザOID、アプリケーション名、トランザクションID、xmin等）を <code>values</code> 配列および <code>nulls</code> 配列に格納する。</li>
-<p>3. **権限チェックと詳細情報の展開**:</p>
-<li><code>HAS_PGSTAT_PERMISSIONS(beentry-&gt;st_userid)</code> が成立する場合のみ、次の詳細処理を行う：</li>
-<li>3.1. 状態の判定: <code>beentry-&gt;st_state</code> の値 (<code>STATE_STARTING</code>, <code>STATE_IDLE</code>, <code>STATE_RUNNING</code>, <code>STATE_IDLEINTRANSACTION</code>, <code>STATE_FASTPATH</code>, <code>STATE_IDLEINTRANSACTION_ABORTED</code>, <code>STATE_DISABLED</code>, <code>STATE_UNDEFINED</code>) に応じて対応する文字列を設定する。</li>
-<li>3.2. クリップ処理: <code>pgstat_clip_activity(beentry-&gt;st_activity_raw)</code> でアクティビティ文字列を切り詰め、テキストデータとして格納後、<code>pfree</code> で解放する。</li>
-<li>3.3. プロセス情報の取得: <code>BackendPidGetProc(beentry-&gt;st_procpid)</code> を呼び出し、NULLかつバックエンド種別が通常バックエンド以外 (<code>B_BACKEND</code>) の場合は <code>AuxiliaryPidGetProc(beentry-&gt;st_procpid)</code> を呼び出して補助プロセスの情報を取得する。</li>
-<li>3.4. 待機イベントとリーダー情報の解決:</li>
-<li><code>UINT32_ACCESS_ONCE(proc-&gt;wait_event_info)</code> から待機イベント情報を取得し、<a class="wiki-source-link" href="../../source/src/backend/utils/activity/wait_event.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event_type.html&quot;}, '*');"><code>pgstat_get_wait_event_type</code></a> および <a class="wiki-source-link" href="../../source/src/backend/utils/activity/wait_event.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event.html&quot;}, '*');"><code>pgstat_get_wait_event</code></a> で名称に変換する。</li>
-<li>アクティブな並列ワーカーの場合のリーダー情報 (<code>proc-&gt;lockGroupLeader</code>)、あるいはバックグラウンドワーカー (<code>B_BG_WORKER</code>) の場合のリーダー情報 (<a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__GetLeaderApplyWorkerPid.html&quot;}, '*');"><code>GetLeaderApplyWorkerPid</code></a>) を解決して設定する。</li>
-<li>3.5. タイムスタンプの割り当て: トランザクション開始時刻（WAL送信者以外）、アクティビティ開始時刻、プロセス開始時刻、状態変更時刻を設定する。</li>
-<li>3.6. クライアントアドレス情報の解析: ゼロ埋めされていない場合に、IPv4/IPv6 の場合は <a class="wiki-source-link" href="../../source/src/common/ip.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__ip_c__pg_getnameinfo_all.html&quot;}, '*');"><code>pg_getnameinfo_all</code></a> と <a class="wiki-source-link" href="../../source/src/backend/utils/adt/network.c.html#L2027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__network_c__clean_ipv6_addr.html&quot;}, '*');"><code>clean_ipv6_addr</code></a> を使用してリモートホスト・ポートを解決し、Unixドメインソケットの場合は適切なデフォルト値を設定する。</li>
-<li>3.7. バックエンド種別、SSL情報、GSSAPI情報の詳細抽出・設定を行う。</li>
+<li><code>pgstat_fetch_stat_numbackends()</code> を呼び出して、現在のバックエンド数を得る。</li>
+<li>第0引数から対象の <code>pid</code> を解決する（NULLなら <code>-1</code>）。</li>
+<li><code>InitMaterializedSRF(fcinfo, 0)</code> を実行してセット返却の準備を行う。</li>
+<p>2. **ループ処理による各エントリの走査**:</p>
+<li>1からバックエンド数まで <code>curr_backend</code> を1ベースでインクリメントしながらループを回す。</li>
+<li><code>pgstat_get_local_beentry_by_index(curr_backend)</code> を用いてローカルのバックエンドステータスエントリを取得する。</li>
+<li>指定された <code>pid</code> が <code>-1</code> でなく、かつエントリの <code>st_procpid</code> と一致しない場合は <code>continue</code> でスキップする。</li>
+<p>3. **基本情報の構築**:</p>
+<li>データベースID (<code>st_databaseid</code>)、プロセスID (<code>st_procpid</code>)、ユーザーID (<code>st_userid</code>)、アプリケーション名 (<code>st_appname</code>)、バックエンドのトランザクションID (<code>backend_xid</code>)、および最小トランザクションID (<code>backend_xmin</code>) を、全呼び出し元向けの値として構築する。</li>
+<p>4. **権限に基づく詳細情報の追加**:</p>
+<li><code>HAS_PGSTAT_PERMISSIONS(beentry-&gt;st_userid)</code> が真の場合にのみ以下を実行する:</li>
+<li>状態 (<code>st_state</code>) に応じて文字列 (&quot;starting&quot;, &quot;idle&quot;, &quot;active&quot; など) を設定する。</li>
+<li>生のアクティビティ文字列を <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_status_c__pgstat_clip_activity.html&quot;}, '*');"><code>pgstat_clip_activity</code></a> でクリップしてテキスト化し、メモリ解放を行う。</li>
+<li><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L3147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__BackendPidGetProc.html&quot;}, '*');"><code>BackendPidGetProc</code></a> または補助プロセス用の <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__AuxiliaryPidGetProc.html&quot;}, '*');"><code>AuxiliaryPidGetProc</code></a> を用いて対応する <code>PGPROC</code> 構造体を取得する。</li>
+<li><code>PGPROC</code> が取得できた場合、<code>wait_event_info</code> から <code>UINT32_ACCESS_ONCE</code> を介して待機イベントの種類と名前を取得する。また、並行ワーカーや論理レプリケーション適用ワーカーのリーダーPIDを判定して設定する。</li>
+<li>トランザクション開始時刻、アクティビティ開始時刻、プロセス開始時刻、状態変更時刻を設定する。</li>
+<li>クライアントアドレス (<code>st_clientaddr</code>) がゼロ埋めでない場合、IPv4/IPv6 または Unixドメインソケットに応じて <a class="wiki-source-link" href="../../source/src/common/ip.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__ip_c__pg_getnameinfo_all.html&quot;}, '*');"><code>pg_getnameinfo_all</code></a> や <a class="wiki-source-link" href="../../source/src/backend/utils/adt/network.c.html#L2027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__network_c__clean_ipv6_addr.html&quot;}, '*');"><code>clean_ipv6_addr</code></a> を用いてリモートホストとポート情報を構築する。</li>
+<li>バックエンド種別（背景ワーカーの種別や一般的なバックエンド種別の説明）を設定する。</li>
+<li>SSL情報や GSSAPI 情報が存在する場合、各バージョン、暗号方式、クライアントDN等の詳細情報を取得して設定する。</li>
+<p>5. **タプルへの格納**:</p>
+<li>構築した <code>values</code> と <code>nulls</code> 配列を <a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplestore.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_putvalues.html&quot;}, '*');"><code>tuplestore_putvalues</code></a> に渡し、結果セットに格納する。</li>
+<p>6. **終了**:</p>
+<li>すべてのエントリの走査が完了したら処理を終了する。</li>
 </ul>
 <h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し元: </li>
-<li>直接的なコード上の呼び出し元は提供されたソースコンテキスト内には示されていない（SQLインターフェース経由で呼び出されるSRF）。ただし、静的解析ツールによる候補として <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/activity/backend_status.c.html&quot;}, '*');"><code>src/backend/utils/activity/backend_status.c</code></a> からの言及が確認できる。</li>
 <li>呼び出し先:</li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html#L1238" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_status_c__pgstat_fetch_stat_numbackends.html&quot;}, '*');"><code>pgstat_fetch_stat_numbackends</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__InitMaterializedSRF.html&quot;}, '*');"><code>InitMaterializedSRF</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html#L1218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_status_c__pgstat_get_local_beentry_by_index.html&quot;}, '*');"><code>pgstat_get_local_beentry_by_index</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L211" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__Int32GetDatum.html&quot;}, '*');"><code>Int32GetDatum</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>CStringGetTextDatum</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsValid</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__TransactionIdGetDatum.html&quot;}, '*');"><code>TransactionIdGetDatum</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/pgstatfuncs.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pgstatfuncs.c.html&quot;}, '*');"><code>HAS_PGSTAT_PERMISSIONS</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_status.c.html#L1254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_status_c__pgstat_clip_activity.html&quot;}, '*');"><code>pgstat_clip_activity</code></a></li>
-<li><code>pfree</code></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L3147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__BackendPidGetProc.html&quot;}, '*');"><code>BackendPidGetProc</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__AuxiliaryPidGetProc.html&quot;}, '*');"><code>AuxiliaryPidGetProc</code></a></li>
-<li><code>UINT32_ACCESS_ONCE</code></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/activity/wait_event.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event_type.html&quot;}, '*');"><code>pgstat_get_wait_event_type</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/activity/wait_event.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__pgstat_get_wait_event.html&quot;}, '*');"><code>pgstat_get_wait_event</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__GetLeaderApplyWorkerPid.html&quot;}, '*');"><code>GetLeaderApplyWorkerPid</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__timestamp_h__TimestampTzGetDatum.html&quot;}, '*');"><code>TimestampTzGetDatum</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/include/utils/memutils.h.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html&quot;}, '*');"><code>pg_memory_is_all_zeros</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/common/ip.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__ip_c__pg_getnameinfo_all.html&quot;}, '*');"><code>pg_getnameinfo_all</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/adt/network.c.html#L2027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__network_c__clean_ipv6_addr.html&quot;}, '*');"><code>clean_ipv6_addr</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L688" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>DirectFunctionCall1</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/network.c.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__network_c__inet_in.html&quot;}, '*');">inet_in</a>)</li>
-<li><code>atoi</code></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/postmaster/bgworker.c.html#L1393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__GetBackgroundWorkerTypeByPid.html&quot;}, '*');"><code>GetBackgroundWorkerTypeByPid</code></a></li>
 <li><a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__GetBackendTypeDesc.html&quot;}, '*');"><code>GetBackendTypeDesc</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__BoolGetDatum.html&quot;}, '*');"><code>BoolGetDatum</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>DirectFunctionCall3</code></a> (<a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__numeric_in.html&quot;}, '*');">numeric_in</a>)</li>
-</ul>
-<h2>関連データ構造</h2>
-<ul>
-<li><code>PG_FUNCTION_ARGS</code></li>
-<li><a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ReturnSetInfo.html&quot;}, '*');"><code>ReturnSetInfo</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/backend_status.h.html#L249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__LocalPgBackendStatus.html&quot;}, '*');"><code>LocalPgBackendStatus</code></a></li>
-<li><a class="wiki-source-link" href="../../source/src/include/utils/backend_status.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__PgBackendStatus.html&quot;}, '*');"><code>PgBackendStatus</code></a></li>
-<li><code>PGPROC</code></li>
-<li><code>Datum</code></li>
+<li><a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplestore.c.html#L784" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplestore_c__tuplestore_putvalues.html&quot;}, '*');"><code>tuplestore_putvalues</code></a></li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li>失敗モード:</li>
-<li>権限がない場合（<a class="wiki-source-link" href="../../source/src/backend/utils/adt/pgstatfuncs.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pgstatfuncs.c.html&quot;}, '*');"><code>HAS_PGSTAT_PERMISSIONS</code></a> が偽の場合）、詳細なアクティビティデータやクライアントアドレス、SSL/GSSAPI情報などの多くの列は公開されずNULLとなる。</li>
-<li>クライアントアドレスが解決できない場合や不明なアドレスファミリの場合、対応するアドレス・ホスト・ポート情報はすべてNULLまたはエラー処理用のデフォルト値にフォールバックする。</li>
-<li>境界条件:</li>
-<li>対象のPIDが存在しない、またはループ中に該当PIDが見つからない場合は単にスキップされる。</li>
-<li>プロセスエントリ (<code>proc</code>) が見つからない場合、待機イベントやロックグループリーダーの情報は設定されない。</li>
+<li>権限不足の場合、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/pgstatfuncs.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/adt/pgstatfuncs.c.html&quot;}, '*');"><code>HAS_PGSTAT_PERMISSIONS</code></a> のチェックにより詳細な統計情報（クエリ文、待機イベント、クライアント情報、SSL情報など）が隠蔽され、NULLとして返される。</li>
+<li>クライアントアドレスがゼロ埋めの場合や未知のアドレスファミリの場合、クライアント関連のフィールドは適切にNULLまたはデフォルト値（Unixソケットの場合はポート <code>-1</code>）にフォールバックする。</li>
 </ul>
 <h2>保守担当者向けメモ</h2>
 <ul>
-<li>複数行にわたる一貫性を保つための追加のロック保持はオーバーヘッド回避のために行われていないため、複数行間で値の整合性が完全に保証されるわけではない点に注意すること。</li>
+<li>複数行にわたる一貫性を保証するための専用ロックは、オーバーヘッドを回避するために保持されていない点に注意すること。</li>
 </ul><script>
 (function() {
   function notifyParent() {
