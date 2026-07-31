@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>topics/gin-index-architecture-posting-lists-and-compression.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>GIN Index Architecture, Posting Lists, and Compression</h1>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="9"><title>topics/gin-index-architecture-posting-lists-and-compression.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>GIN Index Architecture, Posting Lists, and Compression</h1>
 <h2>概念</h2>
 <p>**GIN (Generalized Inverted Index)** は、配列や全文検索ドキュメントなどの複数値データ型を効率的に検索するための逆引きインデックス構造です。GINは、インデックス対象の要素（キー）を管理する **Entry Tree (エントリツリー)** と、各キーに対応するヒープタプル識別子（TID / <code>ItemPointer</code>）の集合を管理する構造から成り立っています。</p>
 <p>TIDの集合は、サイズが小さい場合はエントリツリーのリーフページ内に圧縮された **Posting List (ポスティングリスト)** として格納され、サイズが大きくなると独立したB-tree構造である **Posting Tree (ポスティングツリー)** へと移行します。また、インデックス更新時のランダムI/Oを削減するため、一時的に挿入データをバッファリングする **Fast Update Pending List (ペンディングリスト)** という仕組みを備えています。</p>

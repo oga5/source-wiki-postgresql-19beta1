@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__utils__adt__date_c__AdjustTimeForTypmod.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/date.c.html#L1752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__date_c__AdjustTimeForTypmod.html&quot;}, '*');">AdjustTimeForTypmod</a></h1>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="9"><title>symbols/src__backend__utils__adt__date_c__AdjustTimeForTypmod.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/date.c.html#L1752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__date_c__AdjustTimeForTypmod.html&quot;}, '*');">AdjustTimeForTypmod</a></h1>
 <h2>現在のソース事実</h2>
 <ul>
 <li>種別: <code>function</code></li>
@@ -17,30 +17,32 @@
 <p>static const int64 TimeOffsets[<a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');">MAX_TIME_PRECISION</a> + 1] = { <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(500000), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(50000), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(5000), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(500), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(50), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(5), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(0) };</p>
 <p>if (typmod &gt;= 0 &amp;&amp; typmod &lt;= <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');">MAX_TIME_PRECISION</a>) { if (*time &gt;= <a class="wiki-source-link" href="../../source/src/include/c.h.html#L630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">INT64CONST</a>(0)) *time = ((*time + TimeOffsets[typmod]) / TimeScales[typmod]) * TimeScales[typmod]; else *time = -((((-*time) + TimeOffsets[typmod]) / TimeScales[typmod]) * TimeScales[typmod]); } } ~~~</p>
 <h2>目的</h2>
-<p>指定された時間値（<a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__date_h__TimeADT.html&quot;}, '*');"><code>TimeADT</code></a>）を指定された型修飾子（<code>typmod</code>）の精度に合わせて丸め（スケール調整）する。</p>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__date_h__TimeADT.html&quot;}, '*');"><code>TimeADT</code></a> 値を指定された型修飾子（<code>typmod</code>）の精度に合わせて丸める。</p>
 <h2>シグネチャまたは形状</h2>
-<p><code>void AdjustTimeForTypmod(TimeADT *time, int32 typmod)</code></p>
+<ul>
+<li>シグネチャ: <code>void AdjustTimeForTypmod(TimeADT *time, int32 typmod)</code></li>
+</ul>
 <h2>入力と出力</h2>
 <ul>
 <li>引数:</li>
-<li><code>TimeADT *time</code>: 調整対象の時間値へのポインタ（インプレースで書き換えられる）。</li>
-<li><code>int32 typmod</code>: 対象の精度（型修飾子）。</li>
+<li><code>TimeADT *time</code>: 丸め処理の対象となる時刻値へのポインタ。インプレースで更新される。</li>
+<li><code>int32 typmod</code>: 時刻型の精度を表す型修飾子。</li>
 <li>戻り値: なし（<code>void</code>）</li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <ul>
-<li><code>typmod</code> が <code>0</code> 以上かつ <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a> 以下の場合のみ、丸め処理が実行される。範囲外の <code>typmod</code> は無視される。</li>
+<li><code>typmod</code> は <code>0</code> 以上 <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a> 以下である必要がある。範囲外の場合は値は変更されない。</li>
 </ul>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. 定義済みの <code>TimeScales</code> および <code>TimeOffsets</code> 配列から、指定された <code>typmod</code> に対応するスケール値とオフセット値を選択する。 2. <code>typmod</code> が有効な範囲（<code>0</code> から <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a>）にあるかどうかを検証する。 3. 対象の <code>time</code> が <code>0</code> 以上の場合：</p>
 <ul>
-<li>オフセットを加算し、スケールで割って切り捨てた後、再度スケールを掛けて指定精度に丸める。</li>
-<p>4. 対象の <code>time</code> が負の値の場合：</p>
-<li>絶対値にオフセットを加え、スケールで割って切り捨て、スケールを掛けた上で、符号を負に戻して丸める。</li>
+<li>内部で保持している <code>TimeScales</code> および <code>TimeOffsets</code> 配列から、指定された <code>typmod</code> に対応するスケール値とオフセット値を選択する。</li>
+<li><code>typmod</code> が有効範囲内（<code>0</code> 以上かつ <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a> 以下）であるかを確認する。</li>
+<li>対象の <code>time</code> が <code>0</code> 以上の場合は、オフセットを加算してスケールで割った後、再びスケールを掛けて切り捨てる。</li>
+<li>対象の <code>time</code> が負の値の場合は、絶対値に対して同様のオフセット加算と丸めを行った後、負の符号を復元する。</li>
 </ul>
 <h2>失敗モードと境界条件</h2>
 <ul>
-<li><code>typmod</code> が負の値（未指定を示す <code>-1</code> など）や <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a> を超える値の場合、条件分岐により処理はスキップされ、<code>time</code> 値は変更されない。</li>
+<li><code>typmod</code> が負の値、または <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/date.h.html&quot;}, '*');"><code>MAX_TIME_PRECISION</code></a> より大きい場合は、何も行わずに処理を終了する。</li>
 </ul><script>
 (function() {
   function notifyParent() {

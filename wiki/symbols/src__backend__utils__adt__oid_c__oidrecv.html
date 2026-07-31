@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__utils__adt__oid_c__oidrecv.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oid.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidrecv.html&quot;}, '*');">oidrecv</a></h1>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="9"><title>symbols/src__backend__utils__adt__oid_c__oidrecv.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/oid.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidrecv.html&quot;}, '*');">oidrecv</a></h1>
 <h2>現在のソース事実</h2>
 <ul>
 <li>種別: <code>function</code></li>
@@ -15,33 +15,10 @@
 <h3>ソース抜粋</h3>
 <p>~~~c Datum <a class="wiki-source-link" href="../../source/src/backend/utils/adt/oid.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__oid_c__oidrecv.html&quot;}, '*');">oidrecv</a>(PG_FUNCTION_ARGS) { StringInfo	buf = (StringInfo) <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_GETARG_POINTER</a>(0);</p>
 <p><a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');">PG_RETURN_OID</a>((Oid) <a class="wiki-source-link" href="../../source/src/backend/libpq/pqformat.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqformat_c__pq_getmsgint.html&quot;}, '*');">pq_getmsgint</a>(buf, sizeof(Oid))); } ~~~</p>
-<h2>定義</h2>
-<ul>
-<li>種別: <code>function</code></li>
-<li>定義箇所: <code>src/backend/utils/adt/oid.c:59</code></li>
-</ul>
 <h2>目的</h2>
-<p>外部バイナリ形式のデータから <code>Oid</code> 型の値へ変換する。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
-<li><code>Datum oidrecv(PG_FUNCTION_ARGS)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>入力: <code>PG_FUNCTION_ARGS</code> （第0引数に <code>StringInfo</code> 型のバッファへのポインタを取る）</li>
-<li>戻り値: <code>Datum</code> （バイナリメッセージから読み取った <code>Oid</code> 値）</li>
-</ul>
+<p>外部バイナリ形式から <code>Oid</code> 型の値へ変換する関数です。</p>
 <h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li><code>PG_GETARG_POINTER(0)</code> を介して <code>StringInfo</code> 構造体のバッファを取得する。</li>
-<li><a class="wiki-source-link" href="../../source/src/backend/libpq/pqformat.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqformat_c__pq_getmsgint.html&quot;}, '*');"><code>pq_getmsgint</code></a> を使用してバッファから <code>sizeof(Oid)</code> バイト分の整数値を読み取る。</li>
-<li>読み取った値を <code>Oid</code> にキャストし、<a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_OID</code></a> マクロで Datum として返す。</li>
-</ul>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
-<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regclassrecv.html&quot;}, '*');"><code>regclassrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regcollationrecv.html&quot;}, '*');"><code>regcollationrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regconfigrecv.html&quot;}, '*');"><code>regconfigrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdatabaserecv.html&quot;}, '*');"><code>regdatabaserecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regdictionaryrecv.html&quot;}, '*');"><code>regdictionaryrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regnamespacerecv.html&quot;}, '*');"><code>regnamespacerecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L863" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperatorrecv.html&quot;}, '*');"><code>regoperatorrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regoperrecv.html&quot;}, '*');"><code>regoperrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocedurerecv.html&quot;}, '*');"><code>regprocedurerecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regprocrecv.html&quot;}, '*');"><code>regprocrecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regrolerecv.html&quot;}, '*');"><code>regrolerecv</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/regproc.c.html#L1302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__regproc_c__regtyperecv.html&quot;}, '*');"><code>regtyperecv</code></a></li>
-<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/libpq/pqformat.c.html#L413" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqformat_c__pq_getmsgint.html&quot;}, '*');"><code>pq_getmsgint</code></a></li>
-</ul><script>
+<p>引数として渡された <code>StringInfo</code> バッファから、<code>sizeof(Oid)</code> のサイズで整数値を読み出し、それを <code>Oid</code> にキャストして Datum として返します。</p><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;

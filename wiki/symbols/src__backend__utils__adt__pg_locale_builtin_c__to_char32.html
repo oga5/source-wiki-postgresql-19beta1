@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>symbols/src__backend__utils__adt__pg_locale_builtin_c__to_char32.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_builtin.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_builtin_c__to_char32.html&quot;}, '*');">to_char32</a></h1>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="9"><title>symbols/src__backend__utils__adt__pg_locale_builtin_c__to_char32.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_builtin.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_builtin_c__to_char32.html&quot;}, '*');">to_char32</a></h1>
 <h2>現在のソース事実</h2>
 <ul>
 <li>種別: <code>function</code></li>
@@ -15,23 +15,11 @@
 <h3>ソース抜粋</h3>
 <p>~~~c static <a class="wiki-source-link" href="../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> char32_t <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_builtin.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_builtin_c__to_char32.html&quot;}, '*');">to_char32</a>(pg_wchar wc) { <a class="wiki-source-link" href="../../source/src/include/c.h.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">Assert</a>(<a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html&quot;}, '*');">GetDatabaseEncoding</a>() == <a class="wiki-source-link" href="../../source/src/fe_utils/mbprint.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/fe_utils/mbprint.c.html&quot;}, '*');">PG_UTF8</a>); return (char32_t) wc; } ~~~</p>
 <h2>目的</h2>
-<p><code>pg_wchar</code> 型の文字コード値を <code>char32_t</code> 型へ変換する。</p>
-<h2>シグネチャまたは形状</h2>
-<p><code>static inline char32_t to_char32(pg_wchar wc)</code></p>
-<h2>入力と出力</h2>
-<ul>
-<li>入力: <code>pg_wchar wc</code> （変換元のワイド文字）</li>
-<li>出力: <code>char32_t</code> （変換後の 32 ビット文字コード）</li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<ul>
-<li>データベースのエンコーディングが <a class="wiki-source-link" href="../../source/src/fe_utils/mbprint.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/fe_utils/mbprint.c.html&quot;}, '*');"><code>PG_UTF8</code></a> であること（<code>Assert(GetDatabaseEncoding() == PG_UTF8)</code> による検証）。</li>
-</ul>
+<p>データベースエンコーディングが <a class="wiki-source-link" href="../../source/src/fe_utils/mbprint.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/fe_utils/mbprint.c.html&quot;}, '*');"><code>PG_UTF8</code></a> であることを検証した上で、<code>pg_wchar</code> 型の値を <code>char32_t</code> 型へキャストして返します。</p>
 <h2>アルゴリズムまたは振る舞い</h2>
-<p>1. 現在のデータベースエンコーディングが <a class="wiki-source-link" href="../../source/src/fe_utils/mbprint.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/fe_utils/mbprint.c.html&quot;}, '*');"><code>PG_UTF8</code></a> であることをアサートで検証する。 2. 入力された <code>pg_wchar</code> 型の値を <code>char32_t</code> 型にキャストして返す。</p>
-<h2>呼び出し元と呼び出し先</h2>
 <ul>
-<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html&quot;}, '*');"><code>GetDatabaseEncoding</code></a></li>
+<li>現在のデータベースエンコーディングが <a class="wiki-source-link" href="../../source/src/fe_utils/mbprint.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/fe_utils/mbprint.c.html&quot;}, '*');"><code>PG_UTF8</code></a> であることを <a class="wiki-source-link" href="../../source/src/include/c.h.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> で検証します。</li>
+<li>入力された <code>pg_wchar wc</code> を <code>char32_t</code> に変換して返します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

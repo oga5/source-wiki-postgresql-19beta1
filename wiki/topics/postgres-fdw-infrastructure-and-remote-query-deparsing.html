@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="6"><title>topics/postgres-fdw-infrastructure-and-remote-query-deparsing.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>Postgres FDW Infrastructure and Remote Query Deparsing</h1>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="9"><title>topics/postgres-fdw-infrastructure-and-remote-query-deparsing.md</title><link rel="stylesheet" href="../../styles.css"></head><body><h1>Postgres FDW Infrastructure and Remote Query Deparsing</h1>
 <h2>概念</h2>
 <p><code>postgres_fdw</code> は、PostgreSQL が外部の PostgreSQL サーバーに格納されているデータに対して透過的にアクセスするための外部データラッパー（Foreign Data Wrapper）です。このインフラストラクチャは、主に以下の2つのコア機能から構成されています。</p>
 <p>1. **接続管理とトランザクション同期**: 外部サーバーへの接続（<code>PGconn</code>）を効率的にキャッシュし、ローカルのトランザクションおよびサブトランザクションの境界とリモートのトランザクション状態を同期します。 2. **リモートクエリの逆パース（Deparsing）**: ローカルのプランナが生成したクエリツリーや式（Expressions）を解析し、リモートサーバーで実行可能な SQL 文字列（<code>SELECT</code>、<code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code> など）へと再構成します。</p>

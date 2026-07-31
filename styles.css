@@ -5,12 +5,13 @@
   --color-border: rgba(242, 242, 242, 0.22);
   --color-surface-hover: rgba(242, 242, 242, 0.08);
   --color-link: #4fc1ff;
+  --viewer-font-size: 13px;
 }
 html, body { height: 100%; margin: 0; font-family: sans-serif; color: var(--color-text); background: var(--color-background); }
 .viewer { --tree-width: 320px; display: grid; grid-template-columns: var(--tree-width) 6px 1fr; height: 100vh; }
 .overview-viewer { --tree-width: 320px; display: grid; grid-template-columns: var(--tree-width) 6px 1fr; height: 100vh; }
 .mobile-nav-toggle, .mobile-nav-close, .mobile-pane-toggle { display: none; }
-.tree-pane { overflow: auto; padding: 12px; background: var(--color-background); }
+.tree-pane { overflow: auto; padding: 12px; background: var(--color-background); font-size: var(--viewer-font-size); }
 .tree-pane h1 { font-size: 16px; margin: 0 0 14px; }
 .nav-section { margin: 0 0 18px; }
 .nav-section h2 { color: var(--color-text); font-size: 12px; font-weight: 700; letter-spacing: 0; margin: 0 0 6px; text-transform: uppercase; }
@@ -26,7 +27,14 @@ html, body { height: 100%; margin: 0; font-family: sans-serif; color: var(--colo
 .search-results span { color: var(--color-text-muted); font-size: 12px; }
 .wiki-nav summary { cursor: pointer; }
 .wiki-nav summary h2 { display: inline; }
-.tree-root summary { cursor: pointer; color: var(--color-text); font-size: 12px; font-weight: 700; }
+.recent-articles summary { cursor: pointer; }
+.recent-articles summary h2 { display: inline; }
+.recent-articles ol { list-style: none; max-height: 360px; overflow: auto; padding-left: 0; margin: 4px 0; }
+.recent-article { margin: 0 0 8px; }
+.recent-article-link, .recent-article-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-article-meta { color: var(--color-text-muted); font-size: 11px; }
+.tree-pane details > summary, .tree-pane a { font-size: inherit; }
+.tree-root summary { cursor: pointer; color: var(--color-text); font-size: inherit; font-weight: 700; }
 .tree-pane ul { list-style: none; padding-left: 16px; margin: 4px 0; }
 .wiki-nav > details > ul { padding-left: 0; }
 .topic-link { display: block; padding: 3px 0; }
@@ -40,7 +48,7 @@ a { color: var(--color-link); text-decoration: none; } a:hover { text-decoration
 .splitter-horizontal { cursor: row-resize; }
 iframe { width: 100%; height: 100%; border: 0; background: var(--color-background); }
 .source-header { position: sticky; top: 0; padding: 8px 12px; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
-.source-code { margin: 0; padding: 8px 0; color: #d4d4d4; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.45; }
+.source-code { margin: 0; padding: 8px 0; color: #d4d4d4; font-family: ui-monospace, monospace; font-size: var(--viewer-font-size); line-height: 1.45; }
 .code-line { display: grid; grid-template-columns: 5em 1fr; min-height: 1.45em; white-space: pre; }
 .code-line:target { background: var(--color-surface-hover); }.line-no { text-align: right; padding-right: 12px; color: #858585; user-select: none; }
 .tok-keyword { color: #569cd6; }.tok-comment { color: #6a9955; }.tok-string { color: #ce9178; }.tok-number { color: #b5cea8; }
@@ -73,8 +81,9 @@ iframe { width: 100%; height: 100%; border: 0; background: var(--color-backgroun
 .call-flow-list span { color: var(--color-text-muted); font-size: 12px; }
 .call-flow-list code { margin-top: 4px; white-space: normal; color: var(--color-text); }
 .redirect-page { padding: 12px; }
-body:not(:has(.viewer)):not(:has(.overview-viewer)) { padding: 12px; } code, pre { font-family: ui-monospace, monospace; } pre { overflow: auto; }
+body:not(:has(.viewer)):not(:has(.overview-viewer)) { padding: 12px; font-size: var(--viewer-font-size); } code, pre { font-family: ui-monospace, monospace; } pre { overflow: auto; }
 @media (max-width: 760px) {
+  :root { --viewer-font-size: 12px; }
   .viewer { display: block; height: 100vh; padding-top: 38px; }
   .viewer .splitter { display: none; }
   .viewer .tree-pane {
@@ -116,7 +125,6 @@ body:not(:has(.viewer)):not(:has(.overview-viewer)) { padding: 12px; } code, pre
   .viewer.topic-mode.mobile-active-source #wiki-view { display: none; }
   iframe { height: 100%; }
   .source-header { padding: 8px; }
-  .source-code { font-size: 12px; }
   .code-line { grid-template-columns: 3.8em 1fr; }
   .line-no { padding-right: 8px; }
   .overview-viewer { display: block; height: 100vh; }
